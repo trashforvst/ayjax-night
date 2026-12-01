@@ -251,7 +251,7 @@ namespace test
             auto m = render (*p, mono, SR, 2.2, 128, [&] (int) { maxMono = std::max (maxMono, p->synth.activeVoices()); });
 
             const juce::String en = engine == 0 ? "BELL" : "PLUCK";
-            if (std::getenv ("AYJAX_DUMP") != nullptr) { writeWav (juce::File ("/tmp/click_" + en + ".wav"), b, SR); writeWav (juce::File ("/tmp/clickm_" + en + ".wav"), m, SR); }
+            if (juce::SystemStats::getEnvironmentVariable ("AYJAX_DUMP", {}).isNotEmpty()) { writeWav (juce::File ("/tmp/click_" + en + ".wav"), b, SR); writeWav (juce::File ("/tmp/clickm_" + en + ".wav"), m, SR); }
             int at = 0, atM = 0;
             const float score = clickScore (b, at), scoreM = clickScore (m, atM);
             ctx.check (allFinite (b) && allFinite (m), en + ": keine NaN/Inf");
