@@ -1,0 +1,43 @@
+{
+  "name": "Hollow Voices",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 85,
+    "a_airBreath": 35,
+    "a_airVibrato": 20,
+    "a_cutoff": 3000,
+    "a_attack": 500,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "a_octave": -1,
+    "rev_mix": 42,
+    "rev_size": 70,
+    "rev_decay": 6,
+    "rev_predelay": 30,
+    "rev_damp": 3500,
+    "tape_drive": 20,
+    "tape_crush": 0,
+    "tape_noise": 10,
+    "tape_tone": 40,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 15,
+    "drift_rate": 0.3,
+    "a_level": 1.4
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.22,
+        1.1
+      ],
+      "a_airVowel": [
+        -0.15,
+        1.0
+      ]
+    }
+  }
+}

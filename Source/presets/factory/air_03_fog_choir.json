@@ -1,0 +1,41 @@
+{
+  "name": "Fog Choir",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 55,
+    "a_airBreath": 40,
+    "a_airVibrato": 25,
+    "a_cutoff": 3500,
+    "a_attack": 800,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "rev_mix": 45,
+    "rev_size": 75,
+    "rev_decay": 7,
+    "rev_predelay": 35,
+    "rev_damp": 3500,
+    "tape_drive": 20,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 40,
+    "drift_pitch": 4,
+    "drift_cutoff": 15,
+    "drift_pan": 20,
+    "drift_rate": 0.3,
+    "cho_mix": 25,
+    "cho_rate": 0.3,
+    "cho_depth": 50,
+    "a_level": -0.3
+  },
+  "macros": {
+    "mood": {
+      "a_airVowel": [
+        -0.15,
+        1.0
+      ]
+    }
+  }
+}

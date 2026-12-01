@@ -1,0 +1,24 @@
+{
+  "name": "Ghost Harp",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 35,
+    "a_pluckPick": 50,
+    "a_pluckDecay": 5,
+    "a_cutoff": 9000,
+    "a_release": 2200,
+    "rev_mix": 45,
+    "rev_size": 70,
+    "rev_decay": 6,
+    "rev_predelay": 40,
+    "rev_damp": 4500,
+    "width": 120,
+    "tape_drive": 12,
+    "tape_tone": 30,
+    "tape_noise": 10,
+    "drift_pitch": 3,
+    "drift_pan": 18,
+    "a_level": -3.1
+  }
+}

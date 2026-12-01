@@ -1,0 +1,25 @@
+{
+  "name": "Dust Koto",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 30,
+    "a_pluckPick": 12,
+    "a_pluckDecay": 2.5,
+    "a_cutoff": 9000,
+    "a_release": 1000,
+    "rev_mix": 32,
+    "rev_size": 55,
+    "rev_decay": 4,
+    "rev_predelay": 25,
+    "rev_damp": 4500,
+    "tape_drive": 28,
+    "tape_crush": 6,
+    "tape_noise": 22,
+    "tape_tone": 45,
+    "drift_pitch": 8,
+    "drift_rate": 0.45,
+    "drift_pan": 10,
+    "a_level": 0.7
+  }
+}

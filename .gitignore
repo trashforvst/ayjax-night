@@ -1,0 +1,11 @@
+# JUCE wird beim Bauen geholt (nicht im Repo)
+JUCE/
+build/
+build-*/
+*.user
+.DS_Store
+.vscode/
+.idea/
+
+# Hörproben (WAV, ~2.6 GB) werden mit dem Test-Programm erzeugt, nicht eingecheckt
+Hoerproben/**/*.wav

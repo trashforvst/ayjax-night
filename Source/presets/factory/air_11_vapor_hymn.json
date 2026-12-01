@@ -1,0 +1,43 @@
+{
+  "name": "Vapor Hymn",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 50,
+    "a_airBreath": 40,
+    "a_airVibrato": 30,
+    "a_cutoff": 4200,
+    "a_attack": 1000,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "rev_mix": 48,
+    "rev_size": 80,
+    "rev_decay": 8,
+    "rev_predelay": 40,
+    "rev_damp": 4200,
+    "tape_drive": 20,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 35,
+    "drift_pitch": 5,
+    "drift_cutoff": 15,
+    "drift_pan": 25,
+    "drift_rate": 0.25,
+    "cho_mix": 30,
+    "cho_rate": 0.25,
+    "cho_depth": 55,
+    "rvs_mix": 15,
+    "rvs_len": 800,
+    "a_level": 0.8
+  },
+  "macros": {
+    "space": {
+      "rvs_mix": [
+        0.25,
+        1.4
+      ]
+    }
+  }
+}

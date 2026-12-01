@@ -1,0 +1,47 @@
+{
+  "name": "Deep Water",
+  "category": "Pads",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 10,
+    "a_padUnison": 30,
+    "a_cutoff": 900,
+    "a_attack": 1600,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 3000,
+    "a_fenvAmt": 15,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "a_octave": -1,
+    "a_reso": 25,
+    "rev_mix": 38,
+    "rev_size": 65,
+    "rev_decay": 6,
+    "rev_predelay": 30,
+    "rev_damp": 2500,
+    "tape_drive": 25,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 50,
+    "drift_pitch": 4,
+    "drift_cutoff": 30,
+    "drift_pan": 15,
+    "drift_rate": 0.1,
+    "lfo1_shape": "SINE",
+    "lfo1_depth": 22,
+    "lfo1_sync": true,
+    "lfo1_div": "1/2",
+    "a_level": -3.4
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.14,
+        1.1
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Wet Concrete",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 55,
+    "a_pluckPick": 40,
+    "a_pluckDecay": 1.6,
+    "a_cutoff": 5500,
+    "a_release": 900,
+    "rev_mix": 30,
+    "rev_size": 50,
+    "rev_decay": 3.2,
+    "rev_predelay": 20,
+    "rev_damp": 4200,
+    "tape_drive": 25,
+    "tape_crush": 0,
+    "tape_noise": 14,
+    "tape_tone": 40,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 12,
+    "drift_rate": 0.3,
+    "dly_mix": 18,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 38,
+    "dly_tone": 55,
+    "a_level": 0.5
+  }
+}

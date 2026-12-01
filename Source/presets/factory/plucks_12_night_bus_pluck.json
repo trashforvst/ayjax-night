@@ -1,0 +1,31 @@
+{
+  "name": "Night Bus Pluck",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 35,
+    "a_pluckPick": 28,
+    "a_pluckDecay": 1.8,
+    "a_cutoff": 8000,
+    "a_release": 900,
+    "rev_mix": 26,
+    "rev_size": 45,
+    "rev_decay": 3,
+    "rev_predelay": 15,
+    "rev_damp": 5000,
+    "tape_drive": 20,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 30,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 12,
+    "drift_rate": 0.3,
+    "dly_mix": 28,
+    "dly_sync": true,
+    "dly_div": "1/4.",
+    "dly_feedback": 48,
+    "dly_tone": 60,
+    "a_level": 1.1
+  }
+}

@@ -1,0 +1,626 @@
+
+== Stimmen und MIDI
+    ok    Glass Hours: keine NaN/Inf
+    ok    Glass Hours: Pegel ok (Spitze -8.6 dBFS)
+    ok    Glass Hours: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Glass Hours: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Night Chime: keine NaN/Inf
+    ok    Night Chime: Pegel ok (Spitze -9.2 dBFS)
+    ok    Night Chime: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Night Chime: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Cold Mirror: keine NaN/Inf
+    ok    Cold Mirror: Pegel ok (Spitze -7.1 dBFS)
+    ok    Cold Mirror: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Cold Mirror: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Velvet Tower: keine NaN/Inf
+    ok    Velvet Tower: Pegel ok (Spitze -8.1 dBFS)
+    ok    Velvet Tower: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Velvet Tower: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Frozen Lake: keine NaN/Inf
+    ok    Frozen Lake: Pegel ok (Spitze -10.9 dBFS)
+    ok    Frozen Lake: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Frozen Lake: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Last Train: keine NaN/Inf
+    ok    Last Train: Pegel ok (Spitze -8.5 dBFS)
+    ok    Last Train: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Last Train: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Sodium Lights: keine NaN/Inf
+    ok    Sodium Lights: Pegel ok (Spitze -8.5 dBFS)
+    ok    Sodium Lights: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Sodium Lights: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Black Ice Chime: keine NaN/Inf
+    ok    Black Ice Chime: Pegel ok (Spitze -7.8 dBFS)
+    ok    Black Ice Chime: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Black Ice Chime: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Hollow Steeple: keine NaN/Inf
+    ok    Hollow Steeple: Pegel ok (Spitze -9.7 dBFS)
+    ok    Hollow Steeple: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Hollow Steeple: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Silver Static: keine NaN/Inf
+    ok    Silver Static: Pegel ok (Spitze -9.4 dBFS)
+    ok    Silver Static: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Silver Static: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Moon Clock: keine NaN/Inf
+    ok    Moon Clock: Pegel ok (Spitze -6.8 dBFS)
+    ok    Moon Clock: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Moon Clock: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Glass Rain: keine NaN/Inf
+    ok    Glass Rain: Pegel ok (Spitze -6.0 dBFS)
+    ok    Glass Rain: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Glass Rain: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Signal Lost: keine NaN/Inf
+    ok    Signal Lost: Pegel ok (Spitze -8.7 dBFS)
+    ok    Signal Lost: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Signal Lost: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Distant Buoy: keine NaN/Inf
+    ok    Distant Buoy: Pegel ok (Spitze -9.9 dBFS)
+    ok    Distant Buoy: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Distant Buoy: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Soft Wire: keine NaN/Inf
+    ok    Soft Wire: Pegel ok (Spitze -5.1 dBFS)
+    ok    Soft Wire: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Soft Wire: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Ghost Harp: keine NaN/Inf
+    ok    Ghost Harp: Pegel ok (Spitze -5.9 dBFS)
+    ok    Ghost Harp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Ghost Harp: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Midnight Kalimba: keine NaN/Inf
+    ok    Midnight Kalimba: Pegel ok (Spitze -5.4 dBFS)
+    ok    Midnight Kalimba: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Midnight Kalimba: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Paper Strings: keine NaN/Inf
+    ok    Paper Strings: Pegel ok (Spitze -6.8 dBFS)
+    ok    Paper Strings: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Paper Strings: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Rain Pluck: keine NaN/Inf
+    ok    Rain Pluck: Pegel ok (Spitze -2.9 dBFS)
+    ok    Rain Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Rain Pluck: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Dust Koto: keine NaN/Inf
+    ok    Dust Koto: Pegel ok (Spitze -6.2 dBFS)
+    ok    Dust Koto: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Dust Koto: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Wet Concrete: keine NaN/Inf
+    ok    Wet Concrete: Pegel ok (Spitze -5.9 dBFS)
+    ok    Wet Concrete: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Wet Concrete: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Neon Drip: keine NaN/Inf
+    ok    Neon Drip: Pegel ok (Spitze -6.7 dBFS)
+    ok    Neon Drip: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Neon Drip: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Thin Ice Harp: keine NaN/Inf
+    ok    Thin Ice Harp: Pegel ok (Spitze -5.5 dBFS)
+    ok    Thin Ice Harp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Thin Ice Harp: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Smoke Mandolin: keine NaN/Inf
+    ok    Smoke Mandolin: Pegel ok (Spitze -5.5 dBFS)
+    ok    Smoke Mandolin: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Smoke Mandolin: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Basement Lute: keine NaN/Inf
+    ok    Basement Lute: Pegel ok (Spitze -6.8 dBFS)
+    ok    Basement Lute: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Basement Lute: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Night Bus Pluck: keine NaN/Inf
+    ok    Night Bus Pluck: Pegel ok (Spitze -5.3 dBFS)
+    ok    Night Bus Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Night Bus Pluck: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Faded Photo: keine NaN/Inf
+    ok    Faded Photo: Pegel ok (Spitze -8.2 dBFS)
+    ok    Faded Photo: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Faded Photo: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Rust Kalimba: keine NaN/Inf
+    ok    Rust Kalimba: Pegel ok (Spitze -6.2 dBFS)
+    ok    Rust Kalimba: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Rust Kalimba: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Underpass: keine NaN/Inf
+    ok    Underpass: Pegel ok (Spitze -16.8 dBFS)
+    ok    Underpass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Underpass: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Sleeping City: keine NaN/Inf
+    ok    Sleeping City: Pegel ok (Spitze -18.5 dBFS)
+    ok    Sleeping City: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Sleeping City: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Grey Cathedral: keine NaN/Inf
+    ok    Grey Cathedral: Pegel ok (Spitze -19.1 dBFS)
+    ok    Grey Cathedral: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Grey Cathedral: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Velvet Fog: keine NaN/Inf
+    ok    Velvet Fog: Pegel ok (Spitze -18.5 dBFS)
+    ok    Velvet Fog: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Velvet Fog: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Afterglow: keine NaN/Inf
+    ok    Afterglow: Pegel ok (Spitze -13.9 dBFS)
+    ok    Afterglow: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Afterglow: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Low Clouds: keine NaN/Inf
+    ok    Low Clouds: Pegel ok (Spitze -16.9 dBFS)
+    ok    Low Clouds: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Low Clouds: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Cold Breath Pad: keine NaN/Inf
+    ok    Cold Breath Pad: Pegel ok (Spitze -17.3 dBFS)
+    ok    Cold Breath Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Cold Breath Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Empty Mall: keine NaN/Inf
+    ok    Empty Mall: Pegel ok (Spitze -17.0 dBFS)
+    ok    Empty Mall: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Empty Mall: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Satellite Drift: keine NaN/Inf
+    ok    Satellite Drift: Pegel ok (Spitze -14.8 dBFS)
+    ok    Satellite Drift: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Satellite Drift: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Ashes: keine NaN/Inf
+    ok    Ashes: Pegel ok (Spitze -19.4 dBFS)
+    ok    Ashes: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Ashes: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Northern Window: keine NaN/Inf
+    ok    Northern Window: Pegel ok (Spitze -15.6 dBFS)
+    ok    Northern Window: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Northern Window: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Deep Water: keine NaN/Inf
+    ok    Deep Water: Pegel ok (Spitze -19.2 dBFS)
+    ok    Deep Water: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Deep Water: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Tape Memory: keine NaN/Inf
+    ok    Tape Memory: Pegel ok (Spitze -14.7 dBFS)
+    ok    Tape Memory: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Tape Memory: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Haze Machine: keine NaN/Inf
+    ok    Haze Machine: Pegel ok (Spitze -16.7 dBFS)
+    ok    Haze Machine: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Haze Machine: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Choir Of Ghosts: keine NaN/Inf
+    ok    Choir Of Ghosts: Pegel ok (Spitze -13.1 dBFS)
+    ok    Choir Of Ghosts: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Choir Of Ghosts: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Whisper Wall: keine NaN/Inf
+    ok    Whisper Wall: Pegel ok (Spitze -13.1 dBFS)
+    ok    Whisper Wall: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Whisper Wall: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Fog Choir: keine NaN/Inf
+    ok    Fog Choir: Pegel ok (Spitze -13.3 dBFS)
+    ok    Fog Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Fog Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Hollow Voices: keine NaN/Inf
+    ok    Hollow Voices: Pegel ok (Spitze -11.0 dBFS)
+    ok    Hollow Voices: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Hollow Voices: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Breath On Glass: keine NaN/Inf
+    ok    Breath On Glass: Pegel ok (Spitze -9.7 dBFS)
+    ok    Breath On Glass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Breath On Glass: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Lonely Aah: keine NaN/Inf
+    ok    Lonely Aah: Pegel ok (Spitze -11.6 dBFS)
+    ok    Lonely Aah: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Lonely Aah: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Night Prayer: keine NaN/Inf
+    ok    Night Prayer: Pegel ok (Spitze -14.6 dBFS)
+    ok    Night Prayer: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Night Prayer: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Ooh Static: keine NaN/Inf
+    ok    Ooh Static: Pegel ok (Spitze -12.1 dBFS)
+    ok    Ooh Static: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Ooh Static: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Frozen Choir: keine NaN/Inf
+    ok    Frozen Choir: Pegel ok (Spitze -13.9 dBFS)
+    ok    Frozen Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Frozen Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Low Hum Voices: keine NaN/Inf
+    ok    Low Hum Voices: Pegel ok (Spitze -13.1 dBFS)
+    ok    Low Hum Voices: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Low Hum Voices: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Vapor Hymn: keine NaN/Inf
+    ok    Vapor Hymn: Pegel ok (Spitze -15.9 dBFS)
+    ok    Vapor Hymn: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Vapor Hymn: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Distant Singers: keine NaN/Inf
+    ok    Distant Singers: Pegel ok (Spitze -16.0 dBFS)
+    ok    Distant Singers: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Distant Singers: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Soft Exhale: keine NaN/Inf
+    ok    Soft Exhale: Pegel ok (Spitze -11.3 dBFS)
+    ok    Soft Exhale: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Soft Exhale: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Bell Over Fog: keine NaN/Inf
+    ok    Bell Over Fog: Pegel ok (Spitze -8.3 dBFS)
+    ok    Bell Over Fog: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Bell Over Fog: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Harp In The Hall: keine NaN/Inf
+    ok    Harp In The Hall: Pegel ok (Spitze -5.6 dBFS)
+    ok    Harp In The Hall: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Harp In The Hall: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Glass Choir: keine NaN/Inf
+    ok    Glass Choir: Pegel ok (Spitze -9.2 dBFS)
+    ok    Glass Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Glass Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Rain On Strings: keine NaN/Inf
+    ok    Rain On Strings: Pegel ok (Spitze -5.3 dBFS)
+    ok    Rain On Strings: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Rain On Strings: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Crystal Underground: keine NaN/Inf
+    ok    Crystal Underground: Pegel ok (Spitze -8.3 dBFS)
+    ok    Crystal Underground: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Crystal Underground: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Midnight Service: keine NaN/Inf
+    ok    Midnight Service: Pegel ok (Spitze -11.2 dBFS)
+    ok    Midnight Service: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Midnight Service: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Twin Chimes: keine NaN/Inf
+    ok    Twin Chimes: Pegel ok (Spitze -8.2 dBFS)
+    ok    Twin Chimes: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Twin Chimes: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Static Lullaby: keine NaN/Inf
+    ok    Static Lullaby: Pegel ok (Spitze -7.7 dBFS)
+    ok    Static Lullaby: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Static Lullaby: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Lantern Smoke: keine NaN/Inf
+    ok    Lantern Smoke: Pegel ok (Spitze -12.7 dBFS)
+    ok    Lantern Smoke: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Lantern Smoke: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Echo Chamber Keys: keine NaN/Inf
+    ok    Echo Chamber Keys: Pegel ok (Spitze -8.3 dBFS)
+    ok    Echo Chamber Keys: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Echo Chamber Keys: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Dream Sequence: keine NaN/Inf
+    ok    Dream Sequence: Pegel ok (Spitze -5.3 dBFS)
+    ok    Dream Sequence: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Dream Sequence: keine Haenger-Noten (aktive Stimmen 0)
+    ok    City From Above: keine NaN/Inf
+    ok    City From Above: Pegel ok (Spitze -12.5 dBFS)
+    ok    City From Above: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    City From Above: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Shadow Choir Bells: keine NaN/Inf
+    ok    Shadow Choir Bells: Pegel ok (Spitze -8.1 dBFS)
+    ok    Shadow Choir Bells: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Shadow Choir Bells: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Moth Wing: keine NaN/Inf
+    ok    Moth Wing: Pegel ok (Spitze -6.5 dBFS)
+    ok    Moth Wing: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Moth Wing: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Night Whistle: keine NaN/Inf
+    ok    Night Whistle: Pegel ok (Spitze -10.3 dBFS)
+    ok    Night Whistle: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Night Whistle: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Saw In The Dark: keine NaN/Inf
+    ok    Saw In The Dark: Pegel ok (Spitze -12.4 dBFS)
+    ok    Saw In The Dark: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Saw In The Dark: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Glide Ghost: keine NaN/Inf
+    ok    Glide Ghost: Pegel ok (Spitze -12.6 dBFS)
+    ok    Glide Ghost: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Glide Ghost: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Cold Lead: keine NaN/Inf
+    ok    Cold Lead: Pegel ok (Spitze -13.4 dBFS)
+    ok    Cold Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Cold Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Hollow Flute: keine NaN/Inf
+    ok    Hollow Flute: Pegel ok (Spitze -11.0 dBFS)
+    ok    Hollow Flute: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Hollow Flute: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Siren Fade: keine NaN/Inf
+    ok    Siren Fade: Pegel ok (Spitze -12.9 dBFS)
+    ok    Siren Fade: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Siren Fade: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Thin Pulse Lead: keine NaN/Inf
+    ok    Thin Pulse Lead: Pegel ok (Spitze -15.1 dBFS)
+    ok    Thin Pulse Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Thin Pulse Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Late Signal: keine NaN/Inf
+    ok    Late Signal: Pegel ok (Spitze -9.5 dBFS)
+    ok    Late Signal: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Late Signal: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Drill Bell Lead: keine NaN/Inf
+    ok    Drill Bell Lead: Pegel ok (Spitze -6.1 dBFS)
+    ok    Drill Bell Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Drill Bell Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Wire Lead: keine NaN/Inf
+    ok    Wire Lead: Pegel ok (Spitze -6.0 dBFS)
+    ok    Wire Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Wire Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Velvet Whistle: keine NaN/Inf
+    ok    Velvet Whistle: Pegel ok (Spitze -11.5 dBFS)
+    ok    Velvet Whistle: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Velvet Whistle: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Dark Portamento: keine NaN/Inf
+    ok    Dark Portamento: Pegel ok (Spitze -11.8 dBFS)
+    ok    Dark Portamento: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Dark Portamento: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Smoke Signal: keine NaN/Inf
+    ok    Smoke Signal: Pegel ok (Spitze -12.5 dBFS)
+    ok    Smoke Signal: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Smoke Signal: keine Haenger-Noten (aktive Stimmen 0)
+    ok    BELL: keine NaN/Inf
+    ok    BELL: nie mehr als 16 Stimmen (16)
+    ok    BELL: Mono spielt eine Stimme (+1 beim Ausblenden) (1)
+    ok    BELL: keine Uebersteuerung
+    ok    BELL: kein Knacken (Stehlen/Pedal/Bend/All-Off), Wert 5.8 bei 5.204 s
+    ok    BELL: kein Knacken (Mono/Legato/Glide), Wert 4.1 bei 1.204 s
+    ok    PLUCK: keine NaN/Inf
+    ok    PLUCK: nie mehr als 16 Stimmen (16)
+    ok    PLUCK: Mono spielt eine Stimme (+1 beim Ausblenden) (1)
+    ok    PLUCK: keine Uebersteuerung
+    ok    PLUCK: kein Knacken (Stehlen/Pedal/Bend/All-Off), Wert 8.6 bei 3.272 s
+    ok    PLUCK: kein Knacken (Mono/Legato/Glide), Wert 5.1 bei 1.323 s
+    ok    Zufallsnoten: keine NaN/Inf
+    ok    Zufallsnoten: hoechstens 16 Stimmen
+    ok    Zufallsnoten: keine Haenger am Ende (0)
+    ok    Zufallsnoten: Stille am Ende
+    ok    Zufallsnoten: Begrenzer haelt die Spitze unter 0 dBFS (-0.2 dBFS)
+    ok    Pedal haelt den Ton nach Note-Off (1 Stimme)
+    ok    Pedal los: Ton klingt aus (0 Stimmen)
+    ok    Velocity wirkt auf Lautstaerke (6.7 dB)
+    ok    Velocity wirkt auf Helligkeit (Schwerpunkt 317.427 -> 590.294 Hz)
+    ok    Pitch Bend +2 Halbtoene: 493.88 Hz (Soll 493.88)
+    ok    Mono-Legato gleitet zum Ziel (440.00 Hz)
+    ok    Glide: mitten im Gleiten liegt die Tonhoehe dazwischen (310.4 Hz)
+    ok    Mono: nur eine Stimme
+
+== Stimmung (Messung per Spektrum)
+    ok    BELL A4: 439.999 Hz, Fehler -0.00 ct (L -3.5 / R 3.5 ct)
+    ok    BELL A4 Tune +100 ct: 466.162 Hz, Fehler -0.01 ct (L -3.5 / R 3.5 ct)
+    ok    BELL A4 Tune -37 ct: 430.695 Hz, Fehler -0.00 ct (L -3.5 / R 3.5 ct)
+    ok    BELL A4 Oktave +1: 879.998 Hz, Fehler -0.00 ct (L -3.5 / R 3.5 ct)
+    ok    BELL A4 Oktave -2: 110.009 Hz, Fehler 0.14 ct (L -2.9 / R 3.2 ct)
+    ok    BELL A4 Detune +50 ct: 452.894 Hz, Fehler 0.00 ct (L -3.5 / R 3.5 ct)
+    ok    BELL E1: 41.204 Hz, Fehler 0.01 ct (L -5.1 / R 5.1 ct)
+    ok    BELL C7: 2093.000 Hz, Fehler -0.00 ct (L -3.5 / R 3.5 ct)
+    ok    BELL C8: 4186.000 Hz, Fehler -0.00 ct (L -3.5 / R 3.5 ct)
+    ok    PLUCK A4: 440.000 Hz, Fehler -0.00 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK A4 Tune +100 ct: 466.158 Hz, Fehler -0.02 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK A4 Tune -37 ct: 430.700 Hz, Fehler 0.02 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK A4 Oktave +1: 880.000 Hz, Fehler -0.00 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK A4 Oktave -2: 109.999 Hz, Fehler -0.02 ct (L -1.4 / R 1.4 ct)
+    ok    PLUCK A4 Detune +50 ct: 452.893 Hz, Fehler -0.00 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK E1: 41.210 Hz, Fehler 0.27 ct (L -0.6 / R 1.1 ct)
+    ok    PLUCK C7: 2093.002 Hz, Fehler -0.00 ct (L -1.5 / R 1.5 ct)
+    ok    PLUCK C8: 4186.011 Hz, Fehler 0.00 ct (L -1.5 / R 1.5 ct)
+    ok    PAD A4: 440.000 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    PAD A4 Tune +100 ct: 466.162 Hz, Fehler -0.01 ct (L -0.0 / R -0.0 ct)
+    ok    PAD A4 Tune -37 ct: 430.698 Hz, Fehler 0.01 ct (L 0.0 / R 0.0 ct)
+    ok    PAD A4 Oktave +1: 879.999 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    PAD A4 Oktave -2: 109.998 Hz, Fehler -0.04 ct (L -0.0 / R -0.0 ct)
+    ok    PAD A4 Detune +50 ct: 452.896 Hz, Fehler 0.01 ct (L 0.0 / R 0.0 ct)
+    ok    PAD E1: 41.204 Hz, Fehler 0.04 ct (L 0.0 / R 0.0 ct)
+    ok    PAD C7: 2093.002 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    PAD C8: 4186.011 Hz, Fehler 0.00 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4: 440.017 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4 Tune +100 ct: 466.187 Hz, Fehler 0.09 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4 Tune -37 ct: 430.710 Hz, Fehler 0.06 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4 Oktave +1: 880.146 Hz, Fehler 0.29 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4 Oktave -2: 110.026 Hz, Fehler 0.40 ct (L 0.0 / R 0.0 ct)
+    ok    AIR A4 Detune +50 ct: 452.910 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    AIR E1: 41.201 Hz, Fehler -0.08 ct (L 0.0 / R 0.0 ct)
+    ok    AIR C7: 2092.948 Hz, Fehler -0.05 ct (L 0.0 / R 0.0 ct)
+    ok    AIR C8: 4185.942 Hz, Fehler -0.03 ct (L 0.0 / R 0.0 ct)
+
+== Aliasing (hohe Noten, viel Helligkeit, viel GRIT)
+    ok    BELL Note 84 (1046.5 Hz), Unharmonie 40 %: Fremdanteil -98.8 dB, staerkste fremde Spitze -99.8 dB bei 20988.3 Hz
+    ok    BELL Note 84 (1046.5 Hz), Unharmonie 100 %: Fremdanteil -71.8 dB, staerkste fremde Spitze -76.1 dB bei 20736.3 Hz
+    ok    BELL Note 96 (2093 Hz), Unharmonie 40 %: Fremdanteil -116.1 dB, staerkste fremde Spitze -119.3 dB bei 2213.38 Hz
+    ok    BELL Note 96 (2093 Hz), Unharmonie 100 %: Fremdanteil -116.5 dB, staerkste fremde Spitze -119.4 dB bei 2213.38 Hz
+    ok    BELL Note 102 (2959.96 Hz), Unharmonie 40 %: Fremdanteil -123.0 dB, staerkste fremde Spitze -130.8 dB bei 8778.81 Hz
+    ok    BELL Note 102 (2959.96 Hz), Unharmonie 100 %: Fremdanteil -123.5 dB, staerkste fremde Spitze -134.4 dB bei 2731.93 Hz
+    ok    BELL Note 108 (4186.01 Hz), Unharmonie 40 %: Fremdanteil -112.5 dB, staerkste fremde Spitze -114.2 dB bei 4094.24 Hz
+    ok    BELL Note 108 (4186.01 Hz), Unharmonie 100 %: Fremdanteil -112.5 dB, staerkste fremde Spitze -114.2 dB bei 4094.24 Hz
+    ok    PAD MORPH 50 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    PAD MORPH 50 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    PAD MORPH 50 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    PAD MORPH 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    PAD MORPH 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    PAD MORPH 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 0 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 0 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 0 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    AIR VOWEL 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    BELL + GRIT voll, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    BELL + GRIT voll, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    BELL + GRIT voll, Note 100 (2637.02 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit PLUCK Note 84: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit PLUCK Note 96: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit PLUCK Note 103: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll + CRUSH) mit PLUCK Note 84: Spiegelfrequenzen -66.1 dB, staerkste fremde Spitze -73.7 dB bei 8074.22 Hz
+    ok    TAPE (GRIT voll + CRUSH) mit PLUCK Note 96: Spiegelfrequenzen -55.5 dB, staerkste fremde Spitze -67.2 dB bei 5542.97 Hz
+    ok    TAPE (GRIT voll + CRUSH) mit PLUCK Note 103: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit BELL Note 84: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit BELL Note 96: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll) mit BELL Note 103: Spiegelfrequenzen -130.6 dB, staerkste fremde Spitze -136.6 dB bei 17156.2 Hz
+    ok    TAPE (GRIT voll + CRUSH) mit BELL Note 84: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll + CRUSH) mit BELL Note 96: Spiegelfrequenzen -200.0 dB, 
+    ok    TAPE (GRIT voll + CRUSH) mit BELL Note 103: Spiegelfrequenzen -200.0 dB, 
+
+== Parameter: Extremwerte und Zufall
+    ok    Minimum: keine NaN/Inf
+    ok    Minimum: keine Uebersteuerung (-240.0 dBFS)
+    ok    Maximum: keine NaN/Inf
+    ok    Maximum: keine Uebersteuerung (-14.9 dBFS)
+    ok    BELL Zufall (3750 Bloecke): keine NaN/Inf
+    ok    BELL Zufall: keine Uebersteuerung (-26.6 dBFS)
+    ok    BELL Zufall: kein Gleichanteil (0.00001)
+    ok    PLUCK Zufall (3750 Bloecke): keine NaN/Inf
+    ok    PLUCK Zufall: keine Uebersteuerung (-18.1 dBFS)
+    ok    PLUCK Zufall: kein Gleichanteil (0.00002)
+    ok    Makros durchfahren: sauber (-3.6 dBFS)
+
+== Puffergroessen und Sample-Rates
+    ok    44.1 kHz, Block 512: RMS -22.43 dBFS (Bezug -22.43)
+    ok    44.1 kHz, Block 1: RMS -22.28 dBFS (Bezug -22.43)
+    ok    44.1 kHz, Block 7: RMS -22.33 dBFS (Bezug -22.43)
+    ok    44.1 kHz, Block 64: RMS -22.43 dBFS (Bezug -22.43)
+    ok    44.1 kHz, Block 4096: RMS -22.39 dBFS (Bezug -22.43)
+    ok    48.0 kHz, Block 512: RMS -22.41 dBFS (Bezug -22.41)
+    ok    48.0 kHz, Block 1: RMS -22.29 dBFS (Bezug -22.41)
+    ok    48.0 kHz, Block 7: RMS -22.29 dBFS (Bezug -22.41)
+    ok    48.0 kHz, Block 64: RMS -22.37 dBFS (Bezug -22.41)
+    ok    48.0 kHz, Block 4096: RMS -22.29 dBFS (Bezug -22.41)
+    ok    96.0 kHz, Block 512: RMS -22.34 dBFS (Bezug -22.34)
+    ok    96.0 kHz, Block 1: RMS -22.19 dBFS (Bezug -22.34)
+    ok    96.0 kHz, Block 7: RMS -22.21 dBFS (Bezug -22.34)
+    ok    96.0 kHz, Block 64: RMS -22.34 dBFS (Bezug -22.34)
+    ok    96.0 kHz, Block 4096: RMS -22.19 dBFS (Bezug -22.34)
+    ok    192.0 kHz, Block 512: RMS -22.52 dBFS (Bezug -22.52)
+    ok    192.0 kHz, Block 1: RMS -22.61 dBFS (Bezug -22.52)
+    ok    192.0 kHz, Block 7: RMS -22.48 dBFS (Bezug -22.52)
+    ok    192.0 kHz, Block 64: RMS -22.52 dBFS (Bezug -22.52)
+    ok    192.0 kHz, Block 4096: RMS -22.47 dBFS (Bezug -22.52)
+    ok    Wechsel von Rate und Blockgroesse im Betrieb: kein Absturz, sauber
+    ok    Mono-Ausgang funktioniert
+
+== Zustand speichern / laden, Presets
+    ok    alle Parameter gleich nach dem Laden 
+    ok    Makro-Tabelle gleich nach dem Laden
+    ok    Preset-Name gespeichert
+    ok    geladener Zustand klingt identisch (Abweichung 0.00000000)
+    ok    Version 1: gespeicherte Werte kommen an
+    ok    Version 1: fehlende Parameter bekommen ihren Standardwert
+    ok    Version 1: Standard-Makro-Tabelle
+    ok    Version 1: spielt
+    ok    Speichern schreibt die aktuelle Version
+    ok    Muell-Daten werden ignoriert
+    ok    unbekannte Makro-Eintraege werden uebersprungen
+    ok    Werkspresets geladen: 82
+    ok    Preset-Namen eindeutig
+    ok    keine Kuenstler- oder Markennamen in Presets
+    ok    Parser: unbekannter Parameter wird erkannt
+    ok    Parser: Wert ausserhalb wird erkannt
+    ok    Parser: Makro-Abweichungen werden gelesen
+
+== Zustand: altes Projekt (Version 2) und neue Teile
+    ok    Version 2: gespeicherte Werte kommen an
+    ok    Version 2: Layer B aus, neue Effekte neutral (klingt wie in Schritt 1)
+    ok    Version 2: gespeicherte Makro-Tabelle
+    ok    Version 2: spielt
+    ok    Version 3: MIDI-Learn-Zuordnung zurueck
+    ok    Version 3: IDEA-Melodie zurueck
+    ok    Version 3: Layer B zurueck
+
+== Layer A / B und die neuen Engines (PAD, AIR)
+    ok    Layer A BELL klingt (-26.3 dB RMS)
+    ok    Layer A PLUCK klingt (-28.4 dB RMS)
+    ok    Layer A PAD klingt (-14.1 dB RMS)
+    ok    Layer A AIR klingt (-23.6 dB RMS)
+    ok    Layer B BELL klingt (-26.3 dB RMS)
+    ok    Layer B PLUCK klingt (-28.4 dB RMS)
+    ok    Layer B PAD klingt (-18.8 dB RMS)
+    ok    Layer B AIR klingt (-24.3 dB RMS)
+    ok    beide Layer aus: Stille
+    ok    3 Noten mit 2 Layern = 3 Stimmen (3)
+    ok    Layer B kommt dazu (+3.0 dB)
+    ok    PAD Unison 0 %: mono (Seite/Mitte -233.2 dB)
+    ok    PAD Unison 100 %: breit, aber monotauglich (Seite/Mitte -7.0 dB)
+    ok    AIR: Vokal A -> U wird dunkler (Schwerpunkt 857.874 -> 339.526 Hz)
+
+== Effekte und LFOs
+    ok    Delay 1/4 bei 120 BPM: Echo nach 500.0 ms (erwartet 500)
+    ok    Delay 1/8. bei 120 BPM: Echo nach 375.0 ms (erwartet 375)
+    ok    Delay 260 ms: Echo nach 260.0 ms (erwartet 260)
+    ok    Delay 1/8 bei Host-Tempo 90: 333.4 ms (erwartet 333)
+    ok    LFO 2 Rechteck 1/8 bei 120 BPM: Periode 250 ms (erwartet 250)
+    ok    LFO 2 Tiefe 100 %: Lautstaerke schwankt um 131.3 dB
+    ok    LFO 1 auf den Filter: Pegel schwankt um 34.0 dB
+    ok    TAPE aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    TAPE an: wirkt (Abweichung -8.0 dB)
+    ok    WOBBLE aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    WOBBLE an: wirkt (Abweichung -4.8 dB)
+    ok    CHORUS aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    CHORUS an: wirkt (Abweichung -13.1 dB)
+    ok    DELAY aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    DELAY an: wirkt (Abweichung -15.4 dB)
+    ok    HALL aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    HALL an: wirkt (Abweichung -15.3 dB)
+    ok    SHIMMER aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    SHIMMER an: wirkt (Abweichung -16.3 dB)
+    ok    REVERSE aus: Klang unveraendert (Abweichung 0.00000000)
+    ok    REVERSE an: wirkt (Abweichung -14.6 dB)
+    ok    alle Effekte am Anschlag: endlich und begrenzt (Spitze -0.09 dBFS)
+    ok    alle Effekte am Anschlag: klingt aus (-10.6 -> -115.2 dB)
+    ok    Effekte im Spiel umschalten: groesster Sprung 0.0367 (ohne Umschalten 0.0290)
+
+== Spielhilfen: Scale Lock, Akkorde, Strum, Humanize, MIDI Learn
+    ok    Scale Lock c-Moll: C# klingt als 261.6 Hz (C = 261.6 / D = 293.7)
+    ok    Scale Lock aus: C# bleibt C# (277.2 Hz)
+    ok    Scale Lock: jede Note jeder Skala landet hoechstens 2 Halbtoene entfernt in der Skala 
+    ok    Akkord MINOR: 3 Stimmen (erwartet 3)
+    ok    Akkord MINOR: nach dem Loslassen keine Haenger
+    ok    Akkord MINOR 7: 4 Stimmen (erwartet 4)
+    ok    Akkord MINOR 7: nach dem Loslassen keine Haenger
+    ok    Akkord MINOR 9: 5 Stimmen (erwartet 5)
+    ok    Akkord MINOR 9: nach dem Loslassen keine Haenger
+    ok    Akkord POWER: 3 Stimmen (erwartet 3)
+    ok    Akkord POWER: nach dem Loslassen keine Haenger
+    ok    Akkord SCALE TRIAD: 3 Stimmen (erwartet 3)
+    ok    Akkord SCALE TRIAD: nach dem Loslassen keine Haenger
+    ok    Akkord SCALE 7TH: 4 Stimmen (erwartet 4)
+    ok    Akkord SCALE 7TH: nach dem Loslassen keine Haenger
+    ok    Akkorde teilen sich Toene: der gehaltene Akkord klingt weiter (2 Stimmen)
+    ok    danach keine Haenger
+    ok    Strum 120 ms: 1 / 2 / 4 Stimmen nach 20 / 150 / 450 ms (1 / 2 / 4)
+    ok    Humanize 100 %: Stimmung bleibt nah (groesste Abweichung 8.7 ct)
+    ok    Humanize: Einsaetze streuen um 15.7 ms
+    ok    MIDI Learn: CC 21 -> SPACE gelernt
+    ok    MIDI Learn: CC 21 = 127 setzt SPACE auf 100.0
+    ok    MIDI Learn: CC 21 = 0 setzt SPACE auf 0.0
+    ok    MIDI Learn: ein CC steuert nur einen Regler (umgelernt)
+    ok    MIDI Learn: Haltepedal (CC 64) wird nie gelernt
+    ok    MIDI Learn: Zuordnungen werden im Projekt gespeichert
+    ok    MIDI Learn: vergessen
+    ok    MIDI Learn: abbrechen
+    ok    Modulationsrad oeffnet MOOD (Filter 0.393 -> 0.833)
+
+== IDEA (Melodie-Generator)
+    ok    IDEA: alle Toene in der Skala (2160 Melodien, 0 Fehler) 
+    ok    IDEA: Laengen, Lage und Reihenfolge gueltig, einstimmig (0/0/0)
+    ok    IDEA: jede Melodie endet auf dem Grundton (0 Ausnahmen)
+    ok    IDEA: DENSITY wirkt (Noten pro Takt LOW 1..2, MID 2..4, HIGH 3..7)
+    ok    IDEA: Motiv wiederholt sich (Takt 3 ~ Takt 1 in 40 von 40)
+    ok    IDEA: Rhythmus gesperrt -> gleicher Rhythmus, neue Toene
+    ok    IDEA: Toene gesperrt -> gleiche Tonfolge, neuer Rhythmus
+    ok    IDEA: MIDI-Datei hin und zurueck identisch (18 Noten)
+    ok    IDEA: Tempo in der MIDI-Datei
+    ok    IDEA: Melodie im Projekt gespeichert (ValueTree)
+    ok    IDEA spielt im Song-Tempo: Toene bei 4.14583 und 1004.42 ms (erwartet 0 / 1000)
+    ok    IDEA gestoppt: keine Haenger
+    ok    IDEA: Als MIDI speichern (81 Bytes)
+    ok    IDEA: Datei fuer Drag & Drop: AYJAX_NIGHT_idea_C_minor_120bpm.mid
+
+== Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
+    ok    mindestens 80 Werkspresets (82)
+    ok    12-15 Presets je Kategorie: Bells 14  Plucks 14  Pads 14  Air 13  Layers 14  Leads 13  
+    ok    alle Presets klingen bei Makros 0 % und 100 % ()
+    ok    eigenes Preset gespeichert: My Night  Test.json 
+    ok    gleicher Name: nicht ohne Nachfrage ueberschrieben
+    ok    eigenes Preset erscheint in der Liste
+    ok    eigenes Preset geladen
+    ok    eigenes Preset: alle Klang-Regler und die Makro-Tabelle gleich
+    ok    umbenennen 
+    ok    Favoriten merken
+    ok    Favorit entfernen
+    ok    loeschen 
+    ok    kaputte Preset-Datei wird uebersprungen
+    ok    Pfeiltasten: alle 82 Presets, dann wieder das erste
+    ok    Preset-Wechsel nach 16 ms
+    ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0849, normal 0.0849)
+    ok    neues Preset ist aktiv
+    ok    Preset-Wechsel behaelt Skala, Akkord und IDEA-Einstellungen
+
+== Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
+    Bells    8 Stimmen: 3.74 % (Silver Static),  16 Stimmen: 4.70 % (Silver Static)
+    ok    Bells: 8 Stimmen unter 5 % eines Kerns (3.74 %)
+    ok    Bells: 16 Stimmen unter 10 % eines Kerns (4.70 %)
+    Plucks   8 Stimmen: 1.98 % (Soft Wire),  16 Stimmen: 2.67 % (Rust Kalimba)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (1.98 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (2.67 %)
+    Pads     8 Stimmen: 2.61 % (Haze Machine),  16 Stimmen: 3.92 % (Northern Window)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (2.61 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (3.92 %)
+    Air      8 Stimmen: 2.76 % (Vapor Hymn),  16 Stimmen: 4.05 % (Vapor Hymn)
+    ok    Air: 8 Stimmen unter 5 % eines Kerns (2.76 %)
+    ok    Air: 16 Stimmen unter 10 % eines Kerns (4.05 %)
+    Layers   8 Stimmen: 3.68 % (Lantern Smoke),  16 Stimmen: 6.22 % (Twin Chimes)
+    ok    Layers: 8 Stimmen unter 5 % eines Kerns (3.68 %)
+    ok    Layers: 16 Stimmen unter 10 % eines Kerns (6.22 %)
+    Leads    8 Stimmen: 1.63 % (Smoke Signal),  16 Stimmen: 1.66 % (Smoke Signal)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.63 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.66 %)
+
+592 checks, 0 failed

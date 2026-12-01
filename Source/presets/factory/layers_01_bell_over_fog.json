@@ -1,0 +1,52 @@
+{
+  "name": "Bell Over Fog",
+  "category": "Layers",
+  "params": {
+    "a_engine": "BELL",
+    "a_bellBright": 45,
+    "a_bellDecay": 3.5,
+    "a_bellInharm": 45,
+    "a_cutoff": 8000,
+    "a_attack": 1,
+    "a_decay": 4000,
+    "a_sustain": 0,
+    "a_release": 1800,
+    "b_engine": "PAD",
+    "b_on": true,
+    "b_padMorph": 25,
+    "b_padUnison": 50,
+    "b_cutoff": 2200,
+    "b_attack": 900,
+    "b_decay": 3000,
+    "b_sustain": 85,
+    "b_release": 3000,
+    "b_fenvAmt": 15,
+    "b_fattack": 1200,
+    "b_fdecay": 4000,
+    "b_fsustain": 40,
+    "b_frelease": 3000,
+    "b_level": -8.3,
+    "rev_mix": 40,
+    "rev_size": 70,
+    "rev_decay": 6,
+    "rev_predelay": 30,
+    "rev_damp": 4200,
+    "tape_drive": 18,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 35,
+    "drift_pitch": 4,
+    "drift_cutoff": 12,
+    "drift_pan": 18,
+    "drift_rate": 0.3,
+    "a_level": -0.3
+  },
+  "macros": {
+    "mood": {
+      "b_cutoff": [
+        0.22,
+        1.1
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Midnight Kalimba",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_octave": 1,
+    "a_pluckDamp": 58,
+    "a_pluckPick": 18,
+    "a_pluckDecay": 1.8,
+    "a_cutoff": 7000,
+    "a_release": 700,
+    "rev_mix": 32,
+    "rev_size": 45,
+    "rev_decay": 3,
+    "rev_predelay": 15,
+    "rev_damp": 5000,
+    "tape_drive": 20,
+    "tape_tone": 30,
+    "tape_noise": 10,
+    "drift_pitch": 3,
+    "drift_pan": 12,
+    "a_level": -0.7
+  }
+}

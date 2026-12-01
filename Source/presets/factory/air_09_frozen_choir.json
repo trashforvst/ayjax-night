@@ -1,0 +1,39 @@
+{
+  "name": "Frozen Choir",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 30,
+    "a_airBreath": 35,
+    "a_airVibrato": 15,
+    "a_cutoff": 6500,
+    "a_attack": 700,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "rev_mix": 50,
+    "rev_size": 85,
+    "rev_decay": 10,
+    "rev_predelay": 45,
+    "rev_damp": 6500,
+    "tape_drive": 8,
+    "tape_crush": 0,
+    "tape_noise": 6,
+    "tape_tone": 15,
+    "drift_pitch": 2,
+    "drift_cutoff": 8,
+    "drift_pan": 25,
+    "drift_rate": 0.3,
+    "shim_mix": 25,
+    "a_level": -0.6
+  },
+  "macros": {
+    "space": {
+      "shim_mix": [
+        0.25,
+        1.3
+      ]
+    }
+  }
+}

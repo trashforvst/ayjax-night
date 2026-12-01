@@ -1,0 +1,42 @@
+{
+  "name": "Northern Window",
+  "category": "Pads",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 20,
+    "a_padUnison": 70,
+    "a_cutoff": 5000,
+    "a_attack": 900,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 3000,
+    "a_fenvAmt": 20,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "rev_mix": 45,
+    "rev_size": 80,
+    "rev_decay": 8,
+    "rev_predelay": 40,
+    "rev_damp": 6000,
+    "tape_drive": 10,
+    "tape_crush": 0,
+    "tape_noise": 8,
+    "tape_tone": 20,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 30,
+    "drift_rate": 0.2,
+    "shim_mix": 22,
+    "a_level": -5.7
+  },
+  "macros": {
+    "space": {
+      "shim_mix": [
+        0.2,
+        1.3
+      ]
+    }
+  }
+}

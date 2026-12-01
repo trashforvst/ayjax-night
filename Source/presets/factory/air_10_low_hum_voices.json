@@ -1,0 +1,43 @@
+{
+  "name": "Low Hum Voices",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 95,
+    "a_airBreath": 20,
+    "a_airVibrato": 15,
+    "a_cutoff": 2200,
+    "a_attack": 600,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "a_octave": -1,
+    "rev_mix": 38,
+    "rev_size": 65,
+    "rev_decay": 5.5,
+    "rev_predelay": 25,
+    "rev_damp": 3000,
+    "tape_drive": 25,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 50,
+    "drift_pitch": 4,
+    "drift_cutoff": 12,
+    "drift_pan": 15,
+    "drift_rate": 0.3,
+    "a_level": 2.4
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.22,
+        1.1
+      ],
+      "a_airVowel": [
+        -0.15,
+        1.0
+      ]
+    }
+  }
+}

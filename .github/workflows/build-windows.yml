@@ -1,0 +1,54 @@
+name: Build Windows
+
+# Läuft bei jedem Push auf "main" und lässt sich im Reiter "Actions" auch von Hand starten.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # JUCE in genau dem Stand holen, gegen den der Code geprüft wurde (gleich wie AYJAX Visuals: JUCE 9.0.4 wie Visuals und Places)
+      - name: JUCE holen
+        shell: bash
+        run: |
+          git init JUCE
+          git -C JUCE fetch --depth 1 https://github.com/juce-framework/JUCE.git 454fe891acc8204f99f4ef1e3a28c84b1a4da145
+          git -C JUCE checkout FETCH_HEAD
+
+      - name: Konfigurieren
+        run: cmake -B build -A x64
+
+      - name: Bauen (VST3, Standalone, Tests)
+        run: cmake --build build --config Release --target AyjaxNight_VST3 AyjaxNight_Standalone NightTests NightHostCheck --parallel
+
+      # Audio-, Zustands- und Rechenzeit-Tests (ohne Oberfläche)
+      - name: Tests
+        run: build\Release\NightTests.exe --quick
+
+      # Das fertige VST3 wie eine DAW laden (eigener JUCE-Host): Instrument, MIDI, Klang, Zustand, Oberfläche
+      - name: VST3 von aussen pruefen
+        run: 'build\NightHostCheck_artefacts\Release\NightHostCheck.exe "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"'
+
+      # Unabhängige Prüfung des fertigen VST3 mit pluginval (Tracktion), strengste Stufe
+      - name: pluginval
+        shell: bash
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+          7z x -y pluginval.zip > /dev/null
+          ./pluginval.exe --strictness-level 10 --validate-in-process --output-dir pluginval-log "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
+
+      - name: Ergebnis hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AYJAX-NIGHT-Windows
+          path: |
+            build/AyjaxNight_artefacts/Release/VST3/
+            build/AyjaxNight_artefacts/Release/Standalone/
+            pluginval-log/

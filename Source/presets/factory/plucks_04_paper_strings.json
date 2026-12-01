@@ -1,0 +1,23 @@
+{
+  "name": "Paper Strings",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 20,
+    "a_pluckPick": 8,
+    "a_pluckDecay": 2,
+    "a_cutoff": 11000,
+    "a_release": 600,
+    "rev_mix": 28,
+    "rev_size": 40,
+    "rev_decay": 2.5,
+    "rev_predelay": 10,
+    "rev_damp": 6000,
+    "tape_drive": 30,
+    "tape_tone": 30,
+    "tape_noise": 12,
+    "drift_pitch": 2,
+    "drift_pan": 15,
+    "a_level": -0.6
+  }
+}

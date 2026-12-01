@@ -1,0 +1,30 @@
+{
+  "name": "Whisper Wall",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 40,
+    "a_airBreath": 75,
+    "a_airVibrato": 15,
+    "a_cutoff": 6000,
+    "a_attack": 300,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "rev_mix": 40,
+    "rev_size": 65,
+    "rev_decay": 5,
+    "rev_predelay": 30,
+    "rev_damp": 5000,
+    "tape_drive": 15,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 30,
+    "drift_pitch": 3,
+    "drift_cutoff": 15,
+    "drift_pan": 30,
+    "drift_rate": 0.3,
+    "a_level": -3.6
+  }
+}

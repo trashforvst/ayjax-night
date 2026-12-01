@@ -1,0 +1,62 @@
+{
+  "name": "Smoke Signal",
+  "category": "Leads",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 58,
+    "a_padUnison": 25,
+    "a_cutoff": 3000,
+    "a_attack": 30,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 700,
+    "a_fenvAmt": 15,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "b_engine": "AIR",
+    "b_on": true,
+    "b_airVowel": 50,
+    "b_airBreath": 50,
+    "b_airVibrato": 25,
+    "b_cutoff": 3500,
+    "b_attack": 60,
+    "b_decay": 3000,
+    "b_sustain": 90,
+    "b_release": 700,
+    "b_fenvAmt": 0,
+    "b_level": -12.7,
+    "polyMode": "MONO",
+    "legato": true,
+    "glide": 140,
+    "bendRange": 2,
+    "rev_mix": 36,
+    "rev_size": 60,
+    "rev_decay": 5,
+    "rev_predelay": 30,
+    "rev_damp": 4000,
+    "tape_drive": 30,
+    "tape_crush": 5,
+    "tape_noise": 18,
+    "tape_tone": 45,
+    "drift_pitch": 4,
+    "drift_cutoff": 12,
+    "drift_pan": 8,
+    "drift_rate": 0.3,
+    "dly_mix": 16,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 40,
+    "dly_tone": 55,
+    "a_level": -4.7
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.22,
+        1.1
+      ]
+    }
+  }
+}

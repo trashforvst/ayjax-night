@@ -1,0 +1,28 @@
+{
+  "name": "Frozen Lake",
+  "category": "Bells",
+  "params": {
+    "a_engine": "BELL",
+    "a_octave": -1,
+    "a_bellBright": 45,
+    "a_bellDecay": 8,
+    "a_bellInharm": 80,
+    "a_cutoff": 9000,
+    "a_fenvAmt": 10,
+    "a_decay": 9000,
+    "a_release": 3500,
+    "rev_mix": 50,
+    "rev_size": 85,
+    "rev_decay": 9,
+    "rev_predelay": 45,
+    "rev_damp": 3500,
+    "tape_drive": 12,
+    "tape_tone": 30,
+    "tape_noise": 10,
+    "drift_pitch": 6,
+    "drift_cutoff": 12,
+    "drift_pan": 20,
+    "drift_rate": 0.2,
+    "a_level": -3.9
+  }
+}

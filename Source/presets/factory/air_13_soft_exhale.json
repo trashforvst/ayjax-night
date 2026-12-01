@@ -1,0 +1,30 @@
+{
+  "name": "Soft Exhale",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 35,
+    "a_airBreath": 85,
+    "a_airVibrato": 5,
+    "a_cutoff": 5000,
+    "a_attack": 400,
+    "a_decay": 2000,
+    "a_sustain": 50,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "rev_mix": 40,
+    "rev_size": 65,
+    "rev_decay": 5,
+    "rev_predelay": 25,
+    "rev_damp": 4500,
+    "tape_drive": 10,
+    "tape_crush": 0,
+    "tape_noise": 6,
+    "tape_tone": 25,
+    "drift_pitch": 2,
+    "drift_cutoff": 15,
+    "drift_pan": 25,
+    "drift_rate": 0.3,
+    "a_level": -1.6
+  }
+}

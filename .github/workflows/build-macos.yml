@@ -1,0 +1,50 @@
+name: Build macOS
+
+# Vorbereitet: baut VST3, AU und Standalone als Universal Binary (Apple Silicon + Intel), unsigniert.
+# Signieren und Notarisieren kommen später mit dem Apple-Entwicklerkonto dazu (siehe Schritt am Ende).
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JUCE holen
+        run: |
+          git init JUCE
+          git -C JUCE fetch --depth 1 https://github.com/juce-framework/JUCE.git 454fe891acc8204f99f4ef1e3a28c84b1a4da145
+          git -C JUCE checkout FETCH_HEAD
+
+      - name: Konfigurieren
+        run: cmake -B build -G Xcode -DAYJAX_BUILD_AU=ON -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+
+      - name: Bauen
+        run: cmake --build build --config Release --target AyjaxNight_VST3 AyjaxNight_AU AyjaxNight_Standalone NightTests NightHostCheck -- -quiet
+
+      - name: Tests
+        run: ./build/Release/NightTests --quick
+
+      - name: VST3 von aussen pruefen
+        run: ./build/NightHostCheck_artefacts/Release/NightHostCheck "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
+
+      - name: pluginval
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q -o pluginval.zip
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process --output-dir pluginval-log "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
+
+      # Später: codesign --deep --options runtime --sign "Developer ID Application: ..." und xcrun notarytool submit ...
+
+      - name: Ergebnis hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AYJAX-NIGHT-macOS
+          path: |
+            build/AyjaxNight_artefacts/Release/VST3/
+            build/AyjaxNight_artefacts/Release/AU/
+            build/AyjaxNight_artefacts/Release/Standalone/
+            pluginval-log/

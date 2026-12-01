@@ -1,0 +1,25 @@
+
+== Bildschirmfotos -> /home/claude/ayjax-night/Docs/Screenshots
+    ok    Editor erzeugt
+    ok    01_standard_1.0x: Layout sauber 
+    ok    geschrieben: 01_standard_1.0x.png (1100x720)
+    ok    02_detail_mod_1.0x: Layout sauber 
+    ok    geschrieben: 02_detail_mod_1.0x.png (1100x720)
+    ok    03_detail_fx_1.0x: Layout sauber 
+    ok    geschrieben: 03_detail_fx_1.0x.png (1100x720)
+    ok    04_layers_A_1.0x: Layout sauber 
+    ok    geschrieben: 04_layers_A_1.0x.png (1100x720)
+    ok    05_layers_B_pad_1.0x: Layout sauber 
+    ok    geschrieben: 05_layers_B_pad_1.0x.png (1100x720)
+    ok    06_air_1.0x: Layout sauber 
+    ok    geschrieben: 06_air_1.0x.png (1100x720)
+    ok    07_browser_1.0x: Layout sauber 
+    ok    geschrieben: 07_browser_1.0x.png (1100x720)
+    ok    08_pluck_0.75x: Layout sauber 
+    ok    geschrieben: 08_pluck_0.75x.png (825x540)
+    ok    09_detail_fx_1.5x: Layout sauber 
+    ok    geschrieben: 09_detail_fx_1.5x.png (1650x1080)
+    ganzes Fenster zeichnen: 11.33 ms pro Bild (Budget bei 30 fps: 33 ms)
+    ok    Oberflaeche zeichnet schnell genug
+
+20 checks, 0 failed

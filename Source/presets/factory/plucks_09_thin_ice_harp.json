@@ -1,0 +1,27 @@
+{
+  "name": "Thin Ice Harp",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 18,
+    "a_pluckPick": 8,
+    "a_pluckDecay": 3.5,
+    "a_cutoff": 14000,
+    "a_release": 1500,
+    "rev_mix": 40,
+    "rev_size": 70,
+    "rev_decay": 5.5,
+    "rev_predelay": 30,
+    "rev_damp": 7000,
+    "tape_drive": 10,
+    "tape_crush": 0,
+    "tape_noise": 8,
+    "tape_tone": 15,
+    "drift_pitch": 2,
+    "drift_cutoff": 5,
+    "drift_pan": 18,
+    "drift_rate": 0.3,
+    "shim_mix": 14,
+    "a_level": -1.7
+  }
+}

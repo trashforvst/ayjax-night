@@ -1,0 +1,27 @@
+{
+  "name": "Cold Mirror",
+  "category": "Bells",
+  "params": {
+    "a_engine": "BELL",
+    "a_octave": 1,
+    "a_bellBright": 70,
+    "a_bellDecay": 2.2,
+    "a_bellInharm": 30,
+    "a_cutoff": 16000,
+    "a_fenvAmt": 0,
+    "a_decay": 3000,
+    "a_release": 1200,
+    "rev_mix": 30,
+    "rev_size": 55,
+    "rev_decay": 3.5,
+    "rev_predelay": 60,
+    "rev_damp": 7000,
+    "width": 130,
+    "tape_drive": 8,
+    "tape_tone": 15,
+    "tape_noise": 6,
+    "drift_pitch": 2,
+    "drift_pan": 25,
+    "a_level": 0.9
+  }
+}

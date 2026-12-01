@@ -1,0 +1,44 @@
+{
+  "name": "Velvet Fog",
+  "category": "Pads",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 15,
+    "a_padUnison": 40,
+    "a_cutoff": 1800,
+    "a_attack": 1200,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 3000,
+    "a_fenvAmt": 15,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "rev_mix": 42,
+    "rev_size": 65,
+    "rev_decay": 5.5,
+    "rev_predelay": 30,
+    "rev_damp": 3000,
+    "tape_drive": 30,
+    "tape_crush": 0,
+    "tape_noise": 15,
+    "tape_tone": 50,
+    "drift_pitch": 4,
+    "drift_cutoff": 25,
+    "drift_pan": 20,
+    "drift_rate": 0.2,
+    "cho_mix": 30,
+    "cho_rate": 0.2,
+    "cho_depth": 60,
+    "a_level": -5.4
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.18,
+        1.1
+      ]
+    }
+  }
+}

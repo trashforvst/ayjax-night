@@ -1,0 +1,30 @@
+{
+  "name": "Night Prayer",
+  "category": "Air",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 45,
+    "a_airBreath": 30,
+    "a_airVibrato": 20,
+    "a_cutoff": 4000,
+    "a_attack": 900,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 3500,
+    "a_fenvAmt": 0,
+    "rev_mix": 52,
+    "rev_size": 90,
+    "rev_decay": 11,
+    "rev_predelay": 55,
+    "rev_damp": 3500,
+    "tape_drive": 12,
+    "tape_crush": 0,
+    "tape_noise": 8,
+    "tape_tone": 35,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 20,
+    "drift_rate": 0.15,
+    "a_level": -1.3
+  }
+}
