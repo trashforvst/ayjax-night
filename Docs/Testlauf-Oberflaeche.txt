@@ -1,25 +1,29 @@
 
 == Bildschirmfotos -> /home/claude/ayjax-night/Docs/Screenshots
     ok    Editor erzeugt
-    ok    01_standard_1.0x: Layout sauber 
-    ok    geschrieben: 01_standard_1.0x.png (1100x720)
-    ok    02_detail_mod_1.0x: Layout sauber 
-    ok    geschrieben: 02_detail_mod_1.0x.png (1100x720)
-    ok    03_detail_fx_1.0x: Layout sauber 
-    ok    geschrieben: 03_detail_fx_1.0x.png (1100x720)
-    ok    04_layers_A_1.0x: Layout sauber 
-    ok    geschrieben: 04_layers_A_1.0x.png (1100x720)
-    ok    05_layers_B_pad_1.0x: Layout sauber 
-    ok    geschrieben: 05_layers_B_pad_1.0x.png (1100x720)
-    ok    06_air_1.0x: Layout sauber 
-    ok    geschrieben: 06_air_1.0x.png (1100x720)
-    ok    07_browser_1.0x: Layout sauber 
-    ok    geschrieben: 07_browser_1.0x.png (1100x720)
-    ok    08_pluck_0.75x: Layout sauber 
-    ok    geschrieben: 08_pluck_0.75x.png (825x540)
-    ok    09_detail_fx_1.5x: Layout sauber 
-    ok    geschrieben: 09_detail_fx_1.5x.png (1650x1080)
-    ganzes Fenster zeichnen: 11.33 ms pro Bild (Budget bei 30 fps: 33 ms)
+    ok    01_main_1.0x: Layout sauber 
+    ok    geschrieben: 01_main_1.0x.png (1100x720)
+    ok    02_main_layers_chords_1.0x: Layout sauber 
+    ok    geschrieben: 02_main_layers_chords_1.0x.png (1100x720)
+    ok    03_main_keys_vox_1.0x: Layout sauber 
+    ok    geschrieben: 03_main_keys_vox_1.0x.png (1100x720)
+    ok    04_main_grain_air_1.0x: Layout sauber 
+    ok    geschrieben: 04_main_grain_air_1.0x.png (1100x720)
+    ok    05_edit_sound_a_1.0x: Layout sauber 
+    ok    geschrieben: 05_edit_sound_a_1.0x.png (1100x720)
+    ok    06_edit_mod_1.0x: Layout sauber 
+    ok    geschrieben: 06_edit_mod_1.0x.png (1100x720)
+    ok    07_edit_fx_1.0x: Layout sauber 
+    ok    geschrieben: 07_edit_fx_1.0x.png (1100x720)
+    ok    08_browser_1.0x: Layout sauber 
+    ok    geschrieben: 08_browser_1.0x.png (1100x720)
+    ok    09_main_0.75x: Layout sauber 
+    ok    geschrieben: 09_main_0.75x.png (825x540)
+    ok    10_main_1.5x: Layout sauber 
+    ok    geschrieben: 10_main_1.5x.png (1650x1080)
+    ok    11_edit_fx_1.5x: Layout sauber 
+    ok    geschrieben: 11_edit_fx_1.5x.png (1650x1080)
+    ganzes Fenster zeichnen: 12.81 ms pro Bild (Budget bei 30 fps: 33 ms)
     ok    Oberflaeche zeichnet schnell genug
 
-20 checks, 0 failed
+24 checks, 0 failed

@@ -8,30 +8,30 @@
     ok    Instanz bei 44100 Hz / 64 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.5 dBFS)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
     ok    Instanz bei 44100 Hz / 512 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.5 dBFS)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
     ok    Instanz bei 48000 Hz / 64 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.8 dBFS)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
     ok    Instanz bei 48000 Hz / 512 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.8 dBFS)
-    ok    automatisierbare Parameter: 123 (dazu die versteckten MIDI-CC-Parameter des VST3-Wrappers)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
+    ok    automatisierbare Parameter: 141 (dazu die versteckten MIDI-CC-Parameter des VST3-Wrappers)
     ok    alle Parameter haben Namen
-    ok    Zustand ueber den Host gespeichert und geladen (10107 Bytes)
+    ok    Zustand ueber den Host gespeichert und geladen (11477 Bytes)
     ok    Oberflaeche oeffnet (1100x720)
     ok    Instanz bei 96000 Hz / 64 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.1 dBFS)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
     ok    Instanz bei 96000 Hz / 512 
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
-    ok    Ton auf MIDI-Note (Spitze -11.1 dBFS)
+    ok    Ton auf MIDI-Note (Spitze -12.9 dBFS)
 
 33 checks, 0 failed

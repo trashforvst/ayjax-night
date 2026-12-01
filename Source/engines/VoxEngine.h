@@ -60,5 +60,7 @@ namespace ayx
         float startVowel = 0.f, consonant = 0.f, consonantDecay = 0.f, jitter = 0.f, jitterTarget = 0.f;
         int jitterCount = 0, coefCount = 0;
         float scoopCents = 0.f;
+        float lastVowel = -1.f, lastShift = 1.f, lastF = 1.f;
+        std::array<float, numFormants> gains {};
     };
 }

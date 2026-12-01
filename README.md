@@ -3,10 +3,11 @@
 Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – ohne Samples, alles in Echtzeit erzeugt.
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
-**Stand: alle 8 Schritte fertig** – vier Engines (BELL, PLUCK, PAD, AIR), zwei Layer, 16 Stimmen, vier Makros,
+**Stand: v2 (Ambient Trap)** – sieben Engines (KEYS, VOX, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND,
+16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind, Tape, Funk),
 Effektkette Tape → VHS Wobble → Chorus → Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock,
-Akkorde mit Strum, Humanize, MIDI Learn, IDEA (Melodie-Generator mit MIDI-Export und Drag & Drop),
-82 Werkspresets mit Browser (eigene Presets, Favoriten, Würfel), Tests, Hörproben, Bildschirmfotos.
+Akkord-Raster mit Strum, Humanize, MIDI Learn, 136 Werkspresets mit Browser (Suche, eigene Presets, Favoriten, Würfel),
+Tests, Hörproben, Bildschirmfotos. IDEA (Melodie-Generator) gibt es seit v2 nicht mehr.
 
 ## Bauen unter Linux Mint
 
@@ -30,7 +31,8 @@ cmake --build build
 # testen (Rückgabewert 0 = alles grün)
 ./build/NightTests                                   # alle Tests inkl. Rechenzeit (~1 min)
 ./build/NightTests --verbose                         # mit allen Messwerten
-./build/NightTests --only-render --render Hoerproben # Hörproben aller 82 Presets + Makro-Spannen (738 WAV, ~3 min, 2.6 GB)
+./build/NightTests --only-render --render Hoerproben # Hörproben aller 136 Presets + Makro-Spannen (1224 WAV, ~6 min, ~4.5 GB)
+./build/NightTests --engine-demo EngineDemos            # rohe Beispiele der neuen Engines und der ATMOS-Arten
 xvfb-run -a ./build/NightTests --shots Docs/Screenshots
 xvfb-run -a ./build/NightHostCheck_artefacts/Release/NightHostCheck "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
                                                      # das fertige VST3 wie eine DAW laden und prüfen
@@ -53,20 +55,23 @@ Source/Params.*            alle Parameter in EINER Tabelle (ID, Name, Bereich, S
 Source/Macros.*            MOOD/SPACE/GRIT/MOTION: Tabelle "Makro -> Parameter, Weite, Kurve", Übergabe an den Audio-Thread ohne Sperren
 Source/Synth.*             Audio-Thread: 16 Stimmen x 2 Layer, MIDI (probengenau), Glättung, LFOs,
                            Tape -> Wobble -> Chorus -> Delay -> Hall (+Shimmer, Reverse) -> Breite -> OUT -> Begrenzer
-Source/PluginProcessor.*   Parameter, Zustand (Version 3 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
-                           (mit kurzem Aus-/Einblenden), IDEA vorspielen und als MIDI schreiben
+Source/PluginProcessor.*   Parameter, Zustand (Version 4 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
+                           (mit kurzem Aus-/Einblenden)
 Source/PluginEditor.*      Oberfläche
 Source/engines/            Engine.h (Schnittstelle), BellEngine (FM), PluckEngine (Karplus-Strong),
-                           PadEngine (Morph + Unison), AirEngine (Formant-Chor mit Atem), EngineRegistry
+                           PadEngine (Morph + Unison), AirEngine (Formant-Chor mit Atem),
+                           KeysEngine (Klavier, modal: gespreizte Teiltöne, zwei Saiten, Hammer, Dämpfer),
+                           VoxEngine (Vocal Chops: Formant-Stimme mit Silben), GrainEngine (Körner-Texturen), EngineRegistry
 Source/dsp/                Hüllkurve, Sinus-Tabelle, WaveBank (bandbegrenzte Säge/Puls), Tape (4x Oversampling),
-                           Effects.h (Wobble, Chorus, Ping-Pong, Oktave hoch, Reverse, LFO), Hall (FDN), Filter
-Source/music/              Scales.h (Skalen, Akkorde), NoteProcessor (Scale Lock, Akkorde, Strum, Humanize),
-                           Idea (Melodie-Generator, MIDI-Datei, Vorspielen)
+                           Effects.h (Wobble, Chorus, Ping-Pong, Oktave hoch, Reverse, LFO), Atmos.h (Geräusch-Ebene),
+                           Hall (FDN), Filter
+Source/music/              Scales.h (Skalen, Akkorde), NoteProcessor (Scale Lock, Akkorde, Strum, Humanize)
 Source/presets/            PresetLibrary (Werk + eigene Presets, Favoriten) + factory/*.json (Werkspresets als Daten)
-Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, IdeaView, PresetBrowser;
+Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetBrowser,
+                           Controls (XY-Feld, Schieber, Engine-Karte mit erklärendem Bild);
                            ui/shared = gemeinsame AYJAX-Optik (wie Visuals/Places)
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
-Tools/make_presets.py      erzeugt die Werkspresets 13-82 (die 12 aus Schritt 1 bleiben von Hand)
+Tools/make_presets.py      erzeugt die Werkspresets 13-136 (die 12 aus Schritt 1 bleiben von Hand)
 Tools/level_presets.py     gleicht die Preset-Pegel auf -20 LUFS ab
 Tools/analyze.py           Hörproben als Spektrogramm/Kennzahlen prüfen
 ```
@@ -83,9 +88,9 @@ Eine JSON-Datei in `Source/presets/factory/` (Format steht in `PresetLibrary.h`)
 ```bash
 python3 Tools/make_presets.py                   # nur nötig, wenn das Skript geändert wurde (Pegel bleiben erhalten)
 cmake --build build --target NightTests
-./build/NightTests --levels > /tmp/levels.txt   # Lautheit jedes Presets (Bells/Plucks/Layers: Melodie, Pads/Air: Akkorde, Leads: einstimmig)
+./build/NightTests --levels > /tmp/levels.txt   # Lautheit jedes Presets (Melodie mit Bass; Pads/Air/Textures: Akkorde; Leads/Mono: einstimmig)
 python3 Tools/level_presets.py /tmp/levels.txt  # a_level / b_level auf -20 LUFS; neu bauen und wiederholen, bis 0 angepasst
 ```
 
-Ein Preset ändert nie die Spielhilfen (SCALE, KEY, CHORD, STRUM, HUMAN) und nie die IDEA-Einstellungen –
-die gehören zum Song, nicht zum Klang.
+Ein Preset ändert nie die Spielhilfen (SCALE, KEY, CHORD, STRUM, HUMAN) und nie das Tempo –
+die gehören zum Song, nicht zum Klang (`params::isSoundParam`).

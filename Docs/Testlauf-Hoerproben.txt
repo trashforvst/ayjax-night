@@ -1,5 +1,61 @@
 
 == Hoerproben -> /home/claude/ayjax-night/Hoerproben
+    Keys/01_Midnight_Grand: -20.0 LUFS
+    Keys/02_Felt_Memory: -20.0 LUFS
+    Keys/03_Glass_Keys: -19.9 LUFS
+    Keys/04_Rainy_Window_Piano: -19.8 LUFS
+    Keys/05_Old_Upright: -20.0 LUFS
+    Keys/06_Cloud_Keys: -19.9 LUFS
+    Keys/07_Late_Night_Ballad: -19.9 LUFS
+    Keys/08_Piano_In_The_Fog: -20.1 LUFS
+    Keys/09_Tape_Lullaby: -20.0 LUFS
+    Keys/10_Crystal_Steps: -19.9 LUFS
+    Keys/11_Velvet_Room_Piano: -19.9 LUFS
+    Keys/12_Sad_Cathedral_Keys: -19.9 LUFS
+    Keys/13_Broken_Music_Box: -20.1 LUFS
+    Keys/14_Snowfall_Keys: -19.9 LUFS
+    Pads/01_Underpass: -20.1 LUFS
+    Pads/02_Sleeping_City: -20.0 LUFS
+    Pads/03_Grey_Cathedral: -20.0 LUFS
+    Pads/04_Velvet_Fog: -20.0 LUFS
+    Pads/05_Afterglow: -19.9 LUFS
+    Pads/06_Low_Clouds: -20.0 LUFS
+    Pads/07_Cold_Breath_Pad: -19.9 LUFS
+    Pads/08_Empty_Mall: -20.0 LUFS
+    Pads/09_Satellite_Drift: -20.0 LUFS
+    Pads/10_Ashes: -20.0 LUFS
+    Pads/11_Northern_Window: -20.0 LUFS
+    Pads/12_Deep_Water: -20.1 LUFS
+    Pads/13_Tape_Memory: -20.0 LUFS
+    Pads/14_Haze_Machine: -19.9 LUFS
+    Vox/01_Ghost_Chop: -20.3 LUFS
+    Vox/02_Angel_Chop: -20.0 LUFS
+    Vox/03_Oh_Yeah_Chop: -19.8 LUFS
+    Vox/04_Whisper_Chop: -20.0 LUFS
+    Vox/05_Pitched_Up_Hook: -20.0 LUFS
+    Vox/06_Low_Choir_Chop: -20.0 LUFS
+    Vox/07_Stutter_Voice: -19.8 LUFS
+    Vox/08_Reverse_Chop: -19.8 LUFS
+    Vox/09_Vapor_Vocal: -20.0 LUFS
+    Vox/10_Ee_Glide_Lead: -19.9 LUFS
+    Vox/11_Choir_Of_One: -20.0 LUFS
+    Vox/12_Radio_Voice: -19.9 LUFS
+    Vox/13_Hey_Chop: -20.2 LUFS
+    Vox/14_Halo_Vox: -20.1 LUFS
+    Textures/01_Starfield: -20.1 LUFS
+    Textures/02_Dust_Cloud: -20.1 LUFS
+    Textures/03_Frozen_Light: -20.1 LUFS
+    Textures/04_Glitch_Rain: -19.9 LUFS
+    Textures/05_Night_Drone: -19.9 LUFS
+    Textures/06_Wind_Over_City: -20.0 LUFS
+    Textures/07_Haunted_Radio: -20.0 LUFS
+    Textures/08_Ice_Particles: -20.1 LUFS
+    Textures/09_Breathing_Walls: -19.9 LUFS
+    Textures/10_Satellite_Signals: -20.1 LUFS
+    Textures/11_Underwater_Lights: -20.1 LUFS
+    Textures/12_Ashfall: -20.0 LUFS
+    Textures/13_Choir_Particles: -19.8 LUFS
+    Textures/14_Endless_Night: -20.2 LUFS
     Bells/01_Glass_Hours: -20.1 LUFS
     Bells/02_Night_Chime: -20.0 LUFS
     Bells/03_Cold_Mirror: -20.1 LUFS
@@ -28,20 +84,6 @@
     Plucks/12_Night_Bus_Pluck: -20.0 LUFS
     Plucks/13_Faded_Photo: -19.9 LUFS
     Plucks/14_Rust_Kalimba: -20.2 LUFS
-    Pads/01_Underpass: -20.1 LUFS
-    Pads/02_Sleeping_City: -20.0 LUFS
-    Pads/03_Grey_Cathedral: -20.0 LUFS
-    Pads/04_Velvet_Fog: -20.0 LUFS
-    Pads/05_Afterglow: -19.9 LUFS
-    Pads/06_Low_Clouds: -20.0 LUFS
-    Pads/07_Cold_Breath_Pad: -19.9 LUFS
-    Pads/08_Empty_Mall: -20.0 LUFS
-    Pads/09_Satellite_Drift: -20.0 LUFS
-    Pads/10_Ashes: -20.0 LUFS
-    Pads/11_Northern_Window: -20.0 LUFS
-    Pads/12_Deep_Water: -20.1 LUFS
-    Pads/13_Tape_Memory: -20.0 LUFS
-    Pads/14_Haze_Machine: -19.9 LUFS
     Air/01_Choir_Of_Ghosts: -20.0 LUFS
     Air/02_Whisper_Wall: -20.0 LUFS
     Air/03_Fog_Choir: -20.1 LUFS
@@ -82,5 +124,17 @@
     Leads/11_Velvet_Whistle: -20.0 LUFS
     Leads/12_Dark_Portamento: -20.0 LUFS
     Leads/13_Smoke_Signal: -20.0 LUFS
+    Future/01_Sound_Of_Tomorrow: -20.0 LUFS
+    Future/02_Hologram_Keys: -19.9 LUFS
+    Future/03_Neon_Prayer: -19.9 LUFS
+    Future/04_Zero_Gravity: -20.0 LUFS
+    Future/05_Data_Rain: -19.9 LUFS
+    Future/06_Mirror_World: -20.0 LUFS
+    Future/07_Pulse_Of_The_City: -19.8 LUFS
+    Future/08_Liquid_Chrome: -20.0 LUFS
+    Future/09_Glitch_Angel: -19.9 LUFS
+    Future/10_Orbit: -20.1 LUFS
+    Future/11_Synthetic_Tears: -19.9 LUFS
+    Future/12_Afterlife_Signal: -20.0 LUFS
 
-4429 checks, 0 failed
+7345 checks, 0 failed

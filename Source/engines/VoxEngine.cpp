@@ -64,6 +64,7 @@ namespace ayx
             for (auto& r : s.res) r.reset();
         }
         age = 1.f; consonant = 0.f; jitter = jitterTarget = 0.f; jitterCount = 0; coefCount = 0; scoopCents = 0.f;
+        lastVowel = -1.f; lastShift = 1.f; lastF = 1.f;
     }
 
     void VoxEngine::start (float, float velocity, const EngineParams& p, bool legato)
@@ -91,6 +92,7 @@ namespace ayx
         scoopCents = -70.f * move;
         age = 0.f;
         coefCount = 0;
+        lastVowel = -1.f;            // Koeffizienten beim nächsten Abschnitt sicher neu
     }
 
     void VoxEngine::render (float* l, float* r, int n, float freqHz, const EngineParams& p) noexcept
@@ -104,19 +106,25 @@ namespace ayx
         const float glideTau = 0.05f + 0.12f * move;
         const float dt = 1.f / sr;
 
-        // Formant-Koeffizienten: einmal pro Abschnitt (Abschnitte sind kurz), Vokal gleitet über die Silbe
-        float fr[numFormants], ga[numFormants], bw[numFormants];
+        // Formant-Koeffizienten: nur neu berechnen, wenn sich Vokal, Formant oder Tonhöhe merklich bewegen
+        // (während der Silbe also laufend, bei gehaltenen Tönen fast nie - spart Rechenzeit)
+        float* ga = gains.data();
         const float vowelNow = target + (startVowel - target) * std::exp (-age / glideTau);
-        formants (vowelNow, fr, ga, bw);
-        // F1 nie unter den Grundton (Sänger öffnen den Mund bei hohen Tönen)
-        fr[0] = std::max (fr[0] * shift, freqHz * 1.15f);
-        for (int s = 0; s < 2; ++s)
+        if (std::abs (vowelNow - lastVowel) > 0.002f || std::abs (shift / lastShift - 1.f) > 0.002f || std::abs (freqHz / lastF - 1.f) > 0.003f)
         {
-            const float sideShift = s == 0 ? 1.f : 1.035f;
-            for (int f = 0; f < numFormants; ++f)
-                // Bandbreite wächst mit der Tonhöhe: hohe Töne "pumpen" sonst, wenn ein Oberton über eine schmale Resonanz läuft
-                side[static_cast<size_t> (s)].res[static_cast<size_t> (f)].set ((f == 0 ? fr[0] : fr[f] * shift) * sideShift,
-                                                                                  std::max (bw[f] * (0.8f + 0.4f * shift), freqHz * 0.45f), sr);
+            lastVowel = vowelNow; lastShift = shift; lastF = freqHz;
+            float fr[numFormants], bw[numFormants];
+            formants (vowelNow, fr, ga, bw);
+            // F1 nie unter den Grundton (Sänger öffnen den Mund bei hohen Tönen)
+            fr[0] = std::max (fr[0] * shift, freqHz * 1.15f);
+            for (int s = 0; s < 2; ++s)
+            {
+                const float sideShift = s == 0 ? 1.f : 1.035f;
+                for (int f = 0; f < numFormants; ++f)
+                    // Bandbreite wächst mit der Tonhöhe: hohe Töne "pumpen" sonst, wenn ein Oberton über eine schmale Resonanz läuft
+                    side[static_cast<size_t> (s)].res[static_cast<size_t> (f)].set ((f == 0 ? fr[0] : fr[f] * shift) * sideShift,
+                                                                                      std::max (bw[f] * (0.8f + 0.4f * shift), freqHz * 0.45f), sr);
+            }
         }
 
         // langsame, winzige Unruhe der Tonhöhe (lebendige Stimme), Einschleifen am Anfang
