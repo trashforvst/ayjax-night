@@ -1,0 +1,43 @@
+{
+  "name": "Wind Over City",
+  "category": "Textures",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 20,
+    "a_padUnison": 45,
+    "a_cutoff": 1300,
+    "a_attack": 1200,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 2500,
+    "a_fenvAmt": 15,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "rev_mix": 45,
+    "rev_size": 75,
+    "rev_decay": 7,
+    "rev_predelay": 35,
+    "rev_damp": 3500,
+    "tape_drive": 20,
+    "tape_crush": 0,
+    "tape_noise": 10,
+    "tape_tone": 40,
+    "atmos_type": "WIND",
+    "atmos_level": 60,
+    "drift_pitch": 4,
+    "drift_cutoff": 20,
+    "drift_pan": 20,
+    "drift_rate": 0.2,
+    "a_level": -5.4
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.18,
+        1.1
+      ]
+    }
+  }
+}

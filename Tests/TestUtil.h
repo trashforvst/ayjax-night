@@ -167,7 +167,8 @@ namespace test
 
     std::vector<Ev> chordPhrase (double sr, double& lengthSeconds);         // Pads, Air
     std::vector<Ev> leadPhrase (double sr, double& lengthSeconds);          // Leads (einstimmig)
-    std::vector<Ev> phraseFor (const juce::String& category, double sr, double& lengthSeconds);
+    bool slowCategory (const juce::String& category);                      // Flächen: langsamer Einsatz
+    std::vector<Ev> phraseFor (const ayx::Preset&, double sr, double& lengthSeconds);   // Melodie+Bass, Akkorde oder einstimmig
     bool writeWav (const juce::File& f, const juce::AudioBuffer<float>& b, double sr);
 
     // Preset mit Namen anwenden (Tests); false = nicht gefunden
@@ -192,6 +193,7 @@ namespace test
     void playTests (Ctx&);
     void presetTests (Ctx&);
     void stateV2Tests (Ctx&);
+    void v2Tests (Ctx&);
     void engineDemos (Ctx&, const juce::File&);
     void renderHoerproben (Ctx&, const juce::File& dir, bool macros);
     void shotTests (Ctx&, const juce::File& dir);

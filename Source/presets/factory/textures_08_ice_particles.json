@@ -1,0 +1,32 @@
+{
+  "name": "Ice Particles",
+  "category": "Textures",
+  "params": {
+    "a_engine": "GRAIN",
+    "a_grainDensity": 45,
+    "a_grainSize": 10,
+    "a_grainSpread": 90,
+    "a_cutoff": 10000,
+    "a_attack": 40,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_octave": 1,
+    "dly_mix": 30,
+    "dly_sync": true,
+    "dly_div": "1/16",
+    "dly_feedback": 50,
+    "dly_tone": 35,
+    "rev_mix": 45,
+    "rev_size": 75,
+    "rev_decay": 6.5,
+    "rev_predelay": 30,
+    "rev_damp": 7000,
+    "drift_pitch": 2,
+    "drift_cutoff": 6,
+    "drift_pan": 25,
+    "drift_rate": 0.3,
+    "a_level": 1.8
+  }
+}

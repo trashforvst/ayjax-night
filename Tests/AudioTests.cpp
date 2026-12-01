@@ -391,7 +391,8 @@ namespace test
                     const auto ps = powerSpectrum (b, -1, static_cast<int> (0.2 * SR), 262144, fft);
                     const double bin = SR / fft;
                     double num = 0.0, den = 0.0;
-                    for (int i = static_cast<int> (c.expect * 0.985 / bin); i <= static_cast<int> (c.expect * 1.015 / bin); ++i)
+                    const double w = engine == 6 ? 0.06 : 0.015;      // GRAIN: Körner sind kurz, ihr Spektrum ist breiter
+                    for (int i = static_cast<int> (c.expect * (1.0 - w) / bin); i <= static_cast<int> (c.expect * (1.0 + w) / bin); ++i)
                     { num += i * bin * ps[static_cast<size_t> (i)]; den += ps[static_cast<size_t> (i)]; }
                     f = static_cast<float> (num / std::max (den, 1e-30));
                 }

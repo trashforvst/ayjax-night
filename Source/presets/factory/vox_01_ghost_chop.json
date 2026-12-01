@@ -1,0 +1,30 @@
+{
+  "name": "Ghost Chop",
+  "category": "Vox",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 0,
+    "a_voxFormant": 55,
+    "a_voxMove": 40,
+    "a_cutoff": 10000,
+    "a_attack": 6,
+    "a_decay": 900,
+    "a_sustain": 70,
+    "a_release": 350,
+    "a_fenvAmt": 0,
+    "rev_mix": 40,
+    "rev_size": 70,
+    "rev_decay": 5.5,
+    "rev_predelay": 30,
+    "rev_damp": 5000,
+    "dly_mix": 25,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 40,
+    "dly_tone": 45,
+    "drift_pitch": 2,
+    "drift_cutoff": 6,
+    "drift_pan": 10,
+    "drift_rate": 0.3
+  }
+}

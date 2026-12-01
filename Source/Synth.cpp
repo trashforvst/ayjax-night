@@ -650,11 +650,12 @@ namespace ayx
     {
         std::fill (busL.begin(), busL.begin() + n, 0.f);
         std::fill (busR.begin(), busR.begin() + n, 0.f);
-        bool anyVoice = false;
+        bool anyVoice = false, anyHeld = false;
         for (auto& vo : voices)
         {
             vo.render (busL.data(), busR.data(), n, ctx);
             anyVoice = anyVoice || vo.isActive();
+            anyHeld = anyHeld || (vo.isActive() && (vo.held || vo.sustained));
         }
         // Pegel + LFO 2 (Lautstärke) auf die Stimmen, vor den Effekten (Hall bleibt weich)
         for (int i = 0; i < n; ++i)
@@ -666,7 +667,8 @@ namespace ayx
         auto v = [this] (int p) { return real[static_cast<size_t> (p)]; };
 
         // ATMOS: Geräusch-Ebene unter dem Klang (vor den Effekten, damit sie im selben Raum liegt)
-        atmos.process (busL.data(), busR.data(), n, juce::roundToInt (v (AtmosType)), v (AtmosLevel) * 0.01f, anyVoice);
+        // (läuft, solange Tasten gehalten werden, und klingt danach mit dem Instrument aus)
+        atmos.process (busL.data(), busR.data(), n, juce::roundToInt (v (AtmosType)), v (AtmosLevel) * 0.01f, anyHeld);
 
         // Schlafen: keine Stimme und der Ausgang ist seit 0.5 s still -> Effekte nicht rechnen
         if (fxAsleep && ! anyVoice && ! atmos.audible())

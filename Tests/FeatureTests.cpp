@@ -3,6 +3,7 @@
 
 #include "TestUtil.h"
 #include "music/Scales.h"
+#include "ui/PresetBrowser.h"
 
 using namespace ayx;
 using namespace ayx::params;
@@ -704,6 +705,225 @@ namespace test
             auto b = render (*p, ev, sr, 11.0, 512);
             const bool ok = writeWav (dir.getChildFile (juce::String (d.name) + ".wav"), b, sr);
             ctx.check (ok && allFinite (b), juce::String (d.name) + ": Spitze " + juce::String (dB (peak (b)), 1) + " dBFS, RMS " + juce::String (dB (rms (b)), 1) + " dB");
+        }
+        // ATMOS allein (eine leise gehaltene Note, damit die Ebene läuft)
+        for (int type = 1; type < 6; ++type)
+        {
+            auto p = makeProc (sr, 512);
+            p->setMacroTable (MacroTable {});
+            for (const auto& df : defs()) set (*p, df.index, df.def);
+            set (*p, TapeOn, 0.f); set (*p, RevOn, 0.f); set (*p, ALevel, -36.f);
+            set (*p, AtmosType, static_cast<float> (type)); set (*p, AtmosLevel, 100.f);
+            auto b = render (*p, { on (sr, 0.0, 60, 0.5f), off (sr, 6.0, 60) }, sr, 14.0, 512);
+            const bool ok = writeWav (dir.getChildFile ("atmos_" + atmosNames()[type].toLowerCase() + ".wav"), b, sr);
+            const float tail = rms (b, static_cast<int> (13.5 * sr), static_cast<int> (0.5 * sr));
+            ctx.check (ok && allFinite (b) && tail < 1.0e-6f, "ATMOS " + atmosNames()[type] + " (100 %): Spitze " + juce::String (dB (peak (b)), 1) + " dBFS, RMS "
+                       + juce::String (dB (rms (b, static_cast<int> (1.0 * sr), static_cast<int> (4.0 * sr))), 1) + " dB, nach dem Ausklang " + juce::String (dB (tail), 1) + " dB");
+        }
+    }
+}
+
+namespace test
+{
+    namespace
+    {
+        constexpr double SR2 = 48000.0;
+        float midiHzT (float n) { return 440.f * std::pow (2.f, (n - 69.f) / 12.f); }
+
+        void neutral2 (Proc& p, int engine)
+        {
+            p.setMacroTable (MacroTable {});
+            for (const auto& d : defs()) set (p, d.index, d.def);
+            set (p, AEngine, static_cast<float> (engine));
+            set (p, TapeOn, 0.f); set (p, RevOn, 0.f);
+            set (p, DriftPitch, 0.f); set (p, DriftCutoff, 0.f); set (p, DriftPan, 0.f);
+            set (p, ACutoff, 20000.f); set (p, AFenvAmt, 0.f); set (p, AKeytrack, 0.f);
+        }
+
+        float centroidOf (const juce::AudioBuffer<float>& b, int start)
+        {
+            int n = 0;
+            const auto ps = powerSpectrum (b, -1, start, 16384, n);
+            double num = 0.0, den = 0.0;
+            for (size_t i = 1; i < ps.size(); ++i) { num += static_cast<double> (i) * ps[i]; den += ps[i]; }
+            return static_cast<float> (num / std::max (den, 1e-20) * SR2 / n);
+        }
+
+        float bandEnergy (const juce::AudioBuffer<float>& b, int start, float lo, float hi)
+        {
+            int n = 0;
+            const auto ps = powerSpectrum (b, -1, start, 16384, n);
+            double e = 0.0;
+            for (size_t i = 1; i < ps.size(); ++i)
+            {
+                const double f = static_cast<double> (i) * SR2 / n;
+                if (f >= lo && f < hi) e += ps[i];
+            }
+            return static_cast<float> (10.0 * std::log10 (e + 1e-30));
+        }
+    }
+
+    void v2Tests (Ctx& ctx)
+    {
+        ctx.begin ("v2: BLEND, KEYS, VOX, GRAIN, ATMOS, Suche");
+
+        // BLEND: links nur A, rechts nur B, Mitte beide voll
+        {
+            juce::AudioBuffer<float> res[5];
+            const float settings[3] = { 0.f, 50.f, 100.f };
+            for (int k = 0; k < 5; ++k)
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 2);
+                set (*p, APadMorph, 0.f); set (*p, APadUnison, 0.f); set (*p, AAttack, 5.f);
+                set (*p, lp (1, AOn), k == 3 ? 0.f : 1.f); set (*p, lp (1, AEngine), 3.f); set (*p, lp (1, AAttack), 5.f);
+                set (*p, lp (1, ACutoff), 20000.f); set (*p, lp (1, AFenvAmt), 0.f);
+                if (k == 4) set (*p, AOn, 0.f);
+                set (*p, Blend, k < 3 ? settings[k] : 50.f);
+                res[k] = render (*p, { on (SR2, 0.0, 57, 0.8f) }, SR2, 1.0, 512);
+            }
+            auto diffDb = [] (const juce::AudioBuffer<float>& a, const juce::AudioBuffer<float>& b)
+            {
+                float d = 0.f, m = 0.f;
+                for (int c = 0; c < 2; ++c)
+                    for (int i = 4800; i < a.getNumSamples(); ++i) { d = std::max (d, std::abs (a.getSample (c, i) - b.getSample (c, i))); m = std::max (m, std::abs (b.getSample (c, i))); }
+                return dB (d / std::max (m, 1e-9f));
+            };
+            ctx.check (diffDb (res[0], res[3]) < -60.f, "BLEND 0 %: nur A (" + juce::String (diffDb (res[0], res[3]), 1) + " dB Abweichung)");
+            ctx.check (diffDb (res[2], res[4]) < -60.f, "BLEND 100 %: nur B (" + juce::String (diffDb (res[2], res[4]), 1) + " dB Abweichung)");
+            juce::AudioBuffer<float> sum (2, res[3].getNumSamples());
+            for (int c = 0; c < 2; ++c) for (int i = 0; i < sum.getNumSamples(); ++i) sum.setSample (c, i, res[3].getSample (c, i) + res[4].getSample (c, i));
+            ctx.check (diffDb (res[1], sum) < -60.f, "BLEND 50 %: A und B beide voll (" + juce::String (diffDb (res[1], sum), 1) + " dB Abweichung)");
+        }
+
+        // KEYS: klingt beim Halten natürlich aus, Loslassen dämpft, Pedal hält
+        {
+            auto run = [] (bool release, bool pedal)
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 4);
+                set (*p, ASustain, 100.f); set (*p, ARelease, 3000.f); set (*p, AKeysDecay, 12.f);
+                std::vector<Ev> ev { on (SR2, 0.0, 60, 0.8f) };
+                if (pedal) ev.insert (ev.begin(), cc (SR2, 0.0, 64, 127));
+                if (release) ev.push_back (off (SR2, 1.0, 60));
+                return render (*p, ev, SR2, 4.0, 512);
+            };
+            const auto held = run (false, false), rel = run (true, false), ped = run (true, true);
+            const float a0 = dB (rms (held, static_cast<int> (0.1 * SR2), 4800)), a3 = dB (rms (held, static_cast<int> (3.0 * SR2), 4800));
+            ctx.check (a0 - a3 > 8.f && a3 > -70.f, "KEYS gehalten: klingt langsam aus (" + juce::String (a0, 1) + " -> " + juce::String (a3, 1) + " dB nach 3 s)");
+            const float r1 = dB (rms (rel, static_cast<int> (1.6 * SR2), 4800)), p1 = dB (rms (ped, static_cast<int> (1.6 * SR2), 4800));
+            ctx.check (a0 - r1 > 40.f, "KEYS losgelassen: Dämpfer (" + juce::String (r1 - a0, 1) + " dB nach 0.6 s)");
+            ctx.check (a0 - p1 < 15.f, "KEYS mit Haltepedal: klingt weiter (" + juce::String (p1 - a0, 1) + " dB nach 0.6 s)");
+            // Spreizung: der 8. Teilton liegt über 8 x Grundton (steife Saite), der Grundton stimmt
+            const float f0 = midiHzT (36.f);
+            auto p = makeProc (SR2, 512);
+            neutral2 (*p, 4);
+            set (*p, AKeysDecay, 40.f); set (*p, AKeysTone, 100.f); set (*p, ADecay, 20000.f);
+            auto b = render (*p, { on (SR2, 0.0, 36, 1.f) }, SR2, 6.0, 512);
+            const float m1 = peakFrequency (b, -1, static_cast<int> (0.2 * SR2), 262144, SR2, f0 * 0.95f, f0 * 1.05f);
+            const float m8 = peakFrequency (b, -1, static_cast<int> (0.2 * SR2), 262144, SR2, 8.f * f0 * 0.99f, 8.f * f0 * 1.03f);
+            const float stretch = cents (m8, 8.f * m1);
+            ctx.check (std::abs (cents (m1, f0)) < 1.f && stretch > 0.3f && stretch < 25.f, "KEYS C2: Grundton " + juce::String (cents (m1, f0), 2)
+                       + " ct, 8. Teilton gespreizt um +" + juce::String (stretch, 1) + " ct (wie ein Flügel)");
+        }
+
+        // VOX: Vokal und Formant verschieben die Klangfarbe, SYLLABLE bringt einen Konsonanten
+        {
+            auto vox = [] (float vowel, float formant, float move)
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 5);
+                set (*p, AVoxVowel, vowel); set (*p, AVoxFormant, formant); set (*p, AVoxMove, move); set (*p, AAttack, 1.f);
+                return render (*p, { on (SR2, 0.0, 57, 0.9f) }, SR2, 1.0, 512);
+            };
+            const auto ah = vox (0.f, 50.f, 0.f), oo = vox (100.f, 50.f, 0.f), hi = vox (0.f, 100.f, 0.f), syl = vox (0.f, 50.f, 100.f);
+            const float cAh = centroidOf (ah, 24000), cOo = centroidOf (oo, 24000), cHi = centroidOf (hi, 24000);
+            ctx.check (cOo < cAh * 0.8f, "VOX: AH -> OO wird dunkler (" + juce::String (cAh, 0) + " -> " + juce::String (cOo, 0) + " Hz)");
+            ctx.check (cHi > cAh * 1.15f, "VOX: FORMANT hoch = kleinere, hellere Stimme (" + juce::String (cAh, 0) + " -> " + juce::String (cHi, 0) + " Hz)");
+            auto hfStart = [] (const juce::AudioBuffer<float>& b)          // Energie der Änderungen (Höhen) in den ersten 30 ms
+            {
+                double e = 0.0;
+                for (int c = 0; c < 2; ++c)
+                    for (int i = 1; i < 1440; ++i) { const double d = b.getSample (c, i) - b.getSample (c, i - 1); e += d * d; }
+                return static_cast<float> (10.0 * std::log10 (e + 1e-30));
+            };
+            const float n0 = hfStart (ah), n1 = hfStart (syl);
+            ctx.check (n1 - n0 > 6.f, "VOX: SYLLABLE beginnt mit Hauch-Konsonant (+" + juce::String (n1 - n0, 1) + " dB Hoehen in den ersten 30 ms)");
+        }
+
+        // GRAIN: SPREAD bringt Oktaven, DENSITY mehr Körner, kein Korn unter 70 Hz
+        {
+            auto grainR = [] (float density, float spread, int note)
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 6);
+                set (*p, AGrainDensity, density); set (*p, AGrainSpread, spread); set (*p, AGrainSize, 50.f); set (*p, AAttack, 5.f);
+                return render (*p, { on (SR2, 0.0, note, 0.9f) }, SR2, 4.0, 512);
+            };
+            const float f0 = midiHzT (57.f);
+            const auto s0 = grainR (60.f, 0.f, 57), s1 = grainR (60.f, 30.f, 57);
+            const float o0 = bandEnergy (s0, 9600, 2.f * f0 * 0.97f, 2.f * f0 * 1.03f) - bandEnergy (s0, 9600, f0 * 0.97f, f0 * 1.03f);
+            const float o1 = bandEnergy (s1, 9600, 2.f * f0 * 0.97f, 2.f * f0 * 1.03f) - bandEnergy (s1, 9600, f0 * 0.97f, f0 * 1.03f);
+            ctx.check (o0 < -20.f && o1 > o0 + 15.f, "GRAIN: SPREAD 0 % bleibt auf dem Ton (Oktave " + juce::String (o0, 1) + " dB), 30 % bringt Oktaven (" + juce::String (o1, 1) + " dB)");
+            auto bumps = [] (const juce::AudioBuffer<float>& b)
+            {
+                int count = 0;
+                float prev = 0.f;
+                for (int s = 4800; s + 480 <= b.getNumSamples(); s += 480)
+                {
+                    const float r = rms (b, s, 480);
+                    if (r > prev * 1.25f && r > 1.0e-4f) ++count;
+                    prev = r;
+                }
+                return count;
+            };
+            const auto sparse = grainR (5.f, 30.f, 57), dense = grainR (95.f, 30.f, 57);
+            ctx.check (allFinite (sparse) && allFinite (dense) && rms (dense) > rms (sparse), "GRAIN: DENSITY - dichte Wolke gleichmäßiger und voller (Pegelsprünge " + juce::String (bumps (sparse))
+                       + " -> " + juce::String (bumps (dense)) + ")");
+            const auto low = grainR (60.f, 60.f, 40);
+            ctx.check (bandEnergy (low, 9600, 20.f, 60.f) < bandEnergy (low, 9600, 70.f, 200.f) - 20.f, "GRAIN: tiefe Oktave nie unter 70 Hz (Platz für die 808)");
+        }
+
+        // ATMOS: jede Art klingt, solange gespielt wird, und verschwindet danach; AUS = unverändert
+        {
+            juce::AudioBuffer<float> base;
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 2);
+                base = render (*p, { on (SR2, 0.0, 57, 0.8f), off (SR2, 2.0, 57) }, SR2, 4.0, 512);
+            }
+            for (int type = 0; type < 6; ++type)
+            {
+                auto p = makeProc (SR2, 512);
+                neutral2 (*p, 2);
+                set (*p, AtmosType, static_cast<float> (type)); set (*p, AtmosLevel, 80.f);
+                auto b = render (*p, { on (SR2, 0.0, 57, 0.8f), off (SR2, 2.0, 57) }, SR2, 4.0, 512);
+                float d = 0.f;
+                for (int c = 0; c < 2; ++c) for (int i = 0; i < b.getNumSamples(); ++i) d = std::max (d, std::abs (b.getSample (c, i) - base.getSample (c, i)));
+                if (type == 0) ctx.check (d < 1.0e-7f, "ATMOS OFF: Klang unverändert");
+                else
+                {
+                    auto after = render (*p, {}, SR2, 9.0, 512);
+                    const float tail = rms (after, after.getNumSamples() - 24000, 24000);
+                    ctx.check (d > 1.0e-3f && tail < 1.0e-6f && allFinite (b), "ATMOS " + atmosNames()[type] + ": hörbar beim Spielen ("
+                               + juce::String (dB (d), 1) + " dB), danach still");
+                }
+            }
+        }
+
+        // Preset-Suche
+        {
+            auto p = makeProc (SR2, 512);
+            ayx::gui::PresetBrowser br (*p);
+            br.selectCategoryForTests (0);
+            const int allN = br.numShown();
+            br.searchForTests ("rain");
+            const int rain = br.numShown();
+            br.searchForTests ("keys piano");
+            const int keysPiano = br.numShown();
+            br.searchForTests ("zzzz");
+            ctx.check (allN >= 130 && rain >= 2 && rain < 10 && keysPiano >= 3 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"rain\" "
+                       + juce::String (rain) + ", \"keys piano\" " + juce::String (keysPiano) + ", Unsinn 0");
         }
     }
 }

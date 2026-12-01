@@ -1,0 +1,56 @@
+{
+  "name": "Synthetic Tears",
+  "category": "Future",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 60,
+    "a_voxFormant": 65,
+    "a_voxMove": 25,
+    "a_cutoff": 10000,
+    "a_attack": 6,
+    "a_decay": 900,
+    "a_sustain": 95,
+    "a_release": 600,
+    "a_fenvAmt": 0,
+    "b_engine": "AIR",
+    "b_on": true,
+    "b_airVowel": 60,
+    "b_airBreath": 40,
+    "b_airVibrato": 30,
+    "b_cutoff": 4500,
+    "b_attack": 150,
+    "b_decay": 3000,
+    "b_sustain": 90,
+    "b_release": 700,
+    "b_fenvAmt": 0,
+    "b_level": -17.0,
+    "blend": 42,
+    "polyMode": "MONO",
+    "legato": true,
+    "glide": 200,
+    "bendRange": 2,
+    "dly_mix": 22,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 45,
+    "dly_tone": 50,
+    "rev_mix": 45,
+    "rev_size": 75,
+    "rev_decay": 6,
+    "rev_predelay": 30,
+    "rev_damp": 5000,
+    "drift_pitch": 2,
+    "drift_cutoff": 6,
+    "drift_pan": 8,
+    "drift_rate": 0.3,
+    "a_level": -7.0
+  },
+  "macros": {
+    "mood": {
+      "b_airVowel": [
+        -0.15,
+        1.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Felt Memory",
+  "category": "Keys",
+  "params": {
+    "a_engine": "KEYS",
+    "a_keysTone": 15,
+    "a_keysDecay": 10,
+    "a_keysWarm": 30,
+    "a_cutoff": 5500,
+    "a_attack": 1,
+    "a_decay": 20000,
+    "a_sustain": 100,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_keytrack": 0,
+    "rev_mix": 35,
+    "rev_size": 62,
+    "rev_decay": 4.5,
+    "rev_predelay": 25,
+    "rev_damp": 4200,
+    "tape_drive": 22,
+    "tape_crush": 0,
+    "tape_noise": 12,
+    "tape_tone": 40,
+    "drift_pitch": 2,
+    "drift_cutoff": 6,
+    "drift_pan": 8,
+    "drift_rate": 0.3,
+    "atmos_type": "VINYL",
+    "atmos_level": 30,
+    "a_level": -6.2
+  }
+}

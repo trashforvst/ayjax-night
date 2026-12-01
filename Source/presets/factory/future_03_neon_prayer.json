@@ -1,0 +1,55 @@
+{
+  "name": "Neon Prayer",
+  "category": "Future",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 70,
+    "a_voxFormant": 55,
+    "a_voxMove": 20,
+    "a_cutoff": 10000,
+    "a_attack": 200,
+    "a_decay": 900,
+    "a_sustain": 95,
+    "a_release": 1200,
+    "a_fenvAmt": 0,
+    "b_engine": "PAD",
+    "b_on": true,
+    "b_padMorph": 52,
+    "b_padUnison": 55,
+    "b_cutoff": 3000,
+    "b_attack": 400,
+    "b_decay": 3000,
+    "b_sustain": 85,
+    "b_release": 3000,
+    "b_fenvAmt": 15,
+    "b_fattack": 1200,
+    "b_fdecay": 4000,
+    "b_fsustain": 40,
+    "b_frelease": 3000,
+    "b_level": -15.6,
+    "blend": 45,
+    "cho_mix": 30,
+    "cho_rate": 0.3,
+    "cho_depth": 50,
+    "rev_mix": 50,
+    "rev_size": 80,
+    "rev_decay": 7,
+    "rev_predelay": 40,
+    "rev_damp": 5000,
+    "rvs_mix": 30,
+    "rvs_len": 800,
+    "drift_pitch": 2,
+    "drift_cutoff": 8,
+    "drift_pan": 12,
+    "drift_rate": 0.3,
+    "a_level": -5.6
+  },
+  "macros": {
+    "mood": {
+      "b_cutoff": [
+        0.22,
+        1.1
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Midnight Grand",
+  "category": "Keys",
+  "params": {
+    "a_engine": "KEYS",
+    "a_keysTone": 50,
+    "a_keysDecay": 14,
+    "a_keysWarm": 15,
+    "a_cutoff": 14000,
+    "a_attack": 1,
+    "a_decay": 20000,
+    "a_sustain": 100,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_keytrack": 0,
+    "rev_mix": 28,
+    "rev_size": 60,
+    "rev_decay": 4,
+    "rev_predelay": 20,
+    "rev_damp": 6000,
+    "tape_drive": 10,
+    "tape_crush": 0,
+    "tape_noise": 5,
+    "tape_tone": 15,
+    "drift_pitch": 1,
+    "drift_cutoff": 4,
+    "drift_pan": 6,
+    "drift_rate": 0.3,
+    "a_level": -5.0
+  }
+}

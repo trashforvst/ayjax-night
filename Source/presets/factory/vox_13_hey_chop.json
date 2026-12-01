@@ -1,0 +1,31 @@
+{
+  "name": "Hey Chop",
+  "category": "Vox",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 30,
+    "a_voxFormant": 58,
+    "a_voxMove": 100,
+    "a_cutoff": 10000,
+    "a_attack": 6,
+    "a_decay": 350,
+    "a_sustain": 0,
+    "a_release": 250,
+    "a_fenvAmt": 0,
+    "dly_mix": 35,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 42,
+    "dly_tone": 45,
+    "rev_mix": 30,
+    "rev_size": 55,
+    "rev_decay": 4,
+    "rev_predelay": 20,
+    "rev_damp": 5500,
+    "drift_pitch": 1,
+    "drift_cutoff": 4,
+    "drift_pan": 10,
+    "drift_rate": 0.3,
+    "a_level": 3.9
+  }
+}

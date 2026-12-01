@@ -1,0 +1,30 @@
+{
+  "name": "Low Choir Chop",
+  "category": "Vox",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 85,
+    "a_voxFormant": 25,
+    "a_voxMove": 25,
+    "a_cutoff": 10000,
+    "a_attack": 40,
+    "a_decay": 900,
+    "a_sustain": 85,
+    "a_release": 900,
+    "a_fenvAmt": 0,
+    "a_octave": -1,
+    "rev_mix": 50,
+    "rev_size": 80,
+    "rev_decay": 7,
+    "rev_predelay": 40,
+    "rev_damp": 4000,
+    "cho_mix": 25,
+    "cho_rate": 0.3,
+    "cho_depth": 50,
+    "drift_pitch": 2,
+    "drift_cutoff": 8,
+    "drift_pan": 12,
+    "drift_rate": 0.3,
+    "a_level": -7.5
+  }
+}

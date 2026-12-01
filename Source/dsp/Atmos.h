@@ -10,7 +10,7 @@
 //   WIND   wanderndes, böiges Rauschen (links und rechts verschieden)
 //   TAPE   Bandrauschen mit leichtem Flattern
 //   STATIC Funk-/Radio-Rauschen mit Aussetzern
-// Die Ebene folgt dem Spiel: sie blendet mit der ersten Note ein und nach dem letzten Ausklang langsam aus,
+// Die Ebene folgt dem Spiel: sie blendet mit der ersten Note ein und nach dem Loslassen der letzten Taste in etwa 7 s aus,
 // damit nichts rauscht, wenn das Instrument schweigt. Alles läuft im Audio-Thread ohne Speicheranforderung.
 namespace ayx::dsp
 {
@@ -35,16 +35,16 @@ namespace ayx::dsp
             clickL = clickR = 0.f;
         }
 
-        bool audible() const noexcept { return gate > 1.0e-4f; }
+        bool audible() const noexcept { return gate > 0.f; }
 
         // Addiert die Ebene auf l/r. active = gerade klingt etwas (Stimmen aktiv).
         void process (float* l, float* r, int n, int type, float level, bool active) noexcept
         {
             const float target = (active && type != Off && level > 0.f) ? 1.f : 0.f;
-            const float coef = 1.f - std::exp (-static_cast<float> (n) / ((target > gate ? 0.35f : 2.5f) * sr));
+            const float coef = 1.f - std::exp (-static_cast<float> (n) / ((target > gate ? 0.35f : 1.0f) * sr));
             const float g0 = gate;
             gate += (target - gate) * coef;
-            if (gate < 1.0e-4f && target < 0.5f) { gate = 0.f; return; }
+            if (gate < 1.0e-3f && target < 0.5f) { gate = 0.f; return; }
             if (type <= Off || type >= NumTypes) return;
             const float lv = level * level * 0.5f;
             const float step = (gate - g0) / static_cast<float> (n);
@@ -78,8 +78,8 @@ namespace ayx::dsp
             clickL = clickL * 0.55f + popL;  clickR = clickR * 0.55f + popR;      // kurze Ausschwinger
             const float hiss = noise() * 0.035f;
             rumble += 0.002f * (noise() - rumble);
-            a = hp (clickL, hpL) + hiss + rumble * 0.6f;
-            b = hp (clickR, hpR) + hiss + rumble * 0.6f;
+            a = hp (clickL, hpL) + hiss + rumble * 0.2f;
+            b = hp (clickR, hpR) + hiss + rumble * 0.2f;
         }
 
         void rain (float& a, float& b) noexcept
@@ -126,8 +126,8 @@ namespace ayx::dsp
                     windSvf[static_cast<size_t> (c)].set (windF[c], 2.5f, sr);
                 }
             }
-            a = windSvf[0].bp (noise()) * windG[0] * 1.2f;
-            b = windSvf[1].bp (noise()) * windG[1] * 1.2f;
+            a = windSvf[0].bp (noise()) * windG[0] * 0.6f;
+            b = windSvf[1].bp (noise()) * windG[1] * 0.6f;
         }
 
         void tape (float& a, float& b) noexcept
@@ -136,8 +136,8 @@ namespace ayx::dsp
             const float m = 1.f + flutter * 0.6f;
             lpL += 0.5f * (noise() - lpL); lpR += 0.5f * (noise() - lpR);
             hpL += 0.04f * (lpL - hpL); hpR += 0.04f * (lpR - hpR);
-            a = (lpL - hpL) * 0.12f * m;
-            b = (lpR - hpR) * 0.12f * m;
+            a = (lpL - hpL) * 0.19f * m;
+            b = (lpR - hpR) * 0.19f * m;
         }
 
         void radio (float& a, float& b) noexcept
@@ -148,7 +148,7 @@ namespace ayx::dsp
             staticGate += (staticGateT - staticGate) * 0.002f;
             lpL += 0.3f * (staticHold - lpL);
             hpL += 0.05f * (lpL - hpL);
-            const float s = (lpL - hpL) * 0.18f * staticGate;
+            const float s = (lpL - hpL) * 0.25f * staticGate;
             a = s; b = s * 0.9f + noise() * 0.004f;
         }
 

@@ -1,0 +1,59 @@
+{
+  "name": "Endless Night",
+  "category": "Textures",
+  "params": {
+    "a_engine": "PAD",
+    "a_padMorph": 25,
+    "a_padUnison": 60,
+    "a_cutoff": 2200,
+    "a_attack": 2000,
+    "a_decay": 3000,
+    "a_sustain": 85,
+    "a_release": 3000,
+    "a_fenvAmt": 15,
+    "a_fattack": 1200,
+    "a_fdecay": 4000,
+    "a_fsustain": 40,
+    "a_frelease": 3000,
+    "b_engine": "AIR",
+    "b_on": true,
+    "b_airVowel": 60,
+    "b_airBreath": 45,
+    "b_airVibrato": 15,
+    "b_cutoff": 3000,
+    "b_attack": 1500,
+    "b_decay": 3000,
+    "b_sustain": 90,
+    "b_release": 2500,
+    "b_fenvAmt": 0,
+    "b_level": -10.6,
+    "rev_mix": 60,
+    "rev_size": 92,
+    "rev_decay": 9,
+    "rev_predelay": 60,
+    "rev_damp": 3200,
+    "atmos_type": "WIND",
+    "atmos_level": 35,
+    "drift_pitch": 3,
+    "drift_cutoff": 15,
+    "drift_pan": 25,
+    "drift_rate": 0.1,
+    "a_level": -2.6
+  },
+  "macros": {
+    "mood": {
+      "a_cutoff": [
+        0.22,
+        1.1
+      ],
+      "b_cutoff": [
+        0.22,
+        1.1
+      ],
+      "b_airVowel": [
+        -0.15,
+        1.0
+      ]
+    }
+  }
+}

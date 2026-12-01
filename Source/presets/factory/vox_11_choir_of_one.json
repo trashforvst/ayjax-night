@@ -1,0 +1,29 @@
+{
+  "name": "Choir Of One",
+  "category": "Vox",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 70,
+    "a_voxFormant": 50,
+    "a_voxMove": 15,
+    "a_cutoff": 10000,
+    "a_attack": 60,
+    "a_decay": 900,
+    "a_sustain": 100,
+    "a_release": 1500,
+    "a_fenvAmt": 0,
+    "cho_mix": 40,
+    "cho_rate": 0.25,
+    "cho_depth": 60,
+    "rev_mix": 55,
+    "rev_size": 85,
+    "rev_decay": 8,
+    "rev_predelay": 45,
+    "rev_damp": 4500,
+    "drift_pitch": 3,
+    "drift_cutoff": 8,
+    "drift_pan": 15,
+    "drift_rate": 0.2,
+    "a_level": -10.0
+  }
+}

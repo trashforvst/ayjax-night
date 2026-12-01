@@ -67,6 +67,30 @@ def air(L=0, vowel=30, breath=30, vib=25, cutoff=5000, attack=500, decay=3000, s
     return layer(L, "AIR", airVowel=vowel, airBreath=breath, airVibrato=vib, cutoff=cutoff, attack=attack,
                  decay=decay, sustain=sustain, release=release, fenvAmt=fenv, **kw)
 
+def keys(L=0, tone=45, dec=12, warm=25, cutoff=14000, release=1800, **kw):
+    return layer(L, "KEYS", keysTone=tone, keysDecay=dec, keysWarm=warm, cutoff=cutoff, attack=1, decay=20000, sustain=100,
+                 release=release, fenvAmt=0, keytrack=0, **kw)
+
+def vox(L=0, vowel=0, formant=50, move=35, cutoff=10000, attack=6, decay=900, sustain=70, release=350, **kw):
+    return layer(L, "VOX", voxVowel=vowel, voxFormant=formant, voxMove=move, cutoff=cutoff, attack=attack, decay=decay,
+                 sustain=sustain, release=release, fenvAmt=0, **kw)
+
+def grain(L=0, density=50, size=55, spread=35, cutoff=10000, attack=40, decay=3000, sustain=90, release=1800, **kw):
+    return layer(L, "GRAIN", grainDensity=density, grainSize=size, grainSpread=spread, cutoff=cutoff, attack=attack,
+                 decay=decay, sustain=sustain, release=release, fenvAmt=0, **kw)
+
+def atmos(kind="VINYL", level=35):
+    return {"atmos_type": kind, "atmos_level": level}
+
+def blend(v):
+    return {"blend": v}
+
+def shim(mix):
+    return {"shim_mix": mix}
+
+def rvs(mix, length=700):
+    return {"rvs_mix": mix, "rvs_len": length}
+
 def mono(glide=120, legato=True, bend=2):
     return {"polyMode": "MONO", "legato": legato, "glide": glide, "bendRange": bend}
 
@@ -173,6 +197,71 @@ add("Leads", "Wire Lead", merge(pluck(damp=28, pick=12, dec=3, cutoff=9000, rele
 add("Leads", "Velvet Whistle", merge(air(vowel=60, breath=15, vib=45, cutoff=4000, attack=80, release=700), mono(160), hall(40, 70, 6, 35, 3800), tape(20, 0, 10, 35), drift(3, 8, 8), chorus(20, 0.3, 40)))
 add("Leads", "Dark Portamento", merge(pad(morph=45, uni=30, cutoff=1800, octave=-1, attack=20, decay=2000, sustain=85, release=600, fenv=20, fatt=5, fdec=1200, fsus=40, frel=600), mono(300), hall(30, 55, 4, 20, 3500), tape(40, 0, 18, 50), drift(3, 15, 5)))
 add("Leads", "Smoke Signal", merge(pad(morph=58, uni=25, cutoff=3000, attack=30, release=700, fenv=15), air(1, 50, 50, 25, 3500, attack=60, release=700, level=-8), mono(140), hall(36, 60, 5, 30, 4000), tape(30, 5, 18, 45), drift(4, 12, 8), delay(16, "1/8.", 40, 55)))
+
+# ---------------------------------------------------------------------------------------------
+# v2: Ambient Trap - Keys, Vox, Textures, Future
+
+# KEYS (14): sauberes Klavier
+add("Keys", "Midnight Grand", merge(keys(tone=50, dec=14, warm=15), hall(28, 60, 4, 20, 6000), tape(10, 0, 5, 15), drift(1, 4, 6)))
+add("Keys", "Felt Memory", merge(keys(tone=15, dec=10, warm=30, cutoff=5500), hall(35, 62, 4.5, 25, 4200), tape(22, 0, 12, 40), drift(2, 6, 8), atmos("VINYL", 30)))
+add("Keys", "Glass Keys", merge(keys(tone=82, dec=9, warm=5), hall(30, 55, 3.5, 15, 7000), delay(18, "1/8.", 38, 40), drift(1, 4, 10)))
+add("Keys", "Rainy Window Piano", merge(keys(tone=35, dec=12, warm=20), hall(40, 70, 5.5, 30, 4800), tape(12, 0, 8, 25), drift(2, 6, 10), atmos("RAIN", 45)))
+add("Keys", "Old Upright", merge(keys(tone=40, dec=8, warm=70, cutoff=7000), hall(26, 40, 2.5, 10, 4500), tape(40, 8, 25, 55), wobble(25, 35), drift(4, 8, 8), atmos("VINYL", 40)))
+add("Keys", "Cloud Keys", merge(keys(tone=40, dec=14, warm=15), grain(1, 30, 60, 40, cutoff=7000, attack=300, level=-6), blend(38), hall(45, 75, 7, 35, 5000), shim(15), drift(2, 6, 15)))
+add("Keys", "Late Night Ballad", merge(keys(tone=42, dec=18, warm=20), hall(35, 65, 5, 25, 5200), chorus(15, 0.25, 40), delay(15, "1/4", 35, 55), drift(1, 4, 8)))
+add("Keys", "Piano In The Fog", merge(keys(tone=30, dec=14, warm=25, cutoff=8000), air(1, 30, 40, 15, 3500, attack=700, level=-12), blend(40), hall(50, 80, 8, 40, 3800), tape(20, 0, 12, 40), drift(2, 8, 12)))
+add("Keys", "Tape Lullaby", merge(keys(tone=30, dec=10, warm=45), hall(32, 55, 4, 20, 4000), tape(45, 10, 30, 60), wobble(35, 30), drift(5, 8, 8, 0.4), atmos("TAPE", 40)))
+add("Keys", "Crystal Steps", merge(keys(tone=70, dec=8, warm=10, octave=1), hall(35, 60, 4.5, 20, 6500), delay(25, "1/16", 45, 40), drift(1, 4, 12)))
+add("Keys", "Velvet Room Piano", merge(keys(tone=25, dec=12, warm=20, cutoff=9000), hall(20, 30, 1.8, 8, 5500), tape(15, 0, 6, 30), drift(1, 4, 6)))
+add("Keys", "Sad Cathedral Keys", merge(keys(tone=45, dec=16, warm=18), hall(55, 95, 10, 50, 3800), shim(10), drift(2, 6, 10)))
+add("Keys", "Broken Music Box", merge(keys(tone=85, dec=4, warm=60, octave=2), hall(35, 55, 4, 20, 5000), tape(35, 25, 25, 50), wobble(40, 45), drift(6, 10, 15, 0.5), atmos("VINYL", 50)))
+add("Keys", "Snowfall Keys", merge(keys(tone=50, dec=12, warm=12), bell(1, 45, 4, 35, 8000, octave=1, decay=5000, release=2500, level=-14), hall(45, 75, 6.5, 35, 5500), delay(16, "1/8.", 40, 45), drift(2, 6, 12)))
+
+# VOX (14): Vocal Chops und Stimmen
+add("Vox", "Ghost Chop", merge(vox(vowel=0, formant=55, move=40), hall(40, 70, 5.5, 30, 5000), delay(25, "1/8.", 40, 45), drift(2, 6, 10)))
+add("Vox", "Angel Chop", merge(vox(vowel=20, formant=75, move=30), hall(45, 80, 7, 40, 6000), delay(20, "1/4", 35, 40), shim(20), drift(2, 6, 12)))
+add("Vox", "Oh Yeah Chop", merge(vox(vowel=75, formant=50, move=80), hall(35, 60, 4.5, 25, 5000), delay(20, "1/16", 35, 45), drift(2, 6, 10)))
+add("Vox", "Whisper Chop", merge(vox(vowel=10, formant=60, move=45), air(1, 25, 85, 5, 6000, attack=20, decay=800, sustain=40, release=400, level=-8), blend(42), hall(40, 65, 5, 25, 5500), drift(2, 6, 12)))
+add("Vox", "Pitched Up Hook", merge(vox(vowel=10, formant=85, move=50, octave=1), hall(30, 55, 4, 20, 6000), delay(30, "1/8", 40, 40), drift(2, 6, 10)))
+add("Vox", "Low Choir Chop", merge(vox(vowel=85, formant=25, move=25, octave=-1, attack=40, sustain=85, release=900), hall(50, 80, 7, 40, 4000), chorus(25, 0.3, 50), drift(2, 8, 12)))
+add("Vox", "Stutter Voice", merge(vox(vowel=30, formant=60, move=30, sustain=90, release=300), lfo2(80, "1/16", "SQUARE"), delay(20, "1/8.", 40, 45), hall(35, 60, 4.5, 20, 5000), drift(1, 4, 8)))
+add("Vox", "Reverse Chop", merge(vox(vowel=25, formant=55, move=40), hall(40, 70, 5.5, 25, 5000), rvs(45, 700), drift(2, 6, 10)))
+add("Vox", "Vapor Vocal", merge(vox(vowel=40, formant=45, move=35, sustain=80, release=600), chorus(35, 0.3, 55), wobble(30, 35), tape(35, 10, 20, 45), hall(40, 65, 5, 25, 4500), atmos("TAPE", 35), drift(3, 8, 10)))
+add("Vox", "Ee Glide Lead", merge(vox(vowel=50, formant=60, move=20, sustain=95, release=500), mono(120), hall(35, 60, 4.5, 25, 5500), delay(20, "1/8.", 40, 45), drift(2, 4, 6)))
+add("Vox", "Choir Of One", merge(vox(vowel=70, formant=50, move=15, attack=60, sustain=100, release=1500), chorus(40, 0.25, 60), hall(55, 85, 8, 45, 4500), drift(3, 8, 15, 0.2)))
+add("Vox", "Radio Voice", merge(vox(vowel=20, formant=40, move=40, cutoff=3500), tape(50, 40, 20, 60), wobble(20, 50), hall(28, 45, 3, 15, 3500), atmos("STATIC", 45), drift(3, 6, 8)))
+add("Vox", "Hey Chop", merge(vox(vowel=30, formant=58, move=100, decay=350, sustain=0, release=250), delay(35, "1/8.", 42, 45), hall(30, 55, 4, 20, 5500), drift(1, 4, 10)))
+add("Vox", "Halo Vox", merge(vox(vowel=15, formant=65, move=30, attack=60, sustain=85, release=900), grain(1, 40, 50, 60, attack=200, level=-6), blend(40), hall(50, 80, 7, 40, 6000), shim(25), drift(2, 6, 15)))
+
+# TEXTURES (14): Körner, Wolken, Geräusche
+add("Textures", "Starfield", merge(grain(density=25, size=20, spread=70), hall(50, 80, 7, 40, 6500), delay(25, "1/8.", 45, 40), drift(2, 6, 20)))
+add("Textures", "Dust Cloud", merge(grain(density=85, size=80, spread=30, cutoff=6000), tape(30, 5, 20, 45), hall(45, 70, 6, 30, 4500), atmos("VINYL", 35), drift(3, 10, 15)))
+add("Textures", "Frozen Light", merge(grain(density=60, size=70, spread=55, attack=400), hall(60, 90, 10, 45, 6500), shim(30), drift(2, 6, 20)))
+add("Textures", "Glitch Rain", merge(grain(density=70, size=5, spread=80), delay(25, "1/16", 40, 40), hall(40, 65, 5, 25, 5500), atmos("RAIN", 50), drift(2, 6, 25)))
+add("Textures", "Night Drone", merge(pad(0, 30, 50, 1800, octave=-1, attack=1500, release=4000), grain(1, 40, 75, 50, cutoff=6000, attack=800, level=-6), blend(45), hall(55, 85, 9, 40, 3800), drift(3, 15, 20, 0.15)))
+add("Textures", "Wind Over City", merge(pad(0, 20, 45, 1300, attack=1200, release=2500), hall(45, 75, 7, 35, 3500), tape(20, 0, 10, 40), atmos("WIND", 60), drift(4, 20, 20, 0.2)))
+add("Textures", "Haunted Radio", merge(grain(density=55, size=35, spread=60, cutoff=4500), tape(45, 35, 20, 55), wobble(35, 40), hall(40, 70, 6, 30, 3800), atmos("STATIC", 55), drift(5, 10, 15, 0.4)))
+add("Textures", "Ice Particles", merge(grain(density=45, size=10, spread=90, octave=1), delay(30, "1/16", 50, 35), hall(45, 75, 6.5, 30, 7000), drift(2, 6, 25)))
+add("Textures", "Breathing Walls", merge(air(0, 40, 90, 5, 4500, attack=900, release=2500), grain(1, 35, 70, 40, attack=600, level=-8), blend(45), lfo2(30, rate=0.18, shape="SINE"), hall(50, 80, 7, 40, 4000), drift(2, 10, 15)))
+add("Textures", "Satellite Signals", merge(grain(density=35, size=30, spread=100), wobble(40, 30), delay(28, "1/4.", 55, 50), hall(45, 75, 7, 40, 5000), drift(4, 8, 20, 0.3)))
+add("Textures", "Underwater Lights", merge(grain(density=60, size=65, spread=45, cutoff=1500, reso=30), lfo1(30, rate=0.15), hall(55, 85, 8, 40, 3000), drift(2, 10, 15)))
+add("Textures", "Ashfall", merge(grain(density=50, size=60, spread=20, cutoff=6500), tape(40, 30, 25, 55), hall(45, 70, 6, 30, 4000), atmos("VINYL", 45), drift(4, 10, 12, 0.35)))
+add("Textures", "Choir Particles", merge(grain(density=55, size=50, spread=50), air(1, 20, 35, 25, 4000, attack=600, level=-6), blend(48), hall(50, 80, 7, 40, 5000), drift(2, 8, 15)))
+add("Textures", "Endless Night", merge(pad(0, 25, 60, 2200, attack=2000, release=3000), air(1, 60, 45, 15, 3000, attack=1500, release=2500, level=-8), hall(60, 92, 9, 60, 3200), atmos("WIND", 35), drift(3, 15, 25, 0.1)))
+
+# FUTURE (12): experimentell
+add("Future", "Sound Of Tomorrow", merge(vox(vowel=20, formant=70, move=60), bell(1, 55, 3, 35, 9000, octave=1, decay=3500, release=1500, level=-10), blend(45), lfo2(40, "1/16", "SQUARE"), delay(22, "1/8.", 42, 40), hall(40, 70, 5.5, 25, 6000), shim(15), drift(2, 6, 12)))
+add("Future", "Hologram Keys", merge(keys(tone=60, dec=10, warm=15), grain(1, 55, 15, 80, attack=10, level=-6), blend(45), delay(22, "1/16", 40, 40), wobble(30, 45), hall(40, 70, 5.5, 25, 6000), drift(2, 6, 15)))
+add("Future", "Neon Prayer", merge(vox(vowel=70, formant=55, move=20, attack=200, sustain=95, release=1200), pad(1, 52, 55, 3000, attack=400, level=-10), blend(45), chorus(30, 0.3, 50), hall(50, 80, 7, 40, 5000), rvs(30, 800), drift(2, 8, 12)))
+add("Future", "Zero Gravity", merge(pad(0, 85, 70, 3500, attack=700), grain(1, 40, 40, 70, level=-8), blend(45), lfo1(35, div="1/8", shape="RANDOM"), hall(60, 90, 10, 45, 5000), drift(3, 10, 25)))
+add("Future", "Data Rain", merge(pluck(0, 25, 12, 1.8, 11000, octave=1), grain(1, 30, 8, 85, level=-6), blend(45), lfo2(50, "1/16T", "SQUARE"), delay(25, "1/16", 45, 40), hall(40, 65, 5, 25, 6500), atmos("RAIN", 40), drift(1, 4, 15)))
+add("Future", "Mirror World", merge(bell(0, 50, 3, 55, 8000), vox(1, 25, 60, 40, level=-6), blend(48), rvs(45, 900), delay(20, "1/4.", 45, 50), wobble(25, 35), hall(45, 75, 6, 30, 5000), drift(3, 8, 12)))
+add("Future", "Pulse Of The City", merge(pad(0, 95, 35, 3000, attack=5, decay=1500, sustain=80, release=400, fenv=30, fatt=1, fdec=400, fsus=30, frel=300), lfo2(90, "1/8", "SQUARE"), delay(25, "1/8.", 45, 45), hall(35, 60, 4.5, 20, 4500), atmos("STATIC", 30), drift(2, 8, 10)))
+add("Future", "Liquid Chrome", merge(keys(tone=90, dec=8, warm=8), bell(1, 70, 2.5, 25, 11000, octave=1, decay=2500, release=1000, level=-12), blend(45), chorus(50, 0.4, 60), lfo1(25, div="1/4"), hall(40, 70, 5.5, 25, 7000), shim(20), drift(1, 6, 12)))
+add("Future", "Glitch Angel", merge(vox(vowel=15, formant=90, move=50), grain(1, 60, 5, 90, level=-6), blend(45), lfo2(60, "1/16", "RANDOM"), tape(40, 35, 15, 45), hall(40, 70, 5.5, 25, 6000), drift(3, 6, 20)))
+add("Future", "Orbit", merge(grain(density=50, size=60, spread=65), air(1, 30, 40, 20, 4500, attack=800, level=-8), blend(48), lfo1(40, div="1/1", shape="TRIANGLE"), delay(22, "1/4.", 50, 50), hall(65, 95, 12, 55, 5000), drift(2, 8, 25, 0.2)))
+add("Future", "Synthetic Tears", merge(vox(vowel=60, formant=65, move=25, sustain=95, release=600), air(1, 60, 40, 30, 4500, attack=150, release=700, level=-10), blend(42), mono(200), delay(22, "1/8.", 45, 50), hall(45, 75, 6, 30, 5000), drift(2, 6, 8)))
+add("Future", "Afterlife Signal", merge(keys(tone=45, dec=12, warm=30), vox(1, 0, 55, 50, level=-8), blend(45), rvs(35, 700), tape(30, 15, 20, 45), hall(45, 75, 6, 30, 4500), atmos("STATIC", 35), drift(3, 8, 12)))
 
 # Makro-Ergänzungen (zusätzlich zur Standard-Tabelle)
 EXTRA_MACROS = {

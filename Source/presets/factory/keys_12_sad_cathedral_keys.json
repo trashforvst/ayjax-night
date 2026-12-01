@@ -1,0 +1,28 @@
+{
+  "name": "Sad Cathedral Keys",
+  "category": "Keys",
+  "params": {
+    "a_engine": "KEYS",
+    "a_keysTone": 45,
+    "a_keysDecay": 16,
+    "a_keysWarm": 18,
+    "a_cutoff": 14000,
+    "a_attack": 1,
+    "a_decay": 20000,
+    "a_sustain": 100,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_keytrack": 0,
+    "rev_mix": 55,
+    "rev_size": 95,
+    "rev_decay": 10,
+    "rev_predelay": 50,
+    "rev_damp": 3800,
+    "shim_mix": 10,
+    "drift_pitch": 2,
+    "drift_cutoff": 6,
+    "drift_pan": 10,
+    "drift_rate": 0.3,
+    "a_level": -6.1
+  }
+}

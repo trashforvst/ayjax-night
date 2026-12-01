@@ -9,11 +9,13 @@ namespace ayx
     float GrainEngine::pitchRatio (float spread, float u, float u2) noexcept
     {
         const float s = dsp::clamp01 (spread);
-        // Grundton bleibt immer am häufigsten, damit die Tonhöhe erkennbar ist
-        if (u < 0.45f - 0.2f * s) return std::exp2 ((u2 - 0.5f) * 8.f * s / 1200.f);          // winzige Verstimmung
-        const float v = (u - (0.45f - 0.2f * s)) / (0.55f + 0.2f * s);                          // 0..1
+        // Anteil der Körner, die nicht auf dem Grundton liegen: wächst mit SPREAD (höchstens 75 %),
+        // damit die Tonhöhe immer erkennbar bleibt
+        const float pInt = std::min (0.75f, s * 2.2f);
+        if (u >= pInt) return std::exp2 ((u2 - 0.5f) * 8.f * s / 1200.f);                     // auf dem Ton, winzig verstimmt
+        const float v = u / std::max (pInt, 1.0e-6f);                                            // 0..1
         if (s < 0.34f)                                  // Oktaven
-            return v < 0.5f ? 2.f : (s > 0.15f && v > 0.85f ? 0.5f : 1.f);
+            return (s > 0.15f && v > 0.8f) ? 0.5f : 2.f;
         if (s < 0.67f)                                  // Oktaven und Quinten
         {
             constexpr float set[] = { 2.f, 1.5f, 3.f, 0.5f, 4.f };
@@ -91,24 +93,29 @@ namespace ayx
         for (auto& g : grains)
         {
             if (! g.on) continue;
+            // tiefe Oktave nur, wo sie nicht in den Bass rutscht (der gehört der 808); zu hohe Körner fallen weg
+            if (g.ratio < 1.f && freqHz * g.ratio < 70.f) g.ratio = 1.f;
             const float f = freqHz * g.ratio;
-            if (f * 2.f > limit) { g.on = false; continue; }      // Korn (mit Obertönen) wäre über der Grenze
+            if (f * 2.f > limit) { g.on = false; continue; }
             const float inc = f / sr;
             const float fmAmt = g.fm * std::clamp ((limit - 9.f * f) / (2.f * f), 0.f, 1.f);    // Glas-Obertöne nur, wo sie unter die Grenze passen (weich ausgeblendet)
+            float phase = g.phase, mod = g.mod, pos = g.pos;
+            const float pinc = g.posInc, amp = g.amp, gL = g.gl, gR = g.gr;
             for (int i = 0; i < n; ++i)
             {
-                // Fenster: sin^2 (weich ein und aus)
-                const float w = sine (g.pos * 0.5f);
-                const float env = w * w * g.amp;
-                const float m = sine (g.mod) * fmAmt;
-                const float s = sine (g.phase + m * 0.16f) * env;
-                g.phase += inc; if (g.phase >= 1.f) g.phase -= 1.f;
-                g.mod += inc * 2.f; if (g.mod >= 1.f) g.mod -= 1.f;
-                l[i] += s * g.gl;
-                r[i] += s * g.gr;
-                g.pos += g.posInc;
-                if (g.pos >= 1.f) { g.on = false; break; }
+                // Fenster: (4u(1-u))^2 - glatt wie sin^2, aber ohne Tabelle
+                const float u4 = 4.f * pos * (1.f - pos);
+                const float env = u4 * u4 * amp;
+                float ph = phase;
+                if (fmAmt > 0.f) { ph += sine (mod) * fmAmt * 0.16f; mod += inc * 2.f; if (mod >= 1.f) mod -= 1.f; }
+                const float s = sine (ph) * env;
+                phase += inc; if (phase >= 1.f) phase -= 1.f;
+                l[i] += s * gL;
+                r[i] += s * gR;
+                pos += pinc;
+                if (pos >= 1.f) { g.on = false; break; }
             }
+            g.phase = phase; g.mod = mod; g.pos = pos;
         }
         for (int i = 0; i < n; ++i) { l[i] *= 0.6f; r[i] *= 0.6f; }
     }

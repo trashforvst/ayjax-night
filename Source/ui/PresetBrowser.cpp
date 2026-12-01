@@ -6,7 +6,7 @@ namespace ayx::gui
     {
         const juce::StringArray& catNames()
         {
-            static const juce::StringArray c { "ALL", "FAVORITES", "BELLS", "PLUCKS", "PADS", "AIR", "LAYERS", "LEADS", "USER" };
+            static const juce::StringArray c { "ALL", "FAVORITES", "KEYS", "PADS", "VOX", "TEXTURES", "BELLS", "PLUCKS", "AIR", "LAYERS", "LEADS", "FUTURE", "USER" };
             return c;
         }
     }
@@ -20,6 +20,11 @@ namespace ayx::gui
             c->onClick = [this, i] { setCategory (i); };
             addAndMakeVisible (c);
         }
+        searchField.setTextToShowWhenEmpty ("Search", juce::Colours::grey);
+        searchField.onTextChange = [this] { setCategory (category); };
+        searchField.onEscapeKey = [this] { searchField.clear(); setCategory (category); };
+        searchField.setTooltip ("Type part of a name (or a category like keys, vox, rain ...).");
+        addAndMakeVisible (searchField);
         list.setModel (this);
         list.setColour (juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
         list.setColour (juce::ListBox::outlineColourId, juce::Colours::transparentBlack);
@@ -86,6 +91,15 @@ namespace ayx::gui
             if (category == 1) ok = PresetLibrary::isFavorite (r.key());
             else if (category == catNames().size() - 1) ok = ! r.factory;
             else if (category >= 2) ok = r.category == PresetLibrary::categories()[category - 2];
+            const auto q = searchField.getText().trim();
+            if (ok && q.isNotEmpty())
+            {
+                // jedes Wort muss im Namen oder in der Kategorie vorkommen
+                juce::StringArray words;
+                words.addTokens (q, " ", "");
+                words.removeEmptyStrings();
+                for (const auto& w : words) ok = ok && (r.name.containsIgnoreCase (w) || r.category.containsIgnoreCase (w));
+            }
             if (ok) shown.add (r);
         }
         list.updateContent();
@@ -135,7 +149,9 @@ namespace ayx::gui
         float y = 36.f * k;
         for (auto* c : catChips) { c->setBounds (juce::Rectangle<float> (16.f * k, y, 120.f * k, 24.f * k).toNearestInt()); y += 28.f * k; }
         rightPanel = { W - 276.f * k, 36.f * k, 256.f * k, H - 48.f * k };
-        list.setBounds (juce::Rectangle<float> (150.f * k, 36.f * k, rightPanel.getX() - 178.f * k, H - 50.f * k).toNearestInt());
+        searchField.setBounds (juce::Rectangle<float> (150.f * k, 36.f * k, rightPanel.getX() - 178.f * k, 26.f * k).toNearestInt());
+        ui::styleField (searchField, dynamic_cast<AyLookAndFeel&> (getLookAndFeel()).tk(), k, "Search");
+        list.setBounds (juce::Rectangle<float> (150.f * k, 68.f * k, rightPanel.getX() - 178.f * k, H - 82.f * k).toNearestInt());
         const float rx = rightPanel.getX(), rw = rightPanel.getWidth();
         nameField.setBounds (juce::Rectangle<float> (rx, 36.f * k, rw, 26.f * k).toNearestInt());
         ui::styleField (nameField, dynamic_cast<AyLookAndFeel&> (getLookAndFeel()).tk(), k, "Preset name");

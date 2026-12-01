@@ -4,7 +4,7 @@
 #include "PluginProcessor.h"
 #include "Widgets.h"
 
-// Preset-Browser: Kategorien links, Liste in der Mitte (Stern = Favorit), rechts Speichern/Umbenennen/Löschen
+// Preset-Browser: Kategorien links, Suche und Liste in der Mitte (Stern = Favorit), rechts Speichern/Umbenennen/Löschen
 // und der Würfel (Zufalls-Preset) mit Sperren. Klick lädt (mit kurzem Aus-/Einblenden), Doppelklick lädt und schließt.
 namespace ayx::gui
 {
@@ -24,6 +24,7 @@ namespace ayx::gui
         void randomPreset();                    // Würfel (auch vom Kopf aus)
         int numShown() const noexcept { return shown.size(); }
         void selectCategoryForTests (int c) { setCategory (c); }
+        void searchForTests (const juce::String& s) { searchField.setText (s, false); setCategory (category); }
 
     private:
         int getNumRows() override { return shown.size(); }
@@ -45,7 +46,7 @@ namespace ayx::gui
         float k = 1.f;
         juce::OwnedArray<Chip> catChips;
         juce::ListBox list;
-        juce::TextEditor nameField;
+        juce::TextEditor nameField, searchField;
         juce::TextButton saveCat, saveBtn { "SAVE" }, renameBtn { "RENAME" }, deleteBtn { "DELETE" }, closeBtn { "CLOSE" };
         Chip lockCat { "SAME CATEGORY" }, lockMacros { "KEEP MACROS" }, lockFx { "KEEP FX" };
         Icon dice { Icon::Kind::Dice };

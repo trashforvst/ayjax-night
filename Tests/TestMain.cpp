@@ -110,10 +110,12 @@ namespace test
         return out;
     }
 
-    std::vector<Ev> phraseFor (const juce::String& category, double sr, double& lengthSeconds)
+    bool slowCategory (const juce::String& category) { return category == "Pads" || category == "Air" || category == "Textures"; }
+
+    std::vector<Ev> phraseFor (const ayx::Preset& p, double sr, double& lengthSeconds)
     {
-        if (category == "Pads" || category == "Air") return chordPhrase (sr, lengthSeconds);
-        if (category == "Leads") return leadPhrase (sr, lengthSeconds);
+        if (slowCategory (p.category)) return chordPhrase (sr, lengthSeconds);
+        if (p.category == "Leads" || p.values[static_cast<size_t> (ayx::params::PolyMode)] > 0.5f) return leadPhrase (sr, lengthSeconds);
         return darkPhrase (sr, lengthSeconds);
     }
 
@@ -148,7 +150,7 @@ int main (int argc, char** argv)
         for (int i = 0; i < list.size(); ++i)
         {
             double len = 0.0;
-            const auto phrase = test::phraseFor (list.getReference (i).category, sr, len);
+            const auto phrase = test::phraseFor (list.getReference (i), sr, len);
             auto p = test::makeProc (sr, 512);
             p->applyFactoryPreset (i);
             const auto b = test::render (*p, phrase, sr, len + 3.0, 512);
@@ -225,6 +227,7 @@ int main (int argc, char** argv)
             test::fxTests (ctx);
             test::playTests (ctx);
             test::presetTests (ctx);
+            test::v2Tests (ctx);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
         }
         if (args.contains ("--render")) test::renderHoerproben (ctx, juce::File (value ("--render")), true);

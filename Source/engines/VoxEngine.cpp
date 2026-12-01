@@ -156,7 +156,7 @@ namespace ayx
                 cons *= consonantDecay;
                 float y = 0.f;
                 for (int f = 0; f < numFormants; ++f) y += sd.res[static_cast<size_t> (f)].run (src) * ga[f];
-                out[i] = (y * 1.4f * comp + hiss * (cons * 0.08f + air * (open ? 1.f : 0.5f))) * 0.42f;
+                out[i] = (y * 1.4f * comp + hiss * (cons * 0.25f + air * (open ? 1.f : 0.5f))) * 0.42f;
             }
             if (s == 1) consonant = cons;
         }

@@ -28,7 +28,7 @@ namespace test
 
         juce::String report;
         report << "Hoerproben AYJAX NIGHT - 48 kHz / 24 bit, 4 Takte f-Moll, 140 BPM (+5 s Ausklang, SPACE max +14 s)\n";
-        report << "Bells, Plucks, Layers: Melodie mit Bass. Pads, Air: Akkorde (Fm Db Bbm C) mit Oberstimme. Leads: Melodie einstimmig.\n";
+        report << "Keys, Vox, Bells, Plucks, Layers, Future: Melodie mit Bass. Pads, Air, Textures: Akkorde (Fm Db Bbm C) mit Oberstimme. Leads und Mono-Presets: Melodie einstimmig.\n";
         report << "Datei                                         Lautheit   Spitze   Ende(letzte 0.25 s)\n";
 
         std::vector<float> mainLoudness;
@@ -40,8 +40,8 @@ namespace test
             const auto& pr = list.getReference (i);
             const int nr = ++perCat[pr.category];
             double len = 0.0;
-            const auto phrase = phraseFor (pr.category, sr, len);
-            const bool slow = pr.category == "Pads" || pr.category == "Air";
+            const auto phrase = phraseFor (pr, sr, len);
+            const bool slow = slowCategory (pr.category);
             const juce::String base = juce::String (nr).paddedLeft ('0', 2) + "_" + pr.name.replace (" ", "_");
             auto folder = dir.getChildFile (pr.category);
 
