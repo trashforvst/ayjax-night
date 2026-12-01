@@ -190,9 +190,9 @@ namespace test
     void layerTests (Ctx&);
     void fxTests (Ctx&);
     void playTests (Ctx&);
-    void ideaTests (Ctx&);
     void presetTests (Ctx&);
     void stateV2Tests (Ctx&);
+    void engineDemos (Ctx&, const juce::File&);
     void renderHoerproben (Ctx&, const juce::File& dir, bool macros);
     void shotTests (Ctx&, const juce::File& dir);
 }

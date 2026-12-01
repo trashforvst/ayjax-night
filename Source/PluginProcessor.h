@@ -7,7 +7,6 @@
 #include "Params.h"
 #include "Macros.h"
 #include "Synth.h"
-#include "music/Idea.h"
 #include "music/NoteProcessor.h"
 #include "presets/PresetLibrary.h"
 
@@ -77,20 +76,11 @@ public:
     void setCcMapping (int cc, int paramIndex) noexcept;
 
     //==============================================================================
-    // IDEA (Message-Thread)
-    void newIdea();
-    void rerollIdea (bool keepRhythm, bool keepNotes);
-    void setIdea (const ayx::music::IdeaPattern&);
-    const ayx::music::IdeaPattern& getIdea() const noexcept { return idea; }
-    void setIdeaPlaying (bool on) noexcept { ideaPlaying = on; }
-    bool isIdeaPlaying() const noexcept { return ideaPlaying.load(); }
-    float ideaPosition() const noexcept { return ideaPlayer.position.load(); }
-    juce::File writeIdeaMidi (const juce::File& target) const;     // schreibt die MIDI-Datei, gibt sie zurück
-    juce::File ideaDragFile() const;                               // Datei für Drag & Drop (Benutzerordner)
     double currentBpm() const noexcept { return lastBpm.load(); }
 
     // für die Oberfläche: wohin die Makros einen Regler gerade schieben (normiert), Pegel
     float effectiveNorm (int index) const noexcept { return effNorm[static_cast<size_t> (index)].load (std::memory_order_relaxed); }
+    float effectiveMacro (int m) const noexcept { return effMacro[static_cast<size_t> (m)].load (std::memory_order_relaxed); }   // mit Modulationsrad
     float takePeak (int ch) noexcept { return (ch == 0 ? synth.peakL : synth.peakR).exchange (0.f); }
 
     juce::AudioProcessorValueTreeState apvts;
@@ -105,6 +95,7 @@ private:
     std::array<std::atomic<float>*, ayx::params::Count> raw {};
     std::array<std::atomic<float>, ayx::params::Count> effNorm {};
     std::array<float, ayx::params::Count> norm {};
+    std::array<std::atomic<float>, ayx::NumMacros> effMacro {};
     ayx::MacroSlot macroSlot;
     ayx::MacroTable audioTable;
     float modWheel = 0.f, pressure = 0.f;
@@ -121,13 +112,8 @@ private:
     std::atomic<int> learnTarget { -1 };
     std::array<std::atomic<int>, 128> ccMap {};
 
-    // Spielhilfen und IDEA
+    // Spielhilfen
     ayx::music::NoteProcessor noteProc;
-    ayx::music::IdeaPlayer ideaPlayer;
-    ayx::music::IdeaSlot ideaSlot;
-    ayx::music::IdeaPattern idea, audioIdea;
-    std::atomic<bool> ideaPlaying { false };
-    std::uint32_t ideaSeed = 1;
     std::atomic<double> lastBpm { 140.0 };
 
     juce::MidiBuffer combined, processed, midiPart;

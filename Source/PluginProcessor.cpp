@@ -8,7 +8,7 @@ namespace
     const juce::Identifier stateType { "AyjaxNightState" };
     const juce::Identifier stateVersionProp { "stateVersion" };
     const juce::Identifier presetProp { "preset" }, presetCatProp { "presetCategory" }, presetKeyProp { "presetKey" };
-    const juce::Identifier macrosType { "MACROS" }, midiMapType { "MIDIMAP" }, ideaType { "IDEA" };
+    const juce::Identifier macrosType { "MACROS" }, midiMapType { "MIDIMAP" }, ideaType { "IDEA" };    // IDEA: nur noch zum Aufräumen alter Zustände (Version 3)
 }
 
 AyjaxNightProcessor::AyjaxNightProcessor()
@@ -29,7 +29,6 @@ AyjaxNightProcessor::AyjaxNightProcessor()
 
     // Startklang: das erste Werkspreset, dazu eine erste Melodie-Idee
     if (PresetLibrary::factory().size() > 0) applyFactoryPreset (0);
-    newIdea();
     startTimerHz (60);
 }
 
@@ -46,7 +45,6 @@ void AyjaxNightProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     synth.prepare (sampleRate, samplesPerBlock);
     noteProc.prepare (sampleRate);
-    ideaPlayer.prepare (sampleRate);
     keyboardState.reset();
     monoScratch.assign (static_cast<size_t> (std::max (512, samplesPerBlock)), 0.f);
     for (auto* b : { &combined, &processed, &midiPart }) b->ensureSize (16384);
@@ -100,11 +98,8 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
         else if (msg.isAftertouch()) pressure = static_cast<float> (msg.getAfterTouchValue()) / 127.f;
     }
 
-    // IDEA vorspielen: erzeugte Noten kommen zu den gespielten dazu
     combined.clear();
     combined.addEvents (midi, 0, n, 0);
-    (void) ideaSlot.tryRead (audioIdea);
-    ideaPlayer.process (combined, n, ideaPlaying.load (std::memory_order_relaxed), host.bpm, host.playing, host.hasPpq, host.ppq, audioIdea);
 
     // Spielhilfen: Scale Lock, Akkorde, Strum, Humanize
     music::NoteProcessor::Settings ns;
@@ -122,6 +117,7 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
         norm[i] = prm[i]->convertTo0to1 (raw[i]->load (std::memory_order_relaxed));
     float macro[NumMacros] = { norm[params::Mood], norm[params::Space], norm[params::Grit], norm[params::Motion] };
     macro[MacroMood] += (1.f - macro[MacroMood]) * std::min (1.f, modWheel + 0.35f * pressure);
+    for (int m = 0; m < NumMacros; ++m) effMacro[static_cast<size_t> (m)].store (macro[m], std::memory_order_relaxed);
     audioTable.apply (macro, norm.data());
     for (size_t i = 0; i < norm.size(); ++i) effNorm[i].store (norm[i], std::memory_order_relaxed);
 
@@ -194,8 +190,8 @@ void AyjaxNightProcessor::applyPreset (const Preset& p, const juce::String& key)
 {
     for (const auto& d : params::defs())
     {
-        // Spielhilfen, IDEA-Einstellungen und Tempo gehören zum Song, nicht zum Klang: bleiben beim Preset-Wechsel stehen
-        if (d.index >= params::ScaleOn) continue;
+        // Spielhilfen und Tempo gehören zum Song, nicht zum Klang: bleiben beim Preset-Wechsel stehen
+        if (! params::isSoundParam (d.index)) continue;
         auto* pp = prm[static_cast<size_t> (d.index)];
         const float target = pp->convertTo0to1 (p.values[static_cast<size_t> (d.index)]);
         if (std::abs (pp->getValue() - target) < 1.0e-7f) continue;
@@ -263,57 +259,6 @@ void AyjaxNightProcessor::setCcMapping (int cc, int paramIndex) noexcept
 }
 
 //==============================================================================
-void AyjaxNightProcessor::newIdea()
-{
-    music::IdeaSettings s;
-    s.root = juce::roundToInt (getParamReal (params::ScaleRoot));
-    s.scaleType = juce::roundToInt (getParamReal (params::ScaleType));
-    s.bars = getParamReal (params::IdeaBars) > 0.5f ? 4 : 2;
-    s.density = juce::roundToInt (getParamReal (params::IdeaDensity));
-    s.style = juce::roundToInt (getParamReal (params::IdeaStyle));
-    s.seed = ++ideaSeed * 7919u + static_cast<std::uint32_t> (juce::Time::getMillisecondCounter());
-    setIdea (music::generateIdea (s));
-}
-
-void AyjaxNightProcessor::rerollIdea (bool keepRhythm, bool keepNotes)
-{
-    if (keepRhythm && keepNotes) return;
-    music::IdeaSettings s;
-    s.root = juce::roundToInt (getParamReal (params::ScaleRoot));
-    s.scaleType = juce::roundToInt (getParamReal (params::ScaleType));
-    s.bars = idea.bars;
-    s.density = juce::roundToInt (getParamReal (params::IdeaDensity));
-    s.style = juce::roundToInt (getParamReal (params::IdeaStyle));
-    s.seed = ++ideaSeed * 104729u + static_cast<std::uint32_t> (juce::Time::getMillisecondCounter());
-    if (keepRhythm) setIdea (music::rerollNotes (idea, s));
-    else if (keepNotes) setIdea (music::rerollRhythm (idea, s));
-    else { s.bars = getParamReal (params::IdeaBars) > 0.5f ? 4 : 2; setIdea (music::generateIdea (s)); }
-}
-
-void AyjaxNightProcessor::setIdea (const music::IdeaPattern& p)
-{
-    idea = p;
-    ideaSlot.publish (p);
-}
-
-juce::File AyjaxNightProcessor::writeIdeaMidi (const juce::File& target) const
-{
-    auto mf = music::toMidiFile (idea, currentBpm());
-    target.getParentDirectory().createDirectory();
-    target.deleteFile();
-    if (auto os = target.createOutputStream()) { mf.writeTo (*os); os->flush(); }
-    return target;
-}
-
-juce::File AyjaxNightProcessor::ideaDragFile() const
-{
-    const auto root = PresetLibrary::userRoot().getParentDirectory().getChildFile ("MIDI");
-    const juce::String key = params::noteNames()[juce::roundToInt (getParamReal (params::ScaleRoot))].replace ("#", "s");
-    const juce::String scale = params::scaleNames()[juce::roundToInt (getParamReal (params::ScaleType))].replace (" ", "_").toLowerCase();
-    const auto name = "AYJAX_NIGHT_idea_" + key + "_" + scale + "_" + juce::String (juce::roundToInt (currentBpm())) + "bpm.mid";
-    return writeIdeaMidi (root.getChildFile (name));
-}
-
 //==============================================================================
 juce::ValueTree AyjaxNightProcessor::saveState()
 {
@@ -334,7 +279,6 @@ juce::ValueTree AyjaxNightProcessor::saveState()
             mm.appendChild (e, nullptr);
         }
     s.appendChild (mm, nullptr);
-    s.appendChild (music::toTree (idea), nullptr);
     s.setProperty (stateVersionProp, params::stateVersion, nullptr);
     s.setProperty (presetProp, presetName, nullptr);
     s.setProperty (presetCatProp, presetCategory, nullptr);
@@ -354,15 +298,15 @@ void AyjaxNightProcessor::loadState (const juce::ValueTree& in)
     }
 
     // Makro-Tabelle: ab Version 2 im Zustand; Version 1 (Vorabformat) hatte keine -> Standard-Tabelle.
-    // MIDI-Zuordnungen und IDEA: ab Version 3; ältere Zustände -> keine Zuordnung, Idee bleibt.
+    // MIDI-Zuordnungen: ab Version 3. Die IDEA-Melodie aus Version 3 gibt es nicht mehr - wird verworfen.
     MacroTable table = MacroTable::defaults();
-    juce::ValueTree midiMap, ideaTree;
+    juce::ValueTree midiMap;
     for (int i = s.getNumChildren(); --i >= 0;)
     {
         const auto c = s.getChild (i);
         if (c.hasType (macrosType)) { table = MacroTable::fromTree (c); s.removeChild (i, nullptr); }
         else if (c.hasType (midiMapType)) { midiMap = c.createCopy(); s.removeChild (i, nullptr); }
-        else if (c.hasType (ideaType)) { ideaTree = c.createCopy(); s.removeChild (i, nullptr); }
+        else if (c.hasType (ideaType)) s.removeChild (i, nullptr);
     }
 
     // Parameter, die im gespeicherten Zustand fehlen (ältere Version), bekommen ihren Standardwert
@@ -389,7 +333,6 @@ void AyjaxNightProcessor::loadState (const juce::ValueTree& in)
             const int idx = params::indexOf (e.getProperty ("param").toString());
             if (idx >= 0) setCcMapping (static_cast<int> (e.getProperty ("cc", -1)), idx);
         }
-    if (ideaTree.isValid()) setIdea (music::fromTree (ideaTree));
 }
 
 void AyjaxNightProcessor::getStateInformation (juce::MemoryBlock& destData)

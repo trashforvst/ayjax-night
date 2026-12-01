@@ -367,7 +367,7 @@ namespace test
             { "C7", 96, 0.f, 0.f, 0.f, midiHz (96.f), 2.f },
             { "C8", 108, 0.f, 0.f, 0.f, midiHz (108.f), 3.f } };
 
-        for (int engine : { 0, 1, 2, 3 })
+        for (int engine : { 0, 1, 2, 3, 4, 5, 6 })
         {
             const juce::String en = engineNames()[engine];
             for (const auto& c : cases)
@@ -378,14 +378,15 @@ namespace test
                 set (*p, APluckDecay, 15.f); set (*p, APluckDamp, 30.f);
                 set (*p, APadMorph, 0.f); set (*p, APadUnison, 0.f);
                 set (*p, AAirBreath, 0.f); set (*p, AAirVibrato, 0.f);
+                set (*p, AKeysDecay, 40.f); set (*p, AVoxMove, 0.f); set (*p, AGrainSpread, 0.f); set (*p, AGrainDensity, 70.f); set (*p, AGrainSize, 80.f);
                 set (*p, ADecay, 20000.f); set (*p, ARelease, 500.f);
                 set (*p, Tune, c.tune); set (*p, AOctave, c.octave); set (*p, ADetune, c.detune);
                 auto b = render (*p, { on (SR, 0.0, c.note, 0.8f) }, SR, 5.8, 512);
                 float cl = 0.f, cr = 0.f;
                 float f = 0.f;
-                if (engine == 3)
+                if (engine == 3 || engine == 5 || engine == 6)
                 {
-                    // AIR: drei leicht verstimmte Stimmen (Chor) -> Schwerpunkt im Spektrum um den Grundton
+                    // AIR (Chor), VOX (winzige Unruhe), GRAIN (viele Koerner): Schwerpunkt im Spektrum um den Grundton
                     int fft = 0;
                     const auto ps = powerSpectrum (b, -1, static_cast<int> (0.2 * SR), 262144, fft);
                     const double bin = SR / fft;
@@ -396,8 +397,10 @@ namespace test
                 }
                 else f = measureStereo (b, static_cast<int> (0.2 * SR), 262144, c.expect, &cl, &cr);
                 const float err = cents (f, c.expect);
-                ctx.check (std::abs (err) < c.tol, en + " " + c.what + ": " + juce::String (f, 3) + " Hz, Fehler " + juce::String (err, 2)
-                           + " ct (L " + juce::String (cl, 1) + " / R " + juce::String (cr, 1) + " ct)");
+                // GRAIN: jedes Korn liegt exakt auf dem Ton, aber die Wolke aus zufällig gesetzten Fenstern verschmiert die Messung
+                const float tol = engine == 6 ? 5.f : c.tol;
+                ctx.check (std::abs (err) < tol, en + " " + c.what + ": " + juce::String (f, 3) + " Hz, Fehler " + juce::String (err, 2)
+                           + " ct (L " + juce::String (cl, 1) + " / R " + juce::String (cr, 1) + " ct)" + (engine == 6 ? " (Grenze 5 ct: Kornwolke)" : ""));
             }
         }
     }
@@ -435,7 +438,7 @@ namespace test
 
         // PAD (Sägezahn / Puls aus bandbegrenzten Tabellen) und AIR (drei Sägezähne durch Formantfilter):
         // tonale Spitzen, die es bei 192 kHz nicht gibt = Spiegelfrequenzen
-        for (int engine : { 2, 3 })
+        for (int engine : { 2, 3, 4, 5, 6 })
             for (float morph : (engine == 2 ? std::vector<float> { 50.f, 100.f } : std::vector<float> { 0.f, 100.f }))
                 for (int note : { 84, 96, 103 })
                 {
@@ -447,6 +450,8 @@ namespace test
                         cleanSetup (*p, engine);
                         set (*p, APadMorph, morph); set (*p, APadUnison, 0.f);
                         set (*p, AAirVowel, morph); set (*p, AAirBreath, 0.f); set (*p, AAirVibrato, 0.f);
+                        set (*p, AKeysTone, morph); set (*p, AVoxVowel, morph); set (*p, AVoxMove, 0.f);
+                        set (*p, AGrainSpread, morph); set (*p, AGrainSize, 30.f);
                         set (*p, AAttack, 5.f); set (*p, ADecay, 20000.f);
                         outs[k++] = render (*p, { on (sr, 0.0, note, 1.f) }, sr, 1.0, 512);
                     }
@@ -458,7 +463,8 @@ namespace test
                         const float r = extraPeaksDb (outs[0], outs[1], ch, 0.1, 0.68, &d);
                         if (r > worst) { worst = r; detail = d; }
                     }
-                    ctx.check (worst < -60.f, engineNames()[engine] + (engine == 2 ? " MORPH " : " VOWEL ") + juce::String (morph, 0) + " %, Note " + juce::String (note)
+                    static const char* knob[] = { "", "", " SHAPE ", " VOWEL ", " TONE ", " VOWEL ", " SPREAD " };
+                    ctx.check (worst < -60.f, engineNames()[engine] + knob[engine] + juce::String (morph, 0) + " %, Note " + juce::String (note)
                                + " (" + juce::String (midiHz (static_cast<float> (note)), 0) + " Hz): Spiegelfrequenzen " + juce::String (worst, 1) + " dB, " + detail);
                 }
 

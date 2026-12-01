@@ -3,6 +3,9 @@
 #include "PluckEngine.h"
 #include "PadEngine.h"
 #include "AirEngine.h"
+#include "KeysEngine.h"
+#include "VoxEngine.h"
+#include "GrainEngine.h"
 
 namespace ayx
 {
@@ -14,6 +17,9 @@ namespace ayx
             case EngineType::Pluck:    return std::make_unique<PluckEngine>();
             case EngineType::Pad:      return std::make_unique<PadEngine>();
             case EngineType::Air:      return std::make_unique<AirEngine>();
+            case EngineType::Keys:     return std::make_unique<KeysEngine>();
+            case EngineType::Vox:      return std::make_unique<VoxEngine>();
+            case EngineType::Grain:    return std::make_unique<GrainEngine>();
             case EngineType::NumTypes: break;
         }
         return std::make_unique<BellEngine>();

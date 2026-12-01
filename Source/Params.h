@@ -10,7 +10,7 @@
 // Der Index P::... ist nur intern (schneller Zugriff im Audio-Thread) und darf sich ändern - gespeichert wird die ID.
 namespace ayx::params
 {
-    constexpr int stateVersion = 3;     // 1 = Vorabformat ohne Makro-Tabelle, 2 = Schritt 1, 3 = komplett (Layer B, Effekte, Spielhilfen, IDEA, MIDI Learn)
+    constexpr int stateVersion = 4;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA)
 
     // Die Regler eines Layers - für A und B in derselben Reihenfolge (Abstand LayerStride)
 #define AYX_LAYER_PARAMS(L) \
@@ -19,6 +19,9 @@ namespace ayx::params
     L##PluckDamp, L##PluckPick, L##PluckDecay, \
     L##PadMorph, L##PadUnison, \
     L##AirVowel, L##AirBreath, L##AirVibrato, \
+    L##KeysTone, L##KeysDecay, L##KeysWarm, \
+    L##VoxVowel, L##VoxFormant, L##VoxMove, \
+    L##GrainDensity, L##GrainSize, L##GrainSpread, \
     L##Cutoff, L##Reso, L##FenvAmt, L##Keytrack, \
     L##Attack, L##Decay, L##Sustain, L##Release, \
     L##FAttack, L##FDecay, L##FSustain, L##FRelease
@@ -26,7 +29,7 @@ namespace ayx::params
     enum P : int
     {
         // Makros und global
-        Mood, Space, Grit, Motion, Out, Tune,
+        Mood, Space, Grit, Motion, Out, Tune, Blend,
         PolyMode, Legato, Glide, BendRange, VelSens,
         // Layer A und B
         AYX_LAYER_PARAMS (A),
@@ -45,8 +48,8 @@ namespace ayx::params
         L2Shape, L2Rate, L2Sync, L2Div, L2Depth,
         // Spielhilfen
         ScaleOn, ScaleRoot, ScaleType, ChordType, Strum, Humanize,
-        // IDEA
-        IdeaBars, IdeaDensity, IdeaStyle, Bpm,
+        // Geräusch-Ebene und Tempo (Standalone)
+        AtmosType, AtmosLevel, Bpm,
         Count
     };
 #undef AYX_LAYER_PARAMS
@@ -77,7 +80,11 @@ namespace ayx::params
 
     // Auswahl-Listen
     juce::StringArray choicesFor (int index);
-    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR
+    // Gehört der Parameter zum Klang (Preset) oder zum Song (Spielhilfen, Tempo)?
+    constexpr bool isSoundParam (int i) noexcept { return ! ((i >= ScaleOn && i <= Humanize) || i == Bpm); }
+
+    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN
+    juce::StringArray atmosNames();                // OFF, VINYL, RAIN, WIND, TAPE, STATIC
     juce::StringArray scaleNames();
     juce::StringArray chordNames();
     juce::StringArray noteNames();                 // C, C#, ...

@@ -5,19 +5,20 @@
 #include <vector>
 #include "PluginProcessor.h"
 #include "ui/Widgets.h"
+#include "ui/Controls.h"
 #include "ui/Keyboard.h"
 #include "ui/NightBackground.h"
-#include "ui/IdeaView.h"
 #include "ui/PresetBrowser.h"
 
-// Oberfläche von AYJAX NIGHT.
-//   Kopf: Wortmarke, Preset (Pfeile, Name -> Browser, Würfel), DETAIL, Pegel
-//   links: vier große Makros, darunter Layer A/B (Engine + Regler) und OUT
-//   rechts: IDEA (Melodie-Generator, Vorspielen, Drag & Drop) und PLAY (Scale Lock, Akkord, Strum, Humanize)
-//   unten: Tastatur (Skala hervorgehoben)
-//   DETAIL (über den Makros): MOD (LFOs, Drift, Filter-Hüllkurve, Spielhilfen), FX (alle Effekte)
+// Oberfläche von AYJAX NIGHT (v2) - so wenig wie möglich auf der Hauptseite:
+//   Kopf:   Wortmarke, Preset (Pfeile, Name -> Browser mit Suche, Würfel), EDIT, Pegel
+//   links:  SOUND A und SOUND B - je eine Karte: Engine, ein Satz Erklärung, ein Bild, drei Regler
+//   Mitte:  das XY-Feld (X = MOOD dunkel/hell, Y = SPACE trocken/riesig), darunter BLEND, GRIT, MOTION
+//   rechts: CHORDS (Scale Lock, Akkord-Raster, Strum, Humanize) und ATMOS (Geräusch-Ebene) + OUTPUT
+//   unten:  Tastatur (Skala hervorgehoben)
+//   EDIT:   alles andere (Hüllkurven, Filter, LFOs, Effekte) in einer eigenen Ebene
 // Alles ist in u (Einheiten) gesetzt und skaliert mit dem Fenster (festes Seitenverhältnis).
-class AyjaxNightEditor final : public juce::AudioProcessorEditor, public juce::DragAndDropContainer, private juce::Timer
+class AyjaxNightEditor final : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
     static constexpr float baseW = 1100.f, baseH = 720.f;
@@ -30,61 +31,54 @@ public:
 
     // für die Bildschirmfoto-Tests
     void setScaleForTests (float s) { setSize (juce::roundToInt (baseW * s), juce::roundToInt (baseH * s)); }
-    void setDetailOpenForTests (bool open, int tab = 0) { detailTab = tab; setDetailOpen (open); }
+    void setEditOpenForTests (bool open, int tab = 0) { editTab = tab; setEditOpen (open); }
     void setBrowserOpenForTests (bool open) { setBrowserOpen (open); }
-    void setLayerForTests (int layer) { selectLayer (layer); }
     void advanceAnimationForTests (int frames) { for (int i = 0; i < frames; ++i) timerCallback(); }
     juce::String layoutReportForTests() const;
+    ayx::gui::XYPad& padForTests() noexcept { return *pad; }
 
 private:
     using Knob = ayx::gui::Knob;
     using Chip = ayx::gui::Chip;
+    using Fader = ayx::gui::Fader;
 
     void timerCallback() override;
     void paintPanels (juce::Graphics&);
-    void setDetailOpen (bool);
+    void setEditOpen (bool);
     void setBrowserOpen (bool);
-    void selectLayer (int);
     void updateVisibility();
-    Knob* addKnob (int paramIndex, Knob::Style = Knob::Style::Small);
-    ayx::gui::ChoiceBox* addChoice (int paramIndex, const juce::String& caption);
-    Chip* addToggle (int paramIndex, const juce::String& text);
-    void addChoiceChips (int paramIndex, const juce::StringArray& labels, std::vector<Chip*>& out);
-    void showTextEntry (Knob&);
-    void showKnobMenu (Knob&);
+    Knob* addKnob (int paramIndex, int area, int tab = -1, int layer = -1, int engine = -1);
+    Fader* addFader (int paramIndex, const juce::String& label, const juce::String& left, const juce::String& right, bool centre, int area, int tab = -1);
+    ayx::gui::ChoiceBox* addChoice (int paramIndex, const juce::String& caption, int area, int tab = -1);
+    Chip* addToggle (int paramIndex, const juce::String& text, int area, int tab = -1, int layer = -1);
+    void addChoiceChips (int paramIndex, const juce::StringArray& labels, const juce::StringArray& tips, std::vector<Chip*>& out, int area);
+    void showTextEntry (juce::Slider&, juce::RangedAudioParameter&);
+    void showParamMenu (juce::Component& target, int param);
+    void showPadMenu();
     void showHallTypes();
     void place (juce::Component*, float x, float y, float w, float h);
-    void dragIdea();
-    void saveIdea();
 
     AyjaxNightProcessor& proc;
     ayx::gui::NightLookAndFeel lnf;
     ayx::gui::NightBackground background;
 
     std::vector<std::unique_ptr<juce::Component>> owned;
-    std::array<std::vector<Knob*>, ayx::params::Count> knobsFor {};
-    std::array<Knob*, 4> macroKnobs {};
+    std::array<std::vector<juce::Component*>, ayx::params::Count> controlsFor {};     // Knob oder Fader je Parameter
     std::vector<std::unique_ptr<juce::ButtonParameterAttachment>> attachments;
 
-    // Layer-Leiste: pro Layer Engine-Regler (je Engine) und Layer-Regler
-    std::array<std::array<std::vector<Knob*>, 4>, 2> engineKnobs {};
-    std::array<std::vector<Knob*>, 2> layerKnobs {};
-    std::array<Chip*, 2> layerTabs {}, layerOn {};
-    std::array<Chip*, 4> engineChips {};
-    Knob* outKnob = nullptr;
+    // Hauptseite
+    std::array<ayx::gui::EngineCard*, 2> cards {};
+    std::array<Chip*, 2> layerOn {};
+    std::array<std::array<std::vector<Knob*>, 7>, 2> engineKnobs {};
+    ayx::gui::XYPad* pad = nullptr;
+    Fader *blendFader = nullptr, *gritFader = nullptr, *motionFader = nullptr;
+    std::vector<Chip*> chordChips, atmosChips;
 
-    // IDEA und PLAY
-    std::vector<Chip*> styleChips, barChips, densityChips;
-    Chip *ideaPlay = nullptr, *ideaNew = nullptr, *lockRhythm = nullptr, *lockNotes = nullptr, *scaleChip = nullptr;
-    juce::TextButton dragBtn { "DRAG MIDI" }, saveMidiBtn { "SAVE MIDI" };
-    ayx::gui::IdeaView ideaView;
-    std::unique_ptr<juce::FileChooser> chooser;
-
-    // DETAIL
-    std::array<Chip*, 2> detailTabs {};                                    // MOD, FX
+    // EDIT
+    std::array<Chip*, 4> editTabs {};                                   // SOUND A, SOUND B, MOD, FX
     juce::TextButton hallType { "TYPE" };
+    Chip editChip { "EDIT" };
 
-    Chip detailChip { "DETAIL" };
     ayx::gui::Icon prevBtn { ayx::gui::Icon::Kind::Prev }, nextBtn { ayx::gui::Icon::Kind::Next }, diceBtn { ayx::gui::Icon::Kind::Dice };
     juce::TextButton presetButton;
     ayx::gui::Meter meter;
@@ -93,20 +87,21 @@ private:
     juce::TooltipWindow tooltips { this, 700 };
 
     std::unique_ptr<juce::TextEditor> entry;
-    Knob* entryKnob = nullptr;
+    juce::RangedAudioParameter* entryParam = nullptr;
 
-    bool detailOpen = false, browserOpen = false;
-    int detailTab = 0, selLayer = 0;
+    bool editOpen = false, browserOpen = false;
+    int editTab = 0;
     float k = 1.f;
     std::array<int, 2> lastEngine { -1, -1 };
+    std::array<bool, 2> lastOn { true, true };
     juce::String lastPresetKey;
     int lastScaleSig = -1, tableRefresh = 0, lastLearn = -2;
     std::array<bool, 128> lastDown {};
     ayx::MacroTable tableCache;
 
-    struct Title { juce::Rectangle<float> r; juce::String text; int tab; };   // tab: -1 immer, 0/1 DETAIL-Seite, 9 immer
+    struct Title { juce::Rectangle<float> r; juce::String text; int area; int tab; };
     std::vector<Title> titles;
-    std::vector<juce::Rectangle<float>> glassAlways, glassMain, separators;
+    std::vector<juce::Rectangle<float>> glassMain, glassEdit, separators;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AyjaxNightEditor)
 };

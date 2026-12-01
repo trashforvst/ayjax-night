@@ -454,150 +454,6 @@ namespace test
     }
 
     //==============================================================================
-    void ideaTests (Ctx& ctx)
-    {
-        ctx.begin ("IDEA (Melodie-Generator)");
-        using namespace ayx::music;
-
-        int bad = 0, badEnd = 0, badRange = 0, badOverlap = 0, badCount = 0, total = 0;
-        int minCount[3] = { 999, 999, 999 }, maxCount[3] = { 0, 0, 0 };
-        juce::String firstProblem;
-        for (int style = 0; style < 3; ++style)
-            for (int density = 0; density < 3; ++density)
-                for (int bars : { 2, 4 })
-                    for (int scaleType = 0; scaleType < scaleNames().size(); ++scaleType)
-                        for (std::uint32_t seed = 1; seed <= 12; ++seed)
-                        {
-                            IdeaSettings s;
-                            s.root = static_cast<int> (seed % 12); s.scaleType = scaleType; s.bars = bars; s.density = density; s.style = style; s.seed = seed * 7919u;
-                            const auto pat = generateIdea (s);
-                            ++total;
-                            const int perBar = pat.count / bars;
-                            minCount[density] = std::min (minCount[density], perBar);
-                            maxCount[density] = std::max (maxCount[density], perBar);
-                            if (pat.count < bars + 1 || pat.count > IdeaPattern::maxNotes) { ++badCount; continue; }
-                            int lastEnd = -1, lastStep = -1;
-                            for (int i = 0; i < pat.count; ++i)
-                            {
-                                const auto& n = pat.notes[static_cast<size_t> (i)];
-                                if (! inScale (n.note, s.root, s.scaleType)) { ++bad; if (firstProblem.isEmpty()) firstProblem = "Note ausserhalb der Skala"; }
-                                if (n.step < 0 || n.length < 1 || n.step + n.length > pat.totalSteps() || n.note < 36 || n.note > 96 || n.velocity <= 0.f || n.velocity > 1.f) ++badRange;
-                                if (n.step < lastStep) ++badOverlap;
-                                if (n.step < lastEnd) ++badOverlap;        // einstimmig: keine Überlappung
-                                lastEnd = n.step + n.length; lastStep = n.step;
-                            }
-                            if (mod12 (pat.notes[static_cast<size_t> (pat.count - 1)].note - s.root) != 0) ++badEnd;
-                        }
-        ctx.check (bad == 0, "IDEA: alle Toene in der Skala (" + juce::String (total) + " Melodien, " + juce::String (bad) + " Fehler) " + firstProblem);
-        ctx.check (badRange == 0 && badOverlap == 0 && badCount == 0, "IDEA: Laengen, Lage und Reihenfolge gueltig, einstimmig (" + juce::String (badRange) + "/" + juce::String (badOverlap) + "/" + juce::String (badCount) + ")");
-        ctx.check (badEnd == 0, "IDEA: jede Melodie endet auf dem Grundton (" + juce::String (badEnd) + " Ausnahmen)");
-        ctx.check (maxCount[0] <= maxCount[2] && minCount[0] < minCount[2], "IDEA: DENSITY wirkt (Noten pro Takt LOW " + juce::String (minCount[0]) + ".." + juce::String (maxCount[0])
-                   + ", MID " + juce::String (minCount[1]) + ".." + juce::String (maxCount[1]) + ", HIGH " + juce::String (minCount[2]) + ".." + juce::String (maxCount[2]) + ")");
-
-        // Wiederholung mit kleinen Abweichungen: Takt 3 ähnelt Takt 1 (Motiv A A' A B)
-        {
-            int similar = 0, runs = 0;
-            for (std::uint32_t seed = 1; seed <= 40; ++seed)
-            {
-                IdeaSettings s; s.bars = 4; s.seed = seed * 104729u;
-                const auto pat = generateIdea (s);
-                juce::Array<int> bar1, bar3;
-                for (int i = 0; i < pat.count; ++i)
-                {
-                    const auto& n = pat.notes[static_cast<size_t> (i)];
-                    if (n.step < 16) bar1.add (n.step * 1000 + n.note);
-                    else if (n.step >= 32 && n.step < 48) bar3.add ((n.step - 32) * 1000 + n.note);
-                }
-                int same = 0;
-                for (int v : bar1) same += bar3.contains (v);
-                ++runs;
-                if (bar1.size() > 0 && same * 2 >= bar1.size()) ++similar;
-            }
-            ctx.check (similar >= runs * 3 / 4, "IDEA: Motiv wiederholt sich (Takt 3 ~ Takt 1 in " + juce::String (similar) + " von " + juce::String (runs) + ")");
-        }
-
-        // Neu würfeln mit Sperren
-        {
-            IdeaSettings s; s.seed = 99;
-            const auto a = generateIdea (s);
-            s.seed = 1234;
-            const auto keepRhythm = rerollNotes (a, s), keepNotes = rerollRhythm (a, s);
-            bool rhythmSame = keepRhythm.count == a.count, notesSame = true, notesChanged = false, rhythmChanged = false;
-            for (int i = 0; i < std::min (a.count, keepRhythm.count); ++i)
-            {
-                const auto &x = a.notes[static_cast<size_t> (i)], &y = keepRhythm.notes[static_cast<size_t> (i)];
-                rhythmSame = rhythmSame && x.step == y.step && x.length == y.length;
-                notesChanged = notesChanged || x.note != y.note;
-            }
-            juce::Array<int> pa, pb;
-            for (int i = 0; i < a.count; ++i) pa.add (a.notes[static_cast<size_t> (i)].note);
-            for (int i = 0; i < keepNotes.count; ++i) pb.add (keepNotes.notes[static_cast<size_t> (i)].note);
-            // gleiche Tonfolge (zyklisch weitergeführt), der Schlusston bleibt der Schlusston
-            for (int i = 0; i < pb.size() - 1; ++i) notesSame = notesSame && pb[i] == pa[i % pa.size()];
-            notesSame = notesSame && pb.getLast() == pa.getLast();
-            for (int i = 0; i < std::min (a.count, keepNotes.count); ++i)
-                rhythmChanged = rhythmChanged || a.notes[static_cast<size_t> (i)].step != keepNotes.notes[static_cast<size_t> (i)].step;
-            rhythmChanged = rhythmChanged || a.count != keepNotes.count;
-            ctx.check (rhythmSame && notesChanged, "IDEA: Rhythmus gesperrt -> gleicher Rhythmus, neue Toene");
-            ctx.check (notesSame && rhythmChanged, "IDEA: Toene gesperrt -> gleiche Tonfolge, neuer Rhythmus");
-        }
-
-        // MIDI-Datei: hin und zurück identisch, 960 Ticks pro Viertel, Tempo
-        {
-            IdeaSettings s; s.seed = 4242; s.bars = 4; s.style = 2;
-            const auto a = generateIdea (s);
-            const auto mf = toMidiFile (a, 142.0);
-            juce::MemoryOutputStream mos;
-            mf.writeTo (mos);
-            juce::MemoryInputStream mis (mos.getData(), mos.getDataSize(), false);
-            juce::MidiFile back;
-            const bool read = back.readFrom (mis);
-            const auto b = fromMidiFile (back, 4);
-            ctx.check (read && back.getTimeFormat() == 960 && b == a, "IDEA: MIDI-Datei hin und zurueck identisch (" + juce::String (a.count) + " Noten)");
-            juce::MidiMessageSequence tempo;
-            back.findAllTempoEvents (tempo);
-            ctx.check (tempo.getNumEvents() == 1 && std::abs (60.0 / tempo.getEventPointer (0)->message.getTempoSecondsPerQuarterNote() - 142.0) < 0.01,
-                       "IDEA: Tempo in der MIDI-Datei");
-            // Zustand
-            ctx.check (fromTree (toTree (a)) == a, "IDEA: Melodie im Projekt gespeichert (ValueTree)");
-        }
-
-        // Vorspielen im Plugin: zum Host-Tempo, Noten im Raster, endet sauber
-        {
-            auto p = makeProc (SR, 512);
-            usePreset (*p, "Soft Wire");
-            IdeaPattern pat; pat.bars = 2; pat.count = 2;
-            pat.notes[0] = { 0, 2, 60, 0.9f };
-            pat.notes[1] = { 8, 2, 67, 0.9f };              // Taktmitte
-            p->setIdea (pat);
-            TestPlayHead ph; ph.bpm = 120.0; ph.ppq = 0.0; ph.playing = true;
-            p->setPlayHead (&ph);
-            p->setIdeaPlaying (true);
-            set (*p, RevOn, 0.f); set (*p, DlyOn, 0.f);
-            auto b = render (*p, {}, SR, 2.2, 512, [&] (int pos) { ph.ppq = pos / SR * 2.0; });
-            // Ton 1 bei 0 s, Ton 2 bei 1 s (halber Takt bei 120 BPM = 2 Viertel), dann wieder bei 2 s
-            const int t1 = firstAbove (b, 0, b.getNumSamples(), 0.02f);
-            const int t2 = firstAbove (b, static_cast<int> (0.95 * SR), b.getNumSamples(), 0.2f * peak (b, static_cast<int> (0.95 * SR), static_cast<int> (0.2 * SR)));
-            ctx.check (t1 >= 0 && t1 < static_cast<int> (0.03 * SR) && std::abs (t2 / SR - 1.0) < 0.03, "IDEA spielt im Song-Tempo: Toene bei " + juce::String (t1 / SR * 1000.0, 0)
-                       + " und " + juce::String (t2 / SR * 1000.0, 0) + " ms (erwartet 0 / 1000)");
-            p->setIdeaPlaying (false);
-            render (*p, {}, SR, 8.0, 512, [&] (int pos) { ph.ppq = 4.4 + pos / SR * 2.0; });
-            ctx.check (p->synth.activeVoices() == 0, "IDEA gestoppt: keine Haenger");
-            p->setPlayHead (nullptr);
-
-            // MIDI-Datei schreiben
-            const auto f = juce::File::createTempFile (".mid");
-            p->writeIdeaMidi (f);
-            juce::FileInputStream in (f);
-            juce::MidiFile mf;
-            ctx.check (f.getSize() > 20 && mf.readFrom (in) && fromMidiFile (mf, 2) == pat, "IDEA: Als MIDI speichern (" + juce::String (f.getSize()) + " Bytes)");
-            f.deleteFile();
-            const auto drag = p->ideaDragFile();
-            ctx.check (drag.existsAsFile() && drag.getFileName().startsWith ("AYJAX_NIGHT_idea"), "IDEA: Datei fuer Drag & Drop: " + drag.getFileName());
-        }
-    }
-
-    //==============================================================================
     void presetTests (Ctx& ctx)
     {
         ctx.begin ("Presets: Bibliothek, eigene Presets, Favoriten, Umschalten");
@@ -726,10 +582,10 @@ namespace test
         // Presets lassen Spielhilfen und IDEA in Ruhe
         {
             auto p = makeProc (SR, 512);
-            set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 7.f); set (*p, ChordType, 3.f); set (*p, IdeaStyle, 2.f);
+            set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 7.f); set (*p, ChordType, 3.f); set (*p, Bpm, 92.f);
             p->applyFactoryPreset (10);
             ctx.check (p->getParamReal (ScaleOn) > 0.5f && std::abs (p->getParamReal (ScaleRoot) - 7.f) < 0.01f && std::abs (p->getParamReal (ChordType) - 3.f) < 0.01f
-                       && std::abs (p->getParamReal (IdeaStyle) - 2.f) < 0.01f, "Preset-Wechsel behaelt Skala, Akkord und IDEA-Einstellungen");
+                       && std::abs (p->getParamReal (Bpm) - 92.f) < 0.01f, "Preset-Wechsel behaelt Skala, Akkord und Tempo");
         }
     }
 
@@ -765,16 +621,89 @@ namespace test
         auto b = render (*p, { on (SR, 0.0, 60), off (SR, 0.5, 60) }, SR, 1.0, 512);
         ctx.check (allFinite (b) && rms (b) > 1.0e-4f, "Version 2: spielt");
 
-        // aktueller Zustand: MIDI Learn, IDEA, Layer B kommen zurück
+        // aktueller Zustand: MIDI Learn, Layer B, BLEND, ATMOS kommen zurück
         p->setCcMapping (74, ACutoff);
-        p->newIdea();
-        set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 3.f);
+        set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 5.f); set (*p, Blend, 71.f); set (*p, AtmosType, 2.f); set (*p, AtmosLevel, 33.f);
         juce::MemoryBlock mb;
         p->getStateInformation (mb);
         auto q = makeProc (SR, 512);
         q->setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
-        ctx.check (q->ccForParam (ACutoff) == 74, "Version 3: MIDI-Learn-Zuordnung zurueck");
-        ctx.check (q->getIdea() == p->getIdea() && q->getIdea().count > 0, "Version 3: IDEA-Melodie zurueck");
-        ctx.check (q->getParamReal (lp (1, AOn)) > 0.5f && std::abs (q->getParamReal (lp (1, AEngine)) - 3.f) < 0.01f, "Version 3: Layer B zurueck");
+        ctx.check (q->ccForParam (ACutoff) == 74, "Version 4: MIDI-Learn-Zuordnung zurueck");
+        ctx.check (q->getParamReal (lp (1, AOn)) > 0.5f && std::abs (q->getParamReal (lp (1, AEngine)) - 5.f) < 0.01f, "Version 4: Layer B (VOX) zurueck");
+        ctx.check (std::abs (q->getParamReal (Blend) - 71.f) < 0.01f && std::abs (q->getParamReal (AtmosType) - 2.f) < 0.01f
+                   && std::abs (q->getParamReal (AtmosLevel) - 33.f) < 0.01f, "Version 4: BLEND und ATMOS zurueck");
+
+        // Projekt aus der ersten fertigen Version (3, mit IDEA): laedt, IDEA wird verworfen, neue Teile neutral
+        {
+            juce::ValueTree v3 ("AyjaxNightState");
+            v3.setProperty ("stateVersion", 3, nullptr);
+            v3.setProperty ("preset", "Underpass", nullptr);
+            auto addP = [&v3] (const juce::String& id, double val)
+            {
+                juce::ValueTree c ("PARAM");
+                c.setProperty ("id", id, nullptr);
+                c.setProperty ("value", val, nullptr);
+                v3.appendChild (c, nullptr);
+            };
+            addP ("a_engine", 2.0); addP ("a_padMorph", 61.0); addP ("idea_style", 2.0); addP ("idea_bars", 1.0); addP ("b_on", 1.0); addP ("b_engine", 3.0);
+            juce::ValueTree idea ("IDEA");
+            idea.setProperty ("bars", 2, nullptr);
+            v3.appendChild (idea, nullptr);
+            juce::ValueTree mm ("MIDIMAP");
+            juce::ValueTree cc ("CC");
+            cc.setProperty ("cc", 21, nullptr); cc.setProperty ("param", "space", nullptr);
+            mm.appendChild (cc, nullptr);
+            v3.appendChild (mm, nullptr);
+            auto r = makeProc (SR, 512);
+            r->loadState (v3);
+            ctx.check (std::abs (r->getParamReal (APadMorph) - 61.f) < 0.01f && r->getParamReal (lp (1, AOn)) > 0.5f
+                       && std::abs (r->getParamReal (lp (1, AEngine)) - 3.f) < 0.01f && r->ccForParam (Space) == 21, "Version 3: Werte und MIDI Learn kommen an");
+            ctx.check (std::abs (r->getParamReal (Blend) - 50.f) < 0.01f && r->getParamReal (AtmosType) < 0.5f, "Version 3: BLEND Mitte, ATMOS aus (klingt wie vorher)");
+            ctx.check (! r->saveState().getChildWithName ("IDEA").isValid(), "Version 3: alte IDEA-Melodie wird nicht weitergetragen");
+            auto b2 = render (*r, { on (SR, 0.0, 60), off (SR, 0.5, 60) }, SR, 1.0, 512);
+            ctx.check (allFinite (b2) && rms (b2) > 1.0e-4f, "Version 3: spielt");
+        }
+    }
+}
+
+namespace test
+{
+    // Rohe Klangbeispiele der neuen Engines (ohne Effekte) zum Anhören/Analysieren: NightTests --engine-demo <Ordner>
+    void engineDemos (Ctx& ctx, const juce::File& dir)
+    {
+        ctx.begin ("Engine-Beispiele -> " + dir.getFullPathName());
+        dir.createDirectory();
+        constexpr double sr = 48000.0;
+        struct Demo { const char* name; int engine; std::vector<std::pair<int, float>> set; };
+        const std::vector<Demo> demos = {
+            { "keys_default", 4, {} },
+            { "keys_soft", 4, { { AKeysTone, 15.f }, { AKeysWarm, 10.f } } },
+            { "keys_bright", 4, { { AKeysTone, 85.f } } },
+            { "vox_ah", 5, { { AVoxVowel, 0.f } } },
+            { "vox_ee", 5, { { AVoxVowel, 50.f } } },
+            { "vox_oo_syllable", 5, { { AVoxVowel, 100.f }, { AVoxMove, 90.f } } },
+            { "vox_high_formant", 5, { { AVoxVowel, 20.f }, { AVoxFormant, 85.f } } },
+            { "grain_default", 6, {} },
+            { "grain_sparkle", 6, { { AGrainDensity, 15.f }, { AGrainSize, 10.f }, { AGrainSpread, 70.f } } },
+            { "grain_cloud", 6, { { AGrainDensity, 90.f }, { AGrainSize, 85.f }, { AGrainSpread, 40.f } } } };
+        for (const auto& d : demos)
+        {
+            auto p = makeProc (sr, 512);
+            p->setMacroTable (MacroTable {});
+            for (const auto& df : defs()) set (*p, df.index, df.def);
+            set (*p, AEngine, static_cast<float> (d.engine));
+            set (*p, TapeOn, 0.f); set (*p, RevOn, 1.f); set (*p, RevMix, 18.f);
+            set (*p, ACutoff, 20000.f); set (*p, AFenvAmt, 0.f);
+            set (*p, ASustain, 100.f); set (*p, ARelease, 800.f);
+            if (d.engine == 4) { set (*p, ADecay, 20000.f); set (*p, ARelease, 2000.f); }
+            for (const auto& kv : d.set) set (*p, kv.first, kv.second);
+            std::vector<Ev> ev;
+            const int notes[] = { 48, 60, 72, 84 };
+            for (int i = 0; i < 4; ++i) { ev.push_back (on (sr, i * 1.6, notes[i], 0.8f)); ev.push_back (off (sr, i * 1.6 + 1.3, notes[i])); }
+            for (int n : { 53, 56, 60, 63 }) { ev.push_back (on (sr, 6.6, n, 0.7f)); ev.push_back (off (sr, 9.0, n)); }
+            auto b = render (*p, ev, sr, 11.0, 512);
+            const bool ok = writeWav (dir.getChildFile (juce::String (d.name) + ".wav"), b, sr);
+            ctx.check (ok && allFinite (b), juce::String (d.name) + ": Spitze " + juce::String (dB (peak (b)), 1) + " dBFS, RMS " + juce::String (dB (rms (b)), 1) + " dB");
+        }
     }
 }

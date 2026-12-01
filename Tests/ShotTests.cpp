@@ -17,7 +17,7 @@ namespace test
         }
     }
 
-    // Rendert die Oberfläche (Standard, DETAIL offen, PLUCK, verschiedene Größen) als PNG und prüft das Layout.
+    // Rendert die Oberfläche (Hauptseite mit allen Engines, EDIT-Seiten, Browser, verschiedene Größen) als PNG und prüft das Layout.
     void shotTests (Ctx& ctx, const juce::File& dir)
     {
         ctx.begin ("Bildschirmfotos -> " + dir.getFullPathName());
@@ -33,13 +33,12 @@ namespace test
         double len = 0.0;
         const auto phrase = darkPhrase (48000.0, len);
 
-        auto shoot = [&] (const juce::String& name, float scale, bool detail, int tab = 0, int layer = 0, bool browser = false)
+        auto shoot = [&] (const juce::String& name, float scale, bool edit, int tab = 0, bool browser = false)
         {
             editor->setScaleForTests (scale);
-            editor->setLayerForTests (layer);
-            editor->setDetailOpenForTests (detail, tab);
+            editor->setEditOpenForTests (edit, tab);
             editor->setBrowserOpenForTests (browser);
-            // Noten halten, damit Tastatur, Pegel und Punkte etwas zeigen
+            // Noten halten, damit Tastatur, Pegel und Bilder etwas zeigen
             p->keyboardState.noteOn (1, 65, 0.8f);
             p->keyboardState.noteOn (1, 72, 0.8f);
             render (*p, phrase, 48000.0, 1.2, 512);
@@ -50,30 +49,35 @@ namespace test
             ctx.check (savePng (img, dir.getChildFile (name + ".png")), "geschrieben: " + name + ".png (" + juce::String (img.getWidth()) + "x" + juce::String (img.getHeight()) + ")");
             p->keyboardState.allNotesOff (1);
         };
+        auto tryPreset = [&] (const juce::String& name) { if (PresetLibrary::indexOf (name) >= 0) usePreset (*p, name); };
 
         set (*p, Mood, 38.f); set (*p, Space, 64.f); set (*p, Grit, 55.f); set (*p, Motion, 47.f);
-        p->newIdea();
-        shoot ("01_standard_1.0x", 1.f, false);
-        shoot ("02_detail_mod_1.0x", 1.f, true, 0);
-        shoot ("03_detail_fx_1.0x", 1.f, true, 1);
-        usePreset (*p, "Bell Over Fog");
-        set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 5.f); set (*p, ChordType, 3.f);
-        shoot ("04_layers_A_1.0x", 1.f, false, 0, 0);
-        shoot ("05_layers_B_pad_1.0x", 1.f, false, 0, 1);
-        usePreset (*p, "Choir Of Ghosts");
-        shoot ("06_air_1.0x", 1.f, false);
-        shoot ("07_browser_1.0x", 1.f, false, 0, 0, true);
-        usePreset (*p, "Ghost Harp");
+        shoot ("01_main_1.0x", 1.f, false);
+        tryPreset ("Bell Over Fog");
+        set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 5.f); set (*p, ChordType, 3.f); set (*p, AtmosType, 1.f);
+        shoot ("02_main_layers_chords_1.0x", 1.f, false);
+        // die neuen Engines: KEYS + VOX, GRAIN + AIR
+        tryPreset ("Midnight Grand");
+        set (*p, lp (0, AEngine), 4.f); set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 5.f); set (*p, Blend, 35.f);
+        shoot ("03_main_keys_vox_1.0x", 1.f, false);
+        set (*p, lp (0, AEngine), 6.f); set (*p, lp (1, AEngine), 3.f); set (*p, Blend, 60.f); set (*p, AtmosType, 2.f);
+        shoot ("04_main_grain_air_1.0x", 1.f, false);
+        shoot ("05_edit_sound_a_1.0x", 1.f, true, 0);
+        shoot ("06_edit_mod_1.0x", 1.f, true, 2);
+        shoot ("07_edit_fx_1.0x", 1.f, true, 3);
+        shoot ("08_browser_1.0x", 1.f, false, 0, true);
+        tryPreset ("Ghost Harp");
         set (*p, Mood, 70.f); set (*p, Space, 80.f);
-        shoot ("08_pluck_0.75x", 0.75f, false);
-        shoot ("09_detail_fx_1.5x", 1.5f, true, 1);
+        shoot ("09_main_0.75x", 0.75f, false);
+        shoot ("10_main_1.5x", 1.5f, false);
+        shoot ("11_edit_fx_1.5x", 1.5f, true, 3);
         editor->setBrowserOpenForTests (false);
         set (*p, ScaleOn, 0.f); set (*p, ChordType, 0.f);
 
         // Zeichenzeit pro Bild
         {
             editor->setScaleForTests (1.f);
-            editor->setDetailOpenForTests (false);
+            editor->setEditOpenForTests (false);
             juce::Image canvas (juce::Image::ARGB, editor->getWidth(), editor->getHeight(), true);
             const auto t0 = juce::Time::getHighResolutionTicks();
             const int frames = 30;

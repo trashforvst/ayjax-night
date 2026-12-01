@@ -73,14 +73,17 @@ set(AYJAX_SOURCES
     Source/engines/PluckEngine.cpp
     Source/engines/PadEngine.cpp
     Source/engines/AirEngine.cpp
+    Source/engines/KeysEngine.cpp
+    Source/engines/VoxEngine.cpp
+    Source/engines/GrainEngine.cpp
     Source/music/NoteProcessor.cpp
-    Source/music/Idea.cpp
     Source/presets/PresetLibrary.cpp
     Source/ui/shared/UiTokens.cpp
     Source/ui/Widgets.cpp
     Source/ui/Keyboard.cpp
     Source/ui/NightBackground.cpp
-    Source/ui/PresetBrowser.cpp)
+    Source/ui/PresetBrowser.cpp
+    Source/ui/Controls.cpp)
 
 target_sources(AyjaxNight PRIVATE ${AYJAX_SOURCES})
 target_include_directories(AyjaxNight PUBLIC Source)

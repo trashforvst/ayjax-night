@@ -1,7 +1,7 @@
 // AYJAX NIGHT - Test-Programm (läuft ohne Oberfläche; Bildschirmfotos nur mit --shots)
 //
 //   NightTests                      alle Tests (MIDI/Stimmen, Stimmung, Aliasing, Zufall, Puffer/Raten, Zustand, Layer, Effekte/LFOs,
-//                                   Spielhilfen/MIDI Learn, IDEA, Presets, Rechenzeit)
+//                                   Spielhilfen/MIDI Learn, neue Engines, Presets, Rechenzeit)
 //   NightTests --render DIR         zusätzlich Hörproben aller Werkspresets (WAV) nach DIR, mit Makro-Spannen
 //   NightTests --render-main DIR    nur die Hörproben ohne Makro-Spannen
 //   NightTests --only-render ...    nur rendern, keine Tests
@@ -205,6 +205,7 @@ int main (int argc, char** argv)
         return 0;
     }
 
+    if (const int i = args.indexOf ("--engine-demo"); i >= 0) { test::engineDemos (ctx, juce::File::getCurrentWorkingDirectory().getChildFile (args[i + 1])); std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures); return ctx.failures == 0 ? 0 : 1; }
     if (args.contains ("--shots"))
     {
         test::shotTests (ctx, juce::File (value ("--shots")));
@@ -223,7 +224,6 @@ int main (int argc, char** argv)
             test::layerTests (ctx);
             test::fxTests (ctx);
             test::playTests (ctx);
-            test::ideaTests (ctx);
             test::presetTests (ctx);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
         }

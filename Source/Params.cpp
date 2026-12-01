@@ -16,7 +16,7 @@ namespace ayx::params
 
         // Die Regler eines Layers (Reihenfolge = AYX_LAYER_PARAMS in Params.h)
         const LayerTemplate layerTemplates[] = {
-            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 3.f, 0.f, 2.f, 0.f, "", "Sound engine of this layer: BELL, PLUCK, PAD or AIR." },
+            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 6.f, 0.f, 2.f, 0.f, "", "Sound engine of this layer: BELL, PLUCK, PAD, AIR, KEYS, VOX or GRAIN." },
             { "on", "On", "ON", K::Bool, 0.f, 1.f, 1.f, 0.f, 0.f, "", "Switch this layer on or off." },
             { "level", "Level", "LEVEL", K::Float, -36.f, 6.f, 0.f, -6.f, 0.f, "dB", "Level of this layer." },
             { "octave", "Octave", "OCT", K::Int, -3.f, 3.f, 0.f, 0.f, 0.f, "", "Octave of this layer." },
@@ -28,11 +28,20 @@ namespace ayx::params
             { "pluckDamp", "Pluck Damping", "DAMP", K::Float, 0.f, 100.f, 40.f, 40.f, 0.f, "%", "PLUCK: how fast the highs die away (bright to soft string)." },
             { "pluckPick", "Pluck Position", "PICK", K::Float, 0.f, 100.f, 30.f, 30.f, 0.f, "%", "PLUCK: where the string is plucked (bridge = thin, middle = round)." },
             { "pluckDecay", "Pluck Decay", "DECAY", K::Float, 0.1f, 20.f, 2.5f, 2.5f, 2.f, "s", "PLUCK: how long the string rings." },
-            { "padMorph", "Pad Morph", "MORPH", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "PAD: wave shape from soft sine over saw to hollow pulse." },
-            { "padUnison", "Pad Unison", "UNISON", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "PAD: 1 to 7 detuned voices spread across the stereo field." },
+            { "padMorph", "Pad Shape", "SHAPE", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "PAD: wave shape from soft sine over buzzy saw to hollow pulse." },
+            { "padUnison", "Pad Voices", "VOICES", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "PAD: 1 to 7 slightly detuned voices, spread wider across the stereo field." },
             { "airVowel", "Air Vowel", "VOWEL", K::Float, 0.f, 100.f, 30.f, 30.f, 0.f, "%", "AIR: vowel from Aah over Ooh to Uuh." },
             { "airBreath", "Air Breath", "BREATH", K::Float, 0.f, 100.f, 30.f, 30.f, 0.f, "%", "AIR: how much breath noise is in the voice." },
             { "airVibrato", "Air Vibrato", "VIBRATO", K::Float, 0.f, 100.f, 25.f, 25.f, 0.f, "%", "AIR: slow, slightly uneven vibrato." },
+            { "keysTone", "Keys Tone", "TONE", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "KEYS: soft felt hammer (dark) to hard hammer (bright)." },
+            { "keysDecay", "Keys Decay", "DECAY", K::Float, 1.f, 40.f, 12.f, 12.f, 8.f, "s", "KEYS: how long the strings ring when you hold the key." },
+            { "keysWarm", "Keys Warmth", "WARM", K::Float, 0.f, 100.f, 25.f, 25.f, 0.f, "%", "KEYS: perfectly tuned and crystal clean to warm, slightly detuned strings." },
+            { "voxVowel", "Vox Vowel", "VOWEL", K::Float, 0.f, 100.f, 0.f, 0.f, 0.f, "%", "VOX: the vowel she sings - AH, EH, EE, OH, OO." },
+            { "voxFormant", "Vox Formant", "FORMANT", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "VOX: deep, dark throat to small, high voice (like pitched chops)." },
+            { "voxMove", "Vox Syllable", "SYLLABLE", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "VOX: 0 = clean vowel chop, more = every note starts like a sung syllable (ya, wo, hey)." },
+            { "grainDensity", "Grain Density", "DENSITY", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "GRAIN: a few single sparkles to a dense cloud." },
+            { "grainSize", "Grain Size", "SIZE", K::Float, 0.f, 100.f, 55.f, 55.f, 0.f, "%", "GRAIN: short glitchy grains to long, soft grains." },
+            { "grainSpread", "Grain Spread", "SPREAD", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "GRAIN: all on the note, then octaves, fifths and shimmering in-between tones." },
             { "cutoff", "Cutoff", "CUTOFF", K::Float, 20.f, 20000.f, 9000.f, 6000.f, 1000.f, "Hz", "Low-pass filter of this layer." },
             { "reso", "Resonance", "RESO", K::Float, 0.f, 100.f, 10.f, 10.f, 0.f, "%", "Filter resonance." },
             { "fenvAmt", "Filter Env", "ENV", K::Float, -100.f, 100.f, 20.f, 10.f, 0.f, "%", "How far the filter envelope opens the filter." },
@@ -63,6 +72,7 @@ namespace ayx::params
             add (Motion, "motion", "Motion", "MOTION", K::Float, 0.f, 100.f, 50.f, 0.f, "%",  "MOTION: still to alive. Slow drift of pitch, filter and pan, plus chorus.");
             add (Out,    "out",    "Output", "OUT",    K::Float, -24.f, 12.f, 0.f, 0.f, "dB", "Output level. A soft limiter keeps the output from clipping.");
             add (Tune,   "tune",   "Tune",   "TUNE",   K::Float, -100.f, 100.f, 0.f, 0.f, "ct", "Master tuning in cents (100 cents = 1 semitone).");
+            add (Blend,  "blend",  "Blend",  "BLEND",  K::Float, 0.f, 100.f, 50.f, 0.f, "%",  "BLEND: only sound A (left), both (middle), only sound B (right).", 4);
             add (PolyMode,  "polyMode",  "Voice Mode", "MODE",   K::Choice, 0.f, 1.f, 0.f, 0.f, "", "POLY plays up to 16 notes. MONO plays one note at a time (with glide).");
             add (Legato,    "legato",    "Legato",     "LEGATO", K::Bool,   0.f, 1.f, 1.f, 0.f, "", "Mono: overlapping notes glide without a new attack.");
             add (Glide,     "glide",     "Glide",      "GLIDE",  K::Float,  0.f, 2000.f, 0.f, 200.f, "ms", "Mono: time to slide from one note to the next.");
@@ -78,8 +88,9 @@ namespace ayx::params
                     // Layer A: Parameter aus Schritt 1 behalten Version 1; neue (a_on, PAD, AIR) und ganz Layer B: Version 2
                     const juce::String suf (lt.suffix);
                     const bool old = layer == 0 && ! (suf == "on" || suf.startsWith ("pad") || suf.startsWith ("air"));
+                    const bool v4 = suf.startsWith ("keys") || suf.startsWith ("vox") || suf.startsWith ("grain");
                     t.push_back ({ static_cast<P> (lp (layer, AEngine + k)), pre + suf, namePre + lt.name, lt.label, lt.kind, lt.min, lt.max,
-                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, old ? 1 : 2 });
+                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v4 ? 4 : (old ? 1 : 2) });
                 }
             }
 
@@ -134,15 +145,14 @@ namespace ayx::params
             add (L2Depth, "lfo2_depth", "LFO 2 Volume", "VOLUME", K::Float, 0.f, 100.f, 0.f, 0.f, "%", "How deep LFO 2 moves the volume.", 2);
 
             add (ScaleOn,   "scale_on",   "Scale Lock",  "SCALE", K::Bool,   0.f, 1.f, 0.f, 0.f, "", "Pull every played note onto the chosen key and scale.", 2);
-            add (ScaleRoot, "scale_root", "Key",         "KEY",   K::Choice, 0.f, 11.f, 0.f, 0.f, "", "Key (root note) for SCALE LOCK, chords and IDEA.", 2);
-            add (ScaleType, "scale_type", "Scale",       "SCALE", K::Choice, 0.f, 9.f, 0.f, 0.f, "", "Scale for SCALE LOCK, chords and IDEA.", 2);
+            add (ScaleRoot, "scale_root", "Key",         "KEY",   K::Choice, 0.f, 11.f, 0.f, 0.f, "", "Key (root note) for SCALE LOCK and chords.", 2);
+            add (ScaleType, "scale_type", "Scale",       "SCALE", K::Choice, 0.f, 9.f, 0.f, 0.f, "", "Scale for SCALE LOCK and chords.", 2);
             add (ChordType, "chord_type", "Chord",       "CHORD", K::Choice, 0.f, 12.f, 0.f, 0.f, "", "One key plays a whole chord. SCALE chords follow the chosen key.", 2);
             add (Strum,     "strum",      "Strum",       "STRUM", K::Float,  0.f, 200.f, 0.f, 0.f, "ms", "Chord notes start one after another, like a strummed guitar.", 2);
             add (Humanize,  "humanize",   "Humanize",    "HUMAN", K::Float,  0.f, 100.f, 0.f, 0.f, "%", "Small random changes of timing, velocity and tuning.", 2);
 
-            add (IdeaBars,    "idea_bars",    "Idea Length",  "BARS",    K::Choice, 0.f, 1.f, 1.f, 0.f, "", "IDEA melody length: 2 or 4 bars.", 2);
-            add (IdeaDensity, "idea_density", "Idea Density", "DENSITY", K::Choice, 0.f, 2.f, 1.f, 0.f, "", "IDEA: how many notes per bar.", 2);
-            add (IdeaStyle,   "idea_style",   "Idea Style",   "STYLE",   K::Choice, 0.f, 2.f, 0.f, 0.f, "", "IDEA rhythm style: TRAP, CLOUD or DRILL.", 2);
+            add (AtmosType,  "atmos_type",  "Atmos",       "ATMOS", K::Choice, 0.f, 5.f, 0.f, 0.f, "", "A noise layer under the sound: vinyl crackle, rain, wind, tape or radio static.", 4);
+            add (AtmosLevel, "atmos_level", "Atmos Level", "LEVEL", K::Float,  0.f, 100.f, 40.f, 0.f, "%", "How loud the noise layer is. It fades in with your notes and out after them.", 4);
             add (Bpm,         "bpm",          "Tempo",        "BPM",     K::Int,    60.f, 200.f, 140.f, 0.f, "", "Tempo when there is no host (standalone). In a DAW the song tempo is used.", 2);
             return t;
         }
@@ -195,7 +205,8 @@ namespace ayx::params
         return it == map.end() ? -1 : it->second;
     }
 
-    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR" }; }
+    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN" }; }
+    juce::StringArray atmosNames()   { return { "OFF", "VINYL", "RAIN", "WIND", "TAPE", "STATIC" }; }
     juce::StringArray scaleNames()   { return { "MINOR", "HARMONIC MINOR", "MELODIC MINOR", "PHRYGIAN", "DORIAN", "MAJOR", "MINOR PENTA", "MAJOR PENTA", "HIJAZ", "BLUES" }; }
     juce::StringArray chordNames()   { return { "OFF", "MINOR", "MINOR 7", "MINOR 9", "ADD9", "SUS2", "SUS4", "POWER", "OCTAVE", "MAJOR", "MAJOR 7", "SCALE TRIAD", "SCALE 7TH" }; }
     juce::StringArray noteNames()    { return { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" }; }
@@ -216,9 +227,7 @@ namespace ayx::params
         if (index == ScaleRoot) return noteNames();
         if (index == ScaleType) return scaleNames();
         if (index == ChordType) return chordNames();
-        if (index == IdeaBars) return { "2 BARS", "4 BARS" };
-        if (index == IdeaDensity) return { "LOW", "MID", "HIGH" };
-        if (index == IdeaStyle) return { "TRAP", "CLOUD", "DRILL" };
+        if (index == AtmosType) return atmosNames();
         return {};
     }
 

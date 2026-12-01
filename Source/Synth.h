@@ -9,6 +9,7 @@
 #include "dsp/Adsr.h"
 #include "dsp/DspUtil.h"
 #include "dsp/Effects.h"
+#include "dsp/Atmos.h"
 #include "dsp/Oscillators.h"
 #include "dsp/Reverb.h"
 #include "dsp/Tape.h"
@@ -196,6 +197,7 @@ namespace ayx
         dsp::Reverb reverb;
         dsp::OctaveUp shimmer;
         dsp::Reverser reverser;
+        dsp::Atmos atmos;
         dsp::SoftLimiter limiter;
         dsp::Interp tapeOnI, revOnI, outI, widthI, revWetI, revDryI, shimI, rvsI, lfo2I;
         dsp::Reverb::Params revPrm;

@@ -320,6 +320,7 @@ namespace ayx
         reverb.prepare (sr, 200.f, 270.f, 0xa11c3u);
         shimmer.prepare (sr);
         reverser.prepare (sr);
+        atmos.prepare (sr);
         limiter.prepare (sr);
         for (auto& h : revHp) { h = {}; h.r = std::exp (-dsp::twoPi * 140.f / sr); }
         ctx.sr = sr;
@@ -330,7 +331,7 @@ namespace ayx
     void Synth::reset()
     {
         for (auto& v : voices) v.reset();
-        tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset();
+        tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); atmos.reset();
         limiter.reset();
         shL.fill (0.f); shR.fill (0.f);
         stackSize = 0;
@@ -408,8 +409,20 @@ namespace ayx
             lc.ep.airVowel    = q (AAirVowel) * 0.01f;
             lc.ep.airBreath   = q (AAirBreath) * 0.01f;
             lc.ep.airVibrato  = q (AAirVibrato) * 0.01f;
+            lc.ep.keysTone    = q (AKeysTone) * 0.01f;
+            lc.ep.keysDecay   = q (AKeysDecay);
+            lc.ep.keysWarm    = q (AKeysWarm) * 0.01f;
+            lc.ep.voxVowel    = q (AVoxVowel) * 0.01f;
+            lc.ep.voxFormant  = q (AVoxFormant) * 0.01f;
+            lc.ep.voxMove     = q (AVoxMove) * 0.01f;
+            lc.ep.grainDensity = q (AGrainDensity) * 0.01f;
+            lc.ep.grainSize    = q (AGrainSize) * 0.01f;
+            lc.ep.grainSpread  = q (AGrainSpread) * 0.01f;
             lc.layerSemis = q (AOctave) * 12.f + q (ADetune) * 0.01f;
-            lc.levelGain  = dsp::dbToGain (q (ALevel));
+            // BLEND: links nur A, Mitte beide voll, rechts nur B (weich, gleiche Lautheit in der Mitte)
+            const float bl = v (Blend) * 0.01f;
+            const float side = L == 0 ? std::clamp (2.f - 2.f * bl, 0.f, 1.f) : std::clamp (2.f * bl, 0.f, 1.f);
+            lc.levelGain  = dsp::dbToGain (q (ALevel)) * std::sin (side * dsp::pi * 0.5f);
             lc.pan        = q (APan) * 0.01f;
             lc.cutoff     = q (ACutoff);
             lc.reso       = q (AReso) * 0.01f;
@@ -652,8 +665,11 @@ namespace ayx
 
         auto v = [this] (int p) { return real[static_cast<size_t> (p)]; };
 
+        // ATMOS: Geräusch-Ebene unter dem Klang (vor den Effekten, damit sie im selben Raum liegt)
+        atmos.process (busL.data(), busR.data(), n, juce::roundToInt (v (AtmosType)), v (AtmosLevel) * 0.01f, anyVoice);
+
         // Schlafen: keine Stimme und der Ausgang ist seit 0.5 s still -> Effekte nicht rechnen
-        if (fxAsleep && ! anyVoice)
+        if (fxAsleep && ! anyVoice && ! atmos.audible())
         {
             std::fill (l, l + n, 0.f);
             std::fill (r, r + n, 0.f);

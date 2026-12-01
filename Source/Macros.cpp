@@ -111,6 +111,10 @@ namespace ayx
             m.set (MacroMood, lp (L, APadMorph),   0.18f, 1.0f);
             m.set (MacroMood, lp (L, AAirVowel),  -0.30f, 1.0f);
             m.set (MacroMood, lp (L, AFenvAmt),    0.12f, 1.0f);
+            m.set (MacroMood, lp (L, AKeysTone),   0.30f, 1.0f);
+            m.set (MacroMood, lp (L, AVoxFormant), 0.12f, 1.0f);
+            // MOTION: mehr Körner = lebendiger
+            m.set (MacroMotion, lp (L, AGrainDensity), 0.25f, 1.0f);
         }
         m.set (MacroMood, TapeTone,    -0.25f, 1.0f);
         m.set (MacroMood, RevDamp,      0.25f, 1.0f);
@@ -127,6 +131,7 @@ namespace ayx
         m.set (MacroGrit, TapeNoise,    0.35f, 1.0f);
         m.set (MacroGrit, TapeTone,     0.30f, 1.0f);
         m.set (MacroGrit, WobDepth,     0.50f, 1.4f);
+        m.set (MacroGrit, AtmosLevel,   0.30f, 1.0f);
         // MOTION: still <-> lebendig
         m.set (MacroMotion, DriftPitch,  0.22f, 1.0f);
         m.set (MacroMotion, DriftCutoff, 0.45f, 1.0f);
