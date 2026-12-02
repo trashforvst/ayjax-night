@@ -1,0 +1,16 @@
+{
+  "name": "Low Gong",
+  "family": "Bells",
+  "params": {
+    "engine": "BELL",
+    "octave": -1,
+    "bellBright": 45,
+    "bellDecay": 8,
+    "bellInharm": 80,
+    "cutoff": 9000,
+    "fenvAmt": 10,
+    "decay": 9000,
+    "release": 3500,
+    "level": -2.9
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "name": "Vocal Siren",
-  "category": "Vox",
+  "name": "Vowel Siren",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 75,
     "a_voxFormant": 45,
     "a_voxMove": 10,

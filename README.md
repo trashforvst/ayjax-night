@@ -3,7 +3,8 @@
 Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – ohne Samples, alles in Echtzeit erzeugt.
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
-**Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, VOX, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND,
+**Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
+wählt man pro Sound einen von 47 fertigen Klängen (statt das Instrument umzuschalten),
 Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
@@ -35,6 +36,8 @@ cmake --build build
 ./build/NightTests --verbose                         # mit allen Messwerten
 ./build/NightTests --only-render --render Hoerproben # Hörproben aller Presets + Makro-Spannen (optional, viele GB)
 ./build/NightTests --similarity /tmp/sim.txt     # nur die Ähnlichkeits-Prüfung (~3 min), Bericht + Abstands-Tabelle (.csv)
+./build/NightTests --source-similarity /tmp/s.txt # dasselbe für die Klänge (Sound A/B)
+./build/NightTests --source-levels               # Lautheit jedes Klangs allein
 ./build/NightTests --engine-demo EngineDemos            # rohe Beispiele der neuen Engines und der ATMOS-Arten
 xvfb-run -a ./build/NightTests --shots Docs/Screenshots
 xvfb-run -a ./build/NightHostCheck_artefacts/Release/NightHostCheck "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
@@ -71,14 +74,17 @@ Source/dsp/                Hüllkurve, Sinus-Tabelle, WaveBank (bandbegrenzte S�
                            Warp.h (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter),
                            Hall (FDN), Filter
 Source/music/              Scales.h (Skalen, Akkorde), NoteProcessor (Scale Lock, Akkorde, Strum, Humanize)
-Source/presets/            PresetLibrary (Werk + eigene Presets, Favoriten) + factory/*.json (Werkspresets als Daten)
+Source/presets/            PresetLibrary (Werk + eigene Presets, Favoriten) + factory/*.json (Werkspresets als Daten),
+                           SourceLibrary + sources/*.json (Klänge für Sound A/B: fertige Layer ohne Effekte)
 Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetBrowser,
                            Controls (XY-Feld, Schieber, Engine-Karte mit erklärendem Bild);
                            ui/shared = gemeinsame AYJAX-Optik (wie Visuals/Places)
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
 Tools/make_presets.py      erzeugt die älteren Werkspresets (ohne die in removed_presets.txt)
 Tools/make_presets_v3.py   erzeugt die neuen v3-Presets (TINE, WARP, Pitch-Hüllkurve)
-Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets
+Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets oder Klänge
+Tools/make_sources.py      leitet Klang-Kandidaten aus den Layern der Werkspresets ab
+Tools/level_sources.py     gleicht die Pegel der Klänge auf -20 LUFS ab
 Tools/level_presets.py     gleicht die Preset-Pegel auf -20 LUFS ab
 Tools/analyze.py           Hörproben als Spektrogramm/Kennzahlen prüfen
 ```

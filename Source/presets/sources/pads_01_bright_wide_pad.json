@@ -1,0 +1,21 @@
+{
+  "name": "Bright Wide Pad",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 100,
+    "padUnison": 75,
+    "cutoff": 9000,
+    "attack": 1500,
+    "decay": 3000,
+    "sustain": 85,
+    "release": 4000,
+    "fenvAmt": 15,
+    "fattack": 1200,
+    "fdecay": 4000,
+    "fsustain": 40,
+    "frelease": 3000,
+    "octave": 1,
+    "level": -8.5
+  }
+}

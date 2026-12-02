@@ -2,7 +2,7 @@
   "name": "Crushed Angel",
   "category": "Future",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 95,
     "a_voxFormant": 30,
     "a_voxMove": 30,

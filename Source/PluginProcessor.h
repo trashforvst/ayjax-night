@@ -9,6 +9,7 @@
 #include "Synth.h"
 #include "music/NoteProcessor.h"
 #include "presets/PresetLibrary.h"
+#include "presets/SourceLibrary.h"
 
 class AyjaxNightProcessor final : public juce::AudioProcessor, private juce::Timer
 {
@@ -48,6 +49,10 @@ public:
     // Presets (Message-Thread)
     void applyPreset (const ayx::Preset&, const juce::String& key);          // sofort (Tests, Host)
     void requestPreset (const ayx::Preset&, const juce::String& key);        // mit kurzem Aus-/Einblenden (Oberfläche)
+    // Klang für Sound A (0) oder B (1) aus der Klang-Bibliothek; Effekte und alles andere bleiben
+    void applySource (int layer, int sourceIndex, bool immediate = false);
+    juce::String getLayerSource (int layer) const { return layerSource[static_cast<size_t> (juce::jlimit (0, 1, layer))]; }
+    int getLayerSourceIndex (int layer) const { return ayx::SourceLibrary::indexOf (getLayerSource (layer)); }
     void applyFactoryPreset (int index);
     void stepPreset (int delta);
     ayx::Preset capturePreset (const juce::String& name, const juce::String& category) const;
@@ -101,6 +106,8 @@ private:
     float modWheel = 0.f, pressure = 0.f;
 
     juce::String presetName { "Init" }, presetCategory { "Bells" }, presetKey;
+    std::array<juce::String, 2> layerSource;
+    void updateLayerSources (const std::array<float, ayx::params::Count>& values);
 
     // Preset-Wechsel ohne Knacken: 0 nichts, 1 ausblenden, 2 ausgeblendet (wartet), 3 angewendet (einblenden)
     std::atomic<int> presetPhase { 0 };

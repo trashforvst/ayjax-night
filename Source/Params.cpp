@@ -16,7 +16,7 @@ namespace ayx::params
 
         // Die Regler eines Layers (Reihenfolge = AYX_LAYER_PARAMS in Params.h)
         const LayerTemplate layerTemplates[] = {
-            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 7.f, 0.f, 2.f, 0.f, "", "Sound engine of this layer: BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN or TINE." },
+            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 7.f, 0.f, 2.f, 0.f, "", "Instrument of this sound: BELL, PLUCK, PAD, AIR, KEYS, FORMANT, GRAIN or TINE." },
             { "on", "On", "ON", K::Bool, 0.f, 1.f, 1.f, 0.f, 0.f, "", "Switch this layer on or off." },
             { "level", "Level", "LEVEL", K::Float, -36.f, 6.f, 0.f, -6.f, 0.f, "dB", "Level of this layer." },
             { "octave", "Octave", "OCT", K::Int, -3.f, 3.f, 0.f, 0.f, 0.f, "", "Octave of this layer." },
@@ -36,9 +36,9 @@ namespace ayx::params
             { "keysTone", "Keys Tone", "TONE", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "KEYS: soft felt hammer (dark) to hard hammer (bright)." },
             { "keysDecay", "Keys Decay", "DECAY", K::Float, 1.f, 40.f, 12.f, 12.f, 8.f, "s", "KEYS: how long the strings ring when you hold the key." },
             { "keysWarm", "Keys Warmth", "WARM", K::Float, 0.f, 100.f, 25.f, 25.f, 0.f, "%", "KEYS: perfectly tuned and crystal clean to warm, slightly detuned strings." },
-            { "voxVowel", "Vox Vowel", "VOWEL", K::Float, 0.f, 100.f, 0.f, 0.f, 0.f, "%", "VOX: the vowel she sings - AH, EH, EE, OH, OO." },
-            { "voxFormant", "Vox Formant", "FORMANT", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "VOX: deep, dark throat to small, high voice (like pitched chops)." },
-            { "voxMove", "Vox Syllable", "SYLLABLE", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "VOX: 0 = clean vowel chop, more = every note starts like a sung syllable (ya, wo, hey)." },
+            { "voxVowel", "Formant Vowel", "VOWEL", K::Float, 0.f, 100.f, 0.f, 0.f, 0.f, "%", "FORMANT: vowel colour of the tone - AH, EH, EE, OH, OO." },
+            { "voxFormant", "Formant Size", "SIZE", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "FORMANT: big, dark throat to small, bright throat." },
+            { "voxMove", "Formant Glide", "GLIDE", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "FORMANT: 0 = steady vowel, more = every note starts with a vowel glide and a breath." },
             { "grainDensity", "Grain Density", "DENSITY", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "GRAIN: a few single sparkles to a dense cloud." },
             { "grainSize", "Grain Size", "SIZE", K::Float, 0.f, 100.f, 55.f, 55.f, 0.f, "%", "GRAIN: short glitchy grains to long, soft grains." },
             { "grainSpread", "Grain Spread", "SPREAD", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "GRAIN: all on the note, then octaves, fifths and shimmering in-between tones." },
@@ -218,7 +218,7 @@ namespace ayx::params
         return it == map.end() ? -1 : it->second;
     }
 
-    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN", "TINE" }; }
+    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE" }; }
     juce::StringArray warpNames()    { return { "OFF", "PHASER", "AUTOPAN", "RING", "COMB", "SHIFT", "STUTTER" }; }
     juce::StringArray atmosNames()   { return { "OFF", "VINYL", "RAIN", "WIND", "TAPE", "STATIC" }; }
     juce::StringArray scaleNames()   { return { "MINOR", "HARMONIC MINOR", "MELODIC MINOR", "PHRYGIAN", "DORIAN", "MAJOR", "MINOR PENTA", "MAJOR PENTA", "HIJAZ", "BLUES" }; }

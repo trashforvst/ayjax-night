@@ -1,0 +1,17 @@
+{
+  "name": "Sparkle Bell",
+  "family": "Bells",
+  "params": {
+    "engine": "BELL",
+    "bellBright": 35,
+    "bellDecay": 4,
+    "bellInharm": 60,
+    "cutoff": 12000,
+    "attack": 1,
+    "decay": 4000,
+    "sustain": 0,
+    "release": 1800,
+    "octave": 2,
+    "level": 0.6
+  }
+}

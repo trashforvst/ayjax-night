@@ -2,7 +2,7 @@
   "name": "Glitch Angel",
   "category": "Future",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 15,
     "a_voxFormant": 90,
     "a_voxMove": 50,

@@ -1,0 +1,15 @@
+{
+  "name": "Laser Pluck",
+  "family": "Plucks",
+  "params": {
+    "engine": "PLUCK",
+    "pluckDamp": 15,
+    "pluckPick": 20,
+    "pluckDecay": 1.2,
+    "cutoff": 14000,
+    "release": 900,
+    "pitchEnv": 24,
+    "pitchTime": 45,
+    "level": -2.9
+  }
+}

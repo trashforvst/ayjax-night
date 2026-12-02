@@ -1,8 +1,8 @@
 {
-  "name": "Chop Machine",
-  "category": "Vox",
+  "name": "Vowel Machine",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 10,
     "a_voxFormant": 70,
     "a_voxMove": 45,

@@ -1,0 +1,17 @@
+{
+  "name": "Grain Flicker",
+  "family": "Particles",
+  "params": {
+    "engine": "GRAIN",
+    "grainDensity": 35,
+    "grainSize": 20,
+    "grainSpread": 60,
+    "cutoff": 10000,
+    "attack": 40,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 1800,
+    "fenvAmt": 0,
+    "level": 2.0
+  }
+}

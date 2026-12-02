@@ -12,7 +12,7 @@
     "a_sustain": 0,
     "a_release": 1800,
     "a_octave": 1,
-    "b_engine": "VOX",
+    "b_engine": "FORMANT",
     "b_on": true,
     "b_voxVowel": 50,
     "b_voxFormant": 25,

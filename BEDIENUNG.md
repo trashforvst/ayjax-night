@@ -10,7 +10,7 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **91 presets** in ten groups: **Keys, Pads, Vox, Textures, Bells, Plucks, Air, Layers, Leads, Future**.
+- **91 presets** in ten groups: **Keys, Pads, Formant, Textures, Bells, Plucks, Air, Layers, Leads, Future**.
   All are level-matched, so you compare sounds, not volume.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
   Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
@@ -40,19 +40,35 @@ Below the pad:
 Small dots on any slider or knob show where the pad and the sliders are pushing it right now.
 
 ## Sound A and Sound B (left)
-Every note plays both sounds. **ON** switches a sound on or off. Click the name (or the arrows) to change the engine.
-Each card tells you in one line what the sound is, and the little picture shows what the three knobs do.
+Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
+Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
+There are 47 sounds in eight groups, and every one sounds clearly different from all the others
+(tested: also when you turn the three knobs of the card or move the pad a bit). If a card shows a name with **(own)**,
+it is a sound that belongs only to that preset.
 
-| Engine | What it is | Knobs |
-|---|---|---|
-| **TINE** | electric piano with struck metal tines | **TONE** soft round hammer ↔ hard hammer with a glassy ping, **BARK** clean and mellow ↔ growls when you play hard, **DECAY** how long the tines ring |
-| **KEYS** | clean piano | **TONE** soft felt ↔ bright, **DECAY** how long it rings, **WARM** perfectly tuned ↔ warm, slightly detuned strings |
-| **VOX** | vocal chops | **VOWEL** AH · EH · EE · OH · OO, **FORMANT** deep voice ↔ small, high voice, **SYLLABLE** clean chop ↔ sung syllable (ya, wo, hey) |
-| **GRAIN** | textures from tiny grains | **DENSITY** single sparkles ↔ dense cloud, **SIZE** short glitch ↔ long and soft, **SPREAD** on the note ↔ octaves, fifths, shimmer |
-| **PAD** | wide synth pad | **SHAPE** soft ↔ buzzy ↔ hollow, **VOICES** 1 to 7 stacked voices (wider), **ATTACK** how slowly it fades in |
-| **AIR** | breathy choir | **VOWEL** aah ↔ ooh, **BREATH** air in the voice, **VIBRATO** slow, slightly uneven |
-| **BELL** | glassy FM bells | **BRIGHT** shine, **DECAY** ring time, **INHARM** soft and tonal ↔ metallic |
-| **PLUCK** | soft plucked strings | **DAMP** bright ↔ soft, **PICK** thin ↔ round, **DECAY** ring time |
+| Group | Sounds |
+|---|---|
+| **Piano** | Bright Piano, Grand Piano, Music Box Piano |
+| **E-Piano** | Bent E-Piano, Bright E-Piano, Classic E-Piano, Growl E-Piano, Rising E-Piano |
+| **Bells** | Glass Bell, Ice Chime, Low Gong, Rising Bell, Soft Bell, Sparkle Bell, Tiny Bell |
+| **Plucks** | Bright Harp, Kalimba, Laser Pluck, Low Lute, Soft Harp |
+| **Pads** | Bright Wide Pad, Dark Low Pad, Falling Pad, Pulse Pad, Slow Dark Pad, Sub Swell, Warm Pad |
+| **Choirs** | Aah Choir, Breath Choir, Laser Whistle, Low Ooh Choir, Slow Ooh Choir, Soft Whistle |
+| **Formant** | Aah Vowel, Bright Aah Lead, Dark Ooh Swell, High Ooh Scoop, Low Throat, Throat Drop, Vowel Blip, Vowel Siren |
+| **Particles** | Glass Insects, Grain Cloud, Grain Flicker, Grain Rain, Grain Swell, Starfield |
+
+Each card tells you in one line what kind of sound it is, and the little picture shows what the three knobs do:
+
+| Group | Knobs |
+|---|---|
+| **E-Piano** | **TONE** soft round hammer ↔ hard hammer with a glassy ping, **BARK** clean and mellow ↔ growls when you play hard, **DECAY** how long the tines ring |
+| **Piano** | **TONE** soft felt ↔ bright, **DECAY** how long it rings, **WARM** perfectly tuned ↔ warm, slightly detuned strings |
+| **Formant** | a synthetic vowel tone – not a real voice. **VOWEL** AH · EH · EE · OH · OO, **SIZE** big, dark throat ↔ small, bright throat, **GLIDE** steady ↔ every note starts with a vowel glide |
+| **Particles** | **DENSITY** single sparkles ↔ dense cloud, **SIZE** short glitch ↔ long and soft, **SPREAD** on the note ↔ octaves, fifths, shimmer |
+| **Pads** | **SHAPE** soft ↔ buzzy ↔ hollow, **VOICES** 1 to 7 stacked voices (wider), **ATTACK** how slowly it fades in |
+| **Choirs** | **VOWEL** aah ↔ ooh, **BREATH** air in the voice, **VIBRATO** slow, slightly uneven |
+| **Bells** | **BRIGHT** shine, **DECAY** ring time, **INHARM** soft and tonal ↔ metallic |
+| **Plucks** | **DAMP** bright ↔ soft, **PICK** thin ↔ round, **DECAY** ring time |
 
 ## CHORDS (right)
 - **SCALE**: every note you play lands in the chosen **KEY** and scale. The keyboard shows the scale, the root has a dot.

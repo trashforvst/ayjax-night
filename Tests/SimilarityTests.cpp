@@ -10,6 +10,8 @@
 #include "TestUtil.h"
 
 #include <thread>
+#include <functional>
+#include "presets/SourceLibrary.h"
 
 namespace test
 {
@@ -298,82 +300,82 @@ namespace test
     // Grenzen (dB-ähnliche Einheiten). Kalibriert an den alten Fast-Duplikaten (Abstand 3..8) und deutlich verschiedenen Klängen (11..20).
     constexpr float minPresetDistance = 10.f;    // zwei Presets, so wie sie geladen werden
     constexpr float minVariantDistance = 8.f;    // ein Preset ein Stück gedreht gegen jedes andere Preset
+    constexpr float minSourceDistance = 10.f;          // zwei Klänge für Sound A/B
+    constexpr float minSourceVariantDistance = 8.f;    // ein Klang ein Stück gedreht gegen jeden anderen
 
-    void similarityTests (Ctx& ctx, bool withVariants, const juce::File& report, float tolerance)
+    namespace
     {
-        // tolerance: im normalen Testlauf 0.5 (andere Compiler/Plattformen rechnen minimal anders),
-        // beim Bauen von Presets (--similarity) 0 = die vollen Grenzen
-        const float minPreset = minPresetDistance - tolerance, minVariant = minVariantDistance - tolerance;
-        ctx.begin (withVariants ? "Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern" : "Presets: keine Doppelten");
-        const auto& list = ayx::PresetLibrary::factory();
-        const int n = list.size();
-        std::vector<Print> base (static_cast<size_t> (n));
-        parallel (n, [&] (int i) { base[static_cast<size_t> (i)] = renderPrint (i, {}); });
-
-        juce::String rep;
-        auto name = [&list] (int i) { return list.getReference (i).category + "/" + list.getReference (i).name; };
-
-        // 1) Presets untereinander
-        int worstA = -1, worstB = -1;
-        float worst = 1e9f;
-        std::vector<float> nearest (static_cast<size_t> (n), 1e9f);
-        std::vector<int> nearestIdx (static_cast<size_t> (n), -1);
-        for (int a = 0; a < n; ++a)
-            for (int b = a + 1; b < n; ++b)
-            {
-                const auto d = distance (base[static_cast<size_t> (a)], base[static_cast<size_t> (b)]);
-                if (d.total < nearest[static_cast<size_t> (a)]) { nearest[static_cast<size_t> (a)] = d.total; nearestIdx[static_cast<size_t> (a)] = b; }
-                if (d.total < nearest[static_cast<size_t> (b)]) { nearest[static_cast<size_t> (b)] = d.total; nearestIdx[static_cast<size_t> (b)] = a; }
-                if (d.total < worst) { worst = d.total; worstA = a; worstB = b; }
-                if (d.total < minPreset)
-                    ctx.check (false, name (a) + " klingt wie " + name (b) + ": Abstand " + juce::String (d.total, 1) + " (" + describe (d) + ")");
-            }
-        for (int i = 0; i < n; ++i)
+        // gemeinsamer Ablauf für Presets und Klänge
+        void similarityCore (Ctx& ctx, int n, const std::function<juce::String (int)>& name,
+                             const std::function<Print (int, const std::vector<std::pair<int, float>>&)>& renderOne,
+                             const std::function<std::vector<Variant> (int)>& variants,
+                             bool withVariants, const juce::File& report, float minPreset, float minVariant, const juce::String& what)
         {
-            ctx.check (! base[static_cast<size_t> (i)].silent, name (i) + " erzeugt Klang");
-            rep << juce::String (nearest[static_cast<size_t> (i)], 1).paddedLeft (' ', 6) << "  " << name (i) << "  ->  " << name (nearestIdx[static_cast<size_t> (i)]) << "\n";
-        }
-        if (worstA >= 0)
-            ctx.check (worst >= minPreset, "kleinster Abstand zweier Presets " + juce::String (worst, 1) + " (" + name (worstA) + " / " + name (worstB)
-                                                   + ", Grenze " + juce::String (minPreset, 1) + ")");
+            std::vector<Print> base (static_cast<size_t> (n));
+            parallel (n, [&] (int i) { base[static_cast<size_t> (i)] = renderOne (i, {}); });
 
-        // 2) jedes Preset ein Stück gedreht gegen jedes andere Preset
-        if (withVariants)
-        {
-            struct Job { int preset; Variant v; };
-            std::vector<Job> jobs;
-            for (int i = 0; i < n; ++i)
-                for (auto& v : variantsFor (list.getReference (i))) jobs.push_back ({ i, v });
-            std::vector<Print> vp (jobs.size());
-            parallel (static_cast<int> (jobs.size()), [&] (int j) { vp[static_cast<size_t> (j)] = renderPrint (jobs[static_cast<size_t> (j)].preset, jobs[static_cast<size_t> (j)].v.sets); });
-            float worstV = 1e9f;
-            juce::String worstText;
-            int bad = 0;
-            std::vector<float> nearestV (static_cast<size_t> (n), 1e9f);
-            std::vector<float> varMin (static_cast<size_t> (n * n), 1e9f);      // [Preset gedreht][anderes Preset]
-            for (size_t j = 0; j < jobs.size(); ++j)
-                for (int q = 0; q < n; ++q)
+            juce::String rep;
+            int worstA = -1, worstB = -1;
+            float worst = 1e9f;
+            std::vector<float> nearest (static_cast<size_t> (n), 1e9f);
+            std::vector<int> nearestIdx (static_cast<size_t> (n), -1);
+            for (int a = 0; a < n; ++a)
+                for (int b = a + 1; b < n; ++b)
                 {
-                    if (q == jobs[j].preset) continue;
-                    const auto d = distance (vp[j], base[static_cast<size_t> (q)]);
-                    auto& vm = varMin[static_cast<size_t> (jobs[j].preset * n + q)];
-                    vm = std::min (vm, d.total);
-                    auto& nv = nearestV[static_cast<size_t> (jobs[j].preset)];
-                    nv = std::min (nv, d.total);
-                    if (d.total < worstV) { worstV = d.total; worstText = name (jobs[j].preset) + " (" + jobs[j].v.what + ") ~ " + name (q); }
-                    if (d.total < minVariant)
-                    {
-                        ++bad;
-                        ctx.check (false, name (jobs[j].preset) + " mit " + jobs[j].v.what + " klingt wie " + name (q) + ": Abstand " + juce::String (d.total, 1)
-                                          + " (" + describe (d) + ")");
-                    }
+                    const auto d = distance (base[static_cast<size_t> (a)], base[static_cast<size_t> (b)]);
+                    if (d.total < nearest[static_cast<size_t> (a)]) { nearest[static_cast<size_t> (a)] = d.total; nearestIdx[static_cast<size_t> (a)] = b; }
+                    if (d.total < nearest[static_cast<size_t> (b)]) { nearest[static_cast<size_t> (b)] = d.total; nearestIdx[static_cast<size_t> (b)] = a; }
+                    if (d.total < worst) { worst = d.total; worstA = a; worstB = b; }
+                    if (d.total < minPreset)
+                        ctx.check (false, name (a) + " klingt wie " + name (b) + ": Abstand " + juce::String (d.total, 1) + " (" + describe (d) + ")");
                 }
-            ctx.check (bad == 0, juce::String (jobs.size()) + " gedrehte Fassungen gegen " + juce::String (n) + " Presets: kleinster Abstand "
-                                 + juce::String (worstV, 1) + " (" + worstText + ", Grenze " + juce::String (minVariant, 1) + ")");
-            rep << "\n--- gedreht: kleinster Abstand je Preset ---\n";
-            for (int i = 0; i < n; ++i) rep << juce::String (nearestV[static_cast<size_t> (i)], 1).paddedLeft (' ', 6) << "  " << name (i) << "\n";
+            for (int i = 0; i < n; ++i)
+            {
+                ctx.check (! base[static_cast<size_t> (i)].silent, name (i) + " erzeugt Klang");
+                rep << juce::String (nearest[static_cast<size_t> (i)], 1).paddedLeft (' ', 6) << "  " << name (i) << "  ->  " << name (nearestIdx[static_cast<size_t> (i)]) << "\n";
+            }
+            if (worstA >= 0)
+                ctx.check (worst >= minPreset, "kleinster Abstand zweier " + what + " " + juce::String (worst, 1) + " (" + name (worstA) + " / " + name (worstB)
+                                                + ", Grenze " + juce::String (minPreset, 1) + ")");
+
+            std::vector<float> varMin (static_cast<size_t> (n * n), 1e9f);      // [gedreht][anderes]
+            if (withVariants)
+            {
+                struct Job { int item; Variant v; };
+                std::vector<Job> jobs;
+                for (int i = 0; i < n; ++i)
+                    for (auto& v : variants (i)) jobs.push_back ({ i, v });
+                std::vector<Print> vp (jobs.size());
+                parallel (static_cast<int> (jobs.size()), [&] (int j) { vp[static_cast<size_t> (j)] = renderOne (jobs[static_cast<size_t> (j)].item, jobs[static_cast<size_t> (j)].v.sets); });
+                float worstV = 1e9f;
+                juce::String worstText;
+                int bad = 0;
+                std::vector<float> nearestV (static_cast<size_t> (n), 1e9f);
+                for (size_t j = 0; j < jobs.size(); ++j)
+                    for (int q = 0; q < n; ++q)
+                    {
+                        if (q == jobs[j].item) continue;
+                        const auto d = distance (vp[j], base[static_cast<size_t> (q)]);
+                        auto& vm = varMin[static_cast<size_t> (jobs[j].item * n + q)];
+                        vm = std::min (vm, d.total);
+                        auto& nv = nearestV[static_cast<size_t> (jobs[j].item)];
+                        nv = std::min (nv, d.total);
+                        if (d.total < worstV) { worstV = d.total; worstText = name (jobs[j].item) + " (" + jobs[j].v.what + ") ~ " + name (q); }
+                        if (d.total < minVariant)
+                        {
+                            ++bad;
+                            ctx.check (false, name (jobs[j].item) + " mit " + jobs[j].v.what + " klingt wie " + name (q) + ": Abstand " + juce::String (d.total, 1)
+                                              + " (" + describe (d) + ")");
+                        }
+                    }
+                ctx.check (bad == 0, juce::String (jobs.size()) + " gedrehte Fassungen gegen " + juce::String (n) + " " + what + ": kleinster Abstand "
+                                     + juce::String (worstV, 1) + " (" + worstText + ", Grenze " + juce::String (minVariant, 1) + ")");
+                rep << "\n--- gedreht: kleinster Abstand je Eintrag ---\n";
+                for (int i = 0; i < n; ++i) rep << juce::String (nearestV[static_cast<size_t> (i)], 1).paddedLeft (' ', 6) << "  " << name (i) << "\n";
+            }
             if (report != juce::File())
             {
+                report.replaceWithText (rep);
                 juce::String csv ("a;b;base;var_ab;var_ba\n");
                 for (int a = 0; a < n; ++a)
                     for (int b = a + 1; b < n; ++b)
@@ -382,7 +384,86 @@ namespace test
                 report.withFileExtension ("csv").replaceWithText (csv);
             }
         }
-        if (report != juce::File()) report.replaceWithText (rep);
+
+        // Klang allein auf Sound A, alles andere Standard
+        ayx::Preset sourcePreset (int i)
+        {
+            const auto& src = ayx::SourceLibrary::all().getReference (i);
+            ayx::Preset pr;
+            for (const auto& d : defs()) pr.values[static_cast<size_t> (d.index)] = d.def;
+            ayx::SourceLibrary::applyTo (src, pr.values, 0);
+            pr.values[static_cast<size_t> (BOn)] = 0.f;
+            pr.name = src.name;
+            pr.category = (src.family == "Pads" || src.family == "Choirs" || src.family == "Particles") ? "Pads" : "Keys";
+            return pr;
+        }
+
+        Print renderSourcePrint (int i, const std::vector<std::pair<int, float>>& sets)
+        {
+            auto p = makeProc (simSr, 512);
+            p->applyPreset (sourcePreset (i), "source");
+            for (const auto& s : sets) set (*p, s.first, s.second);
+            set (*p, Humanize, 0.f);
+            return fingerprint (render (*p, probePhrase(), simSr, phraseLen, 512));
+        }
+
+        // am Klang drehen: die drei Regler der Karte und das XY-Feld (je +/- 25 %)
+        std::vector<Variant> sourceVariants (int i)
+        {
+            const auto pr = sourcePreset (i);
+            std::vector<Variant> v;
+            const auto val = [&pr] (int k) { return pr.values[static_cast<size_t> (k)]; };
+            for (int m : { Mood, Space })
+                for (int sg : { -1, 1 }) v.push_back ({ def (m).label + (sg > 0 ? " +" : " -"), { { m, nudged (m, val (m), sg * 0.25f) } } });
+            static const int knobs[8][3] = {
+                { ABellBright, ABellDecay, ABellInharm }, { APluckDamp, APluckPick, APluckDecay }, { APadMorph, APadUnison, AAttack },
+                { AAirVowel, AAirBreath, AAirVibrato }, { AKeysTone, AKeysDecay, AKeysWarm }, { AVoxVowel, AVoxFormant, AVoxMove },
+                { AGrainDensity, AGrainSize, AGrainSpread }, { ATineTone, ATineBark, ATineDecay } };
+            const int e = std::clamp (juce::roundToInt (val (AEngine)), 0, 7);
+            for (int k = 0; k < 3; ++k)
+                for (int sg : { -1, 1 })
+                    v.push_back ({ def (knobs[e][k]).label + (sg > 0 ? " +" : " -"), { { knobs[e][k], nudged (knobs[e][k], val (knobs[e][k]), sg * 0.25f) } } });
+            return v;
+        }
+    }
+
+    void similarityTests (Ctx& ctx, bool withVariants, const juce::File& report, float tolerance)
+    {
+        // tolerance: im normalen Testlauf 0.5 (andere Compiler/Plattformen rechnen minimal anders),
+        // beim Bauen von Presets (--similarity) 0 = die vollen Grenzen
+        ctx.begin (withVariants ? "Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern" : "Presets: keine Doppelten");
+        const auto& list = ayx::PresetLibrary::factory();
+        similarityCore (ctx, list.size(), [&list] (int i) { return list.getReference (i).category + "/" + list.getReference (i).name; },
+                        [] (int i, const std::vector<std::pair<int, float>>& sets) { return renderPrint (i, sets); },
+                        [&list] (int i) { return variantsFor (list.getReference (i)); },
+                        withVariants, report, minPresetDistance - tolerance, minVariantDistance - tolerance, "Presets");
+    }
+
+    void sourceSimilarityTests (Ctx& ctx, bool withVariants, const juce::File& report, float tolerance)
+    {
+        ctx.begin (withVariants ? "Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld" : "Klaenge fuer Sound A/B: jeder anders");
+        const auto& list = ayx::SourceLibrary::all();
+        similarityCore (ctx, list.size(), [&list] (int i) { return list.getReference (i).family + "/" + list.getReference (i).name; },
+                        [] (int i, const std::vector<std::pair<int, float>>& sets) { return renderSourcePrint (i, sets); },
+                        [] (int i) { return sourceVariants (i); },
+                        withVariants, report, minSourceDistance - tolerance, minSourceVariantDistance - tolerance, "Klaenge");
+    }
+
+    // Lautheit jedes Klangs allein (fuer Tools/level_sources.py)
+    void sourceLevels()
+    {
+        const auto& list = ayx::SourceLibrary::all();
+        for (int i = 0; i < list.size(); ++i)
+        {
+            double len = 0.0;
+            const auto pr = sourcePreset (i);
+            const auto phrase = phraseFor (pr, simSr, len);
+            auto p = makeProc (simSr, 512);
+            p->applyPreset (pr, "source");
+            const auto b = render (*p, phrase, simSr, len + 3.0, 512);
+            std::printf ("%-28s %-10s  %6.1f LUFS  peak %6.1f dBFS\n", list.getReference (i).name.toRawUTF8(), list.getReference (i).family.toRawUTF8(),
+                         static_cast<double> (loudnessLUFS (b)), static_cast<double> (dB (peak (b))));
+        }
     }
 
     // Abstände zwischen beliebigen Preset-Paaren (Kalibrierung): NightTests --sim-pairs "A|B" "C|D" ...

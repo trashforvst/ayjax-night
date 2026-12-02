@@ -1,8 +1,8 @@
 {
-  "name": "Hey Chop",
-  "category": "Vox",
+  "name": "Short Vowel",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 30,
     "a_voxFormant": 58,
     "a_voxMove": 100,

@@ -2,7 +2,7 @@
   "name": "Formant Lead",
   "category": "Leads",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 0,
     "a_voxFormant": 100,
     "a_voxMove": 0,

@@ -1,0 +1,21 @@
+{
+  "name": "Dark Low Pad",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 45,
+    "padUnison": 30,
+    "cutoff": 1800,
+    "attack": 20,
+    "decay": 2000,
+    "sustain": 85,
+    "release": 600,
+    "fenvAmt": 20,
+    "fattack": 5,
+    "fdecay": 1200,
+    "fsustain": 40,
+    "frelease": 600,
+    "octave": -1,
+    "level": -5.4
+  }
+}

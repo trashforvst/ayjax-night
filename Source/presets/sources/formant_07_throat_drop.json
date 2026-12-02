@@ -1,0 +1,19 @@
+{
+  "name": "Throat Drop",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "voxVowel": 80,
+    "voxFormant": 18,
+    "voxMove": 10,
+    "cutoff": 10000,
+    "attack": 4,
+    "decay": 700,
+    "sustain": 60,
+    "release": 400,
+    "fenvAmt": 0,
+    "pitchEnv": 12,
+    "pitchTime": 160,
+    "level": -7.0
+  }
+}

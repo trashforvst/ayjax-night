@@ -1,0 +1,98 @@
+Klang-Abstand jedes Klangs (Sound A/B) zum nächsten anderen (NightTests --source-similarity).
+
+  15.3  Piano/Bright Piano  ->  Piano/Grand Piano
+  14.2  Piano/Grand Piano  ->  Bells/Glass Bell
+  14.0  Piano/Music Box Piano  ->  Bells/Sparkle Bell
+  10.4  E-Piano/Bent E-Piano  ->  E-Piano/Growl E-Piano
+  15.8  E-Piano/Bright E-Piano  ->  Bells/Soft Bell
+  11.5  E-Piano/Classic E-Piano  ->  Bells/Soft Bell
+  10.4  E-Piano/Growl E-Piano  ->  E-Piano/Bent E-Piano
+  10.8  E-Piano/Rising E-Piano  ->  E-Piano/Bent E-Piano
+  14.2  Bells/Glass Bell  ->  Piano/Grand Piano
+  11.6  Bells/Ice Chime  ->  Bells/Tiny Bell
+  13.7  Bells/Low Gong  ->  Pads/Dark Low Pad
+  13.9  Bells/Rising Bell  ->  E-Piano/Growl E-Piano
+  11.5  Bells/Soft Bell  ->  E-Piano/Classic E-Piano
+  14.0  Bells/Sparkle Bell  ->  Piano/Music Box Piano
+  11.6  Bells/Tiny Bell  ->  Bells/Ice Chime
+  12.6  Plucks/Bright Harp  ->  Plucks/Laser Pluck
+  13.2  Plucks/Kalimba  ->  Plucks/Bright Harp
+  12.6  Plucks/Laser Pluck  ->  Plucks/Bright Harp
+  15.5  Plucks/Low Lute  ->  Plucks/Soft Harp
+  13.6  Plucks/Soft Harp  ->  Pads/Pulse Pad
+  10.6  Pads/Bright Wide Pad  ->  Pads/Falling Pad
+  13.5  Pads/Dark Low Pad  ->  Choirs/Low Ooh Choir
+  10.6  Pads/Falling Pad  ->  Pads/Bright Wide Pad
+  11.7  Pads/Pulse Pad  ->  Choirs/Soft Whistle
+  11.8  Pads/Slow Dark Pad  ->  Pads/Warm Pad
+  14.4  Pads/Sub Swell  ->  Formant/Dark Ooh Swell
+  10.9  Pads/Warm Pad  ->  Choirs/Slow Ooh Choir
+  10.1  Choirs/Aah Choir  ->  Choirs/Soft Whistle
+  11.0  Choirs/Breath Choir  ->  Choirs/Aah Choir
+  13.3  Choirs/Laser Whistle  ->  Choirs/Breath Choir
+  12.9  Choirs/Low Ooh Choir  ->  Formant/Low Throat
+  10.9  Choirs/Slow Ooh Choir  ->  Pads/Warm Pad
+  10.1  Choirs/Soft Whistle  ->  Choirs/Aah Choir
+  11.0  Formant/Aah Vowel  ->  Choirs/Soft Whistle
+  14.5  Formant/Bright Aah Lead  ->  Choirs/Aah Choir
+  11.3  Formant/Dark Ooh Swell  ->  Formant/Low Throat
+  11.9  Formant/High Ooh Scoop  ->  Formant/Vowel Siren
+  11.3  Formant/Low Throat  ->  Formant/Dark Ooh Swell
+  13.6  Formant/Throat Drop  ->  Formant/Vowel Siren
+  20.2  Formant/Vowel Blip  ->  Plucks/Low Lute
+  11.9  Formant/Vowel Siren  ->  Formant/High Ooh Scoop
+  11.3  Particles/Glass Insects  ->  Particles/Grain Rain
+  12.0  Particles/Grain Cloud  ->  Particles/Grain Swell
+  10.9  Particles/Grain Flicker  ->  Particles/Starfield
+  11.3  Particles/Grain Rain  ->  Particles/Glass Insects
+  12.0  Particles/Grain Swell  ->  Particles/Grain Cloud
+  10.9  Particles/Starfield  ->  Particles/Grain Flicker
+
+--- gedreht: kleinster Abstand je Eintrag ---
+  10.3  Piano/Bright Piano
+  12.5  Piano/Grand Piano
+  13.7  Piano/Music Box Piano
+   9.2  E-Piano/Bent E-Piano
+  15.7  E-Piano/Bright E-Piano
+  10.2  E-Piano/Classic E-Piano
+   8.9  E-Piano/Growl E-Piano
+   9.3  E-Piano/Rising E-Piano
+   8.9  Bells/Glass Bell
+   9.7  Bells/Ice Chime
+   9.9  Bells/Low Gong
+  12.2  Bells/Rising Bell
+   8.8  Bells/Soft Bell
+  12.4  Bells/Sparkle Bell
+  10.4  Bells/Tiny Bell
+   9.4  Plucks/Bright Harp
+  12.2  Plucks/Kalimba
+   9.8  Plucks/Laser Pluck
+  12.8  Plucks/Low Lute
+   9.3  Plucks/Soft Harp
+   9.9  Pads/Bright Wide Pad
+  12.1  Pads/Dark Low Pad
+  10.5  Pads/Falling Pad
+  11.2  Pads/Pulse Pad
+  10.8  Pads/Slow Dark Pad
+  13.1  Pads/Sub Swell
+   9.2  Pads/Warm Pad
+   8.4  Choirs/Aah Choir
+   9.7  Choirs/Breath Choir
+   9.4  Choirs/Laser Whistle
+  11.5  Choirs/Low Ooh Choir
+   9.3  Choirs/Slow Ooh Choir
+   8.2  Choirs/Soft Whistle
+   8.7  Formant/Aah Vowel
+   8.8  Formant/Bright Aah Lead
+  10.5  Formant/Dark Ooh Swell
+  11.2  Formant/High Ooh Scoop
+  11.2  Formant/Low Throat
+  12.2  Formant/Throat Drop
+  19.8  Formant/Vowel Blip
+  11.3  Formant/Vowel Siren
+   9.9  Particles/Glass Insects
+  11.9  Particles/Grain Cloud
+   8.9  Particles/Grain Flicker
+   9.3  Particles/Grain Rain
+  11.0  Particles/Grain Swell
+   8.2  Particles/Starfield

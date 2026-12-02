@@ -62,6 +62,11 @@ file(GLOB AYJAX_PRESET_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/Sourc
 juce_add_binary_data(AyjaxNightPresets HEADER_NAME NightPresets.h NAMESPACE NightPresets SOURCES ${AYJAX_PRESET_FILES})
 set_target_properties(AyjaxNightPresets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+# Klänge für Sound A/B (fertige Layer) als Daten
+file(GLOB AYJAX_SOURCE_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/Source/presets/sources/*.json)
+juce_add_binary_data(AyjaxNightSources HEADER_NAME NightSources.h NAMESPACE NightSources SOURCES ${AYJAX_SOURCE_FILES})
+set_target_properties(AyjaxNightSources PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
 set(AYJAX_SOURCES
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
@@ -79,6 +84,7 @@ set(AYJAX_SOURCES
     Source/engines/TineEngine.cpp
     Source/music/NoteProcessor.cpp
     Source/presets/PresetLibrary.cpp
+    Source/presets/SourceLibrary.cpp
     Source/ui/shared/UiTokens.cpp
     Source/ui/Widgets.cpp
     Source/ui/Keyboard.cpp
@@ -103,6 +109,7 @@ target_link_libraries(AyjaxNight
     PRIVATE
         AyjaxNightFonts
         AyjaxNightPresets
+        AyjaxNightSources
         juce::juce_audio_utils
         juce::juce_dsp
     PUBLIC

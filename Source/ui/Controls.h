@@ -81,10 +81,11 @@ namespace ayx::gui
     {
         int engine = 0;
         bool on = true;
+        juce::String source;                         // Name des Klangs auf diesem Sound
         float p1 = 0.5f, p2 = 0.5f, p3 = 0.5f;       // die drei Engine-Regler, 0..1
     };
 
-    class EngineCard : public juce::Component
+    class EngineCard : public juce::Component, public juce::SettableTooltipClient
     {
     public:
         EngineCard (int layer, juce::RangedAudioParameter& engineParam);
@@ -103,6 +104,9 @@ namespace ayx::gui
         void mouseExit (const juce::MouseEvent&) override { repaint(); }
 
         float k = 1.f;
+        // Klang-Wahl: die Karte fragt den aktuellen Klang ab und meldet die Wahl (Index in SourceLibrary::all())
+        std::function<int (int layer)> currentSource;
+        std::function<void (int layer, int index)> onPickSource;
 
     private:
         void step (int dir);

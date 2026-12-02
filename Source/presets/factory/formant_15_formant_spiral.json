@@ -1,8 +1,8 @@
 {
   "name": "Formant Spiral",
-  "category": "Vox",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 60,
     "a_voxFormant": 60,
     "a_voxMove": 30,

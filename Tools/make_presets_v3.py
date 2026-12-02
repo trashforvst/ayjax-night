@@ -59,12 +59,12 @@ add("Pads", "Ring Fog", merge(pad(0, 40, 55, 3000, attack=1000), warp("RING", 76
 add("Pads", "Gravity Drop", merge(pad(0, 90, 70, 7000, attack=600, pitchEnv=24, pitchTime=3000), hall(65, 95, 11, 50, 5000), shim(15), drift(2, 5, 20)))
 
 # VOX
-add("Vox", "Robot Choir", merge(vox(vowel=25, formant=45, move=15, sustain=90, release=500), warp("RING", 30, 55, rate=0.3), hall(35, 60, 4, 20, 5000), delay(18, "1/8", 40, 45), drift(1, 3, 10)))
-add("Vox", "Formant Spiral", merge(vox(vowel=60, formant=60, move=30, attack=40, sustain=95, release=900), warp("SHIFT", 36, 85), hall(45, 75, 6, 30, 5500), drift(2, 5, 15)))
-add("Vox", "Chop Machine", merge(vox(vowel=10, formant=70, move=45, decay=1500, sustain=85, release=200), warp("STUTTER", 75, 100, "1/16"), delay(20, "1/16", 35, 40), hall(28, 50, 3, 12, 6000), drift(1, 2, 6)))
-add("Vox", "Throat Drop", merge(vox(vowel=80, formant=18, move=10, attack=4, decay=700, sustain=60, release=400, pitchEnv=12, pitchTime=160), tape(35, 10, 12, 35), hall(30, 55, 3.5, 20, 4500), drift(1, 4, 8)))
-add("Vox", "Vocal Siren", merge(vox(vowel=75, formant=45, move=10, attack=20, sustain=100, release=700, pitchEnv=24, pitchTime=1400), mono(300), delay(26, "1/4.", 50, 50), hall(45, 75, 6, 30, 6000), drift(1, 3, 6)))
-add("Vox", "Dark Angel", merge(vox(vowel=100, formant=32, move=25, attack=1500, sustain=95, release=1600, octave=-1), warp("PHASER", 70, 100, rate=0.2), rvs(80, 1800), hall(60, 90, 9, 40, 4000), drift(2, 4, 12)))
+add("Formant", "Robot Choir", merge(vox(vowel=25, formant=45, move=15, sustain=90, release=500), warp("RING", 30, 55, rate=0.3), hall(35, 60, 4, 20, 5000), delay(18, "1/8", 40, 45), drift(1, 3, 10)))
+add("Formant", "Formant Spiral", merge(vox(vowel=60, formant=60, move=30, attack=40, sustain=95, release=900), warp("SHIFT", 36, 85), hall(45, 75, 6, 30, 5500), drift(2, 5, 15)))
+add("Formant", "Vowel Machine", merge(vox(vowel=10, formant=70, move=45, decay=1500, sustain=85, release=200), warp("STUTTER", 75, 100, "1/16"), delay(20, "1/16", 35, 40), hall(28, 50, 3, 12, 6000), drift(1, 2, 6)))
+add("Formant", "Throat Drop", merge(vox(vowel=80, formant=18, move=10, attack=4, decay=700, sustain=60, release=400, pitchEnv=12, pitchTime=160), tape(35, 10, 12, 35), hall(30, 55, 3.5, 20, 4500), drift(1, 4, 8)))
+add("Formant", "Vowel Siren", merge(vox(vowel=75, formant=45, move=10, attack=20, sustain=100, release=700, pitchEnv=24, pitchTime=1400), mono(300), delay(26, "1/4.", 50, 50), hall(45, 75, 6, 30, 6000), drift(1, 3, 6)))
+add("Formant", "Dark Angel", merge(vox(vowel=100, formant=32, move=25, attack=1500, sustain=95, release=1600, octave=-1), warp("PHASER", 70, 100, rate=0.2), rvs(80, 1800), hall(60, 90, 9, 40, 4000), drift(2, 4, 12)))
 
 # TEXTURES
 add("Textures", "Broken Satellite", merge(grain(density=35, size=20, spread=60), warp("RING", 65, 85, rate=0.6), tape(40, 30, 20, 45), hall(40, 65, 5, 25, 5000), atmos("STATIC", 50), drift(4, 10, 20)))

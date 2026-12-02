@@ -63,6 +63,9 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
         addAndMakeVisible (card);
         tag (*card, AreaMain);
         cards[static_cast<size_t> (L)] = card;
+        card->currentSource = [this] (int layer) { return proc.getLayerSourceIndex (layer); };
+        card->onPickSource = [this] (int layer, int index) { proc.applySource (layer, index); };
+        card->setTooltip ("Pick the sound: arrows step through all sounds, click the name for the list.");
 
         auto* on = addToggle (lp (L, AOn), "ON", AreaMain);
         on->setTooltip (L == 0 ? "Switch sound A on or off." : "Switch sound B on or off. Each note plays both sounds - BLEND mixes them.");
@@ -549,6 +552,7 @@ void AyjaxNightEditor::timerCallback()
         ayx::gui::EngineView v;
         v.engine = lastEngine[static_cast<size_t> (L)];
         v.on = lastOn[static_cast<size_t> (L)];
+        v.source = proc.getLayerSource (L);
         const auto& ps = engineParams (v.engine);
         auto n01 = [this, L] (int pa) { return proc.effectiveNorm (lp (L, pa)); };
         v.p1 = n01 (ps[0]); v.p2 = n01 (ps[1]); v.p3 = n01 (ps[2]);

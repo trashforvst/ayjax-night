@@ -1,0 +1,20 @@
+{
+  "name": "Laser Whistle",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 75,
+    "airBreath": 10,
+    "airVibrato": 50,
+    "cutoff": 8000,
+    "attack": 20,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 400,
+    "fenvAmt": 0,
+    "octave": 1,
+    "pitchEnv": 24,
+    "pitchTime": 220,
+    "level": -4.7
+  }
+}

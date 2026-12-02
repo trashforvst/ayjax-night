@@ -1,8 +1,8 @@
 {
-  "name": "Radio Voice",
-  "category": "Vox",
+  "name": "Radio Formant",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 20,
     "a_voxFormant": 40,
     "a_voxMove": 40,

@@ -4,11 +4,21 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 828 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 884 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: Klänge statt Instrument-Umschalter (automatisch geprüft)
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Klänge | 102 Kandidaten (jeder Layer jedes Werkspresets, ohne Effekte), davon 47 behalten, die sich klar unterscheiden: zwei Klänge ≥ 10, jeder Klang gedreht (drei Kartenregler, MOOD, SPACE je ±25 %) gegen jeden anderen ≥ 8 | 470 gedrehte Fassungen grün |
+| | alle Dateien geladen, Namen eindeutig, jede Familie ≥ 3, alle −20 LUFS (±0.3) allein | grün |
+| | Klang für Sound B wählen ändert nur Sound B (Effekte, Sound A bleiben); Werte übernommen; Name kommt mit dem Projekt zurück; Preset zeigt den Namen seines Klangs | grün |
+| | zwei Bells im selben Preset klingen verschieden (das alte Problem: „BELL“ war immer dieselbe Bell) | grün |
+| FORMANT | VOX heißt jetzt FORMANT (klingt nicht wie echte Stimme), Gruppe „Formant“; alte Presets/Projekte mit „VOX“/„Vox“ laden weiter | grün |
 
 ## Neu in v3 (automatisch geprüft)
 

@@ -1,0 +1,22 @@
+{
+  "name": "Falling Pad",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 90,
+    "padUnison": 70,
+    "cutoff": 7000,
+    "attack": 600,
+    "decay": 3000,
+    "sustain": 85,
+    "release": 3000,
+    "fenvAmt": 15,
+    "fattack": 1200,
+    "fdecay": 4000,
+    "fsustain": 40,
+    "frelease": 3000,
+    "pitchEnv": 24,
+    "pitchTime": 3000,
+    "level": -9.6
+  }
+}

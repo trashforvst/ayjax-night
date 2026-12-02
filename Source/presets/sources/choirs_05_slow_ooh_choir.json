@@ -1,0 +1,17 @@
+{
+  "name": "Slow Ooh Choir",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 60,
+    "airBreath": 40,
+    "airVibrato": 30,
+    "cutoff": 4000,
+    "attack": 1500,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 2200,
+    "fenvAmt": 0,
+    "level": 2.3
+  }
+}

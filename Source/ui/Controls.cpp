@@ -5,6 +5,7 @@
 #include "engines/AirEngine.h"
 #include "engines/GrainEngine.h"
 #include "engines/TineEngine.h"
+#include "presets/SourceLibrary.h"
 
 namespace ayx::gui
 {
@@ -257,27 +258,27 @@ namespace ayx::gui
 
     juce::String EngineCard::shortName (int e)
     {
-        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN", "TINE" };
+        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE" };
         return names[juce::jlimit (0, 7, e)];
     }
 
     juce::String EngineCard::description (int e)
     {
         static const char* text[] = {
-            "Glassy bells. BRIGHT adds shine, INHARM makes them metallic.",
-            "Soft plucked strings. DAMP softens them, PICK changes the body.",
-            "Wide synth pad. SHAPE goes soft to buzzy, VOICES stacks it wider.",
-            "Breathy choir. VOWEL goes aah to ooh, BREATH adds air.",
-            "Clean piano. TONE goes felt to bright, WARM detunes the strings.",
-            "Vocal chops. Pick a VOWEL, FORMANT makes the voice deep or high.",
-            "Grain texture. Sparkles to clouds, SPREAD adds octaves and fifths.",
-            "Electric piano with struck tines. Play hard and BARK makes it growl." };
+            "Bells. BRIGHT adds shine, INHARM makes them metallic.",
+            "Plucks. DAMP softens the string, PICK changes the body.",
+            "Pads. SHAPE goes soft to buzzy, VOICES stacks it wider.",
+            "Choirs. Breathy aah and ooh, BREATH adds air.",
+            "Piano. TONE goes felt to bright, WARM detunes the strings.",
+            "Formant. A synthetic vowel tone (no real voice). SIZE = throat size.",
+            "Particles. Tiny grains, sparkles to clouds. SPREAD adds octaves.",
+            "E-Piano. Struck tines - play hard and BARK makes it growl." };
         return text[juce::jlimit (0, 7, e)];
     }
 
     void EngineCard::setView (const EngineView& v)
     {
-        const bool changed = v.engine != view.engine || v.on != view.on || std::abs (v.p1 - view.p1) > 0.002f
+        const bool changed = v.engine != view.engine || v.on != view.on || v.source != view.source || std::abs (v.p1 - view.p1) > 0.002f
                              || std::abs (v.p2 - view.p2) > 0.002f || std::abs (v.p3 - view.p3) > 0.002f;
         view = v;
         if (changed) repaint();
@@ -302,32 +303,47 @@ namespace ayx::gui
 
     void EngineCard::step (int dir)
     {
-        const int n = static_cast<int> (engineParam.getNormalisableRange().end) + 1;
-        const int cur = juce::roundToInt (engineParam.convertFrom0to1 (engineParam.getValue()));
-        const int next = (cur + dir + n) % n;
-        engineParam.beginChangeGesture();
-        engineParam.setValueNotifyingHost (engineParam.convertTo0to1 (static_cast<float> (next)));
-        engineParam.endChangeGesture();
+        const int n = SourceLibrary::all().size();
+        if (n == 0 || ! onPickSource) return;
+        const int cur = currentSource ? currentSource (layer) : -1;
+        int next = (cur + dir + n) % n;
+        if (cur < 0)
+        {
+            // Layer ohne Bibliotheks-Klang (eigener Klang eines Presets): beim ersten Klang derselben Familie anfangen
+            int first = 0;
+            for (int i = 0; i < n; ++i)
+                if (SourceLibrary::all().getReference (i).family == SourceLibrary::familyOf (view.engine)) { first = i; break; }
+            next = dir > 0 ? first : (first - 1 + n) % n;
+        }
+        onPickSource (layer, next);
     }
 
     void EngineCard::showMenu()
     {
+        const auto& lib = SourceLibrary::all();
+        const int cur = currentSource ? currentSource (layer) : -1;
         juce::PopupMenu m;
         m.addSectionHeader (layer == 0 ? "SOUND A" : "SOUND B");
-        const int cur = juce::roundToInt (engineParam.convertFrom0to1 (engineParam.getValue()));
-        for (int e = 0; e < 8; ++e)
-            m.addItem (e + 1, shortName (e) + "   " + description (e).upToFirstOccurrenceOf (".", false, false), true, e == cur);
+        for (const auto& fam : SourceLibrary::families())
+        {
+            juce::PopupMenu sub;
+            bool any = false, holds = false;
+            for (int i = 0; i < lib.size(); ++i)
+                if (lib.getReference (i).family == fam)
+                {
+                    sub.addItem (i + 1, lib.getReference (i).name, true, i == cur);
+                    any = true;
+                    holds = holds || i == cur;
+                }
+            if (any) m.addSubMenu (fam.toUpperCase(), sub, true, nullptr, holds);
+        }
         m.setLookAndFeel (&getLookAndFeel());
         juce::Component::SafePointer<EngineCard> sp (this);
         m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this).withTargetScreenArea (localAreaToGlobal (selectorArea().toNearestInt())),
                          [sp] (int r)
                          {
-                             if (auto* c = sp.getComponent(); c != nullptr && r > 0)
-                             {
-                                 c->engineParam.beginChangeGesture();
-                                 c->engineParam.setValueNotifyingHost (c->engineParam.convertTo0to1 (static_cast<float> (r - 1)));
-                                 c->engineParam.endChangeGesture();
-                             }
+                             if (auto* c = sp.getComponent(); c != nullptr && r > 0 && c->onPickSource)
+                                 c->onPickSource (c->layer, r - 1);
                          });
     }
 
@@ -361,9 +377,10 @@ namespace ayx::gui
         ui::drawControlBox (g, s, false, over, false, true, t, k);
         ui::drawChevron (g, { s.getX() + 13.f * k, s.getCentreY() }, 6.f * k, 2, over && mouse.x < s.getX() + 26.f * k ? t.iconHi : t.icon, std::max (1.f, 1.3f * k));
         ui::drawChevron (g, { s.getRight() - 13.f * k, s.getCentreY() }, 6.f * k, 1, over && mouse.x > s.getRight() - 26.f * k ? t.iconHi : t.icon, std::max (1.f, 1.3f * k));
-        g.setFont (ui::display (12.5f * k));
+        g.setFont (ui::font (13.f * k, ui::SemiBold));
         g.setColour (t.textHi);
-        g.drawText (shortName (view.engine), s.reduced (26.f * k, 0.f), juce::Justification::centred, false);
+        g.drawFittedText (view.source.isNotEmpty() ? view.source : shortName (view.engine), s.reduced (26.f * k, 0.f).toNearestInt(),
+                          juce::Justification::centred, 1, 0.75f);
 
         // ein Satz Erklärung
         g.setFont (ui::font (11.5f * k, ui::Regular));

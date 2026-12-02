@@ -220,6 +220,15 @@ int main (int argc, char** argv)
         for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
         return ctx.failures == 0 ? 0 : 1;
     }
+    if (const int i = args.indexOf ("--source-similarity"); i >= 0)
+    {
+        const juce::String f = i + 1 < args.size() && ! args[i + 1].startsWith ("--") ? args[i + 1] : juce::String();
+        test::sourceSimilarityTests (ctx, ! args.contains ("--no-variants"), f.isEmpty() ? juce::File() : juce::File::getCurrentWorkingDirectory().getChildFile (f), 0.f);
+        std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures);
+        for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
+        return ctx.failures == 0 ? 0 : 1;
+    }
+    if (args.contains ("--source-levels")) { test::sourceLevels(); return 0; }
     if (const int i = args.indexOf ("--sim-pairs"); i >= 0)
     {
         juce::StringArray pairs;
@@ -250,6 +259,7 @@ int main (int argc, char** argv)
             test::v2Tests (ctx);
             test::v3Tests (ctx);
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
+            test::sourceSimilarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
         }
         if (args.contains ("--render")) test::renderHoerproben (ctx, juce::File (value ("--render")), true);

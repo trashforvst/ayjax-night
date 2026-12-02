@@ -1,0 +1,17 @@
+{
+  "name": "Grain Cloud",
+  "family": "Particles",
+  "params": {
+    "engine": "GRAIN",
+    "grainDensity": 85,
+    "grainSize": 80,
+    "grainSpread": 30,
+    "cutoff": 6000,
+    "attack": 40,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 1800,
+    "fenvAmt": 0,
+    "level": -4.4
+  }
+}

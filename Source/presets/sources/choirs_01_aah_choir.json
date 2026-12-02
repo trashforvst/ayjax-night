@@ -1,0 +1,17 @@
+{
+  "name": "Aah Choir",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 5,
+    "airBreath": 25,
+    "airVibrato": 35,
+    "cutoff": 5000,
+    "attack": 500,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 2200,
+    "fenvAmt": 0,
+    "level": 0.3
+  }
+}

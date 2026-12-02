@@ -1,8 +1,8 @@
 {
   "name": "Robot Choir",
-  "category": "Vox",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 25,
     "a_voxFormant": 45,
     "a_voxMove": 15,

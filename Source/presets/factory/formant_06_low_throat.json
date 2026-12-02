@@ -1,8 +1,8 @@
 {
-  "name": "Low Choir Chop",
-  "category": "Vox",
+  "name": "Low Throat",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 85,
     "a_voxFormant": 25,
     "a_voxMove": 25,

@@ -11,7 +11,7 @@ namespace ayx
 
     const juce::StringArray& PresetLibrary::categories()
     {
-        static const juce::StringArray c { "Keys", "Pads", "Vox", "Textures", "Bells", "Plucks", "Air", "Layers", "Leads", "Future" };
+        static const juce::StringArray c { "Keys", "Pads", "Formant", "Textures", "Bells", "Plucks", "Air", "Layers", "Leads", "Future" };
         return c;
     }
 
@@ -24,6 +24,7 @@ namespace ayx
 
         out.name = root.getProperty ("name", "").toString().trim();
         out.category = root.getProperty ("category", "").toString().trim();
+        if (out.category == "Vox") out.category = "Formant";      // alter Gruppenname (bis v3)
         if (out.name.isEmpty()) { error = "missing name"; return false; }
         if (! categories().contains (out.category)) { error = "unknown category '" + out.category + "'"; return false; }
 
@@ -39,7 +40,9 @@ namespace ayx
                 float v = 0.f;
                 if (prop.value.isString())
                 {
-                    const int ci = params::choicesFor (idx).indexOf (prop.value.toString().toUpperCase());
+                    auto name = prop.value.toString().toUpperCase();
+                    if (name == "VOX") name = "FORMANT";            // alter Name (bis v3), eigene Presets laden weiter
+                    const int ci = params::choicesFor (idx).indexOf (name);
                     if (ci < 0) { error = "bad value for " + d.id; return false; }
                     v = static_cast<float> (ci);
                 }

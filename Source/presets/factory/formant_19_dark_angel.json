@@ -1,8 +1,8 @@
 {
   "name": "Dark Angel",
-  "category": "Vox",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 100,
     "a_voxFormant": 32,
     "a_voxMove": 25,

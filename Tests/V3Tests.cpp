@@ -2,6 +2,7 @@
 #include "TestUtil.h"
 #include "engines/TineEngine.h"
 #include "ui/PresetBrowser.h"
+#include "presets/SourceLibrary.h"
 #include <cstring>
 
 namespace test
@@ -70,6 +71,61 @@ namespace test
             const float held = rms (b, static_cast<int> (0.7 * SR3), 4800), after = rms (b, static_cast<int> (1.6 * SR3), 4800);
             ctx.check (dB (after) < dB (held) - 35.f, "TINE: Filzdaempfer beim Loslassen (" + juce::String (dB (held) - dB (after), 1) + " dB leiser nach 0.6 s)");
             ctx.check (TineEngine::driveFor (1.f, 1.f, 4000.f) < TineEngine::driveFor (1.f, 1.f, 200.f), "TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)");
+        }
+
+        // Klaenge fuer Sound A/B (statt Instrument umschalten)
+        {
+            const auto& lib = SourceLibrary::all();
+            const auto files = juce::File (AYJAX_SOURCE_DIR).getChildFile ("Source/presets/sources").findChildFiles (juce::File::findFiles, false, "*.json");
+            ctx.check (lib.size() == files.size() && lib.size() >= 40, "Klaenge: alle Dateien geladen (" + juce::String (lib.size()) + " von " + juce::String (files.size()) + ")");
+            juce::StringArray names;
+            bool famOk = true;
+            juce::String famText;
+            for (const auto& f : SourceLibrary::families())
+            {
+                int c = 0;
+                for (const auto& sr : lib) c += sr.family == f ? 1 : 0;
+                famOk = famOk && c >= 3;
+                famText << f << " " << c << "  ";
+            }
+            for (const auto& sr : lib) names.addIfNotAlreadyThere (sr.name);
+            ctx.check (famOk && names.size() == lib.size(), "Klaenge: Namen eindeutig, jede Familie mindestens 3: " + famText);
+
+            auto p = makeProc (SR3, 512);
+            p->applyFactoryPreset (PresetLibrary::indexOf ("Velvet Tines"));
+            ctx.check (p->getLayerSource (0) == "Classic E-Piano", "Klaenge: Preset zeigt den Namen seines Klangs (" + p->getLayerSource (0) + ")");
+            std::array<float, Count> before {};
+            for (const auto& d : defs()) before[static_cast<size_t> (d.index)] = p->getParamReal (d.index);
+            const int bell = SourceLibrary::indexOf ("Glass Bell");
+            p->applySource (1, bell, true);
+            bool onlyB = true, fxSame = true;
+            for (const auto& d : defs())
+            {
+                const bool inB = d.index >= BEngine && d.index < BEngine + LayerStride;
+                const bool same = std::abs (p->getParamReal (d.index) - before[static_cast<size_t> (d.index)]) < 1.0e-4f;
+                if (! inB && ! same) { onlyB = false; if (d.index >= TapeOn) fxSame = false; }
+            }
+            ctx.check (onlyB && fxSame, "Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)");
+            ctx.check (p->getLayerSource (1) == "Glass Bell" && p->getParamReal (BOn) > 0.5f
+                       && std::abs (p->getParamReal (BBellInharm) - lib.getReference (bell).values[static_cast<size_t> (ABellInharm - AEngine)]) < 1.0e-3f,
+                       "Klaenge: Sound B ist jetzt Glass Bell (an, Werte uebernommen)");
+            juce::MemoryBlock mb;
+            p->getStateInformation (mb);
+            auto q = makeProc (SR3, 512);
+            q->setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
+            ctx.check (q->getLayerSource (0) == "Classic E-Piano" && q->getLayerSource (1) == "Glass Bell", "Klaenge: Namen kommen mit dem Projekt zurueck");
+            // zwei verschiedene Bells klingen verschieden, im selben Preset
+            auto bellPeak = [] (const juce::String& nm)
+            {
+                auto r = makeProc (SR3, 512);
+                r->applyFactoryPreset (PresetLibrary::indexOf ("Velvet Tines"));
+                r->applySource (0, SourceLibrary::indexOf (nm), true);
+                return render (*r, { on (SR3, 0.0, 69, 0.8f) }, SR3, 1.0, 512);
+            };
+            const auto b1 = bellPeak ("Glass Bell"), b2 = bellPeak ("Low Gong");
+            float diff = 0.f;
+            for (int i = 0; i < b1.getNumSamples(); ++i) diff = std::max (diff, std::abs (b1.getSample (0, i) - b2.getSample (0, i)));
+            ctx.check (diff > 0.05f, "Klaenge: Glass Bell und Low Gong klingen im selben Preset verschieden");
         }
 
         // Wuerfel: setzt auch das XY-Feld (MOOD x SPACE) neu, alles andere bleibt wie im Preset

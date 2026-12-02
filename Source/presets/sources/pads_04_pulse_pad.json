@@ -1,0 +1,20 @@
+{
+  "name": "Pulse Pad",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 95,
+    "padUnison": 35,
+    "cutoff": 3000,
+    "attack": 5,
+    "decay": 1500,
+    "sustain": 80,
+    "release": 400,
+    "fenvAmt": 30,
+    "fattack": 1,
+    "fdecay": 400,
+    "fsustain": 30,
+    "frelease": 300,
+    "level": -10.1
+  }
+}

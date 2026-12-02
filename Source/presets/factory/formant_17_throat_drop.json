@@ -1,8 +1,8 @@
 {
   "name": "Throat Drop",
-  "category": "Vox",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 80,
     "a_voxFormant": 18,
     "a_voxMove": 10,

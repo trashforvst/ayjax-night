@@ -13,7 +13,7 @@
     "a_release": 2200,
     "a_fenvAmt": 0,
     "a_octave": 1,
-    "b_engine": "VOX",
+    "b_engine": "FORMANT",
     "b_on": true,
     "b_voxVowel": 70,
     "b_voxFormant": 75,

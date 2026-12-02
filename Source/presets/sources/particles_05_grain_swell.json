@@ -1,0 +1,17 @@
+{
+  "name": "Grain Swell",
+  "family": "Particles",
+  "params": {
+    "engine": "GRAIN",
+    "grainDensity": 80,
+    "grainSize": 60,
+    "grainSpread": 25,
+    "cutoff": 10000,
+    "attack": 900,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 4000,
+    "fenvAmt": 0,
+    "level": -3.4
+  }
+}

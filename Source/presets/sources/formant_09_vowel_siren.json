@@ -1,0 +1,19 @@
+{
+  "name": "Vowel Siren",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "voxVowel": 75,
+    "voxFormant": 45,
+    "voxMove": 10,
+    "cutoff": 10000,
+    "attack": 20,
+    "decay": 900,
+    "sustain": 100,
+    "release": 700,
+    "fenvAmt": 0,
+    "pitchEnv": 24,
+    "pitchTime": 1400,
+    "level": -7.3
+  }
+}

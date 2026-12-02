@@ -104,34 +104,34 @@
     ok    Gravity Drop: Pegel ok (Spitze -13.1 dBFS)
     ok    Gravity Drop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Gravity Drop: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ghost Chop: keine NaN/Inf
-    ok    Ghost Chop: Pegel ok (Spitze -11.5 dBFS)
-    ok    Ghost Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ghost Chop: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Oh Yeah Chop: keine NaN/Inf
-    ok    Oh Yeah Chop: Pegel ok (Spitze -12.3 dBFS)
-    ok    Oh Yeah Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Oh Yeah Chop: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Ghost Vowel: keine NaN/Inf
+    ok    Ghost Vowel: Pegel ok (Spitze -11.5 dBFS)
+    ok    Ghost Vowel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Ghost Vowel: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Oh Glide: keine NaN/Inf
+    ok    Oh Glide: Pegel ok (Spitze -12.3 dBFS)
+    ok    Oh Glide: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Oh Glide: keine Haenger-Noten (aktive Stimmen 0)
     ok    Pitched Up Hook: keine NaN/Inf
     ok    Pitched Up Hook: Pegel ok (Spitze -13.6 dBFS)
     ok    Pitched Up Hook: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Pitched Up Hook: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Low Choir Chop: keine NaN/Inf
-    ok    Low Choir Chop: Pegel ok (Spitze -13.1 dBFS)
-    ok    Low Choir Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Low Choir Chop: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Low Throat: keine NaN/Inf
+    ok    Low Throat: Pegel ok (Spitze -13.1 dBFS)
+    ok    Low Throat: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Low Throat: keine Haenger-Noten (aktive Stimmen 0)
     ok    Ee Glide Lead: keine NaN/Inf
     ok    Ee Glide Lead: Pegel ok (Spitze -14.7 dBFS)
     ok    Ee Glide Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Ee Glide Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Radio Voice: keine NaN/Inf
-    ok    Radio Voice: Pegel ok (Spitze -13.2 dBFS)
-    ok    Radio Voice: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Radio Voice: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Hey Chop: keine NaN/Inf
-    ok    Hey Chop: Pegel ok (Spitze -5.5 dBFS)
-    ok    Hey Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Hey Chop: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Radio Formant: keine NaN/Inf
+    ok    Radio Formant: Pegel ok (Spitze -13.2 dBFS)
+    ok    Radio Formant: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Radio Formant: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Short Vowel: keine NaN/Inf
+    ok    Short Vowel: Pegel ok (Spitze -5.5 dBFS)
+    ok    Short Vowel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Short Vowel: keine Haenger-Noten (aktive Stimmen 0)
     ok    Robot Choir: keine NaN/Inf
     ok    Robot Choir: Pegel ok (Spitze -11.1 dBFS)
     ok    Robot Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -140,10 +140,10 @@
     ok    Formant Spiral: Pegel ok (Spitze -12.8 dBFS)
     ok    Formant Spiral: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Formant Spiral: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Chop Machine: keine NaN/Inf
-    ok    Chop Machine: Pegel ok (Spitze -11.8 dBFS)
-    ok    Chop Machine: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Chop Machine: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Vowel Machine: keine NaN/Inf
+    ok    Vowel Machine: Pegel ok (Spitze -11.8 dBFS)
+    ok    Vowel Machine: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Vowel Machine: keine Haenger-Noten (aktive Stimmen 0)
     ok    Throat Drop: keine NaN/Inf
     ok    Throat Drop: Pegel ok (Spitze -13.0 dBFS)
     ok    Throat Drop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -152,10 +152,10 @@
     ok    Dark Angel: Pegel ok (Spitze -17.7 dBFS)
     ok    Dark Angel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Dark Angel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Vocal Siren: keine NaN/Inf
-    ok    Vocal Siren: Pegel ok (Spitze -11.1 dBFS)
-    ok    Vocal Siren: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Vocal Siren: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Vowel Siren: keine NaN/Inf
+    ok    Vowel Siren: Pegel ok (Spitze -11.1 dBFS)
+    ok    Vowel Siren: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Vowel Siren: keine Haenger-Noten (aktive Stimmen 0)
     ok    Starfield: keine NaN/Inf
     ok    Starfield: Pegel ok (Spitze -10.3 dBFS)
     ok    Starfield: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -436,15 +436,15 @@
     ok    KEYS E1: 41.202 Hz, Fehler -0.05 ct (L -0.1 / R -0.0 ct)
     ok    KEYS C7: 2093.341 Hz, Fehler 0.28 ct (L 0.3 / R 0.3 ct)
     ok    KEYS C8: 4186.691 Hz, Fehler 0.28 ct (L 0.3 / R 0.3 ct)
-    ok    VOX A4: 440.018 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX A4 Tune +100 ct: 466.183 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX A4 Tune -37 ct: 430.714 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX A4 Oktave +1: 880.036 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX A4 Oktave -2: 110.004 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX A4 Detune +50 ct: 452.911 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX E1: 41.205 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX C7: 2093.091 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
-    ok    VOX C8: 4186.182 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4: 440.018 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4 Tune +100 ct: 466.183 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4 Tune -37 ct: 430.714 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4 Oktave +1: 880.036 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4 Oktave -2: 110.004 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT A4 Detune +50 ct: 452.911 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT E1: 41.205 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT C7: 2093.091 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
+    ok    FORMANT C8: 4186.182 Hz, Fehler 0.07 ct (L 0.0 / R 0.0 ct)
     ok    GRAIN A4: 439.804 Hz, Fehler -0.77 ct (L 0.0 / R 0.0 ct) (Grenze 5 ct: Kornwolke)
     ok    GRAIN A4 Tune +100 ct: 466.513 Hz, Fehler 1.30 ct (L 0.0 / R 0.0 ct) (Grenze 5 ct: Kornwolke)
     ok    GRAIN A4 Tune -37 ct: 430.758 Hz, Fehler 0.25 ct (L 0.0 / R 0.0 ct) (Grenze 5 ct: Kornwolke)
@@ -491,12 +491,12 @@
     ok    KEYS TONE 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    KEYS TONE 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    KEYS TONE 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 0 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 0 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 0 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
-    ok    VOX VOWEL 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 0 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 0 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 0 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    FORMANT VOWEL 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    GRAIN SPREAD 0 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    GRAIN SPREAD 0 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    GRAIN SPREAD 0 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
@@ -669,7 +669,7 @@
 
 == Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
     ok    mindestens 80 Werkspresets (91)
-    ok    3-20 Presets je Kategorie (Doppelte entfernt): Keys 17  Pads 9  Vox 13  Textures 11  Bells 7  Plucks 8  Air 3  Layers 3  Leads 9  Future 11  
+    ok    3-20 Presets je Kategorie (Doppelte entfernt): Keys 17  Pads 9  Formant 13  Textures 11  Bells 7  Plucks 8  Air 3  Layers 3  Leads 9  Future 11  
     ok    alle Preset-Dateien geladen: 91 von 91
     ok    alle Presets klingen bei Makros 0 % und 100 % ()
     ok    eigenes Preset gespeichert: My Night  Test.json 
@@ -715,6 +715,13 @@
     ok    TINE: BARK laesst hart gespielte Toene bellen (-10.5 -> -0.5 dB)
     ok    TINE: Filzdaempfer beim Loslassen (208.9 dB leiser nach 0.6 s)
     ok    TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)
+    ok    Klaenge: alle Dateien geladen (47 von 47)
+    ok    Klaenge: Namen eindeutig, jede Familie mindestens 3: Piano 3  E-Piano 5  Bells 7  Plucks 5  Pads 7  Choirs 6  Formant 8  Particles 6  
+    ok    Klaenge: Preset zeigt den Namen seines Klangs (Classic E-Piano)
+    ok    Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)
+    ok    Klaenge: Sound B ist jetzt Glass Bell (an, Werte uebernommen)
+    ok    Klaenge: Namen kommen mit dem Projekt zurueck
+    ok    Klaenge: Glass Bell und Low Gong klingen im selben Preset verschieden
     ok    Wuerfel: XY-Feld bleibt zwischen 15 und 85 % (15.0 .. 85.0)
     ok    Wuerfel: XY-Feld landet ueberall (links 202, oben 199 von 400)
     ok    Wuerfel: nur MOOD und SPACE geaendert, Punkt bewegt sich sichtbar (395 von 400)
@@ -767,19 +774,19 @@
     ok    Pads/Sub Swell erzeugt Klang
     ok    Pads/Ring Fog erzeugt Klang
     ok    Pads/Gravity Drop erzeugt Klang
-    ok    Vox/Ghost Chop erzeugt Klang
-    ok    Vox/Oh Yeah Chop erzeugt Klang
-    ok    Vox/Pitched Up Hook erzeugt Klang
-    ok    Vox/Low Choir Chop erzeugt Klang
-    ok    Vox/Ee Glide Lead erzeugt Klang
-    ok    Vox/Radio Voice erzeugt Klang
-    ok    Vox/Hey Chop erzeugt Klang
-    ok    Vox/Robot Choir erzeugt Klang
-    ok    Vox/Formant Spiral erzeugt Klang
-    ok    Vox/Chop Machine erzeugt Klang
-    ok    Vox/Throat Drop erzeugt Klang
-    ok    Vox/Dark Angel erzeugt Klang
-    ok    Vox/Vocal Siren erzeugt Klang
+    ok    Formant/Ghost Vowel erzeugt Klang
+    ok    Formant/Oh Glide erzeugt Klang
+    ok    Formant/Pitched Up Hook erzeugt Klang
+    ok    Formant/Low Throat erzeugt Klang
+    ok    Formant/Ee Glide Lead erzeugt Klang
+    ok    Formant/Radio Formant erzeugt Klang
+    ok    Formant/Short Vowel erzeugt Klang
+    ok    Formant/Robot Choir erzeugt Klang
+    ok    Formant/Formant Spiral erzeugt Klang
+    ok    Formant/Vowel Machine erzeugt Klang
+    ok    Formant/Throat Drop erzeugt Klang
+    ok    Formant/Dark Angel erzeugt Klang
+    ok    Formant/Vowel Siren erzeugt Klang
     ok    Textures/Starfield erzeugt Klang
     ok    Textures/Dust Cloud erzeugt Klang
     ok    Textures/Frozen Light erzeugt Klang
@@ -833,38 +840,89 @@
     ok    Future/Bloom Gate erzeugt Klang
     ok    Future/Tomorrow Signal erzeugt Klang
     ok    kleinster Abstand zweier Presets 10.1 (Keys/Velvet Tines / Keys/Tine Stutter, Grenze 9.5)
-    ok    1726 gedrehte Fassungen gegen 91 Presets: kleinster Abstand 8.0 (Vox/Chop Machine (XY +gross) ~ Future/Glitch Angel, Grenze 7.5)
+    ok    1726 gedrehte Fassungen gegen 91 Presets: kleinster Abstand 8.0 (Formant/Vowel Machine (XY +gross) ~ Future/Glitch Angel, Grenze 7.5)
+
+== Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld
+    ok    Piano/Bright Piano erzeugt Klang
+    ok    Piano/Grand Piano erzeugt Klang
+    ok    Piano/Music Box Piano erzeugt Klang
+    ok    E-Piano/Bent E-Piano erzeugt Klang
+    ok    E-Piano/Bright E-Piano erzeugt Klang
+    ok    E-Piano/Classic E-Piano erzeugt Klang
+    ok    E-Piano/Growl E-Piano erzeugt Klang
+    ok    E-Piano/Rising E-Piano erzeugt Klang
+    ok    Bells/Glass Bell erzeugt Klang
+    ok    Bells/Ice Chime erzeugt Klang
+    ok    Bells/Low Gong erzeugt Klang
+    ok    Bells/Rising Bell erzeugt Klang
+    ok    Bells/Soft Bell erzeugt Klang
+    ok    Bells/Sparkle Bell erzeugt Klang
+    ok    Bells/Tiny Bell erzeugt Klang
+    ok    Plucks/Bright Harp erzeugt Klang
+    ok    Plucks/Kalimba erzeugt Klang
+    ok    Plucks/Laser Pluck erzeugt Klang
+    ok    Plucks/Low Lute erzeugt Klang
+    ok    Plucks/Soft Harp erzeugt Klang
+    ok    Pads/Bright Wide Pad erzeugt Klang
+    ok    Pads/Dark Low Pad erzeugt Klang
+    ok    Pads/Falling Pad erzeugt Klang
+    ok    Pads/Pulse Pad erzeugt Klang
+    ok    Pads/Slow Dark Pad erzeugt Klang
+    ok    Pads/Sub Swell erzeugt Klang
+    ok    Pads/Warm Pad erzeugt Klang
+    ok    Choirs/Aah Choir erzeugt Klang
+    ok    Choirs/Breath Choir erzeugt Klang
+    ok    Choirs/Laser Whistle erzeugt Klang
+    ok    Choirs/Low Ooh Choir erzeugt Klang
+    ok    Choirs/Slow Ooh Choir erzeugt Klang
+    ok    Choirs/Soft Whistle erzeugt Klang
+    ok    Formant/Aah Vowel erzeugt Klang
+    ok    Formant/Bright Aah Lead erzeugt Klang
+    ok    Formant/Dark Ooh Swell erzeugt Klang
+    ok    Formant/High Ooh Scoop erzeugt Klang
+    ok    Formant/Low Throat erzeugt Klang
+    ok    Formant/Throat Drop erzeugt Klang
+    ok    Formant/Vowel Blip erzeugt Klang
+    ok    Formant/Vowel Siren erzeugt Klang
+    ok    Particles/Glass Insects erzeugt Klang
+    ok    Particles/Grain Cloud erzeugt Klang
+    ok    Particles/Grain Flicker erzeugt Klang
+    ok    Particles/Grain Rain erzeugt Klang
+    ok    Particles/Grain Swell erzeugt Klang
+    ok    Particles/Starfield erzeugt Klang
+    ok    kleinster Abstand zweier Klaenge 10.1 (Choirs/Aah Choir / Choirs/Soft Whistle, Grenze 9.5)
+    ok    470 gedrehte Fassungen gegen 47 Klaenge: kleinster Abstand 8.2 (Particles/Starfield (DENSITY +) ~ Particles/Grain Rain, Grenze 7.5)
 
 == Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 3.02 % (Midnight Grand),  16 Stimmen: 4.71 % (Drop Keys)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.02 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (4.71 %)
-    Pads     8 Stimmen: 2.52 % (Spiral Staircase),  16 Stimmen: 3.94 % (Gated Halo)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (2.52 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (3.94 %)
-    Vox      8 Stimmen: 3.99 % (Pitched Up Hook),  16 Stimmen: 4.66 % (Throat Drop)
-    ok    Vox: 8 Stimmen unter 5 % eines Kerns (3.99 %)
-    ok    Vox: 16 Stimmen unter 10 % eines Kerns (4.66 %)
-    Textures 8 Stimmen: 4.35 % (Dust Cloud),  16 Stimmen: 7.49 % (Dust Cloud)
-    ok    Textures: 8 Stimmen unter 5 % eines Kerns (4.35 %)
-    ok    Textures: 16 Stimmen unter 10 % eines Kerns (7.49 %)
-    Bells    8 Stimmen: 3.02 % (Tine And Bell),  16 Stimmen: 5.23 % (Tine And Bell)
-    ok    Bells: 8 Stimmen unter 5 % eines Kerns (3.02 %)
-    ok    Bells: 16 Stimmen unter 10 % eines Kerns (5.23 %)
-    Plucks   8 Stimmen: 2.23 % (Rubber Band),  16 Stimmen: 2.99 % (Laser Pluck)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.23 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (2.99 %)
-    Air      8 Stimmen: 2.48 % (Lonely Aah),  16 Stimmen: 3.91 % (Breath On Glass)
-    ok    Air: 8 Stimmen unter 5 % eines Kerns (2.48 %)
-    ok    Air: 16 Stimmen unter 10 % eines Kerns (3.91 %)
-    Layers   8 Stimmen: 3.45 % (Tine Choir),  16 Stimmen: 5.54 % (Piano Particles)
-    ok    Layers: 8 Stimmen unter 5 % eines Kerns (3.45 %)
-    ok    Layers: 16 Stimmen unter 10 % eines Kerns (5.54 %)
-    Leads    8 Stimmen: 2.05 % (Velvet Whistle),  16 Stimmen: 1.93 % (Velvet Whistle)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (2.05 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.93 %)
-    Future   8 Stimmen: 4.99 % (Mirror World),  16 Stimmen: 8.26 % (Hologram Choir)
-    ok    Future: 8 Stimmen unter 5 % eines Kerns (4.99 %)
-    ok    Future: 16 Stimmen unter 10 % eines Kerns (8.26 %)
+    Keys     8 Stimmen: 3.34 % (Glass Tine Bell),  16 Stimmen: 4.87 % (Glass Tine Bell)
+    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.34 %)
+    ok    Keys: 16 Stimmen unter 10 % eines Kerns (4.87 %)
+    Pads     8 Stimmen: 2.57 % (Resonant Fog),  16 Stimmen: 3.96 % (Gated Halo)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (2.57 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (3.96 %)
+    Formant  8 Stimmen: 3.42 % (Low Throat),  16 Stimmen: 5.08 % (Ghost Vowel)
+    ok    Formant: 8 Stimmen unter 5 % eines Kerns (3.42 %)
+    ok    Formant: 16 Stimmen unter 10 % eines Kerns (5.08 %)
+    Textures 8 Stimmen: 4.22 % (Dust Cloud),  16 Stimmen: 7.30 % (Dust Cloud)
+    ok    Textures: 8 Stimmen unter 5 % eines Kerns (4.22 %)
+    ok    Textures: 16 Stimmen unter 10 % eines Kerns (7.30 %)
+    Bells    8 Stimmen: 3.00 % (Velvet Tower),  16 Stimmen: 4.95 % (Tine And Bell)
+    ok    Bells: 8 Stimmen unter 5 % eines Kerns (3.00 %)
+    ok    Bells: 16 Stimmen unter 10 % eines Kerns (4.95 %)
+    Plucks   8 Stimmen: 1.95 % (Rubber Band),  16 Stimmen: 2.83 % (Rubber Band)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (1.95 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (2.83 %)
+    Air      8 Stimmen: 2.46 % (Breath On Glass),  16 Stimmen: 4.65 % (Low Hum Voices)
+    ok    Air: 8 Stimmen unter 5 % eines Kerns (2.46 %)
+    ok    Air: 16 Stimmen unter 10 % eines Kerns (4.65 %)
+    Layers   8 Stimmen: 4.06 % (Piano Particles),  16 Stimmen: 5.10 % (Piano Particles)
+    ok    Layers: 8 Stimmen unter 5 % eines Kerns (4.06 %)
+    ok    Layers: 16 Stimmen unter 10 % eines Kerns (5.10 %)
+    Leads    8 Stimmen: 1.52 % (Velvet Whistle),  16 Stimmen: 1.55 % (Thin Pulse Lead)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.52 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.55 %)
+    Future   8 Stimmen: 4.31 % (Time Freeze),  16 Stimmen: 7.23 % (Mirror World)
+    ok    Future: 8 Stimmen unter 5 % eines Kerns (4.31 %)
+    ok    Future: 16 Stimmen unter 10 % eines Kerns (7.23 %)
 
-828 checks, 0 failed
+884 checks, 0 failed

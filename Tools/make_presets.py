@@ -72,7 +72,7 @@ def keys(L=0, tone=45, dec=12, warm=25, cutoff=14000, release=1800, **kw):
                  release=release, fenvAmt=0, keytrack=0, **kw)
 
 def vox(L=0, vowel=0, formant=50, move=35, cutoff=10000, attack=6, decay=900, sustain=70, release=350, **kw):
-    return layer(L, "VOX", voxVowel=vowel, voxFormant=formant, voxMove=move, cutoff=cutoff, attack=attack, decay=decay,
+    return layer(L, "FORMANT", voxVowel=vowel, voxFormant=formant, voxMove=move, cutoff=cutoff, attack=attack, decay=decay,
                  sustain=sustain, release=release, fenvAmt=0, **kw)
 
 def grain(L=0, density=50, size=55, spread=35, cutoff=10000, attack=40, decay=3000, sustain=90, release=1800, **kw):
@@ -218,20 +218,20 @@ add("Keys", "Broken Music Box", merge(keys(tone=85, dec=4, warm=60, octave=2), h
 add("Keys", "Snowfall Keys", merge(keys(tone=50, dec=12, warm=12), bell(1, 45, 4, 35, 8000, octave=1, decay=5000, release=2500, level=-14), hall(45, 75, 6.5, 35, 5500), delay(16, "1/8.", 40, 45), drift(2, 6, 12)))
 
 # VOX (14): Vocal Chops und Stimmen
-add("Vox", "Ghost Chop", merge(vox(vowel=0, formant=55, move=40), hall(40, 70, 5.5, 30, 5000), delay(25, "1/8.", 40, 45), drift(2, 6, 10)))
-add("Vox", "Angel Chop", merge(vox(vowel=20, formant=75, move=30), hall(45, 80, 7, 40, 6000), delay(20, "1/4", 35, 40), shim(20), drift(2, 6, 12)))
-add("Vox", "Oh Yeah Chop", merge(vox(vowel=75, formant=50, move=80), hall(35, 60, 4.5, 25, 5000), delay(20, "1/16", 35, 45), drift(2, 6, 10)))
-add("Vox", "Whisper Chop", merge(vox(vowel=10, formant=60, move=45), air(1, 25, 85, 5, 6000, attack=20, decay=800, sustain=40, release=400, level=-8), blend(42), hall(40, 65, 5, 25, 5500), drift(2, 6, 12)))
-add("Vox", "Pitched Up Hook", merge(vox(vowel=10, formant=85, move=50, octave=1), hall(30, 55, 4, 20, 6000), delay(30, "1/8", 40, 40), drift(2, 6, 10)))
-add("Vox", "Low Choir Chop", merge(vox(vowel=85, formant=25, move=25, octave=-1, attack=40, sustain=85, release=900), hall(50, 80, 7, 40, 4000), chorus(25, 0.3, 50), drift(2, 8, 12)))
-add("Vox", "Stutter Voice", merge(vox(vowel=30, formant=60, move=30, sustain=90, release=300), lfo2(80, "1/16", "SQUARE"), delay(20, "1/8.", 40, 45), hall(35, 60, 4.5, 20, 5000), drift(1, 4, 8)))
-add("Vox", "Reverse Chop", merge(vox(vowel=25, formant=55, move=40), hall(40, 70, 5.5, 25, 5000), rvs(45, 700), drift(2, 6, 10)))
-add("Vox", "Vapor Vocal", merge(vox(vowel=40, formant=45, move=35, sustain=80, release=600), chorus(35, 0.3, 55), wobble(30, 35), tape(35, 10, 20, 45), hall(40, 65, 5, 25, 4500), atmos("TAPE", 35), drift(3, 8, 10)))
-add("Vox", "Ee Glide Lead", merge(vox(vowel=50, formant=60, move=20, sustain=95, release=500), mono(120), hall(35, 60, 4.5, 25, 5500), delay(20, "1/8.", 40, 45), drift(2, 4, 6)))
-add("Vox", "Choir Of One", merge(vox(vowel=70, formant=50, move=15, attack=60, sustain=100, release=1500), chorus(40, 0.25, 60), hall(55, 85, 8, 45, 4500), drift(3, 8, 15, 0.2)))
-add("Vox", "Radio Voice", merge(vox(vowel=20, formant=40, move=40, cutoff=3500), tape(50, 40, 20, 60), wobble(20, 50), hall(28, 45, 3, 15, 3500), atmos("STATIC", 45), drift(3, 6, 8)))
-add("Vox", "Hey Chop", merge(vox(vowel=30, formant=58, move=100, decay=350, sustain=0, release=250), delay(35, "1/8.", 42, 45), hall(30, 55, 4, 20, 5500), drift(1, 4, 10)))
-add("Vox", "Halo Vox", merge(vox(vowel=15, formant=65, move=30, attack=60, sustain=85, release=900), grain(1, 40, 50, 60, attack=200, level=-6), blend(40), hall(50, 80, 7, 40, 6000), shim(25), drift(2, 6, 15)))
+add("Formant", "Ghost Vowel", merge(vox(vowel=0, formant=55, move=40), hall(40, 70, 5.5, 30, 5000), delay(25, "1/8.", 40, 45), drift(2, 6, 10)))
+add("Formant", "Angel Chop", merge(vox(vowel=20, formant=75, move=30), hall(45, 80, 7, 40, 6000), delay(20, "1/4", 35, 40), shim(20), drift(2, 6, 12)))
+add("Formant", "Oh Glide", merge(vox(vowel=75, formant=50, move=80), hall(35, 60, 4.5, 25, 5000), delay(20, "1/16", 35, 45), drift(2, 6, 10)))
+add("Formant", "Whisper Chop", merge(vox(vowel=10, formant=60, move=45), air(1, 25, 85, 5, 6000, attack=20, decay=800, sustain=40, release=400, level=-8), blend(42), hall(40, 65, 5, 25, 5500), drift(2, 6, 12)))
+add("Formant", "Pitched Up Hook", merge(vox(vowel=10, formant=85, move=50, octave=1), hall(30, 55, 4, 20, 6000), delay(30, "1/8", 40, 40), drift(2, 6, 10)))
+add("Formant", "Low Throat", merge(vox(vowel=85, formant=25, move=25, octave=-1, attack=40, sustain=85, release=900), hall(50, 80, 7, 40, 4000), chorus(25, 0.3, 50), drift(2, 8, 12)))
+add("Formant", "Stutter Voice", merge(vox(vowel=30, formant=60, move=30, sustain=90, release=300), lfo2(80, "1/16", "SQUARE"), delay(20, "1/8.", 40, 45), hall(35, 60, 4.5, 20, 5000), drift(1, 4, 8)))
+add("Formant", "Reverse Chop", merge(vox(vowel=25, formant=55, move=40), hall(40, 70, 5.5, 25, 5000), rvs(45, 700), drift(2, 6, 10)))
+add("Formant", "Vapor Vocal", merge(vox(vowel=40, formant=45, move=35, sustain=80, release=600), chorus(35, 0.3, 55), wobble(30, 35), tape(35, 10, 20, 45), hall(40, 65, 5, 25, 4500), atmos("TAPE", 35), drift(3, 8, 10)))
+add("Formant", "Ee Glide Lead", merge(vox(vowel=50, formant=60, move=20, sustain=95, release=500), mono(120), hall(35, 60, 4.5, 25, 5500), delay(20, "1/8.", 40, 45), drift(2, 4, 6)))
+add("Formant", "Choir Of One", merge(vox(vowel=70, formant=50, move=15, attack=60, sustain=100, release=1500), chorus(40, 0.25, 60), hall(55, 85, 8, 45, 4500), drift(3, 8, 15, 0.2)))
+add("Formant", "Radio Formant", merge(vox(vowel=20, formant=40, move=40, cutoff=3500), tape(50, 40, 20, 60), wobble(20, 50), hall(28, 45, 3, 15, 3500), atmos("STATIC", 45), drift(3, 6, 8)))
+add("Formant", "Short Vowel", merge(vox(vowel=30, formant=58, move=100, decay=350, sustain=0, release=250), delay(35, "1/8.", 42, 45), hall(30, 55, 4, 20, 5500), drift(1, 4, 10)))
+add("Formant", "Halo Vox", merge(vox(vowel=15, formant=65, move=30, attack=60, sustain=85, release=900), grain(1, 40, 50, 60, attack=200, level=-6), blend(40), hall(50, 80, 7, 40, 6000), shim(25), drift(2, 6, 15)))
 
 # TEXTURES (14): Körner, Wolken, Geräusche
 add("Textures", "Starfield", merge(grain(density=25, size=20, spread=70), hall(50, 80, 7, 40, 6500), delay(25, "1/8.", 45, 40), drift(2, 6, 20)))

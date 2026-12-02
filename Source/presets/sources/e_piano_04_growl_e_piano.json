@@ -1,0 +1,19 @@
+{
+  "name": "Growl E-Piano",
+  "family": "E-Piano",
+  "params": {
+    "engine": "TINE",
+    "tineTone": 75,
+    "tineBark": 100,
+    "tineDecay": 5,
+    "cutoff": 14000,
+    "attack": 1,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 450,
+    "fenvAmt": 0,
+    "keytrack": 0,
+    "octave": -1,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Glass Bell",
+  "family": "Bells",
+  "params": {
+    "engine": "BELL",
+    "bellBright": 55,
+    "bellDecay": 3.5,
+    "bellInharm": 45,
+    "cutoff": 12000,
+    "fenvAmt": 10,
+    "decay": 4000,
+    "release": 1800,
+    "level": -0.6
+  }
+}

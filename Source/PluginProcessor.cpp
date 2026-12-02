@@ -8,6 +8,7 @@ namespace
     const juce::Identifier stateType { "AyjaxNightState" };
     const juce::Identifier stateVersionProp { "stateVersion" };
     const juce::Identifier presetProp { "preset" }, presetCatProp { "presetCategory" }, presetKeyProp { "presetKey" };
+    const juce::Identifier srcProp[2] { "sourceA", "sourceB" };
     const juce::Identifier macrosType { "MACROS" }, midiMapType { "MIDIMAP" }, ideaType { "IDEA" };    // IDEA: nur noch zum Aufräumen alter Zustände (Version 3)
 }
 
@@ -201,6 +202,31 @@ void AyjaxNightProcessor::applyPreset (const Preset& p, const juce::String& key)
     }
     macroSlot.publish (p.macros);
     setPresetIdentity (p.name, p.category, key);
+    updateLayerSources (p.values);
+}
+
+void AyjaxNightProcessor::updateLayerSources (const std::array<float, params::Count>& values)
+{
+    // Name des Klangs auf A/B: aus der Bibliothek, sonst "<Preset> (own)" = eigener Klang des Presets
+    for (int L = 0; L < 2; ++L)
+    {
+        const int i = SourceLibrary::match (values, L);
+        layerSource[static_cast<size_t> (L)] = i >= 0 ? SourceLibrary::all().getReference (i).name : presetName + " (own)";
+    }
+}
+
+void AyjaxNightProcessor::applySource (int layer, int sourceIndex, bool immediate)
+{
+    const auto& lib = SourceLibrary::all();
+    if (sourceIndex < 0 || sourceIndex >= lib.size() || layer < 0 || layer > 1) return;
+    Preset p;
+    p.name = presetName;
+    p.category = presetCategory;
+    p.macros = getMacroTable();
+    for (const auto& d : params::defs()) p.values[static_cast<size_t> (d.index)] = getParamReal (d.index);
+    SourceLibrary::applyTo (lib.getReference (sourceIndex), p.values, layer);
+    if (immediate) applyPreset (p, presetKey);
+    else requestPreset (p, presetKey);
 }
 
 void AyjaxNightProcessor::requestPreset (const Preset& p, const juce::String& key)
@@ -283,6 +309,7 @@ juce::ValueTree AyjaxNightProcessor::saveState()
     s.setProperty (presetProp, presetName, nullptr);
     s.setProperty (presetCatProp, presetCategory, nullptr);
     s.setProperty (presetKeyProp, presetKey, nullptr);
+    for (int L = 0; L < 2; ++L) s.setProperty (srcProp[L], layerSource[static_cast<size_t> (L)], nullptr);
     return s;
 }
 
@@ -325,6 +352,14 @@ void AyjaxNightProcessor::loadState (const juce::ValueTree& in)
     s.setProperty (stateVersionProp, params::stateVersion, nullptr);
     apvts.replaceState (s);
     macroSlot.publish (table);
+    {
+        std::array<float, params::Count> now {};
+        for (const auto& d : params::defs()) now[static_cast<size_t> (d.index)] = getParamReal (d.index);
+        updateLayerSources (now);
+        for (int L = 0; L < 2; ++L)
+            if (s.hasProperty (srcProp[L]) && SourceLibrary::match (now, L) < 0)
+                layerSource[static_cast<size_t> (L)] = s.getProperty (srcProp[L]).toString();
+    }
 
     for (auto& c : ccMap) c = -1;
     if (midiMap.isValid())

@@ -1,0 +1,17 @@
+{
+  "name": "Tiny Bell",
+  "family": "Bells",
+  "params": {
+    "engine": "BELL",
+    "bellBright": 70,
+    "bellDecay": 1.6,
+    "bellInharm": 15,
+    "cutoff": 12000,
+    "attack": 1,
+    "decay": 1800,
+    "sustain": 0,
+    "release": 900,
+    "octave": 1,
+    "level": 3.8
+  }
+}

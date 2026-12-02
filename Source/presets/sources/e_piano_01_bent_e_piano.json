@@ -1,0 +1,20 @@
+{
+  "name": "Bent E-Piano",
+  "family": "E-Piano",
+  "params": {
+    "engine": "TINE",
+    "tineTone": 40,
+    "tineBark": 35,
+    "tineDecay": 7,
+    "cutoff": 14000,
+    "attack": 1,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 450,
+    "fenvAmt": 0,
+    "keytrack": 0,
+    "pitchEnv": -12,
+    "pitchTime": 700,
+    "level": -6.0
+  }
+}

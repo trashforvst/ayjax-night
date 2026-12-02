@@ -1,0 +1,17 @@
+{
+  "name": "Soft Whistle",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 60,
+    "airBreath": 15,
+    "airVibrato": 45,
+    "cutoff": 4000,
+    "attack": 80,
+    "decay": 3000,
+    "sustain": 90,
+    "release": 700,
+    "fenvAmt": 0,
+    "level": -1.4
+  }
+}

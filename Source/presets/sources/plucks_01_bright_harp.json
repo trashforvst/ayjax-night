@@ -1,0 +1,13 @@
+{
+  "name": "Bright Harp",
+  "family": "Plucks",
+  "params": {
+    "engine": "PLUCK",
+    "pluckDamp": 15,
+    "pluckPick": 15,
+    "pluckDecay": 3,
+    "cutoff": 13000,
+    "release": 900,
+    "level": -1.8
+  }
+}

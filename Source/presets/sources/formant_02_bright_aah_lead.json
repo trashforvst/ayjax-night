@@ -1,0 +1,17 @@
+{
+  "name": "Bright Aah Lead",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "voxVowel": 0,
+    "voxFormant": 100,
+    "voxMove": 0,
+    "cutoff": 10000,
+    "attack": 10,
+    "decay": 900,
+    "sustain": 100,
+    "release": 300,
+    "fenvAmt": 0,
+    "octave": 1
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "name": "Oh Yeah Chop",
-  "category": "Vox",
+  "name": "Oh Glide",
+  "category": "Formant",
   "params": {
-    "a_engine": "VOX",
+    "a_engine": "FORMANT",
     "a_voxVowel": 75,
     "a_voxFormant": 50,
     "a_voxMove": 80,
