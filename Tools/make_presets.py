@@ -275,6 +275,14 @@ EXTRA_MACROS = {
     "Vapor Hymn": {"space": {"rvs_mix": [0.25, 1.4]}},
 }
 
+def existing_file(name):
+    """Datei eines schon vorhandenen Presets (Nummern bleiben stabil, auch wenn andere entfernt wurden)."""
+    import glob
+    for fn in glob.glob(os.path.join(OUT, "*.json")):
+        if json.load(open(fn))["name"] == name:
+            return fn
+    return None
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
@@ -283,7 +291,10 @@ def main():
     start = {"Bells": 7, "Plucks": 7}
     counters = {}
     written = 0
+    removed = {l.strip() for l in open(os.path.join(os.path.dirname(__file__), 'removed_presets.txt')) if l.strip() and not l.startswith('#')}
     for cat, name, params, macros in P:
+        if name in removed:
+            continue
         n = counters.get(cat, start.get(cat, 1))
         counters[cat] = n + 1
         doc = {"name": name, "category": cat, "params": params}
@@ -300,7 +311,7 @@ def main():
                 extra.setdefault("mood", {})[pre + "airVowel"] = [-0.15, 1.0]
         if extra:
             doc["macros"] = extra
-        fn = os.path.join(OUT, f"{cat.lower()}_{n:02d}_{slug(name)}.json")
+        fn = existing_file(name) or os.path.join(OUT, f"{cat.lower()}_{n:02d}_{slug(name)}.json")
         if os.path.exists(fn):                       # abgeglichene Pegel behalten
             old = json.load(open(fn))["params"]
             for k in ("a_level", "b_level"):

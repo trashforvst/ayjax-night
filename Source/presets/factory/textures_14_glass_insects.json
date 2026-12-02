@@ -1,0 +1,32 @@
+{
+  "name": "Glass Insects",
+  "category": "Textures",
+  "params": {
+    "a_engine": "GRAIN",
+    "a_grainDensity": 90,
+    "a_grainSize": 4,
+    "a_grainSpread": 80,
+    "a_cutoff": 16000,
+    "a_attack": 40,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_octave": 1,
+    "warp_type": "AUTOPAN",
+    "warp_amount": 80,
+    "warp_mix": 100,
+    "warp_sync": false,
+    "warp_rate": 7,
+    "rev_mix": 25,
+    "rev_size": 45,
+    "rev_decay": 2.5,
+    "rev_predelay": 10,
+    "rev_damp": 9000,
+    "drift_pitch": 0,
+    "drift_cutoff": 2,
+    "drift_pan": 30,
+    "drift_rate": 0.3,
+    "a_level": -2.6
+  }
+}

@@ -10,6 +10,8 @@
 //   NightTests --levels             Lautheit jedes Presets (zum Abgleichen der Preset-Pegel)
 //   NightTests --verbose            auch bestandene Prüfungen mit Messwerten ausgeben
 //   NightTests --profile NAME       Rechenzeit eines Presets nach Stimmenzahl (--voices 0,1,8,16)
+//   NightTests --similarity [FILE] nur die Ähnlichkeits-Prüfung (mit gedrehten Fassungen), Bericht nach FILE
+//   NightTests --sim-pairs "A|B" ..  Klang-Abstand einzelner Preset-Paare
 //   NightTests --debug-note E N     ein sauberer Ton (Engine E, Note N) nach /tmp/dbg.wav (--sr RATE)
 //
 // Rückgabewert 0 = alles grün.
@@ -175,8 +177,11 @@ int main (int argc, char** argv)
         test::set (*p, ayx::params::DriftPitch, 0.f); test::set (*p, ayx::params::DriftPan, 0.f); test::set (*p, ayx::params::DriftCutoff, 0.f);
         test::set (*p, ayx::params::ACutoff, 20000.f); test::set (*p, ayx::params::AFenvAmt, 0.f);
         test::set (*p, ayx::params::APluckDecay, 15.f); test::set (*p, ayx::params::APluckDamp, 30.f);
-        auto b = test::render (*p, { test::on (dsr, 0.0, note, 0.8f) }, dsr, 3.0, 512);
-        test::writeWav (juce::File ("/tmp/dbg.wav"), b, dsr);
+        const float dvel = args.contains ("--vel") ? value ("--vel").getFloatValue() : 0.8f;
+        for (int k = args.indexOf ("--param"); k >= 0 && k + 2 < args.size(); k = args.indexOf ("--param", false, k + 1))
+            test::set (*p, ayx::params::indexOf (args[k + 1]), args[k + 2].getFloatValue());
+        auto b = test::render (*p, { test::on (dsr, 0.0, note, dvel) }, dsr, 3.0, 512);
+        test::writeWav (juce::File (args.contains ("--out") ? value ("--out") : juce::String ("/tmp/dbg.wav")), b, dsr);
         return 0;
     }
 
@@ -207,6 +212,21 @@ int main (int argc, char** argv)
         return 0;
     }
 
+    if (const int i = args.indexOf ("--similarity"); i >= 0)
+    {
+        const juce::String f = i + 1 < args.size() && ! args[i + 1].startsWith ("--") ? args[i + 1] : juce::String();
+        test::similarityTests (ctx, ! args.contains ("--no-variants"), f.isEmpty() ? juce::File() : juce::File::getCurrentWorkingDirectory().getChildFile (f), 0.f);
+        std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures);
+        for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
+        return ctx.failures == 0 ? 0 : 1;
+    }
+    if (const int i = args.indexOf ("--sim-pairs"); i >= 0)
+    {
+        juce::StringArray pairs;
+        for (int k = i + 1; k < args.size(); ++k) pairs.add (args[k]);
+        test::similarityPairs (pairs);
+        return 0;
+    }
     if (const int i = args.indexOf ("--engine-demo"); i >= 0) { test::engineDemos (ctx, juce::File::getCurrentWorkingDirectory().getChildFile (args[i + 1])); std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures); return ctx.failures == 0 ? 0 : 1; }
     if (args.contains ("--shots"))
     {
@@ -228,6 +248,8 @@ int main (int argc, char** argv)
             test::playTests (ctx);
             test::presetTests (ctx);
             test::v2Tests (ctx);
+            test::v3Tests (ctx);
+            test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
         }
         if (args.contains ("--render")) test::renderHoerproben (ctx, juce::File (value ("--render")), true);

@@ -1,13 +1,31 @@
-# TESTPLAN – AYJAX NIGHT (v2, Ambient Trap)
+# TESTPLAN – AYJAX NIGHT (v3, Ambient Trap)
 
 Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests/`). Rückgabewert 0 = alles grün.
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2 (BLEND, KEYS, VOX, GRAIN, ATMOS, Suche), Presets, Rechenzeit | 871 Prüfungen, 0 Fehler |
-| `Docs/Testlauf-Hoerproben.txt` | 136 Presets × 9 Fassungen = 1224 WAV, jede einzeln geprüft | 7345 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 824 Prüfungen, 0 Fehler |
+| `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
+| `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu in v3 (automatisch geprüft)
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Ähnlichkeit | jedes Preset spielt dieselbe Prüf-Phrase (Akkord, Melodie, Bass); Fingerabdruck aus Klangfarbe (24 Bänder × 3 Lagen), Verlauf (0.1 s), Bewegung (Lautstärke, Links/Rechts, Spektrum), Rauschanteil, Breite, Obertöne. Zwei Presets: Abstand ≥ 10. Jedes Preset ein Stück gedreht (XY-Feld 8 Richtungen, GRIT, MOTION, BLEND, alle Kartenregler, je ±25 %) gegen jedes andere: ≥ 8. Geeicht an alten Fast-Duplikaten (Abstand 3 … 8) und klar verschiedenen Klängen (11 … 20) | 1726 gedrehte Fassungen, kleinster Abstand 8.0; Presets untereinander ≥ 10.1 |
+| | im normalen Testlauf 0.5 Toleranz (andere Compiler rechnen minimal anders); `--similarity` prüft die vollen Grenzen | grün |
+| Presets | 94 Fast-Duplikate entfernt, 49 neue; 91 Presets, jede Datei wird geladen (Wert außerhalb des Bereichs = Fehler) | grün |
+| TINE | Stimmung A4, Tune ±, Oktave ±, Detune, E1, C7, C8 | ≤ 0.04 ct |
+| | Spiegelfrequenzen bis G7, BARK+TONE 0 und 100 % (48 gegen 192 kHz) | keine |
+| | harter Anschlag mehr Obertöne, BARK lässt hart gespielte Töne bellen, Filzdämpfer | −20.5 → −10.5 → −0.5 dB; Dämpfer > 35 dB in 0.6 s |
+| Pitch-Hüllkurve | −12 st / 400 ms: Start eine Oktave tiefer, danach exakt; 0 = sofort richtig | 239 Hz → 440.0 Hz |
+| WARP | alle 6 Effekte hörbar, ohne Übersteuern, klingen aus; Umschalten während des Spielens ohne Knacken | grün |
+| | SHIFT 50 %: 440 Hz → links 546 Hz, rechts 334 Hz, Original −34 dB; RING: Seitenbänder 200/680 Hz, 440 Hz −50 dB | grün |
+| | STUTTER 1/8 bei 120 BPM: zweites Stück wiederholt das erste, nach 3 Wiederholungen wieder frisch | grün |
+| Oberfläche | TINE-Karte, PITCH ENVELOPE, WARP-Reihe; Absturz durch zu kleines Feld für 8 Engines gefunden und behoben | 24 Prüfungen |
+| VST3 von außen | 157 automatisierbare Parameter | 33 Prüfungen |
 
 ## Neu in v2 (automatisch geprüft)
 
@@ -25,11 +43,11 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 | | Spiegelfrequenzen bis G7, SPREAD 0 und 100 % | keine |
 | BLEND | 0 % = nur A, 100 % = nur B, 50 % = beide voll (gegen Einzel-Renderings) | Abweichung < −130 dB |
 | ATMOS | AUS = bitgleich unverändert; VINYL, RAIN, WIND, TAPE, STATIC hörbar beim Spielen, nach dem Loslassen still | grün |
-| Suche | Preset-Suche: „rain“ 7 Treffer, „keys piano“ 3, Unsinn 0 | grün |
+| Suche | Preset-Suche: „rain“, „keys piano“, Unsinn 0 | grün |
 | Zustand | Version 4 (BLEND, ATMOS, neue Engines) kommt zurück; Projekt aus v1 (Version 3, mit IDEA) lädt: Werte und MIDI Learn da, BLEND Mitte, ATMOS aus, IDEA verworfen; Version 1 und 2 laden wie bisher | grün |
-| Presets | 136 Werkspresets (Keys 14, Pads 14, Vox 14, Textures 14, Bells 14, Plucks 14, Air 13, Layers 14, Leads 13, Future 12), Namen eindeutig, keine Künstler-/Markennamen, alle bei Makros 0/100 % hörbar, alle −20 LUFS (±0.5 LU) | grün |
+| Presets | Namen eindeutig, keine Künstler-/Markennamen (auch keine Hersteller-/Modellnamen von E-Pianos), alle bei Makros 0/100 % hörbar, alle −20 LUFS (±0.5 LU) | grün |
 | Oberfläche | Hauptseite mit allen Engines, EDIT (3 Seiten), Browser, 0.75x / 1.5x: nichts ragt heraus, keine Überlappung, Regler bleiben in ihrer Karte | 12 ms pro Bild |
-| VST3 von außen | Instrument, MIDI rein, 0 Eingänge / Stereo, 141 automatisierbare Parameter, Klang bei 44.1/48/96 kHz × 64/512, Zustand über den Host, Oberfläche öffnet | grün |
+| VST3 von außen | Instrument, MIDI rein, 0 Eingänge / Stereo, 157 automatisierbare Parameter, Klang bei 44.1/48/96 kHz × 64/512, Zustand über den Host, Oberfläche öffnet | grün |
 
 ## Weiterhin geprüft (wie in v1)
 
@@ -42,16 +60,16 @@ Rechenzeit (48 kHz / 512, alle Effekte an, schlechtestes Preset je Gruppe, ein K
 
 | Gruppe | 8 Stimmen | 16 Stimmen |
 |---|---|---|
-| Keys | 3.9 % | 6.7 % |
-| Pads | 3.0 % | 4.0 % |
-| Vox | 4.0 % | 7.1 % |
-| Textures | 4.4 % | 7.4 % |
-| Bells | 3.4 % | 4.5 % |
-| Plucks | 2.4 % | 2.8 % |
-| Air | 3.3 % | 5.4 % |
-| Layers | 4.2 % | 7.6 % |
-| Leads (einstimmig) | 1.6 % | 1.8 % |
-| Future | 4.9 % | 8.0 % |
+| Keys | 3.0 % | 4.8 % |
+| Pads | 2.5 % | 4.0 % |
+| Vox | 3.9 % | 4.8 % |
+| Textures | 4.4 % | 7.5 % |
+| Bells | 3.0 % | 4.8 % |
+| Plucks | 2.0 % | 3.0 % |
+| Air | 3.0 % | 4.5 % |
+| Layers | 3.4 % | 5.5 % |
+| Leads (einstimmig) | 1.7 % | 1.5 % |
+| Future | 4.2 % | 8.2 % |
 
 Ziel 5 % / 10 % – eingehalten. Presets mit zwei Engines liegen bei 8 Stimmen nah an 5 %; die Messung schwankt hier um etwa ±1 %.
 Wenn nichts klingt, schlafen Effekte und ATMOS.
@@ -64,4 +82,6 @@ abklingenden Teiltönen, VOX ohne Pumpen bei hohen Tönen, GRAIN ohne Sub-Bass. 
 - **Echtes FL Studio und andere DAWs** (Windows/Mac). Der Windows-Workflow baut, testet, prüft das VST3 von außen und lässt pluginval laufen.
 - **macOS** (AU) – Workflow mitgeliefert, von Hand zu starten.
 - Mit echtem MIDI-Keyboard / Controller (MIDI Learn ist mit simulierten CC-Nachrichten getestet), hochauflösendem Bildschirm.
-- **Klang mit Ohren** – nur gemessen. Ob KEYS wie ein Klavier und VOX wie Vocal Chops klingen, entscheiden die Hörproben.
+- **Klang mit Ohren** – nur gemessen. Ob TINE wie ein E-Piano mit Zungen klingt und die neuen Presets wirklich spannend sind, entscheidet das Hören.
+  Die Ähnlichkeits-Prüfung misst Unterschiede, nicht Geschmack.
+- v3: keine Hörproben mehr (auf Wunsch). `--render` gibt es weiterhin.

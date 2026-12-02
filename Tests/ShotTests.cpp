@@ -53,13 +53,14 @@ namespace test
 
         set (*p, Mood, 38.f); set (*p, Space, 64.f); set (*p, Grit, 55.f); set (*p, Motion, 47.f);
         shoot ("01_main_1.0x", 1.f, false);
-        tryPreset ("Bell Over Fog");
+        tryPreset ("Tine And Bell");
         set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 5.f); set (*p, ChordType, 3.f); set (*p, AtmosType, 1.f);
         shoot ("02_main_layers_chords_1.0x", 1.f, false);
-        // die neuen Engines: KEYS + VOX, GRAIN + AIR
-        tryPreset ("Midnight Grand");
-        set (*p, lp (0, AEngine), 4.f); set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 5.f); set (*p, Blend, 35.f);
-        shoot ("03_main_keys_vox_1.0x", 1.f, false);
+        // die neuen Engines: TINE + VOX, GRAIN + AIR
+        tryPreset ("Velvet Tines");
+        set (*p, lp (0, AEngine), 7.f); set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 5.f); set (*p, Blend, 35.f);
+        set (*p, WarpType, 2.f);
+        shoot ("03_main_tine_vox_1.0x", 1.f, false);
         set (*p, lp (0, AEngine), 6.f); set (*p, lp (1, AEngine), 3.f); set (*p, Blend, 60.f); set (*p, AtmosType, 2.f);
         shoot ("04_main_grain_air_1.0x", 1.f, false);
         shoot ("05_edit_sound_a_1.0x", 1.f, true, 0);

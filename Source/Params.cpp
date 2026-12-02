@@ -16,7 +16,7 @@ namespace ayx::params
 
         // Die Regler eines Layers (Reihenfolge = AYX_LAYER_PARAMS in Params.h)
         const LayerTemplate layerTemplates[] = {
-            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 6.f, 0.f, 2.f, 0.f, "", "Sound engine of this layer: BELL, PLUCK, PAD, AIR, KEYS, VOX or GRAIN." },
+            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 7.f, 0.f, 2.f, 0.f, "", "Sound engine of this layer: BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN or TINE." },
             { "on", "On", "ON", K::Bool, 0.f, 1.f, 1.f, 0.f, 0.f, "", "Switch this layer on or off." },
             { "level", "Level", "LEVEL", K::Float, -36.f, 6.f, 0.f, -6.f, 0.f, "dB", "Level of this layer." },
             { "octave", "Octave", "OCT", K::Int, -3.f, 3.f, 0.f, 0.f, 0.f, "", "Octave of this layer." },
@@ -42,6 +42,9 @@ namespace ayx::params
             { "grainDensity", "Grain Density", "DENSITY", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "GRAIN: a few single sparkles to a dense cloud." },
             { "grainSize", "Grain Size", "SIZE", K::Float, 0.f, 100.f, 55.f, 55.f, 0.f, "%", "GRAIN: short glitchy grains to long, soft grains." },
             { "grainSpread", "Grain Spread", "SPREAD", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "GRAIN: all on the note, then octaves, fifths and shimmering in-between tones." },
+            { "tineTone", "Tine Tone", "TONE", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "TINE: soft, round hammer to a hard hammer with a glassy bell ping on top." },
+            { "tineBark", "Tine Bark", "BARK", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "TINE: clean and mellow to a growling bark when you play hard." },
+            { "tineDecay", "Tine Decay", "DECAY", K::Float, 0.5f, 30.f, 6.f, 6.f, 5.f, "s", "TINE: how long the tines ring when you hold the key." },
             { "cutoff", "Cutoff", "CUTOFF", K::Float, 20.f, 20000.f, 9000.f, 6000.f, 1000.f, "Hz", "Low-pass filter of this layer." },
             { "reso", "Resonance", "RESO", K::Float, 0.f, 100.f, 10.f, 10.f, 0.f, "%", "Filter resonance." },
             { "fenvAmt", "Filter Env", "ENV", K::Float, -100.f, 100.f, 20.f, 10.f, 0.f, "%", "How far the filter envelope opens the filter." },
@@ -54,6 +57,8 @@ namespace ayx::params
             { "fdecay", "Filter Decay", "DECAY", K::Float, 1.f, 20000.f, 700.f, 3000.f, 1000.f, "ms", "Filter envelope: fall time." },
             { "fsustain", "Filter Sustain", "SUSTAIN", K::Float, 0.f, 100.f, 0.f, 40.f, 0.f, "%", "Filter envelope: level while the key is held." },
             { "frelease", "Filter Release", "RELEASE", K::Float, 1.f, 20000.f, 900.f, 2500.f, 1000.f, "ms", "Filter envelope: fall after release." },
+            { "pitchEnv", "Pitch Env", "PITCH", K::Float, -24.f, 24.f, 0.f, 0.f, 0.f, "st", "Every note starts this many semitones away and slides into tune (minus = from below)." },
+            { "pitchTime", "Pitch Time", "TIME", K::Float, 1.f, 3000.f, 120.f, 120.f, 200.f, "ms", "How long the slide into tune takes." },
         };
         static_assert (sizeof (layerTemplates) / sizeof (layerTemplates[0]) == static_cast<size_t> (LayerStride), "Layer-Vorlage passt nicht zu AYX_LAYER_PARAMS");
 
@@ -89,8 +94,9 @@ namespace ayx::params
                     const juce::String suf (lt.suffix);
                     const bool old = layer == 0 && ! (suf == "on" || suf.startsWith ("pad") || suf.startsWith ("air"));
                     const bool v4 = suf.startsWith ("keys") || suf.startsWith ("vox") || suf.startsWith ("grain");
+                    const bool v5 = suf.startsWith ("tine") || suf.startsWith ("pitch");
                     t.push_back ({ static_cast<P> (lp (layer, AEngine + k)), pre + suf, namePre + lt.name, lt.label, lt.kind, lt.min, lt.max,
-                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v4 ? 4 : (old ? 1 : 2) });
+                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v5 ? 5 : (v4 ? 4 : (old ? 1 : 2)) });
                 }
             }
 
@@ -127,6 +133,13 @@ namespace ayx::params
             add (RvsMix,      "rvs_mix",      "Reverse",        "REVERSE", K::Float, 0.f, 100.f, 0.f, 0.f, "%", "Reversed hall that swells into the notes - great for transitions.", 2);
             add (RvsLen,      "rvs_len",      "Reverse Length", "LENGTH",  K::Float, 100.f, 2000.f, 600.f, 600.f, "ms", "Length of the reversed swell.", 2);
             add (Width,       "width",        "Stereo Width",   "WIDTH", K::Float, 0.f, 200.f, 100.f, 0.f, "%", "Stereo width of the whole sound.");
+
+            add (WarpType,   "warp_type",   "Warp",        "WARP",   K::Choice, 0.f, 6.f, 0.f, 0.f, "", "Special effect: phaser, auto-pan, ring modulator, comb resonator, frequency shifter or stutter.", 5);
+            add (WarpAmount, "warp_amount", "Warp Amount", "AMOUNT", K::Float,  0.f, 100.f, 50.f, 0.f, "%", "Main control of the warp effect (depth, pitch of ring/comb, shift, stutter chance).", 5);
+            add (WarpRate,   "warp_rate",   "Warp Rate",   "RATE",   K::Float,  0.02f, 20.f, 0.5f, 1.f, "Hz", "Speed of the warp effect (when SYNC is off).", 5);
+            add (WarpSync,   "warp_sync",   "Warp Sync",   "SYNC",   K::Bool,   0.f, 1.f, 1.f, 0.f, "", "Lock the warp effect to the song tempo.", 5);
+            add (WarpDiv,    "warp_div",    "Warp Note",   "NOTE",   K::Choice, 0.f, 10.f, 4.f, 0.f, "", "Warp speed as a note value (when SYNC is on). STUTTER repeats slices of this length.", 5);
+            add (WarpMix,    "warp_mix",    "Warp Mix",    "MIX",    K::Float,  0.f, 100.f, 50.f, 0.f, "%", "How much of the warp effect you hear.", 5);
 
             add (DriftRate,   "drift_rate",   "Drift Rate",   "RATE",   K::Float, 0.02f, 4.f, 0.3f, 0.4f, "Hz", "Speed of the slow movement.");
             add (DriftPitch,  "drift_pitch",  "Drift Pitch",  "PITCH",  K::Float, 0.f, 40.f, 3.f, 0.f, "ct", "How far the pitch drifts (per voice).");
@@ -205,7 +218,8 @@ namespace ayx::params
         return it == map.end() ? -1 : it->second;
     }
 
-    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN" }; }
+    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN", "TINE" }; }
+    juce::StringArray warpNames()    { return { "OFF", "PHASER", "AUTOPAN", "RING", "COMB", "SHIFT", "STUTTER" }; }
     juce::StringArray atmosNames()   { return { "OFF", "VINYL", "RAIN", "WIND", "TAPE", "STATIC" }; }
     juce::StringArray scaleNames()   { return { "MINOR", "HARMONIC MINOR", "MELODIC MINOR", "PHRYGIAN", "DORIAN", "MAJOR", "MINOR PENTA", "MAJOR PENTA", "HIJAZ", "BLUES" }; }
     juce::StringArray chordNames()   { return { "OFF", "MINOR", "MINOR 7", "MINOR 9", "ADD9", "SUS2", "SUS4", "POWER", "OCTAVE", "MAJOR", "MAJOR 7", "SCALE TRIAD", "SCALE 7TH" }; }
@@ -222,12 +236,13 @@ namespace ayx::params
     {
         if (index == AEngine || index == BEngine) return engineNames();
         if (index == PolyMode) return { "POLY", "MONO" };
-        if (index == DlyDiv || index == L1Div || index == L2Div) return divNames();
+        if (index == DlyDiv || index == L1Div || index == L2Div || index == WarpDiv) return divNames();
         if (index == L1Shape || index == L2Shape) return { "SINE", "TRIANGLE", "SAW", "SQUARE", "RANDOM" };
         if (index == ScaleRoot) return noteNames();
         if (index == ScaleType) return scaleNames();
         if (index == ChordType) return chordNames();
         if (index == AtmosType) return atmosNames();
+        if (index == WarpType) return warpNames();
         return {};
     }
 

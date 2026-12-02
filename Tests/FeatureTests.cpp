@@ -467,9 +467,14 @@ namespace test
             int n = 0;
             for (const auto& p : list) n += p.category == c;
             counts << c << " " << n << "  ";
-            each = each && n >= 12 && n <= 15;
+            each = each && n >= 3 && n <= 20;
         }
-        ctx.check (each, "12-15 Presets je Kategorie: " + counts);
+        ctx.check (each, "3-20 Presets je Kategorie (Doppelte entfernt): " + counts);
+        {
+            // jede Preset-Datei muss auch geladen werden (ein Wert außerhalb des Bereichs würde das Preset still verwerfen)
+            const auto files = juce::File (AYJAX_SOURCE_DIR).getChildFile ("Source/presets/factory").findChildFiles (juce::File::findFiles, false, "*.json");
+            ctx.check (files.size() == list.size(), "alle Preset-Dateien geladen: " + juce::String (list.size()) + " von " + juce::String (files.size()));
+        }
 
         // jedes Preset nutzt eine gültige Engine-Kombination und klingt mit allen Makros auf 0 und 100
         {
@@ -922,7 +927,7 @@ namespace test
             br.searchForTests ("keys piano");
             const int keysPiano = br.numShown();
             br.searchForTests ("zzzz");
-            ctx.check (allN >= 130 && rain >= 2 && rain < 10 && keysPiano >= 3 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"rain\" "
+            ctx.check (allN >= 80 && rain >= 2 && rain < 10 && keysPiano >= 2 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"rain\" "
                        + juce::String (rain) + ", \"keys piano\" " + juce::String (keysPiano) + ", Unsinn 0");
         }
     }

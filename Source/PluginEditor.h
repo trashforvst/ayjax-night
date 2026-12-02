@@ -69,7 +69,7 @@ private:
     // Hauptseite
     std::array<ayx::gui::EngineCard*, 2> cards {};
     std::array<Chip*, 2> layerOn {};
-    std::array<std::array<std::vector<Knob*>, 7>, 2> engineKnobs {};
+    std::array<std::array<std::vector<Knob*>, 8>, 2> engineKnobs {};
     ayx::gui::XYPad* pad = nullptr;
     Fader *blendFader = nullptr, *gritFader = nullptr, *motionFader = nullptr;
     std::vector<Chip*> chordChips, atmosChips;

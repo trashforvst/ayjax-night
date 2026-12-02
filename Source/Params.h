@@ -10,7 +10,7 @@
 // Der Index P::... ist nur intern (schneller Zugriff im Audio-Thread) und darf sich ändern - gespeichert wird die ID.
 namespace ayx::params
 {
-    constexpr int stateVersion = 4;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA)
+    constexpr int stateVersion = 5;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP
 
     // Die Regler eines Layers - für A und B in derselben Reihenfolge (Abstand LayerStride)
 #define AYX_LAYER_PARAMS(L) \
@@ -22,9 +22,11 @@ namespace ayx::params
     L##KeysTone, L##KeysDecay, L##KeysWarm, \
     L##VoxVowel, L##VoxFormant, L##VoxMove, \
     L##GrainDensity, L##GrainSize, L##GrainSpread, \
+    L##TineTone, L##TineBark, L##TineDecay, \
     L##Cutoff, L##Reso, L##FenvAmt, L##Keytrack, \
     L##Attack, L##Decay, L##Sustain, L##Release, \
-    L##FAttack, L##FDecay, L##FSustain, L##FRelease
+    L##FAttack, L##FDecay, L##FSustain, L##FRelease, \
+    L##PitchEnv, L##PitchTime
 
     enum P : int
     {
@@ -41,6 +43,8 @@ namespace ayx::params
         DlyOn, DlyMix, DlySync, DlyDiv, DlyTime, DlyFeedback, DlyTone,
         RevOn, RevMix, RevSize, RevDecay, RevPredelay, RevDamp, ShimMix, RvsMix, RvsLen,
         Width,
+        // WARP: ein Effekt-Platz mit wählbarem Effekt (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter)
+        WarpType, WarpAmount, WarpRate, WarpSync, WarpDiv, WarpMix,
         // langsame Bewegung (MOTION)
         DriftRate, DriftPitch, DriftCutoff, DriftPan,
         // LFO 1 -> Filter, LFO 2 -> Lautstärke (feste Ziele)
@@ -83,8 +87,9 @@ namespace ayx::params
     // Gehört der Parameter zum Klang (Preset) oder zum Song (Spielhilfen, Tempo)?
     constexpr bool isSoundParam (int i) noexcept { return ! ((i >= ScaleOn && i <= Humanize) || i == Bpm); }
 
-    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN
-    juce::StringArray atmosNames();                // OFF, VINYL, RAIN, WIND, TAPE, STATIC
+    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN, TINE
+    juce::StringArray atmosNames();
+    juce::StringArray warpNames();                 // OFF, PHASER, AUTOPAN, RING, COMB, SHIFT, STUTTER                // OFF, VINYL, RAIN, WIND, TAPE, STATIC
     juce::StringArray scaleNames();
     juce::StringArray chordNames();
     juce::StringArray noteNames();                 // C, C#, ...

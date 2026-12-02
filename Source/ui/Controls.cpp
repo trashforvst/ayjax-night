@@ -4,6 +4,7 @@
 #include "engines/VoxEngine.h"
 #include "engines/AirEngine.h"
 #include "engines/GrainEngine.h"
+#include "engines/TineEngine.h"
 
 namespace ayx::gui
 {
@@ -256,8 +257,8 @@ namespace ayx::gui
 
     juce::String EngineCard::shortName (int e)
     {
-        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN" };
-        return names[juce::jlimit (0, 6, e)];
+        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "VOX", "GRAIN", "TINE" };
+        return names[juce::jlimit (0, 7, e)];
     }
 
     juce::String EngineCard::description (int e)
@@ -269,8 +270,9 @@ namespace ayx::gui
             "Breathy choir. VOWEL goes aah to ooh, BREATH adds air.",
             "Clean piano. TONE goes felt to bright, WARM detunes the strings.",
             "Vocal chops. Pick a VOWEL, FORMANT makes the voice deep or high.",
-            "Grain texture. Sparkles to clouds, SPREAD adds octaves and fifths." };
-        return text[juce::jlimit (0, 6, e)];
+            "Grain texture. Sparkles to clouds, SPREAD adds octaves and fifths.",
+            "Electric piano with struck tines. Play hard and BARK makes it growl." };
+        return text[juce::jlimit (0, 7, e)];
     }
 
     void EngineCard::setView (const EngineView& v)
@@ -313,7 +315,7 @@ namespace ayx::gui
         juce::PopupMenu m;
         m.addSectionHeader (layer == 0 ? "SOUND A" : "SOUND B");
         const int cur = juce::roundToInt (engineParam.convertFrom0to1 (engineParam.getValue()));
-        for (int e = 0; e < 7; ++e)
+        for (int e = 0; e < 8; ++e)
             m.addItem (e + 1, shortName (e) + "   " + description (e).upToFirstOccurrenceOf (".", false, false), true, e == cur);
         m.setLookAndFeel (&getLookAndFeel());
         juce::Component::SafePointer<EngineCard> sp (this);
@@ -556,6 +558,34 @@ namespace ayx::gui
                         g.setColour (t.accent.withAlpha (0.25f + 0.6f * fade * lv));
                         g.fillRoundedRectangle (juce::Rectangle<float> (x, y - th, len, th * 2.f), th);
                     }
+                    break;
+                }
+                case 7:     // TINE: Spannung am Tonabnehmer über zwei Schwingungen (BARK verbiegt sie), Ping = TONE, Ausklang = DECAY
+                {
+                    const float drive = TineEngine::driveFor (0.85f, p2, 220.f), off = TineEngine::offsetFor (p2);
+                    const int steps = 120;
+                    const float decayT = 0.25f + 0.75f * std::min (1.f, p3 / 12.f);
+                    juce::Path wave;
+                    float prev = TineEngine::pickup (0.f, off), peak = 1.0e-6f;
+                    std::array<float, 121> ys {};
+                    for (int i = 0; i <= steps; ++i)
+                    {
+                        const float u = static_cast<float> (i) / static_cast<float> (steps);
+                        const float x = drive * std::sin (u * 2.5f * 2.f * dsp_pi()) * std::exp (-u * (1.2f - decayT));
+                        const float pv = TineEngine::pickup (x, off);
+                        ys[static_cast<size_t> (i)] = pv - prev; prev = pv;
+                        peak = std::max (peak, std::abs (ys[static_cast<size_t> (i)]));
+                    }
+                    for (int i = 0; i <= steps; ++i)
+                    {
+                        const float u = static_cast<float> (i) / static_cast<float> (steps);
+                        const float ping = p1 * 0.25f * std::exp (-u * 18.f) * std::sin (u * 2.5f * 2.f * dsp_pi() * 6.27f);
+                        const float y = in.getCentreY() - (ys[static_cast<size_t> (i)] / peak * 0.8f + ping) * in.getHeight() * 0.42f;
+                        const float x = in.getX() + u * in.getWidth();
+                        if (i == 0) wave.startNewSubPath (x, y); else wave.lineTo (x, y);
+                    }
+                    g.setColour (t.accent.withAlpha (0.45f + 0.5f * lv));
+                    g.strokePath (wave, juce::PathStrokeType (th * 1.3f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
                     break;
                 }
                 default: break;

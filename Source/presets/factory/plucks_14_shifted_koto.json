@@ -1,0 +1,32 @@
+{
+  "name": "Shifted Koto",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 30,
+    "a_pluckPick": 10,
+    "a_pluckDecay": 2.5,
+    "a_cutoff": 10000,
+    "a_release": 900,
+    "warp_type": "SHIFT",
+    "warp_amount": 92,
+    "warp_mix": 85,
+    "warp_sync": true,
+    "warp_div": "1/8",
+    "dly_mix": 25,
+    "dly_sync": true,
+    "dly_div": "1/4.",
+    "dly_feedback": 45,
+    "dly_tone": 50,
+    "rev_mix": 35,
+    "rev_size": 60,
+    "rev_decay": 4,
+    "rev_predelay": 20,
+    "rev_damp": 5500,
+    "drift_pitch": 1,
+    "drift_cutoff": 3,
+    "drift_pan": 12,
+    "drift_rate": 0.3,
+    "a_level": 1.7
+  }
+}

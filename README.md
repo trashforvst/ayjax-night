@@ -3,11 +3,13 @@
 Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – ohne Samples, alles in Echtzeit erzeugt.
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
-**Stand: v2 (Ambient Trap)** – sieben Engines (KEYS, VOX, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND,
-16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind, Tape, Funk),
-Effektkette Tape → VHS Wobble → Chorus → Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock,
-Akkord-Raster mit Strum, Humanize, MIDI Learn, 136 Werkspresets mit Browser (Suche, eigene Presets, Favoriten, Würfel),
-Tests, Hörproben, Bildschirmfotos. IDEA (Melodie-Generator) gibt es seit v2 nicht mehr.
+**Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, VOX, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND,
+Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
+Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
+Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
+91 Werkspresets mit Browser (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
+v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
+auch nicht, wenn man an den Hauptreglern ein Stück dreht.
 
 ## Bauen unter Linux Mint
 
@@ -31,7 +33,8 @@ cmake --build build
 # testen (Rückgabewert 0 = alles grün)
 ./build/NightTests                                   # alle Tests inkl. Rechenzeit (~1 min)
 ./build/NightTests --verbose                         # mit allen Messwerten
-./build/NightTests --only-render --render Hoerproben # Hörproben aller 136 Presets + Makro-Spannen (1224 WAV, ~6 min, ~4.5 GB)
+./build/NightTests --only-render --render Hoerproben # Hörproben aller Presets + Makro-Spannen (optional, viele GB)
+./build/NightTests --similarity /tmp/sim.txt     # nur die Ähnlichkeits-Prüfung (~3 min), Bericht + Abstands-Tabelle (.csv)
 ./build/NightTests --engine-demo EngineDemos            # rohe Beispiele der neuen Engines und der ATMOS-Arten
 xvfb-run -a ./build/NightTests --shots Docs/Screenshots
 xvfb-run -a ./build/NightHostCheck_artefacts/Release/NightHostCheck "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
@@ -54,16 +57,18 @@ macOS ist vorbereitet (`build-macos.yml`, von Hand starten): Universal Binary mi
 Source/Params.*            alle Parameter in EINER Tabelle (ID, Name, Bereich, Standard, Einheit, Tooltip)
 Source/Macros.*            MOOD/SPACE/GRIT/MOTION: Tabelle "Makro -> Parameter, Weite, Kurve", Übergabe an den Audio-Thread ohne Sperren
 Source/Synth.*             Audio-Thread: 16 Stimmen x 2 Layer, MIDI (probengenau), Glättung, LFOs,
-                           Tape -> Wobble -> Chorus -> Delay -> Hall (+Shimmer, Reverse) -> Breite -> OUT -> Begrenzer
-Source/PluginProcessor.*   Parameter, Zustand (Version 4 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
+                           Tape -> Wobble -> Chorus -> WARP -> Delay -> Hall (+Shimmer, Reverse) -> Breite -> OUT -> Begrenzer
+Source/PluginProcessor.*   Parameter, Zustand (Version 5 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
                            (mit kurzem Aus-/Einblenden)
 Source/PluginEditor.*      Oberfläche
 Source/engines/            Engine.h (Schnittstelle), BellEngine (FM), PluckEngine (Karplus-Strong),
                            PadEngine (Morph + Unison), AirEngine (Formant-Chor mit Atem),
                            KeysEngine (Klavier, modal: gespreizte Teiltöne, zwei Saiten, Hammer, Dämpfer),
-                           VoxEngine (Vocal Chops: Formant-Stimme mit Silben), GrainEngine (Körner-Texturen), EngineRegistry
+                           VoxEngine (Vocal Chops: Formant-Stimme mit Silben), GrainEngine (Körner-Texturen),
+                           TineEngine (E-Piano: Zunge + Klangstab, nichtlinearer Tonabnehmer), EngineRegistry
 Source/dsp/                Hüllkurve, Sinus-Tabelle, WaveBank (bandbegrenzte Säge/Puls), Tape (4x Oversampling),
                            Effects.h (Wobble, Chorus, Ping-Pong, Oktave hoch, Reverse, LFO), Atmos.h (Geräusch-Ebene),
+                           Warp.h (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter),
                            Hall (FDN), Filter
 Source/music/              Scales.h (Skalen, Akkorde), NoteProcessor (Scale Lock, Akkorde, Strum, Humanize)
 Source/presets/            PresetLibrary (Werk + eigene Presets, Favoriten) + factory/*.json (Werkspresets als Daten)
@@ -71,7 +76,9 @@ Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetB
                            Controls (XY-Feld, Schieber, Engine-Karte mit erklärendem Bild);
                            ui/shared = gemeinsame AYJAX-Optik (wie Visuals/Places)
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
-Tools/make_presets.py      erzeugt die Werkspresets 13-136 (die 12 aus Schritt 1 bleiben von Hand)
+Tools/make_presets.py      erzeugt die älteren Werkspresets (ohne die in removed_presets.txt)
+Tools/make_presets_v3.py   erzeugt die neuen v3-Presets (TINE, WARP, Pitch-Hüllkurve)
+Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets
 Tools/level_presets.py     gleicht die Preset-Pegel auf -20 LUFS ab
 Tools/analyze.py           Hörproben als Spektrogramm/Kennzahlen prüfen
 ```
@@ -83,10 +90,11 @@ Tools/analyze.py           Hörproben als Spektrogramm/Kennzahlen prüfen
 
 ### Neues Preset
 Eine JSON-Datei in `Source/presets/factory/` (Format steht in `PresetLibrary.h`) oder ein Eintrag in
-`Tools/make_presets.py`. Fehlende Parameter = Standard. Danach die Pegel abgleichen:
+`Tools/make_presets_v3.py`. Fehlende Parameter = Standard. Danach die Pegel abgleichen und die Ähnlichkeit prüfen
+(`./build/NightTests --similarity /tmp/sim.txt` muss grün sein, sonst ist das Preset zu nah an einem anderen):
 
 ```bash
-python3 Tools/make_presets.py                   # nur nötig, wenn das Skript geändert wurde (Pegel bleiben erhalten)
+(cd Tools && python3 make_presets_v3.py)        # nur nötig, wenn das Skript geändert wurde (Pegel bleiben erhalten)
 cmake --build build --target NightTests
 ./build/NightTests --levels > /tmp/levels.txt   # Lautheit jedes Presets (Melodie mit Bass; Pads/Air/Textures: Akkorde; Leads/Mono: einstimmig)
 python3 Tools/level_presets.py /tmp/levels.txt  # a_level / b_level auf -20 LUFS; neu bauen und wiederholen, bis 0 angepasst

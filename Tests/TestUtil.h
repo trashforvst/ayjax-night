@@ -194,7 +194,10 @@ namespace test
     void presetTests (Ctx&);
     void stateV2Tests (Ctx&);
     void v2Tests (Ctx&);
+    void v3Tests (Ctx&);
     void engineDemos (Ctx&, const juce::File&);
+    void similarityTests (Ctx&, bool withVariants, const juce::File& report, float tolerance);
+    void similarityPairs (const juce::StringArray& pairs);
     void renderHoerproben (Ctx&, const juce::File& dir, bool macros);
     void shotTests (Ctx&, const juce::File& dir);
 }

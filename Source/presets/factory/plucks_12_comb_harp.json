@@ -1,0 +1,32 @@
+{
+  "name": "Comb Harp",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 15,
+    "a_pluckPick": 15,
+    "a_pluckDecay": 3,
+    "a_cutoff": 13000,
+    "a_release": 900,
+    "warp_type": "COMB",
+    "warp_amount": 95,
+    "warp_mix": 95,
+    "warp_sync": false,
+    "warp_rate": 0.15,
+    "rev_mix": 38,
+    "rev_size": 65,
+    "rev_decay": 4.5,
+    "rev_predelay": 20,
+    "rev_damp": 6500,
+    "dly_mix": 16,
+    "dly_sync": true,
+    "dly_div": "1/8.",
+    "dly_feedback": 40,
+    "dly_tone": 40,
+    "drift_pitch": 1,
+    "drift_cutoff": 3,
+    "drift_pan": 15,
+    "drift_rate": 0.3,
+    "a_level": 4.2
+  }
+}

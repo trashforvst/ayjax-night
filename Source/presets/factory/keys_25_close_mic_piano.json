@@ -1,0 +1,26 @@
+{
+  "name": "Close Mic Piano",
+  "category": "Keys",
+  "params": {
+    "a_engine": "KEYS",
+    "a_keysTone": 82,
+    "a_keysDecay": 10,
+    "a_keysWarm": 6,
+    "a_cutoff": 14000,
+    "a_attack": 1,
+    "a_decay": 20000,
+    "a_sustain": 100,
+    "a_release": 1800,
+    "a_fenvAmt": 0,
+    "a_keytrack": 0,
+    "rev_mix": 6,
+    "rev_size": 20,
+    "rev_decay": 0.8,
+    "tape_on": false,
+    "drift_pitch": 0,
+    "drift_cutoff": 0,
+    "drift_pan": 0,
+    "drift_rate": 0.3,
+    "a_level": -3.2
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Rubber Band",
+  "category": "Plucks",
+  "params": {
+    "a_engine": "PLUCK",
+    "a_pluckDamp": 55,
+    "a_pluckPick": 45,
+    "a_pluckDecay": 1.8,
+    "a_cutoff": 5000,
+    "a_release": 900,
+    "a_pitchEnv": -5,
+    "a_pitchTime": 160,
+    "warp_type": "PHASER",
+    "warp_amount": 40,
+    "warp_mix": 60,
+    "warp_sync": true,
+    "warp_div": "1/4",
+    "tape_drive": 30,
+    "tape_crush": 0,
+    "tape_noise": 10,
+    "tape_tone": 35,
+    "rev_mix": 18,
+    "rev_size": 35,
+    "rev_decay": 1.8,
+    "rev_predelay": 8,
+    "rev_damp": 4500,
+    "drift_pitch": 1,
+    "drift_cutoff": 3,
+    "drift_pan": 6,
+    "drift_rate": 0.3,
+    "a_level": 0.5
+  }
+}

@@ -1,0 +1,100 @@
+# Presets, die in v3 entfernt wurden (zu ähnlich zu anderen). make_presets.py legt sie nicht wieder an.
+Afterglow
+Afterlife Signal
+Angel Chop
+Ashes
+Ashfall
+Bell Over Fog
+Breathing Walls
+Choir Of Ghosts
+Choir Of One
+Choir Particles
+City From Above
+Cloud Keys
+Cold Breath Pad
+Cold Lead
+Cold Mirror
+Distant Buoy
+Distant Singers
+Dream Sequence
+Echo Chamber Keys
+Empty Mall
+Endless Night
+Faded Photo
+Felt Memory
+Fog Choir
+Frozen Choir
+Glass Choir
+Glass Keys
+Glass Rain
+Glide Ghost
+Halo Vox
+Harp In The Hall
+Haunted Radio
+Haze Machine
+Hollow Flute
+Hollow Steeple
+Hollow Voices
+Hologram Keys
+Lantern Smoke
+Last Train
+Late Night Ballad
+Late Signal
+Liquid Chrome
+Low Clouds
+Midnight Service
+Moon Clock
+Moth Wing
+Neon Drip
+Neon Prayer
+Night Bus Pluck
+Night Chime
+Night Drone
+Night Prayer
+Night Whistle
+Northern Window
+Ooh Static
+Orbit
+Paper Strings
+Piano In The Fog
+Rain On Strings
+Rain Pluck
+Rainy Window Piano
+Reverse Chop
+Rust Kalimba
+Sad Cathedral Keys
+Satellite Drift
+Satellite Signals
+Saw In The Dark
+Shadow Choir Bells
+Signal Lost
+Silver Static
+Sleeping City
+Smoke Mandolin
+Smoke Signal
+Snowfall Keys
+Sodium Lights
+Soft Exhale
+Soft Wire
+Sound Of Tomorrow
+Static Lullaby
+Stutter Voice
+Synthetic Tears
+Tape Lullaby
+Tape Memory
+Thin Ice Harp
+Twin Chimes
+Underwater Lights
+Vapor Hymn
+Velvet Fog
+Velvet Room Piano
+Wet Concrete
+Whisper Chop
+Whisper Wall
+Wind Over City
+Zero Gravity
+Vapor Vocal
+Crystal Underground
+Dust Koto
+Data Rain
+Deep Water

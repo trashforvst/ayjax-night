@@ -27,15 +27,16 @@ namespace
     // die drei Regler jeder Engine auf ihrer Karte
     const std::array<int, 3>& engineParams (int engine)
     {
-        static const std::array<int, 3> sets[7] = {
+        static const std::array<int, 3> sets[8] = {
             { ABellBright, ABellDecay, ABellInharm },
             { APluckDamp, APluckPick, APluckDecay },
             { APadMorph, APadUnison, AAttack },
             { AAirVowel, AAirBreath, AAirVibrato },
             { AKeysTone, AKeysDecay, AKeysWarm },
             { AVoxVowel, AVoxFormant, AVoxMove },
-            { AGrainDensity, AGrainSize, AGrainSpread } };
-        return sets[std::clamp (engine, 0, 6)];
+            { AGrainDensity, AGrainSize, AGrainSpread },
+            { ATineTone, ATineBark, ATineDecay } };
+        return sets[std::clamp (engine, 0, 7)];
     }
 
     const juce::StringArray chordShort { "OFF", "MIN", "MIN7", "MIN9", "ADD9", "SUS2", "SUS4", "POWER", "OCT", "MAJ", "MAJ7", "TRIAD", "7TH" };
@@ -67,7 +68,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
         on->setTooltip (L == 0 ? "Switch sound A on or off." : "Switch sound B on or off. Each note plays both sounds - BLEND mixes them.");
         layerOn[static_cast<size_t> (L)] = on;
 
-        for (int e = 0; e < 7; ++e)
+        for (int e = 0; e < 8; ++e)
             for (int pa : engineParams (e))
                 engineKnobs[static_cast<size_t> (L)][static_cast<size_t> (e)].push_back (addKnob (lp (L, pa), AreaMain, -1, L, e));
     }
@@ -107,7 +108,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     // EDIT: SOUND A / SOUND B
     for (int L = 0; L < 2; ++L)
         for (int pa : { ALevel, AOctave, ADetune, APan, ACutoff, AReso, AFenvAmt, AKeytrack,
-                        AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease })
+                        AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease, APitchEnv, APitchTime })
             addKnob (lp (L, pa), AreaEdit, L == 0 ? TabSoundA : TabSoundB);
     // EDIT: MOD
     for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm })
@@ -118,8 +119,11 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     addToggle (Legato, "LEGATO", AreaEdit, TabMod);
     // EDIT: FX
     for (int i : { TapeDrive, TapeCrush, TapeNoise, TapeTone, WobDepth, WobRate, ChoMix, ChoRate, ChoDepth, DlyMix, DlyTime, DlyFeedback, DlyTone,
-                   RevMix, RevSize, RevDecay, RevPredelay, RevDamp, ShimMix, RvsMix, RvsLen })
+                   RevMix, RevSize, RevDecay, RevPredelay, RevDamp, ShimMix, RvsMix, RvsLen, WarpAmount, WarpRate, WarpMix })
         addKnob (i, AreaEdit, TabFx);
+    addChoice (WarpType, "", AreaEdit, TabFx);
+    addChoice (WarpDiv, "", AreaEdit, TabFx);
+    addToggle (WarpSync, "SYNC", AreaEdit, TabFx);
     for (int i : { TapeOn, WobOn, ChoOn, DlyOn, RevOn }) addToggle (i, "ON", AreaEdit, TabFx);
     addToggle (DlySync, "SYNC", AreaEdit, TabFx);
     addChoice (DlyDiv, "", AreaEdit, TabFx);
@@ -131,7 +135,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
 
     static const char* tabNames[4] = { "SOUND A", "SOUND B", "MOD", "FX" };
     static const char* tabTips[4] = { "Level, tuning, envelopes and filter of sound A.", "Level, tuning, envelopes and filter of sound B.",
-                                      "LFOs, drift and how notes are played.", "Tape, wobble, chorus, delay and hall." };
+                                      "LFOs, drift and how notes are played.", "Tape, wobble, chorus, warp, delay and hall." };
     for (int t = 0; t < 4; ++t)
     {
         auto* c = new Chip (tabNames[t]);
@@ -354,7 +358,7 @@ void AyjaxNightEditor::resized()
         place (cards[static_cast<size_t> (L)], 24.f, cy, 328.f, 234.f);
         cards[static_cast<size_t> (L)]->k = k;
         place (layerOn[static_cast<size_t> (L)], 72.f, cy + 13.f, 48.f, 24.f);
-        for (int e = 0; e < 7; ++e)
+        for (int e = 0; e < 8; ++e)
         {
             const auto& ks = engineKnobs[static_cast<size_t> (L)][static_cast<size_t> (e)];
             for (size_t i = 0; i < ks.size(); ++i) place (ks[i], 24.f + 22.f + static_cast<float> (i) * 104.f, cy + 132.f, 64.f, 92.f);
@@ -423,6 +427,8 @@ void AyjaxNightEditor::resized()
             knobRow ({ AAttack, ADecay, ASustain, ARelease }, 48.f, y2, L);
             title (330.f, y2, "FILTER ENVELOPE", tab);
             knobRow ({ AFAttack, AFDecay, AFSustain, AFRelease }, 330.f, y2, L);
+            title (612.f, y1, "PITCH ENVELOPE", tab);
+            knobRow ({ APitchEnv, APitchTime }, 612.f, y1, L);
         }
 
         // MOD
@@ -453,7 +459,12 @@ void AyjaxNightEditor::resized()
         title (x, y1, "WOBBLE", TabFx); placeAll (WobOn, false, x + tw ("WOBBLE"), y1 - 25.f, 42.f, 20.f);
         x = knobRow ({ WobDepth, WobRate }, x, y1) + 28.f;
         title (x, y1, "CHORUS", TabFx); placeAll (ChoOn, false, x + tw ("CHORUS"), y1 - 25.f, 42.f, 20.f);
-        knobRow ({ ChoMix, ChoRate, ChoDepth }, x, y1);
+        x = knobRow ({ ChoMix, ChoRate, ChoDepth }, x, y1) + 28.f;
+        title (x, y1, "WARP", TabFx);
+        placeAll (WarpType, false, x + tw ("WARP"), y1 - 25.f, 84.f, 20.f);
+        placeAll (WarpSync, false, x + tw ("WARP") + 88.f, y1 - 25.f, 48.f, 20.f);
+        placeAll (WarpDiv, false, x + tw ("WARP") + 140.f, y1 - 25.f, 64.f, 20.f);
+        knobRow ({ WarpAmount, WarpRate, WarpMix }, x, y1);
         x = 48.f;
         title (x, y2, "DELAY", TabFx);
         placeAll (DlyOn, false, x + tw ("DELAY"), y2 - 25.f, 42.f, 20.f);

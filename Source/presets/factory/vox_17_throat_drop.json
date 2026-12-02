@@ -1,0 +1,32 @@
+{
+  "name": "Throat Drop",
+  "category": "Vox",
+  "params": {
+    "a_engine": "VOX",
+    "a_voxVowel": 80,
+    "a_voxFormant": 18,
+    "a_voxMove": 10,
+    "a_cutoff": 10000,
+    "a_attack": 4,
+    "a_decay": 700,
+    "a_sustain": 60,
+    "a_release": 400,
+    "a_fenvAmt": 0,
+    "a_pitchEnv": 12,
+    "a_pitchTime": 160,
+    "tape_drive": 35,
+    "tape_crush": 10,
+    "tape_noise": 12,
+    "tape_tone": 35,
+    "rev_mix": 30,
+    "rev_size": 55,
+    "rev_decay": 3.5,
+    "rev_predelay": 20,
+    "rev_damp": 4500,
+    "drift_pitch": 1,
+    "drift_cutoff": 4,
+    "drift_pan": 8,
+    "drift_rate": 0.3,
+    "a_level": -7.9
+  }
+}

@@ -10,6 +10,7 @@
 #include "dsp/DspUtil.h"
 #include "dsp/Effects.h"
 #include "dsp/Atmos.h"
+#include "dsp/Warp.h"
 #include "dsp/Oscillators.h"
 #include "dsp/Reverb.h"
 #include "dsp/Tape.h"
@@ -34,6 +35,7 @@ namespace ayx
         EngineType engine = EngineType::Bell;
         EngineParams ep;
         float layerSemis = 0.f, levelGain = 1.f, pan = 0.f;
+        float pitchEnv = 0.f, pitchTime = 0.12f;      // Halbtöne, Sekunden
         float cutoff = 9000.f, reso = 0.1f, fenvAmt = 0.2f, keytrack = 0.5f;
         float att = 0.001f, dec = 1.5f, sus = 1.f, rel = 1.5f;
         float fatt = 0.001f, fdec = 0.7f, fsus = 0.f, frel = 0.9f;
@@ -86,6 +88,7 @@ namespace ayx
             Engine* eng = nullptr;
             EngineType type = EngineType::Bell;
             bool active = false, first = true;
+            float penv = 0.f;      // Pitch-Hüllkurve 1 -> 0
             dsp::Adsr amp, filt;
             float a1 = 1.f, a2 = 0.f, a3 = 0.f, k = 1.4f;
             float ic1L = 0.f, ic2L = 0.f, ic1R = 0.f, ic2R = 0.f;
@@ -198,6 +201,7 @@ namespace ayx
         dsp::OctaveUp shimmer;
         dsp::Reverser reverser;
         dsp::Atmos atmos;
+        dsp::Warp warp;
         dsp::SoftLimiter limiter;
         dsp::Interp tapeOnI, revOnI, outI, widthI, revWetI, revDryI, shimI, rvsI, lfo2I;
         dsp::Reverb::Params revPrm;

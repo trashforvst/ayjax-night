@@ -76,6 +76,7 @@ set(AYJAX_SOURCES
     Source/engines/KeysEngine.cpp
     Source/engines/VoxEngine.cpp
     Source/engines/GrainEngine.cpp
+    Source/engines/TineEngine.cpp
     Source/music/NoteProcessor.cpp
     Source/presets/PresetLibrary.cpp
     Source/ui/shared/UiTokens.cpp
@@ -119,7 +120,7 @@ endif()
 # Test-Programm ohne Oberfläche (MIDI, Stimmung, Aliasing, Zustand, Rechenzeit, Hörproben) - mit --shots die Bildschirmfotos.
 if(AYJAX_BUILD_TESTS)
     add_executable(NightTests)
-    set(AYJAX_TEST_SOURCES Tests/TestMain.cpp Tests/AudioTests.cpp Tests/StateTests.cpp Tests/RenderTests.cpp Tests/ShotTests.cpp Tests/FeatureTests.cpp)
+    set(AYJAX_TEST_SOURCES Tests/TestMain.cpp Tests/AudioTests.cpp Tests/StateTests.cpp Tests/RenderTests.cpp Tests/ShotTests.cpp Tests/FeatureTests.cpp Tests/SimilarityTests.cpp Tests/V3Tests.cpp)
     target_sources(NightTests PRIVATE ${AYJAX_TEST_SOURCES})
     target_compile_definitions(NightTests PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_DISPLAY_SPLASH_SCREEN=0 JUCE_MODAL_LOOPS_PERMITTED=0

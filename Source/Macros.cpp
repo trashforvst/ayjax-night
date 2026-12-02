@@ -115,6 +115,8 @@ namespace ayx
             m.set (MacroMood, lp (L, AVoxFormant), 0.12f, 1.0f);
             // MOTION: mehr Körner = lebendiger
             m.set (MacroMotion, lp (L, AGrainDensity), 0.25f, 1.0f);
+            m.set (MacroMood, lp (L, ATineTone), 0.30f, 1.0f);
+            m.set (MacroGrit, lp (L, ATineBark), 0.30f, 1.0f);
         }
         m.set (MacroMood, TapeTone,    -0.25f, 1.0f);
         m.set (MacroMood, RevDamp,      0.25f, 1.0f);

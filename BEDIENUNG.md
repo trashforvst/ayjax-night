@@ -1,7 +1,7 @@
 # AYJAX NIGHT – Quick Guide
 
-AYJAX NIGHT makes dark, melodic sounds for ambient trap – clean pianos, vocal chops, grain textures, wide pads,
-breathy choirs, glassy bells and plucks – in real time. No samples, no downloads.
+AYJAX NIGHT makes dark, melodic sounds for ambient trap – electric piano with real tine bark, clean pianos, vocal chops,
+grain textures, wide pads, breathy choirs, glassy bells and plucks – in real time. No samples, no downloads.
 Pick a preset, drag the dot, play.
 
 ## Load it
@@ -10,8 +10,10 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **136 presets** in ten groups: **Keys, Pads, Vox, Textures, Bells, Plucks, Air, Layers, Leads, Future**.
+- **91 presets** in ten groups: **Keys, Pads, Vox, Textures, Bells, Plucks, Air, Layers, Leads, Future**.
   All are level-matched, so you compare sounds, not volume.
+- **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
+  Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
 - **Arrows** left/right of the name (or the arrow keys) step through all presets. The **dice** picks a random one.
 - **Click the name** to open the browser:
   - Groups on the left, plus **FAVORITES** and **USER**. Click the **star** to make a favorite.
@@ -43,6 +45,7 @@ Each card tells you in one line what the sound is, and the little picture shows 
 
 | Engine | What it is | Knobs |
 |---|---|---|
+| **TINE** | electric piano with struck metal tines | **TONE** soft round hammer ↔ hard hammer with a glassy ping, **BARK** clean and mellow ↔ growls when you play hard, **DECAY** how long the tines ring |
 | **KEYS** | clean piano | **TONE** soft felt ↔ bright, **DECAY** how long it rings, **WARM** perfectly tuned ↔ warm, slightly detuned strings |
 | **VOX** | vocal chops | **VOWEL** AH · EH · EE · OH · OO, **FORMANT** deep voice ↔ small, high voice, **SYLLABLE** clean chop ↔ sung syllable (ya, wo, hey) |
 | **GRAIN** | textures from tiny grains | **DENSITY** single sparkles ↔ dense cloud, **SIZE** short glitch ↔ long and soft, **SPREAD** on the note ↔ octaves, fifths, shimmer |
@@ -65,12 +68,25 @@ It fades in when you play and fades out after you let go, so nothing hisses when
 ## EDIT
 Click **EDIT** (top right) for everything else:
 - **SOUND A / SOUND B**: level, octave, fine tune, pan, filter (cutoff, resonance, envelope, key tracking),
-  volume envelope and filter envelope.
+  volume envelope, filter envelope and **PITCH ENVELOPE** (every note starts up to 24 semitones away and slides into tune:
+  minus = rises into the note, plus = drops into it; **TIME** sets how long the slide takes).
 - **MOD**: LFO 1 moves the filter, LFO 2 the volume (tremolo or rhythmic gate), free or synced to the song.
   **DRIFT** (slow movement of pitch, filter and pan), **VOICE** (MONO, LEGATO, GLIDE) and **PLAY**
   (velocity, bend range, master tune, stereo width, tempo for the standalone app).
-- **FX** (in this order): **TAPE** → **WOBBLE** → **CHORUS** → **DELAY** (ping-pong, synced or free) →
+- **FX** (in this order): **TAPE** → **WOBBLE** → **CHORUS** → **WARP** → **DELAY** (ping-pong, synced or free) →
   **HALL** (with **TYPE** from room to cathedral), **SHIMMER** and **REVERSE**. Every effect has its own **ON** switch.
+- **WARP** is one slot with six very different effects (pick one in the menu, **AMOUNT** is the main control):
+
+  | WARP | What it does | AMOUNT |
+  |---|---|---|
+  | **PHASER** | moving notches, the classic sweep on electric piano | width and resonance |
+  | **AUTOPAN** | volume swings left ↔ right (the stereo vibrato of old electric pianos) | depth |
+  | **RING** | ring modulator: metallic, bell-like, broken | carrier pitch 30 Hz … 2.7 kHz |
+  | **COMB** | comb resonator: the sound rings at one pitch | resonance pitch 40 Hz … 1.8 kHz |
+  | **SHIFT** | frequency shifter: left moves up, right moves down – spiralling, not in tune on purpose | shift 1 … 420 Hz |
+  | **STUTTER** | in time with the song: a slice is repeated (at most 3×), sometimes twice as fast | how often it repeats |
+
+  **RATE** (or **SYNC** + note value) sets the speed, **MIX** how much you hear. For STUTTER the note value is the slice length.
 
 Click **EDIT** again (or press Esc) to go back.
 

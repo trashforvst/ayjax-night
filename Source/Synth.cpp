@@ -99,12 +99,13 @@ namespace ayx
                 lay.amp.reset(); lay.filt.reset();
                 lay.ic1L = lay.ic2L = lay.ic1R = lay.ic2R = 0.f;
                 lay.first = true;
+                lay.penv = 1.f;
             }
             lay.type = lc.engine;
             lay.eng = lay.engines[static_cast<size_t> (lay.type)].get();
             EngineParams ep = lc.ep;
             ep.velBright = velBright (vel, c.velSens);
-            lay.eng->start (dsp::noteToHz (pitch + c.bendSemis + c.tuneSemis + lc.layerSemis), vel, ep, layerLegato);
+            lay.eng->start (dsp::noteToHz (pitch + c.bendSemis + c.tuneSemis + lc.layerSemis + lc.pitchEnv * lay.penv), vel, ep, layerLegato);
             lay.amp.set (lc.att, lc.dec, lc.sus, lc.rel);
             lay.filt.set (lc.fatt, lc.fdec, lc.fsus, lc.frel);
             lay.amp.noteOn();
@@ -233,7 +234,12 @@ namespace ayx
 
             EngineParams ep = lc.ep;
             ep.velBright = vb;
-            lay.eng->render (tmpL.data(), tmpR.data(), n, dsp::noteToHz (semis + lc.layerSemis), ep);
+            lay.eng->render (tmpL.data(), tmpR.data(), n, dsp::noteToHz (semis + lc.layerSemis + lc.pitchEnv * lay.penv), ep);
+            if (lay.penv > 0.f)
+            {
+                lay.penv *= std::exp (-3.f * static_cast<float> (n) / (std::max (lc.pitchTime, 0.001f) * sr));
+                if (lay.penv < 1.0e-4f) lay.penv = 0.f;
+            }
 
             lay.amp.set (lc.att, lc.dec, lc.sus, lc.rel);
             lay.filt.set (lc.fatt, lc.fdec, lc.fsus, lc.frel);
@@ -321,6 +327,7 @@ namespace ayx
         shimmer.prepare (sr);
         reverser.prepare (sr);
         atmos.prepare (sr);
+        warp.prepare (sr);
         limiter.prepare (sr);
         for (auto& h : revHp) { h = {}; h.r = std::exp (-dsp::twoPi * 140.f / sr); }
         ctx.sr = sr;
@@ -331,7 +338,7 @@ namespace ayx
     void Synth::reset()
     {
         for (auto& v : voices) v.reset();
-        tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); atmos.reset();
+        tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); atmos.reset(); warp.reset();
         limiter.reset();
         shL.fill (0.f); shR.fill (0.f);
         stackSize = 0;
@@ -350,7 +357,7 @@ namespace ayx
         {
             for (auto& v : voices) v.reset();
             stackSize = 0;
-            tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset();
+            tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); warp.reset();
             shL.fill (0.f); shR.fill (0.f);
             for (auto& h : revHp) { h.xl = h.yl = h.xr = h.yr = 0.f; }
         }
@@ -418,6 +425,11 @@ namespace ayx
             lc.ep.grainDensity = q (AGrainDensity) * 0.01f;
             lc.ep.grainSize    = q (AGrainSize) * 0.01f;
             lc.ep.grainSpread  = q (AGrainSpread) * 0.01f;
+            lc.ep.tineTone     = q (ATineTone) * 0.01f;
+            lc.ep.tineBark     = q (ATineBark) * 0.01f;
+            lc.ep.tineDecay    = q (ATineDecay);
+            lc.pitchEnv  = q (APitchEnv);
+            lc.pitchTime = q (APitchTime) * 0.001f;
             lc.layerSemis = q (AOctave) * 12.f + q (ADetune) * 0.01f;
             // BLEND: links nur A, Mitte beide voll, rechts nur B (weich, gleiche Lautheit in der Mitte)
             const float bl = v (Blend) * 0.01f;
@@ -680,7 +692,7 @@ namespace ayx
         if (fxAsleep)
         {
             fxAsleep = false;
-            tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); limiter.reset();
+            tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); warp.reset(); limiter.reset();
             shL.fill (0.f); shR.fill (0.f);
         }
 
@@ -714,6 +726,23 @@ namespace ayx
 
         // Chorus
         chorus.process (busL.data(), busR.data(), n, v (ChoOn) > 0.5f ? v (ChoMix) * 0.01f : 0.f, v (ChoRate), v (ChoDepth) * 0.01f);
+
+        // WARP (ein Effekt nach Wahl)
+        {
+            const int wt = juce::roundToInt (v (WarpType));
+            const double bpm = std::clamp (hostInfo.bpm, 20.0, 400.0);
+            const double beats = static_cast<double> (divBeats (juce::roundToInt (v (WarpDiv))));
+            const bool sync = v (WarpSync) > 0.5f;
+            const float rate = sync ? static_cast<float> (bpm / 60.0 / beats) : v (WarpRate);
+            const float slice = static_cast<float> (beats * 60.0 / bpm * static_cast<double> (sr));
+            float phase = -1.f;
+            if (sync && hostInfo.playing && hostInfo.hasPpq)
+            {
+                const double ppqNow = hostInfo.ppq + static_cast<double> (blockPos) / static_cast<double> (sr) * bpm / 60.0;
+                phase = static_cast<float> (std::fmod (ppqNow / beats, 1.0));
+            }
+            warp.process (busL.data(), busR.data(), n, wt, v (WarpAmount) * 0.01f, rate, v (WarpMix) * 0.01f, slice, phase);
+        }
 
         // Ping-Pong-Delay (Echos laufen in den Hall)
         {

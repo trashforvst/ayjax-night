@@ -1,0 +1,33 @@
+{
+  "name": "Wind Organ",
+  "category": "Textures",
+  "params": {
+    "a_engine": "AIR",
+    "a_airVowel": 20,
+    "a_airBreath": 95,
+    "a_airVibrato": 30,
+    "a_cutoff": 9000,
+    "a_attack": 1200,
+    "a_decay": 3000,
+    "a_sustain": 90,
+    "a_release": 2200,
+    "a_fenvAmt": 0,
+    "warp_type": "COMB",
+    "warp_amount": 45,
+    "warp_mix": 85,
+    "warp_sync": false,
+    "warp_rate": 0.08,
+    "rev_mix": 55,
+    "rev_size": 85,
+    "rev_decay": 8,
+    "rev_predelay": 40,
+    "rev_damp": 5000,
+    "atmos_type": "WIND",
+    "atmos_level": 50,
+    "drift_pitch": 3,
+    "drift_cutoff": 10,
+    "drift_pan": 20,
+    "drift_rate": 0.2,
+    "a_level": -0.5
+  }
+}
