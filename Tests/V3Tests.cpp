@@ -1,6 +1,8 @@
 // v3: TINE (E-Piano), Pitch-Hüllkurve, WARP-Effekte
 #include "TestUtil.h"
 #include "engines/TineEngine.h"
+#include "ui/PresetBrowser.h"
+#include <cstring>
 
 namespace test
 {
@@ -68,6 +70,42 @@ namespace test
             const float held = rms (b, static_cast<int> (0.7 * SR3), 4800), after = rms (b, static_cast<int> (1.6 * SR3), 4800);
             ctx.check (dB (after) < dB (held) - 35.f, "TINE: Filzdaempfer beim Loslassen (" + juce::String (dB (held) - dB (after), 1) + " dB leiser nach 0.6 s)");
             ctx.check (TineEngine::driveFor (1.f, 1.f, 4000.f) < TineEngine::driveFor (1.f, 1.f, 200.f), "TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)");
+        }
+
+        // Wuerfel: setzt auch das XY-Feld (MOOD x SPACE) neu, alles andere bleibt wie im Preset
+        {
+            juce::Random rng (1234);
+            const auto& lib = PresetLibrary::factory();
+            float lo = 100.f, hi = 0.f;
+            int left = 0, top = 0, untouched = 0, moved = 0;
+            constexpr int rolls = 400;
+            for (int i = 0; i < rolls; ++i)
+            {
+                Preset pr = lib.getReference (i % lib.size());
+                const Preset orig = pr;
+                gui::PresetBrowser::rollPad (pr, rng);
+                const float m = pr.values[static_cast<size_t> (Mood)], sp = pr.values[static_cast<size_t> (Space)];
+                lo = std::min ({ lo, m, sp }); hi = std::max ({ hi, m, sp });
+                left += m < 50.f ? 1 : 0; top += sp > 50.f ? 1 : 0;
+                bool same = true;
+                for (int k = 0; k < Count; ++k)
+                    if (k != Mood && k != Space && std::memcmp (&pr.values[static_cast<size_t> (k)], &orig.values[static_cast<size_t> (k)], sizeof (float)) != 0) same = false;
+                untouched += same ? 1 : 0;
+                moved += std::abs (m - orig.values[static_cast<size_t> (Mood)]) + std::abs (sp - orig.values[static_cast<size_t> (Space)]) > 5.f ? 1 : 0;
+            }
+            ctx.check (lo >= 15.f && hi <= 85.f, "Wuerfel: XY-Feld bleibt zwischen 15 und 85 % (" + juce::String (lo, 1) + " .. " + juce::String (hi, 1) + ")");
+            ctx.check (left > rolls / 3 && left < rolls * 2 / 3 && top > rolls / 3 && top < rolls * 2 / 3,
+                       "Wuerfel: XY-Feld landet ueberall (links " + juce::String (left) + ", oben " + juce::String (top) + " von " + juce::String (rolls) + ")");
+            ctx.check (untouched == rolls && moved > rolls * 8 / 10, "Wuerfel: nur MOOD und SPACE geaendert, Punkt bewegt sich sichtbar (" + juce::String (moved) + " von " + juce::String (rolls) + ")");
+
+            auto p = makeProc (SR3, 512);
+            Preset pr = lib.getReference (0);
+            gui::PresetBrowser::rollPad (pr, rng);
+            p->applyPreset (pr, "factory:test");
+            render (*p, {}, SR3, 0.05, 512);
+            ctx.check (std::abs (p->effectiveMacro (MacroMood) - pr.values[static_cast<size_t> (Mood)] * 0.01f) < 0.01f
+                       && std::abs (p->effectiveMacro (MacroSpace) - pr.values[static_cast<size_t> (Space)] * 0.01f) < 0.01f,
+                       "Wuerfel: Punkt im XY-Feld steht nach dem Laden an der gewuerfelten Stelle");
         }
 
         // Pitch-Hüllkurve: Ton startet eine Oktave tiefer und gleitet in die Stimmung

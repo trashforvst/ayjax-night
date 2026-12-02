@@ -156,7 +156,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     for (auto* b : { &prevBtn, &nextBtn, &diceBtn }) addAndMakeVisible (b);
     prevBtn.setTooltip ("Previous preset (left arrow key)");
     nextBtn.setTooltip ("Next preset (right arrow key)");
-    diceBtn.setTooltip ("Random preset");
+    diceBtn.setTooltip ("Random preset at a random spot on the MOOD / SPACE pad.");
     prevBtn.onClick = [this] { proc.stepPreset (-1); };
     nextBtn.onClick = [this] { proc.stepPreset (1); };
     diceBtn.onClick = [this] { browser.randomPreset(); };

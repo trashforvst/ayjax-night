@@ -4,7 +4,7 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 824 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 828 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
@@ -20,6 +20,7 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 | TINE | Stimmung A4, Tune ±, Oktave ±, Detune, E1, C7, C8 | ≤ 0.04 ct |
 | | Spiegelfrequenzen bis G7, BARK+TONE 0 und 100 % (48 gegen 192 kHz) | keine |
 | | harter Anschlag mehr Obertöne, BARK lässt hart gespielte Töne bellen, Filzdämpfer | −20.5 → −10.5 → −0.5 dB; Dämpfer > 35 dB in 0.6 s |
+| Würfel | setzt auch das XY-Feld: MOOD und SPACE zufällig zwischen 15 und 85 %, überall verteilt, sonst ändert sich nichts am Preset; nach dem Laden steht der Punkt dort; KEEP MACROS lässt das Feld in Ruhe | grün |
 | Pitch-Hüllkurve | −12 st / 400 ms: Start eine Oktave tiefer, danach exakt; 0 = sofort richtig | 239 Hz → 440.0 Hz |
 | WARP | alle 6 Effekte hörbar, ohne Übersteuern, klingen aus; Umschalten während des Spielens ohne Knacken | grün |
 | | SHIFT 50 %: 440 Hz → links 546 Hz, rechts 334 Hz, Original −34 dB; RING: Seitenbänder 200/680 Hz, 440 Hz −50 dB | grün |

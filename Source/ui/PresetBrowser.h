@@ -21,7 +21,9 @@ namespace ayx::gui
         bool keyPressed (const juce::KeyPress&) override;
 
         std::function<void()> onClose;
-        void randomPreset();                    // Würfel (auch vom Kopf aus)
+        void randomPreset();
+        // Würfel: eine neue Stelle im XY-Feld (MOOD × SPACE), nicht ganz am Rand (15 .. 85 %)
+        static void rollPad (Preset& p, juce::Random& rng) noexcept;                    // Würfel (auch vom Kopf aus)
         int numShown() const noexcept { return shown.size(); }
         void selectCategoryForTests (int c) { setCategory (c); }
         void searchForTests (const juce::String& s) { searchField.setText (s, false); setCategory (category); }

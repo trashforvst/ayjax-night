@@ -287,9 +287,11 @@ namespace ayx::gui
         const auto& pick = pool.getReference (juce::Random::getSystemRandom().nextInt (pool.size()));
         Preset p;
         if (! PresetLibrary::load (pick, p)) return;
-        // Sperren: aktuelle Makro-Stellungen bzw. Effekte behalten
+        // Sperren: aktuelle Makro-Stellungen bzw. Effekte behalten - sonst würfelt der Würfel auch das XY-Feld
         if (lockMacros.getToggleState())
             for (int m = params::Mood; m <= params::Motion; ++m) p.values[static_cast<size_t> (m)] = proc.getParamReal (m);
+        else
+            rollPad (p, juce::Random::getSystemRandom());
         if (lockFx.getToggleState())
         {
             for (int i = params::TapeOn; i <= params::Width; ++i) p.values[static_cast<size_t> (i)] = proc.getParamReal (i);
@@ -305,6 +307,12 @@ namespace ayx::gui
         proc.requestPreset (p, pick.key());
         nameField.setText (pick.name, false);
         setCategory (category);
+    }
+
+    void PresetBrowser::rollPad (Preset& p, juce::Random& rng) noexcept
+    {
+        p.values[static_cast<size_t> (params::Mood)]  = 15.f + 70.f * rng.nextFloat();
+        p.values[static_cast<size_t> (params::Space)] = 15.f + 70.f * rng.nextFloat();
     }
 
     bool PresetBrowser::keyPressed (const juce::KeyPress& key)

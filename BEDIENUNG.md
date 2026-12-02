@@ -14,12 +14,12 @@ Pick a preset, drag the dot, play.
   All are level-matched, so you compare sounds, not volume.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
   Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
-- **Arrows** left/right of the name (or the arrow keys) step through all presets. The **dice** picks a random one.
+- **Arrows** left/right of the name (or the arrow keys) step through all presets. The **dice** picks a random one and drops the dot on the MOOD × SPACE pad somewhere new (not right at the edges), so every roll sounds different.
 - **Click the name** to open the browser:
   - Groups on the left, plus **FAVORITES** and **USER**. Click the **star** to make a favorite.
   - **Search**: type part of a name or a group ("rain", "chop", "keys piano" …).
   - **SAVE AS**: type a name, pick a group, click **SAVE**. **RENAME** and **DELETE** work on your own presets.
-  - Dice with locks: **SAME CATEGORY**, **KEEP MACROS**, **KEEP FX**.
+  - Dice with locks: **SAME CATEGORY**, **KEEP MACROS** (also keeps the pad where it is), **KEEP FX**.
   - Your presets live in `Documents/AYJAX/Night/Presets`.
 - Changing presets fades out for a moment, so you never hear a click.
 - Presets never change your key, scale, chord or tempo – those belong to your song.
