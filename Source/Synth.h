@@ -202,6 +202,7 @@ namespace ayx
         dsp::Reverser reverser;
         dsp::Atmos atmos;
         dsp::Warp warp;
+        double pumpFree = 0.0;          // PUMP ohne Songposition: frei laufender Zähler
         dsp::SoftLimiter limiter;
         dsp::Interp tapeOnI, revOnI, outI, widthI, revWetI, revDryI, shimI, rvsI, lfo2I;
         dsp::Reverb::Params revPrm;

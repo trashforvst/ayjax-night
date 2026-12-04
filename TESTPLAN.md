@@ -4,11 +4,20 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, Ähnlichkeit, Presets, Rechenzeit | 426 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, Ähnlichkeit, Presets, Rechenzeit | 457 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: ARP, PUMP und Trance-Sounds
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| ARP | UP, DOWN, UP/DOWN, PLAYED, 2 Oktaven: richtige Reihenfolge; erster Schritt sofort mit der Taste, dann genau alle 1/16 (6000 Samples bei 120 BPM); GATE 50 % = halber Schritt; Loslassen beendet sofort, keine hängenden Noten; im Host auf dem Raster der Songposition; aus = unverändert durch; im Plugin einzelne Anschläge | grün |
+| PUMP | Pegel-Schwankung einer ruhigen Fläche: ohne < 3 dB, mit 80 % > 9 dB; 100 % ohne Knacken | grün |
+| Presets | Trance Arp, Trance Saws, Emo Pluck dazu (12 Presets), alle verschieden (≥ 10, gedreht ≥ 8), Klänge Trance Pluck, Supersaw, Clean Pluck (14 Klänge, ≥ 8 / gedreht ≥ 6.5) | grün |
+| Namen | keine Album- oder Künstlernamen (Test erweitert) | grün |
 
 ## Neu: wenige Presets in der Klangfarbe der Referenzen
 

@@ -46,9 +46,10 @@ void AyjaxNightProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     synth.prepare (sampleRate, samplesPerBlock);
     noteProc.prepare (sampleRate);
+    arp.prepare (sampleRate);
     keyboardState.reset();
     monoScratch.assign (static_cast<size_t> (std::max (512, samplesPerBlock)), 0.f);
-    for (auto* b : { &combined, &processed, &midiPart }) b->ensureSize (16384);
+    for (auto* b : { &combined, &processed, &arped, &midiPart }) b->ensureSize (16384);
     setLatencySamples (juce::roundToInt (synth.latencySamples()));
 }
 
@@ -112,6 +113,20 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     ns.humanize = raw[params::Humanize]->load() * 0.01f;
     noteProc.process (combined, processed, n, ns);
 
+    // ARP: gehaltene Noten nacheinander im Takt
+    {
+        music::Arpeggiator::Settings as;
+        as.on = raw[params::ArpOn]->load() > 0.5f;
+        as.mode = juce::roundToInt (raw[params::ArpMode]->load());
+        as.stepBeats = static_cast<double> (params::divBeats (juce::roundToInt (raw[params::ArpDiv]->load())));
+        as.octaves = juce::roundToInt (raw[params::ArpOct]->load());
+        as.gate = raw[params::ArpGate]->load() * 0.01f;
+        as.bpm = host.bpm;
+        as.hostSync = host.playing && host.hasPpq;
+        as.ppq = host.ppq;
+        arp.process (processed, arped, n, as);
+    }
+
     // Makros
     (void) macroSlot.tryRead (audioTable);
     for (size_t i = 0; i < norm.size(); ++i)
@@ -126,7 +141,7 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     switch (presetPhase.load())
     {
         case 1: synth.fadeOut(); if (synth.isFadedOut()) presetPhase = 2; break;
-        case 3: synth.fadeIn (true); noteProc.reset(); presetPhase = 0; break;
+        case 3: synth.fadeIn (true); noteProc.reset(); arp.reset(); presetPhase = 0; break;
         default: break;
     }
 
@@ -135,7 +150,7 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     float* r = outs > 1 ? buffer.getWritePointer (1) : nullptr;
 
     if (r != nullptr)
-        synth.process (l, r, n, processed, norm.data(), host);
+        synth.process (l, r, n, arped, norm.data(), host);
     else
     {
         const int cap = static_cast<int> (monoScratch.size());
@@ -143,7 +158,7 @@ void AyjaxNightProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
         {
             const int len = std::min (cap, n - pos);
             midiPart.clear();
-            midiPart.addEvents (processed, pos, len, -pos);
+            midiPart.addEvents (arped, pos, len, -pos);
             synth.process (l + pos, monoScratch.data(), len, midiPart, norm.data(), host);
             for (int i = 0; i < len; ++i) l[pos + i] = 0.5f * (l[pos + i] + monoScratch[static_cast<size_t> (i)]);
         }

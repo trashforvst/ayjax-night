@@ -1,0 +1,22 @@
+{
+  "name": "Trance Pluck",
+  "family": "Plucks",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 55,
+    "padUnison": 40,
+    "cutoff": 900,
+    "keytrack": 50,
+    "reso": 15,
+    "fenvAmt": 65,
+    "fattack": 1,
+    "fdecay": 220,
+    "fsustain": 0,
+    "frelease": 200,
+    "attack": 1,
+    "decay": 380,
+    "sustain": 0,
+    "release": 200,
+    "level": 5.9
+  }
+}

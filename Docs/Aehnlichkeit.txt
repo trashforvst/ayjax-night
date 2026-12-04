@@ -4,10 +4,13 @@ Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity). Gre
   19.1  Keys/Felt Night  ->  Keys/Warm Tines
   12.8  Keys/Warm Tines  ->  Keys/Muffled Grand
   15.3  Pads/Moonlit Pad  ->  Pads/Warm Choir
-  19.2  Pads/Slow Dusk  ->  Leads/Soft Lead
+  19.0  Pads/Slow Dusk  ->  Pads/Trance Saws
   15.3  Pads/Warm Choir  ->  Pads/Moonlit Pad
+  14.9  Pads/Trance Saws  ->  Plucks/Emo Pluck
   12.4  Plucks/Dark Pluck  ->  Keys/Muffled Grand
-  19.2  Plucks/Soft Bell  ->  Plucks/Dark Pluck
+  21.2  Plucks/Soft Bell  ->  Keys/Felt Night
+  17.0  Plucks/Trance Arp  ->  Pads/Trance Saws
+  14.9  Plucks/Emo Pluck  ->  Pads/Trance Saws
   17.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
 
 --- gedreht: kleinster Abstand je Eintrag ---
@@ -15,8 +18,11 @@ Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity). Gre
    8.3  Keys/Felt Night
   10.9  Keys/Warm Tines
   11.9  Pads/Moonlit Pad
-  16.8  Pads/Slow Dusk
+  13.9  Pads/Slow Dusk
   13.3  Pads/Warm Choir
+  10.9  Pads/Trance Saws
   11.8  Plucks/Dark Pluck
-  16.8  Plucks/Soft Bell
-  16.2  Leads/Soft Lead
+  15.7  Plucks/Soft Bell
+  10.4  Plucks/Trance Arp
+   9.7  Plucks/Emo Pluck
+  13.8  Leads/Soft Lead

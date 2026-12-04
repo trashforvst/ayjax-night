@@ -10,7 +10,7 @@
 // Der Index P::... ist nur intern (schneller Zugriff im Audio-Thread) und darf sich ändern - gespeichert wird die ID.
 namespace ayx::params
 {
-    constexpr int stateVersion = 5;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP
+    constexpr int stateVersion = 6;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP, 6 = ARP, PUMP
 
     // Die Regler eines Layers - für A und B in derselben Reihenfolge (Abstand LayerStride)
 #define AYX_LAYER_PARAMS(L) \
@@ -53,7 +53,10 @@ namespace ayx::params
         // Spielhilfen
         ScaleOn, ScaleRoot, ScaleType, ChordType, Strum, Humanize,
         // Geräusch-Ebene und Tempo (Standalone)
-        AtmosType, AtmosLevel, Bpm,
+        AtmosType, AtmosLevel,
+        // ARP (Arpeggiator) und PUMP (Sidechain-Pumpen im Takt) - gehören zum Sound eines Presets
+        ArpOn, ArpMode, ArpDiv, ArpOct, ArpGate, PumpAmount, PumpDiv,
+        Bpm,
         Count
     };
 #undef AYX_LAYER_PARAMS
@@ -89,7 +92,8 @@ namespace ayx::params
 
     juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN, TINE
     juce::StringArray atmosNames();
-    juce::StringArray warpNames();                 // OFF, PHASER, AUTOPAN, RING, COMB, SHIFT, STUTTER                // OFF, VINYL, RAIN, WIND, TAPE, STATIC
+    juce::StringArray warpNames();
+    juce::StringArray arpModeNames();              // UP, DOWN, UP/DOWN, RANDOM, PLAYED                 // OFF, PHASER, AUTOPAN, RING, COMB, SHIFT, STUTTER                // OFF, VINYL, RAIN, WIND, TAPE, STATIC
     juce::StringArray scaleNames();
     juce::StringArray chordNames();
     juce::StringArray noteNames();                 // C, C#, ...

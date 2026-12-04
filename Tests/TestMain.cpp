@@ -280,6 +280,7 @@ int main (int argc, char** argv)
             test::presetTests (ctx);
             test::v2Tests (ctx);
             test::v3Tests (ctx);
+            test::v4Tests (ctx);
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             test::sourceSimilarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);

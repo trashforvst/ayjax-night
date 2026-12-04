@@ -166,6 +166,14 @@ namespace ayx::params
 
             add (AtmosType,  "atmos_type",  "Atmos",       "ATMOS", K::Choice, 0.f, 5.f, 0.f, 0.f, "", "A noise layer under the sound: vinyl crackle, rain, wind, tape or radio static.", 4);
             add (AtmosLevel, "atmos_level", "Atmos Level", "LEVEL", K::Float,  0.f, 100.f, 40.f, 0.f, "%", "How loud the noise layer is. It fades in with your notes and out after them.", 4);
+
+            add (ArpOn,      "arp_on",      "Arp",         "ARP",    K::Bool,   0.f, 1.f, 0.f, 0.f, "", "Arpeggiator: held notes (and chords) play one after another in time.", 6);
+            add (ArpMode,    "arp_mode",    "Arp Mode",    "MODE",   K::Choice, 0.f, 4.f, 0.f, 0.f, "", "Order of the notes: up, down, up and down, random or as played.", 6);
+            add (ArpDiv,     "arp_div",     "Arp Rate",    "RATE",   K::Choice, 0.f, 10.f, 4.f, 0.f, "", "Note value of one arp step.", 6);
+            add (ArpOct,     "arp_oct",     "Arp Octaves", "OCT",    K::Int,    1.f, 3.f, 1.f, 0.f, "", "How many octaves the arp climbs.", 6);
+            add (ArpGate,    "arp_gate",    "Arp Gate",    "GATE",   K::Float,  5.f, 100.f, 60.f, 0.f, "%", "How long each arp note sounds (short = staccato).", 6);
+            add (PumpAmount, "pump_amount", "Pump",        "PUMP",   K::Float,  0.f, 100.f, 0.f, 0.f, "%", "Sidechain pumping in time: the sound ducks on every beat and swells back.", 6);
+            add (PumpDiv,    "pump_div",    "Pump Rate",   "RATE",   K::Choice, 0.f, 10.f, 2.f, 0.f, "", "How often it pumps (1/4 = every beat).", 6);
             add (Bpm,         "bpm",          "Tempo",        "BPM",     K::Int,    60.f, 200.f, 140.f, 0.f, "", "Tempo when there is no host (standalone). In a DAW the song tempo is used.", 2);
             return t;
         }
@@ -221,6 +229,7 @@ namespace ayx::params
     juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE" }; }
     juce::StringArray warpNames()    { return { "OFF", "PHASER", "AUTOPAN", "RING", "COMB", "SHIFT", "STUTTER" }; }
     juce::StringArray atmosNames()   { return { "OFF", "VINYL", "RAIN", "WIND", "TAPE", "STATIC" }; }
+    juce::StringArray arpModeNames() { return { "UP", "DOWN", "UP/DOWN", "RANDOM", "PLAYED" }; }
     juce::StringArray scaleNames()   { return { "MINOR", "HARMONIC MINOR", "MELODIC MINOR", "PHRYGIAN", "DORIAN", "MAJOR", "MINOR PENTA", "MAJOR PENTA", "HIJAZ", "BLUES" }; }
     juce::StringArray chordNames()   { return { "OFF", "MINOR", "MINOR 7", "MINOR 9", "ADD9", "SUS2", "SUS4", "POWER", "OCTAVE", "MAJOR", "MAJOR 7", "SCALE TRIAD", "SCALE 7TH" }; }
     juce::StringArray noteNames()    { return { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" }; }
@@ -236,13 +245,14 @@ namespace ayx::params
     {
         if (index == AEngine || index == BEngine) return engineNames();
         if (index == PolyMode) return { "POLY", "MONO" };
-        if (index == DlyDiv || index == L1Div || index == L2Div || index == WarpDiv) return divNames();
+        if (index == DlyDiv || index == L1Div || index == L2Div || index == WarpDiv || index == ArpDiv || index == PumpDiv) return divNames();
         if (index == L1Shape || index == L2Shape) return { "SINE", "TRIANGLE", "SAW", "SQUARE", "RANDOM" };
         if (index == ScaleRoot) return noteNames();
         if (index == ScaleType) return scaleNames();
         if (index == ChordType) return chordNames();
         if (index == AtmosType) return atmosNames();
         if (index == WarpType) return warpNames();
+        if (index == ArpMode) return arpModeNames();
         return {};
     }
 

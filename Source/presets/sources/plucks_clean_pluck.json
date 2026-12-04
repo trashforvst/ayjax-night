@@ -1,0 +1,19 @@
+{
+  "name": "Clean Pluck",
+  "family": "Plucks",
+  "params": {
+    "engine": "PLUCK",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 900,
+    "reso": 5,
+    "pluckDamp": 25,
+    "pluckPick": 40,
+    "pluckDecay": 4,
+    "cutoff": 3500,
+    "keytrack": 50,
+    "attack": 2,
+    "level": -1.6
+  }
+}

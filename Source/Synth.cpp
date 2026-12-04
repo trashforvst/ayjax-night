@@ -830,15 +830,38 @@ namespace ayx
         widthI.set (v (Width) * 0.01f, n);
         outI.set (dsp::dbToGain (v (Out)), n);
         const float fadeStep = 1.f / (0.008f * sr);
+        // PUMP: Sidechain-Pumpen im Takt (Lautstärke fällt auf jedem Schlag in 4 ms ab und kommt wieder)
+        const float pumpAmt = v (PumpAmount) * 0.01f;
+        const double pumpBpm = std::clamp (hostInfo.bpm, 20.0, 400.0);
+        const double pumpBeats = static_cast<double> (divBeats (juce::roundToInt (v (PumpDiv))));
+        const double pumpPeriod = pumpBeats * 60.0 / pumpBpm * static_cast<double> (sr);
+        double pumpT = 0.0;
+        const bool pumpHost = hostInfo.playing && hostInfo.hasPpq;
+        if (pumpHost)
+        {
+            const double ppqNow = hostInfo.ppq + static_cast<double> (blockPos) / static_cast<double> (sr) * pumpBpm / 60.0;
+            const double beats = ppqNow / pumpBeats;
+            pumpT = (beats - std::floor (beats)) * pumpPeriod;
+        }
+        else pumpT = std::fmod (pumpFree, pumpPeriod);
+        const double pumpAtt = 0.004 * static_cast<double> (sr), pumpRel = 0.55 * pumpPeriod;
         for (int i = 0; i < n; ++i)
         {
             const auto s = static_cast<size_t> (i);
-            const float w = widthI.next(), g = outI.next();
+            float g = outI.next();
+            const float w = widthI.next();
+            if (pumpAmt > 0.0005f)
+            {
+                const double t = std::fmod (pumpT + i, pumpPeriod);
+                const double env = t < pumpAtt ? t / pumpAtt : std::pow (std::max (0.0, 1.0 - (t - pumpAtt) / pumpRel), 2.0);
+                g *= 1.f - pumpAmt * static_cast<float> (env);
+            }
             fadeGain = fadeTarget > fadeGain ? std::min (fadeTarget, fadeGain + fadeStep) : std::max (fadeTarget, fadeGain - fadeStep);
             const float mid = 0.5f * (busL[s] + busR[s]), side = 0.5f * (busL[s] - busR[s]) * w;
             l[i] = (mid + side) * g * fadeGain;
             r[i] = (mid - side) * g * fadeGain;
         }
+        pumpFree = std::fmod (pumpFree + n, std::max (1.0, pumpPeriod));
         limiter.process (l, r, n);
 
         float pk = 0.f;

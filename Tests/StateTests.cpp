@@ -114,7 +114,7 @@ namespace test
             ctx.check (list.size() >= 8, "Werkspresets geladen: " + juce::String (list.size()));
             juce::StringArray names;
             bool unique = true, clean = true;
-            const juce::StringArray forbidden { "ufo", "type beat", "travis", "metro", "nexus", "omnisphere", "serum", "kontakt", "spitfire", "drake", "future", "rhodes", "wurli", "fender", "suitcase", "fraction" };
+            const juce::StringArray forbidden { "ufo", "type beat", "travis", "metro", "nexus", "omnisphere", "serum", "kontakt", "spitfire", "drake", "future", "traence", "rhodes", "wurli", "fender", "suitcase", "fraction" };
             for (const auto& p : list)
             {
                 if (names.contains (p.name, true)) unique = false;

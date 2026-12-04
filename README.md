@@ -8,7 +8,8 @@ wählt man pro Sound einen von 10 fertigen Klängen (statt das Instrument umzusc
 Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-9 Werkspresets (wenige, dafür in einer Klangfarbe: warm, dunkel, fokussiert) mit Browser (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
+12 Werkspresets (wenige, dafür warm, dunkel, fokussiert; dazu drei Trap-trifft-Trance-Sounds) mit Browser,
+ARP (Arpeggiator im Takt) und PUMP (Sidechain-Pumpen im Takt), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
 

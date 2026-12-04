@@ -10,8 +10,10 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **9 presets** in four groups: **Keys, Pads, Plucks, Leads** – few on purpose, all in one warm, dark, focused
-  ambient-trap colour (muffled keys, soft pads, sub underneath, not much stereo spread). Too dark? Move the pad to the right (**MOOD**).
+- **12 presets** in four groups: **Keys, Pads, Plucks, Leads** – few on purpose. Most are warm, dark and focused
+  (muffled keys, soft pads, sub underneath, not much stereo spread); three bring the trap-meets-trance side:
+  **Trance Arp** (saw pluck arpeggio with pumping), **Trance Saws** (wide saw chords that pump on every beat) and
+  **Emo Pluck** (clean, chorused pluck). Too dark? Move the pad to the right (**MOOD**).
   All are level-matched, so you compare sounds, not volume.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
   Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
@@ -43,7 +45,7 @@ Small dots on any slider or knob show where the pad and the sliders are pushing 
 ## Sound A and Sound B (left)
 Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
 Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
-There are 10 sounds, and every one sounds clearly different from all the others
+There are 13 sounds, and every one sounds clearly different from all the others
 (tested: also when you turn the three knobs of the card or move the pad a bit). Every preset is built from these sounds.
 
 | Group | Sounds |
@@ -51,8 +53,8 @@ There are 10 sounds, and every one sounds clearly different from all the others
 | **Piano** | Felt Night, Muffled Grand |
 | **E-Piano** | Warm Tines |
 | **Bells** | Soft Bell |
-| **Plucks** | Dark Pluck |
-| **Pads** | Moonlit Pad, Slow Dusk, Sub |
+| **Plucks** | Clean Pluck, Dark Pluck, Trance Pluck |
+| **Pads** | Moonlit Pad, Slow Dusk, Sub, Supersaw |
 | **Choirs** | Warm Choir |
 | **Leads** | Soft Lead |
 
@@ -68,6 +70,14 @@ Each card tells you in one line what kind of sound it is, and the little picture
 | **Choirs** | **VOWEL** aah ↔ ooh, **BREATH** air in the voice, **VIBRATO** slow, slightly uneven |
 | **Bells** | **BRIGHT** shine, **DECAY** ring time, **INHARM** soft and tonal ↔ metallic |
 | **Plucks** | **DAMP** bright ↔ soft, **PICK** thin ↔ round, **DECAY** ring time |
+
+## ARP and PUMP
+- **ARP** (in the CHORDS panel, next to it the note value): held notes – or the chord of one key – play one after
+  another in time. In your DAW it locks to the song position, standalone it uses the BPM in EDIT → MOD.
+  EDIT → MOD → **ARP**: **MODE** (up, down, up/down, random, as played), **OCT** (1–3 octaves), **GATE** (short ↔ legato).
+- **PUMP** (EDIT → FX): the whole sound ducks on every beat and swells back, like sidechain compression from a kick.
+  **RATE** sets how often (1/4 = every beat).
+- Both belong to the preset (Trance Arp has the arp on, Trance Saws pumps).
 
 ## CHORDS (right)
 - **SCALE**: every note you play lands in the chosen **KEY** and scale. The keyboard shows the scale, the root has a dot.

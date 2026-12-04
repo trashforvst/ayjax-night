@@ -8,6 +8,7 @@
 #include "Macros.h"
 #include "Synth.h"
 #include "music/NoteProcessor.h"
+#include "music/Arpeggiator.h"
 #include "presets/PresetLibrary.h"
 #include "presets/SourceLibrary.h"
 
@@ -121,9 +122,10 @@ private:
 
     // Spielhilfen
     ayx::music::NoteProcessor noteProc;
+    ayx::music::Arpeggiator arp;
     std::atomic<double> lastBpm { 140.0 };
 
-    juce::MidiBuffer combined, processed, midiPart;
+    juce::MidiBuffer combined, processed, arped, midiPart;
     std::vector<float> monoScratch = std::vector<float> (512, 0.f);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AyjaxNightProcessor)

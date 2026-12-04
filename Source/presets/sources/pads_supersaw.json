@@ -1,0 +1,18 @@
+{
+  "name": "Supersaw",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 900,
+    "reso": 5,
+    "padMorph": 55,
+    "padUnison": 85,
+    "cutoff": 2200,
+    "keytrack": 40,
+    "attack": 20,
+    "level": -7.0
+  }
+}

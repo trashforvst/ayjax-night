@@ -95,6 +95,8 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     // CHORDS
     tag (*addToggle (ScaleOn, "SCALE", AreaMain), AreaMain);
     addChoice (ScaleRoot, "KEY", AreaMain);
+    tag (*addToggle (ArpOn, "ARP", AreaMain), AreaMain);
+    addChoice (ArpDiv, "", AreaMain);
     addChoice (ScaleType, "", AreaMain);
     addChoiceChips (ChordType, chordShort, chordNames(), chordChips, AreaMain);
     addFader (Strum, "STRUM", "TOGETHER", "ONE BY ONE", false, AreaMain);
@@ -114,8 +116,11 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
                         AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease, APitchEnv, APitchTime })
             addKnob (lp (L, pa), AreaEdit, L == 0 ? TabSoundA : TabSoundB);
     // EDIT: MOD
-    for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm })
+    for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm, ArpOct, ArpGate })
         addKnob (i, AreaEdit, TabMod);
+    addChoice (ArpMode, "", AreaEdit, TabMod);
+    addKnob (PumpAmount, AreaEdit, TabFx);
+    addChoice (PumpDiv, "", AreaEdit, TabFx);
     for (int i : { L1Shape, L2Shape, L1Div, L2Div }) addChoice (i, "", AreaEdit, TabMod);
     for (int i : { L1Sync, L2Sync }) addToggle (i, "SYNC", AreaEdit, TabMod);
     addToggle (PolyMode, "MONO", AreaEdit, TabMod);
@@ -382,6 +387,9 @@ void AyjaxNightEditor::resized()
         const float cw = (296.f - 4.f * 6.f) / 5.f;
         for (size_t i = 0; i < chordChips.size(); ++i)
             place (chordChips[i], 764.f + static_cast<float> (i % 5) * (cw + 6.f), 130.f + static_cast<float> (i / 5) * 30.f, cw, 24.f);
+        // ARP in den beiden freien Feldern der letzten Reihe
+        placeAll (ArpOn, false, 764.f + 3.f * (cw + 6.f), 190.f, cw, 24.f);
+        placeAll (ArpDiv, false, 764.f + 4.f * (cw + 6.f), 190.f, cw, 24.f);
     }
     fader (Strum, 764.f, 226.f, 296.f);
     fader (Humanize, 764.f, 270.f, 296.f);
@@ -454,6 +462,9 @@ void AyjaxNightEditor::resized()
         knobRow ({ Glide }, 132.f, y2);
         title (360.f, y2, "PLAY", TabMod);
         knobRow ({ VelSens, BendRange, Tune, Width, Bpm }, 360.f, y2);
+        title (700.f, y2, "ARP", TabMod);
+        placeAll (ArpMode, false, 700.f + tw ("ARP"), y2 - 25.f, 92.f, 20.f);
+        knobRow ({ ArpOct, ArpGate }, 700.f, y2);
 
         // FX
         x = 48.f;
@@ -479,7 +490,10 @@ void AyjaxNightEditor::resized()
         place (&hallType, x + tw ("HALL") + 46.f, y2 - 25.f, 84.f, 20.f);
         x = knobRow ({ RevMix, RevSize, RevDecay, RevPredelay, RevDamp }, x, y2) + 28.f;
         title (x, y2, "SHIMMER / REVERSE", TabFx);
-        knobRow ({ ShimMix, RvsMix, RvsLen }, x, y2);
+        x = knobRow ({ ShimMix, RvsMix, RvsLen }, x, y2) + 28.f;
+        title (x, y2, "PUMP", TabFx);
+        placeAll (PumpDiv, false, x + tw ("PUMP"), y2 - 25.f, 64.f, 20.f);
+        knobRow ({ PumpAmount }, x, y2);
     }
 
     browser.setBounds (juce::Rectangle<float> (24.f * k, 58.f * k, 1052.f * k, 488.f * k).toNearestInt());
