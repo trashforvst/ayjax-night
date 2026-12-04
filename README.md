@@ -4,11 +4,11 @@ Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – o
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
 **Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
-wählt man pro Sound einen von 47 fertigen Klängen (statt das Instrument umzuschalten),
+wählt man pro Sound einen von 10 fertigen Klängen (statt das Instrument umzuschalten),
 Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-91 Werkspresets mit Browser (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
+9 Werkspresets (wenige, dafür in einer Klangfarbe: warm, dunkel, fokussiert) mit Browser (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
 
@@ -81,7 +81,8 @@ Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetB
                            ui/shared = gemeinsame AYJAX-Optik (wie Visuals/Places)
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
 Tools/make_presets.py      erzeugt die älteren Werkspresets (ohne die in removed_presets.txt)
-Tools/make_presets_v3.py   erzeugt die neuen v3-Presets (TINE, WARP, Pitch-Hüllkurve)
+Tools/make_presets_v4.py   erzeugt die Ausgangswerte der heutigen Werkspresets
+Tools/fit_reference.py     passt die Klangfarbe an Referenz-Fingerabdrücke an (reference_prints.json, ohne Audio)
 Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets oder Klänge
 Tools/make_sources.py      leitet Klang-Kandidaten aus den Layern der Werkspresets ab
 Tools/level_sources.py     gleicht die Pegel der Klänge auf -20 LUFS ab

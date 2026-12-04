@@ -10,7 +10,8 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **91 presets** in ten groups: **Keys, Pads, Formant, Textures, Bells, Plucks, Air, Layers, Leads, Future**.
+- **9 presets** in four groups: **Keys, Pads, Plucks, Leads** – few on purpose, all in one warm, dark, focused
+  ambient-trap colour (muffled keys, soft pads, sub underneath, not much stereo spread). Too dark? Move the pad to the right (**MOOD**).
   All are level-matched, so you compare sounds, not volume.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
   Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
@@ -42,20 +43,18 @@ Small dots on any slider or knob show where the pad and the sliders are pushing 
 ## Sound A and Sound B (left)
 Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
 Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
-There are 47 sounds in eight groups, and every one sounds clearly different from all the others
-(tested: also when you turn the three knobs of the card or move the pad a bit). If a card shows a name with **(own)**,
-it is a sound that belongs only to that preset.
+There are 10 sounds, and every one sounds clearly different from all the others
+(tested: also when you turn the three knobs of the card or move the pad a bit). Every preset is built from these sounds.
 
 | Group | Sounds |
 |---|---|
-| **Piano** | Bright Piano, Grand Piano, Music Box Piano |
-| **E-Piano** | Bent E-Piano, Bright E-Piano, Classic E-Piano, Growl E-Piano, Rising E-Piano |
-| **Bells** | Glass Bell, Ice Chime, Low Gong, Rising Bell, Soft Bell, Sparkle Bell, Tiny Bell |
-| **Plucks** | Bright Harp, Kalimba, Laser Pluck, Low Lute, Soft Harp |
-| **Pads** | Bright Wide Pad, Dark Low Pad, Falling Pad, Pulse Pad, Slow Dark Pad, Sub Swell, Warm Pad |
-| **Choirs** | Aah Choir, Breath Choir, Laser Whistle, Low Ooh Choir, Slow Ooh Choir, Soft Whistle |
-| **Formant** | Aah Vowel, Bright Aah Lead, Dark Ooh Swell, High Ooh Scoop, Low Throat, Throat Drop, Vowel Blip, Vowel Siren |
-| **Particles** | Glass Insects, Grain Cloud, Grain Flicker, Grain Rain, Grain Swell, Starfield |
+| **Piano** | Felt Night, Muffled Grand |
+| **E-Piano** | Warm Tines |
+| **Bells** | Soft Bell |
+| **Plucks** | Dark Pluck |
+| **Pads** | Moonlit Pad, Slow Dusk, Sub |
+| **Choirs** | Warm Choir |
+| **Leads** | Soft Lead |
 
 Each card tells you in one line what kind of sound it is, and the little picture shows what the three knobs do:
 

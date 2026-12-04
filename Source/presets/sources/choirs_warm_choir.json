@@ -1,0 +1,19 @@
+{
+  "name": "Warm Choir",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 1800,
+    "reso": 14.8,
+    "airVowel": 60,
+    "airBreath": 20,
+    "airVibrato": 20,
+    "cutoff": 200.0,
+    "keytrack": 16.2,
+    "attack": 250,
+    "level": 6.0
+  }
+}

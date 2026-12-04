@@ -13,7 +13,7 @@ namespace test
         // 1) speichern -> laden -> vergleichen (Parameter, Makro-Tabelle, Preset-Name, Klang)
         {
             auto a = makeProc (sr, 512);
-            usePreset (*a, "Black Ice Chime");
+            usePreset (*a, "Soft Bell");
             set (*a, Mood, 23.f); set (*a, ACutoff, 3100.f); set (*a, AEngine, 1.f); set (*a, PolyMode, 1.f); set (*a, AOctave, -2.f);
             auto table = a->getMacroTable();
             table.set (MacroGrit, APluckPick, -0.4f, 2.f);
@@ -34,7 +34,7 @@ namespace test
                 }
             ctx.check (same, "alle Parameter gleich nach dem Laden " + diff);
             ctx.check (a->getMacroTable() == b->getMacroTable(), "Makro-Tabelle gleich nach dem Laden");
-            ctx.check (b->getPresetName() == "Black Ice Chime", "Preset-Name gespeichert");
+            ctx.check (b->getPresetName() == "Soft Bell", "Preset-Name gespeichert");
 
             // gleicher Klang (deterministisch)
             auto fa = makeProc (sr, 512), fb = makeProc (sr, 512);
@@ -65,7 +65,7 @@ namespace test
             add ("future_param_from_v9", 3.0);         // unbekannt: muss ignoriert werden
 
             auto p = makeProc (sr, 512);
-            usePreset (*p, "Frozen Lake");
+            usePreset (*p, "Soft Bell");
             auto t = p->getMacroTable();
             t.set (MacroMood, AReso, 0.9f);
             p->setMacroTable (t);
@@ -86,7 +86,7 @@ namespace test
         // 3) Müll und fremde Daten: kein Absturz, Zustand bleibt
         {
             auto p = makeProc (sr, 512);
-            usePreset (*p, "Midnight Kalimba");
+            usePreset (*p, "Dark Pluck");
             const float before = p->getParamReal (APluckDamp);
             juce::Random r (3);
             for (int i = 0; i < 50; ++i)
@@ -111,7 +111,7 @@ namespace test
         // 4) Werkspresets
         {
             const auto& list = PresetLibrary::factory();
-            ctx.check (list.size() >= 12, "Werkspresets geladen: " + juce::String (list.size()));
+            ctx.check (list.size() >= 8, "Werkspresets geladen: " + juce::String (list.size()));
             juce::StringArray names;
             bool unique = true, clean = true;
             const juce::StringArray forbidden { "ufo", "type beat", "travis", "metro", "nexus", "omnisphere", "serum", "kontakt", "spitfire", "drake", "future", "rhodes", "wurli", "fender", "suitcase", "fraction" };

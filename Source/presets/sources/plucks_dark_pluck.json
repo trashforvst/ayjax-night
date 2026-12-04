@@ -1,0 +1,19 @@
+{
+  "name": "Dark Pluck",
+  "family": "Plucks",
+  "params": {
+    "engine": "PLUCK",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 600,
+    "reso": 0.0,
+    "pluckDamp": 33,
+    "pluckPick": 90,
+    "pluckDecay": 3,
+    "cutoff": 292.4,
+    "keytrack": 8.6,
+    "attack": 4,
+    "level": 3.5
+  }
+}

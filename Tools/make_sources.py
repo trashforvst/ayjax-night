@@ -20,9 +20,17 @@ SKIP = {"on", "level", "pan"}
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
+# Sound B hat andere Standardwerte als Sound A (Params.cpp) - ein Klang wird als Layer A gelesen,
+# darum werden sie bei B-Layern ausdrücklich eingetragen
+B_DEFAULTS = {"engine": "PAD", "cutoff": 6000.0, "fenvAmt": 10.0, "attack": 600.0, "decay": 2000.0, "release": 2500.0,
+              "fattack": 800.0, "fdecay": 3000.0, "fsustain": 40.0, "frelease": 2500.0}
+
 def layer(params, L):
     pre = "a_" if L == 0 else "b_"
     d = {k[2:]: v for k, v in params.items() if k.startswith(pre) and k[2:] not in SKIP}
+    if L == 1:
+        for k, v in B_DEFAULTS.items():
+            d.setdefault(k, v)
     d.setdefault("engine", "BELL")
     return d
 

@@ -1,0 +1,19 @@
+{
+  "name": "Warm Tines",
+  "family": "E-Piano",
+  "params": {
+    "engine": "TINE",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 800,
+    "reso": 35.0,
+    "tineTone": 85,
+    "tineBark": 80,
+    "tineDecay": 9,
+    "cutoff": 1139.8,
+    "keytrack": 100.0,
+    "attack": 5,
+    "level": -1.5
+  }
+}

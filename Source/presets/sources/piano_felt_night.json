@@ -1,0 +1,19 @@
+{
+  "name": "Felt Night",
+  "family": "Piano",
+  "params": {
+    "engine": "KEYS",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 900,
+    "reso": 0.0,
+    "keysTone": 18,
+    "keysWarm": 40,
+    "keysDecay": 10,
+    "cutoff": 3195.1,
+    "keytrack": 0.0,
+    "attack": 5,
+    "level": -5.3
+  }
+}

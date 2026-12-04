@@ -1,369 +1,41 @@
 
 == Stimmen und MIDI
-    ok    Midnight Grand: keine NaN/Inf
-    ok    Midnight Grand: Pegel ok (Spitze -10.5 dBFS)
-    ok    Midnight Grand: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Midnight Grand: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Old Upright: keine NaN/Inf
-    ok    Old Upright: Pegel ok (Spitze -10.4 dBFS)
-    ok    Old Upright: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Old Upright: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Crystal Steps: keine NaN/Inf
-    ok    Crystal Steps: Pegel ok (Spitze -9.6 dBFS)
-    ok    Crystal Steps: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Crystal Steps: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Broken Music Box: keine NaN/Inf
-    ok    Broken Music Box: Pegel ok (Spitze -7.3 dBFS)
-    ok    Broken Music Box: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Broken Music Box: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Velvet Tines: keine NaN/Inf
-    ok    Velvet Tines: Pegel ok (Spitze -8.4 dBFS)
-    ok    Velvet Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Velvet Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Bark At Midnight: keine NaN/Inf
-    ok    Bark At Midnight: Pegel ok (Spitze -10.0 dBFS)
-    ok    Bark At Midnight: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Bark At Midnight: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Dream Tines: keine NaN/Inf
-    ok    Dream Tines: Pegel ok (Spitze -12.9 dBFS)
-    ok    Dream Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Dream Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Lofi Tines: keine NaN/Inf
-    ok    Lofi Tines: Pegel ok (Spitze -10.2 dBFS)
-    ok    Lofi Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Lofi Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Glass Tine Bell: keine NaN/Inf
-    ok    Glass Tine Bell: Pegel ok (Spitze -7.3 dBFS)
-    ok    Glass Tine Bell: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Glass Tine Bell: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Tine Stutter: keine NaN/Inf
-    ok    Tine Stutter: Pegel ok (Spitze -10.2 dBFS)
-    ok    Tine Stutter: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Tine Stutter: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Underwater Tines: keine NaN/Inf
-    ok    Underwater Tines: Pegel ok (Spitze -8.8 dBFS)
-    ok    Underwater Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Underwater Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Rewind Tines: keine NaN/Inf
-    ok    Rewind Tines: Pegel ok (Spitze -11.3 dBFS)
-    ok    Rewind Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Rewind Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Prepared Piano: keine NaN/Inf
-    ok    Prepared Piano: Pegel ok (Spitze -3.9 dBFS)
-    ok    Prepared Piano: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Prepared Piano: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Felt Resonator: keine NaN/Inf
-    ok    Felt Resonator: Pegel ok (Spitze -13.6 dBFS)
-    ok    Felt Resonator: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Felt Resonator: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Close Mic Piano: keine NaN/Inf
-    ok    Close Mic Piano: Pegel ok (Spitze -10.1 dBFS)
-    ok    Close Mic Piano: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Close Mic Piano: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Drop Keys: keine NaN/Inf
-    ok    Drop Keys: Pegel ok (Spitze -8.5 dBFS)
-    ok    Drop Keys: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Drop Keys: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Shiver Tines: keine NaN/Inf
-    ok    Shiver Tines: Pegel ok (Spitze -5.4 dBFS)
-    ok    Shiver Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Shiver Tines: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Underpass: keine NaN/Inf
-    ok    Underpass: Pegel ok (Spitze -16.8 dBFS)
-    ok    Underpass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Underpass: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Grey Cathedral: keine NaN/Inf
-    ok    Grey Cathedral: Pegel ok (Spitze -19.1 dBFS)
-    ok    Grey Cathedral: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Grey Cathedral: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Phase Cathedral: keine NaN/Inf
-    ok    Phase Cathedral: Pegel ok (Spitze -19.8 dBFS)
-    ok    Phase Cathedral: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Phase Cathedral: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Spiral Staircase: keine NaN/Inf
-    ok    Spiral Staircase: Pegel ok (Spitze -11.1 dBFS)
-    ok    Spiral Staircase: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Spiral Staircase: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Gated Halo: keine NaN/Inf
-    ok    Gated Halo: Pegel ok (Spitze -12.0 dBFS)
-    ok    Gated Halo: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Gated Halo: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Resonant Fog: keine NaN/Inf
-    ok    Resonant Fog: Pegel ok (Spitze -17.4 dBFS)
-    ok    Resonant Fog: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Resonant Fog: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Sub Swell: keine NaN/Inf
-    ok    Sub Swell: Pegel ok (Spitze -15.0 dBFS)
-    ok    Sub Swell: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Sub Swell: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ring Fog: keine NaN/Inf
-    ok    Ring Fog: Pegel ok (Spitze -16.6 dBFS)
-    ok    Ring Fog: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ring Fog: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Gravity Drop: keine NaN/Inf
-    ok    Gravity Drop: Pegel ok (Spitze -13.1 dBFS)
-    ok    Gravity Drop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Gravity Drop: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ghost Vowel: keine NaN/Inf
-    ok    Ghost Vowel: Pegel ok (Spitze -11.5 dBFS)
-    ok    Ghost Vowel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ghost Vowel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Oh Glide: keine NaN/Inf
-    ok    Oh Glide: Pegel ok (Spitze -12.3 dBFS)
-    ok    Oh Glide: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Oh Glide: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Pitched Up Hook: keine NaN/Inf
-    ok    Pitched Up Hook: Pegel ok (Spitze -13.6 dBFS)
-    ok    Pitched Up Hook: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Pitched Up Hook: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Low Throat: keine NaN/Inf
-    ok    Low Throat: Pegel ok (Spitze -13.1 dBFS)
-    ok    Low Throat: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Low Throat: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ee Glide Lead: keine NaN/Inf
-    ok    Ee Glide Lead: Pegel ok (Spitze -14.7 dBFS)
-    ok    Ee Glide Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ee Glide Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Radio Formant: keine NaN/Inf
-    ok    Radio Formant: Pegel ok (Spitze -13.2 dBFS)
-    ok    Radio Formant: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Radio Formant: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Short Vowel: keine NaN/Inf
-    ok    Short Vowel: Pegel ok (Spitze -5.5 dBFS)
-    ok    Short Vowel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Short Vowel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Robot Choir: keine NaN/Inf
-    ok    Robot Choir: Pegel ok (Spitze -11.1 dBFS)
-    ok    Robot Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Robot Choir: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Formant Spiral: keine NaN/Inf
-    ok    Formant Spiral: Pegel ok (Spitze -12.8 dBFS)
-    ok    Formant Spiral: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Formant Spiral: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Vowel Machine: keine NaN/Inf
-    ok    Vowel Machine: Pegel ok (Spitze -11.8 dBFS)
-    ok    Vowel Machine: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Vowel Machine: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Throat Drop: keine NaN/Inf
-    ok    Throat Drop: Pegel ok (Spitze -13.0 dBFS)
-    ok    Throat Drop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Throat Drop: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Dark Angel: keine NaN/Inf
-    ok    Dark Angel: Pegel ok (Spitze -17.7 dBFS)
-    ok    Dark Angel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Dark Angel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Vowel Siren: keine NaN/Inf
-    ok    Vowel Siren: Pegel ok (Spitze -11.1 dBFS)
-    ok    Vowel Siren: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Vowel Siren: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Starfield: keine NaN/Inf
-    ok    Starfield: Pegel ok (Spitze -10.3 dBFS)
-    ok    Starfield: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Starfield: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Dust Cloud: keine NaN/Inf
-    ok    Dust Cloud: Pegel ok (Spitze -14.8 dBFS)
-    ok    Dust Cloud: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Dust Cloud: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Frozen Light: keine NaN/Inf
-    ok    Frozen Light: Pegel ok (Spitze -12.8 dBFS)
-    ok    Frozen Light: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Frozen Light: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Glitch Rain: keine NaN/Inf
-    ok    Glitch Rain: Pegel ok (Spitze -9.3 dBFS)
-    ok    Glitch Rain: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Glitch Rain: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ice Particles: keine NaN/Inf
-    ok    Ice Particles: Pegel ok (Spitze -9.9 dBFS)
-    ok    Ice Particles: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ice Particles: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Broken Satellite: keine NaN/Inf
-    ok    Broken Satellite: Pegel ok (Spitze -7.8 dBFS)
-    ok    Broken Satellite: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Broken Satellite: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Metal Rain: keine NaN/Inf
-    ok    Metal Rain: Pegel ok (Spitze -9.2 dBFS)
-    ok    Metal Rain: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Metal Rain: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Spectral Smear: keine NaN/Inf
-    ok    Spectral Smear: Pegel ok (Spitze -17.1 dBFS)
-    ok    Spectral Smear: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Spectral Smear: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Stutter Dust: keine NaN/Inf
-    ok    Stutter Dust: Pegel ok (Spitze -11.0 dBFS)
-    ok    Stutter Dust: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Stutter Dust: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Wind Organ: keine NaN/Inf
-    ok    Wind Organ: Pegel ok (Spitze -18.0 dBFS)
-    ok    Wind Organ: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Wind Organ: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Glass Insects: keine NaN/Inf
-    ok    Glass Insects: Pegel ok (Spitze -6.8 dBFS)
-    ok    Glass Insects: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Glass Insects: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Glass Hours: keine NaN/Inf
-    ok    Glass Hours: Pegel ok (Spitze -8.6 dBFS)
-    ok    Glass Hours: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Glass Hours: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Velvet Tower: keine NaN/Inf
-    ok    Velvet Tower: Pegel ok (Spitze -8.1 dBFS)
-    ok    Velvet Tower: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Velvet Tower: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Frozen Lake: keine NaN/Inf
-    ok    Frozen Lake: Pegel ok (Spitze -10.9 dBFS)
-    ok    Frozen Lake: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Frozen Lake: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Black Ice Chime: keine NaN/Inf
-    ok    Black Ice Chime: Pegel ok (Spitze -7.8 dBFS)
-    ok    Black Ice Chime: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Black Ice Chime: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ritual Ring: keine NaN/Inf
-    ok    Ritual Ring: Pegel ok (Spitze -7.0 dBFS)
-    ok    Ritual Ring: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ritual Ring: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Rising Bells: keine NaN/Inf
-    ok    Rising Bells: Pegel ok (Spitze -7.8 dBFS)
-    ok    Rising Bells: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Rising Bells: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Tine And Bell: keine NaN/Inf
-    ok    Tine And Bell: Pegel ok (Spitze -5.5 dBFS)
-    ok    Tine And Bell: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Tine And Bell: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ghost Harp: keine NaN/Inf
-    ok    Ghost Harp: Pegel ok (Spitze -5.9 dBFS)
-    ok    Ghost Harp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ghost Harp: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Midnight Kalimba: keine NaN/Inf
-    ok    Midnight Kalimba: Pegel ok (Spitze -5.4 dBFS)
-    ok    Midnight Kalimba: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Midnight Kalimba: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Basement Lute: keine NaN/Inf
-    ok    Basement Lute: Pegel ok (Spitze -6.8 dBFS)
-    ok    Basement Lute: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Basement Lute: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Comb Harp: keine NaN/Inf
-    ok    Comb Harp: Pegel ok (Spitze -4.4 dBFS)
-    ok    Comb Harp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Comb Harp: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Stutter Pluck: keine NaN/Inf
-    ok    Stutter Pluck: Pegel ok (Spitze -5.2 dBFS)
-    ok    Stutter Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Stutter Pluck: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Shifted Koto: keine NaN/Inf
-    ok    Shifted Koto: Pegel ok (Spitze -3.7 dBFS)
-    ok    Shifted Koto: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Shifted Koto: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Laser Pluck: keine NaN/Inf
-    ok    Laser Pluck: Pegel ok (Spitze -7.5 dBFS)
-    ok    Laser Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Laser Pluck: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Rubber Band: keine NaN/Inf
-    ok    Rubber Band: Pegel ok (Spitze -6.6 dBFS)
-    ok    Rubber Band: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Rubber Band: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Breath On Glass: keine NaN/Inf
-    ok    Breath On Glass: Pegel ok (Spitze -9.7 dBFS)
-    ok    Breath On Glass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Breath On Glass: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Lonely Aah: keine NaN/Inf
-    ok    Lonely Aah: Pegel ok (Spitze -11.6 dBFS)
-    ok    Lonely Aah: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Lonely Aah: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Low Hum Voices: keine NaN/Inf
-    ok    Low Hum Voices: Pegel ok (Spitze -13.1 dBFS)
-    ok    Low Hum Voices: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Low Hum Voices: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Tine Choir: keine NaN/Inf
-    ok    Tine Choir: Pegel ok (Spitze -9.9 dBFS)
-    ok    Tine Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Tine Choir: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Pluck Over Comb Pad: keine NaN/Inf
-    ok    Pluck Over Comb Pad: Pegel ok (Spitze -2.3 dBFS)
-    ok    Pluck Over Comb Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Pluck Over Comb Pad: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Piano Particles: keine NaN/Inf
-    ok    Piano Particles: Pegel ok (Spitze -6.6 dBFS)
-    ok    Piano Particles: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Piano Particles: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Siren Fade: keine NaN/Inf
-    ok    Siren Fade: Pegel ok (Spitze -12.9 dBFS)
-    ok    Siren Fade: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Siren Fade: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Thin Pulse Lead: keine NaN/Inf
-    ok    Thin Pulse Lead: Pegel ok (Spitze -15.1 dBFS)
-    ok    Thin Pulse Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Thin Pulse Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Drill Bell Lead: keine NaN/Inf
-    ok    Drill Bell Lead: Pegel ok (Spitze -6.1 dBFS)
-    ok    Drill Bell Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Drill Bell Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Wire Lead: keine NaN/Inf
-    ok    Wire Lead: Pegel ok (Spitze -6.0 dBFS)
-    ok    Wire Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Wire Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Velvet Whistle: keine NaN/Inf
-    ok    Velvet Whistle: Pegel ok (Spitze -11.5 dBFS)
-    ok    Velvet Whistle: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Velvet Whistle: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Dark Portamento: keine NaN/Inf
-    ok    Dark Portamento: Pegel ok (Spitze -11.8 dBFS)
-    ok    Dark Portamento: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Dark Portamento: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Ring Lead: keine NaN/Inf
-    ok    Ring Lead: Pegel ok (Spitze -10.2 dBFS)
-    ok    Ring Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Ring Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Formant Lead: keine NaN/Inf
-    ok    Formant Lead: Pegel ok (Spitze -12.3 dBFS)
-    ok    Formant Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Formant Lead: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Laser Whistle: keine NaN/Inf
-    ok    Laser Whistle: Pegel ok (Spitze -7.9 dBFS)
-    ok    Laser Whistle: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Laser Whistle: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Mirror World: keine NaN/Inf
-    ok    Mirror World: Pegel ok (Spitze -9.0 dBFS)
-    ok    Mirror World: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Mirror World: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Pulse Of The City: keine NaN/Inf
-    ok    Pulse Of The City: Pegel ok (Spitze -10.2 dBFS)
-    ok    Pulse Of The City: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Pulse Of The City: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Glitch Angel: keine NaN/Inf
-    ok    Glitch Angel: Pegel ok (Spitze -13.1 dBFS)
-    ok    Glitch Angel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Glitch Angel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Quantum Keys: keine NaN/Inf
-    ok    Quantum Keys: Pegel ok (Spitze -8.3 dBFS)
-    ok    Quantum Keys: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Quantum Keys: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Hologram Choir: keine NaN/Inf
-    ok    Hologram Choir: Pegel ok (Spitze -6.6 dBFS)
-    ok    Hologram Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Hologram Choir: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Neural Rain: keine NaN/Inf
-    ok    Neural Rain: Pegel ok (Spitze -6.1 dBFS)
-    ok    Neural Rain: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Neural Rain: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Crushed Angel: keine NaN/Inf
-    ok    Crushed Angel: Pegel ok (Spitze -11.9 dBFS)
-    ok    Crushed Angel: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Crushed Angel: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Time Freeze: keine NaN/Inf
-    ok    Time Freeze: Pegel ok (Spitze -18.9 dBFS)
-    ok    Time Freeze: Stille nach dem Ausklingen (letzte Sekunde -118.3 dBFS)
-    ok    Time Freeze: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Pitch Ghost: keine NaN/Inf
-    ok    Pitch Ghost: Pegel ok (Spitze -11.1 dBFS)
-    ok    Pitch Ghost: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Pitch Ghost: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Bloom Gate: keine NaN/Inf
-    ok    Bloom Gate: Pegel ok (Spitze -9.8 dBFS)
-    ok    Bloom Gate: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Bloom Gate: keine Haenger-Noten (aktive Stimmen 0)
-    ok    Tomorrow Signal: keine NaN/Inf
-    ok    Tomorrow Signal: Pegel ok (Spitze -6.8 dBFS)
-    ok    Tomorrow Signal: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
-    ok    Tomorrow Signal: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Muffled Grand: keine NaN/Inf
+    ok    Muffled Grand: Pegel ok (Spitze -9.7 dBFS)
+    ok    Muffled Grand: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Muffled Grand: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Felt Night: keine NaN/Inf
+    ok    Felt Night: Pegel ok (Spitze -10.8 dBFS)
+    ok    Felt Night: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Felt Night: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Warm Tines: keine NaN/Inf
+    ok    Warm Tines: Pegel ok (Spitze -8.1 dBFS)
+    ok    Warm Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Warm Tines: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Moonlit Pad: keine NaN/Inf
+    ok    Moonlit Pad: Pegel ok (Spitze -16.6 dBFS)
+    ok    Moonlit Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Moonlit Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Slow Dusk: keine NaN/Inf
+    ok    Slow Dusk: Pegel ok (Spitze -19.2 dBFS)
+    ok    Slow Dusk: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Slow Dusk: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Warm Choir: keine NaN/Inf
+    ok    Warm Choir: Pegel ok (Spitze -13.3 dBFS)
+    ok    Warm Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Warm Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Dark Pluck: keine NaN/Inf
+    ok    Dark Pluck: Pegel ok (Spitze -10.1 dBFS)
+    ok    Dark Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Dark Pluck: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Soft Bell: keine NaN/Inf
+    ok    Soft Bell: Pegel ok (Spitze -12.2 dBFS)
+    ok    Soft Bell: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Soft Bell: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Soft Lead: keine NaN/Inf
+    ok    Soft Lead: Pegel ok (Spitze -16.6 dBFS)
+    ok    Soft Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Soft Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    BELL: keine NaN/Inf
     ok    BELL: nie mehr als 16 Stimmen (16)
     ok    BELL: Mono spielt eine Stimme (+1 beim Ausblenden) (1)
@@ -380,7 +52,7 @@
     ok    Zufallsnoten: hoechstens 16 Stimmen
     ok    Zufallsnoten: keine Haenger am Ende (0)
     ok    Zufallsnoten: Stille am Ende
-    ok    Zufallsnoten: Begrenzer haelt die Spitze unter 0 dBFS (-0.2 dBFS)
+    ok    Zufallsnoten: Begrenzer haelt die Spitze unter 0 dBFS (-0.1 dBFS)
     ok    Pedal haelt den Ton nach Note-Off (1 Stimme)
     ok    Pedal los: Ton klingt aus (0 Stimmen)
     ok    Velocity wirkt auf Lautstaerke (6.7 dB)
@@ -532,33 +204,33 @@
     ok    Maximum: keine Uebersteuerung (-0.2 dBFS)
     ok    BELL Zufall (3750 Bloecke): keine NaN/Inf
     ok    BELL Zufall: keine Uebersteuerung (-10.8 dBFS)
-    ok    BELL Zufall: kein Gleichanteil (0.00001)
+    ok    BELL Zufall: kein Gleichanteil (0.00002)
     ok    PLUCK Zufall (3750 Bloecke): keine NaN/Inf
-    ok    PLUCK Zufall: keine Uebersteuerung (-8.4 dBFS)
+    ok    PLUCK Zufall: keine Uebersteuerung (-8.6 dBFS)
     ok    PLUCK Zufall: kein Gleichanteil (-0.00002)
-    ok    Makros durchfahren: sauber (-4.3 dBFS)
+    ok    Makros durchfahren: sauber (-0.4 dBFS)
 
 == Puffergroessen und Sample-Rates
-    ok    44.1 kHz, Block 512: RMS -22.43 dBFS (Bezug -22.43)
-    ok    44.1 kHz, Block 1: RMS -22.28 dBFS (Bezug -22.43)
-    ok    44.1 kHz, Block 7: RMS -22.33 dBFS (Bezug -22.43)
-    ok    44.1 kHz, Block 64: RMS -22.43 dBFS (Bezug -22.43)
-    ok    44.1 kHz, Block 4096: RMS -22.39 dBFS (Bezug -22.43)
-    ok    48.0 kHz, Block 512: RMS -22.41 dBFS (Bezug -22.41)
-    ok    48.0 kHz, Block 1: RMS -22.29 dBFS (Bezug -22.41)
-    ok    48.0 kHz, Block 7: RMS -22.29 dBFS (Bezug -22.41)
-    ok    48.0 kHz, Block 64: RMS -22.37 dBFS (Bezug -22.41)
-    ok    48.0 kHz, Block 4096: RMS -22.29 dBFS (Bezug -22.41)
-    ok    96.0 kHz, Block 512: RMS -22.34 dBFS (Bezug -22.34)
-    ok    96.0 kHz, Block 1: RMS -22.19 dBFS (Bezug -22.34)
-    ok    96.0 kHz, Block 7: RMS -22.21 dBFS (Bezug -22.34)
-    ok    96.0 kHz, Block 64: RMS -22.34 dBFS (Bezug -22.34)
-    ok    96.0 kHz, Block 4096: RMS -22.19 dBFS (Bezug -22.34)
-    ok    192.0 kHz, Block 512: RMS -22.52 dBFS (Bezug -22.52)
-    ok    192.0 kHz, Block 1: RMS -22.61 dBFS (Bezug -22.52)
-    ok    192.0 kHz, Block 7: RMS -22.48 dBFS (Bezug -22.52)
-    ok    192.0 kHz, Block 64: RMS -22.52 dBFS (Bezug -22.52)
-    ok    192.0 kHz, Block 4096: RMS -22.47 dBFS (Bezug -22.52)
+    ok    44.1 kHz, Block 512: RMS -21.43 dBFS (Bezug -21.43)
+    ok    44.1 kHz, Block 1: RMS -21.43 dBFS (Bezug -21.43)
+    ok    44.1 kHz, Block 7: RMS -21.42 dBFS (Bezug -21.43)
+    ok    44.1 kHz, Block 64: RMS -21.46 dBFS (Bezug -21.43)
+    ok    44.1 kHz, Block 4096: RMS -21.42 dBFS (Bezug -21.43)
+    ok    48.0 kHz, Block 512: RMS -21.65 dBFS (Bezug -21.65)
+    ok    48.0 kHz, Block 1: RMS -21.67 dBFS (Bezug -21.65)
+    ok    48.0 kHz, Block 7: RMS -21.67 dBFS (Bezug -21.65)
+    ok    48.0 kHz, Block 64: RMS -21.67 dBFS (Bezug -21.65)
+    ok    48.0 kHz, Block 4096: RMS -21.67 dBFS (Bezug -21.65)
+    ok    96.0 kHz, Block 512: RMS -21.83 dBFS (Bezug -21.83)
+    ok    96.0 kHz, Block 1: RMS -21.84 dBFS (Bezug -21.83)
+    ok    96.0 kHz, Block 7: RMS -21.84 dBFS (Bezug -21.83)
+    ok    96.0 kHz, Block 64: RMS -21.84 dBFS (Bezug -21.83)
+    ok    96.0 kHz, Block 4096: RMS -21.84 dBFS (Bezug -21.83)
+    ok    192.0 kHz, Block 512: RMS -21.76 dBFS (Bezug -21.76)
+    ok    192.0 kHz, Block 1: RMS -22.70 dBFS (Bezug -21.76)
+    ok    192.0 kHz, Block 7: RMS -21.76 dBFS (Bezug -21.76)
+    ok    192.0 kHz, Block 64: RMS -21.76 dBFS (Bezug -21.76)
+    ok    192.0 kHz, Block 4096: RMS -21.76 dBFS (Bezug -21.76)
     ok    Wechsel von Rate und Blockgroesse im Betrieb: kein Absturz, sauber
     ok    Mono-Ausgang funktioniert
 
@@ -574,7 +246,7 @@
     ok    Speichern schreibt die aktuelle Version
     ok    Muell-Daten werden ignoriert
     ok    unbekannte Makro-Eintraege werden uebersprungen
-    ok    Werkspresets geladen: 91
+    ok    Werkspresets geladen: 9
     ok    Preset-Namen eindeutig
     ok    keine Kuenstler- oder Markennamen in Presets
     ok    Parser: unbekannter Parameter wird erkannt
@@ -633,8 +305,8 @@
     ok    REVERSE aus: Klang unveraendert (Abweichung 0.00000000)
     ok    REVERSE an: wirkt (Abweichung -14.6 dB)
     ok    alle Effekte am Anschlag: endlich und begrenzt (Spitze -0.09 dBFS)
-    ok    alle Effekte am Anschlag: klingt aus (-10.6 -> -115.2 dB)
-    ok    Effekte im Spiel umschalten: groesster Sprung 0.0367 (ohne Umschalten 0.0290)
+    ok    alle Effekte am Anschlag: klingt aus (-10.9 -> -114.0 dB)
+    ok    Effekte im Spiel umschalten: groesster Sprung 0.0044 (ohne Umschalten 0.0044)
 
 == Spielhilfen: Scale Lock, Akkorde, Strum, Humanize, MIDI Learn
     ok    Scale Lock c-Moll: C# klingt als 261.6 Hz (C = 261.6 / D = 293.7)
@@ -665,12 +337,12 @@
     ok    MIDI Learn: Zuordnungen werden im Projekt gespeichert
     ok    MIDI Learn: vergessen
     ok    MIDI Learn: abbrechen
-    ok    Modulationsrad oeffnet MOOD (Filter 0.393 -> 0.833)
+    ok    Modulationsrad oeffnet MOOD (Filter 0.067 -> 0.667)
 
 == Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
-    ok    mindestens 80 Werkspresets (91)
-    ok    3-20 Presets je Kategorie (Doppelte entfernt): Keys 17  Pads 9  Formant 13  Textures 11  Bells 7  Plucks 8  Air 3  Layers 3  Leads 9  Future 11  
-    ok    alle Preset-Dateien geladen: 91 von 91
+    ok    mindestens 8 Werkspresets (9)
+    ok    1-20 Presets je Kategorie: Keys 3  Pads 3  Plucks 2  Leads 1  
+    ok    alle Preset-Dateien geladen: 9 von 9
     ok    alle Presets klingen bei Makros 0 % und 100 % ()
     ok    eigenes Preset gespeichert: My Night  Test.json 
     ok    gleicher Name: nicht ohne Nachfrage ueberschrieben
@@ -682,9 +354,9 @@
     ok    Favorit entfernen
     ok    loeschen 
     ok    kaputte Preset-Datei wird uebersprungen
-    ok    Pfeiltasten: alle 91 Presets, dann wieder das erste
+    ok    Pfeiltasten: alle 9 Presets, dann wieder das erste
     ok    Preset-Wechsel nach 16 ms
-    ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0849, normal 0.0849)
+    ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0095, normal 0.0095)
     ok    neues Preset ist aktiv
     ok    Preset-Wechsel behaelt Skala, Akkord und Tempo
 
@@ -708,20 +380,21 @@
     ok    ATMOS WIND: hörbar beim Spielen (-21.3 dB), danach still
     ok    ATMOS TAPE: hörbar beim Spielen (-25.1 dB), danach still
     ok    ATMOS STATIC: hörbar beim Spielen (-21.2 dB), danach still
-    ok    Preset-Suche: alle 91, "rain" 3, "keys piano" 2, Unsinn 0
+    ok    Preset-Suche: alle 9, "pad" 3, "warm" 2, Unsinn 0
 
 == v3: TINE, Pitch-Huellkurve, WARP
     ok    TINE: harter Anschlag hat mehr Obertoene (-20.5 -> -10.5 dB)
     ok    TINE: BARK laesst hart gespielte Toene bellen (-10.5 -> -0.5 dB)
     ok    TINE: Filzdaempfer beim Loslassen (208.9 dB leiser nach 0.6 s)
     ok    TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)
-    ok    Klaenge: alle Dateien geladen (47 von 47)
-    ok    Klaenge: Namen eindeutig, jede Familie mindestens 3: Piano 3  E-Piano 5  Bells 7  Plucks 5  Pads 7  Choirs 6  Formant 8  Particles 6  
-    ok    Klaenge: Preset zeigt den Namen seines Klangs (Classic E-Piano)
+    ok    Klaenge: alle Dateien geladen (10 von 10)
+    ok    Klaenge: Namen eindeutig: Piano 2  E-Piano 1  Bells 1  Plucks 1  Pads 3  Choirs 1  Leads 1  
+    ok    Klaenge: jeder Preset-Sound ist in der Liste 
+    ok    Klaenge: Preset zeigt den Namen seines Klangs (Warm Tines)
     ok    Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)
-    ok    Klaenge: Sound B ist jetzt Glass Bell (an, Werte uebernommen)
+    ok    Klaenge: Sound B ist jetzt Soft Bell (an, Werte uebernommen)
     ok    Klaenge: Namen kommen mit dem Projekt zurueck
-    ok    Klaenge: Glass Bell und Low Gong klingen im selben Preset verschieden
+    ok    Klaenge: Soft Bell und Dark Pluck klingen im selben Preset verschieden
     ok    Wuerfel: XY-Feld bleibt zwischen 15 und 85 % (15.0 .. 85.0)
     ok    Wuerfel: XY-Feld landet ueberall (links 202, oben 199 von 400)
     ok    Wuerfel: nur MOOD und SPACE geaendert, Punkt bewegt sich sichtbar (395 von 400)
@@ -748,181 +421,44 @@
     ok    STUTTER: nach drei Wiederholungen wieder frisch (523.3 Hz)
 
 == Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern
-    ok    Keys/Midnight Grand erzeugt Klang
-    ok    Keys/Old Upright erzeugt Klang
-    ok    Keys/Crystal Steps erzeugt Klang
-    ok    Keys/Broken Music Box erzeugt Klang
-    ok    Keys/Velvet Tines erzeugt Klang
-    ok    Keys/Bark At Midnight erzeugt Klang
-    ok    Keys/Dream Tines erzeugt Klang
-    ok    Keys/Lofi Tines erzeugt Klang
-    ok    Keys/Glass Tine Bell erzeugt Klang
-    ok    Keys/Tine Stutter erzeugt Klang
-    ok    Keys/Underwater Tines erzeugt Klang
-    ok    Keys/Rewind Tines erzeugt Klang
-    ok    Keys/Prepared Piano erzeugt Klang
-    ok    Keys/Felt Resonator erzeugt Klang
-    ok    Keys/Close Mic Piano erzeugt Klang
-    ok    Keys/Drop Keys erzeugt Klang
-    ok    Keys/Shiver Tines erzeugt Klang
-    ok    Pads/Underpass erzeugt Klang
-    ok    Pads/Grey Cathedral erzeugt Klang
-    ok    Pads/Phase Cathedral erzeugt Klang
-    ok    Pads/Spiral Staircase erzeugt Klang
-    ok    Pads/Gated Halo erzeugt Klang
-    ok    Pads/Resonant Fog erzeugt Klang
-    ok    Pads/Sub Swell erzeugt Klang
-    ok    Pads/Ring Fog erzeugt Klang
-    ok    Pads/Gravity Drop erzeugt Klang
-    ok    Formant/Ghost Vowel erzeugt Klang
-    ok    Formant/Oh Glide erzeugt Klang
-    ok    Formant/Pitched Up Hook erzeugt Klang
-    ok    Formant/Low Throat erzeugt Klang
-    ok    Formant/Ee Glide Lead erzeugt Klang
-    ok    Formant/Radio Formant erzeugt Klang
-    ok    Formant/Short Vowel erzeugt Klang
-    ok    Formant/Robot Choir erzeugt Klang
-    ok    Formant/Formant Spiral erzeugt Klang
-    ok    Formant/Vowel Machine erzeugt Klang
-    ok    Formant/Throat Drop erzeugt Klang
-    ok    Formant/Dark Angel erzeugt Klang
-    ok    Formant/Vowel Siren erzeugt Klang
-    ok    Textures/Starfield erzeugt Klang
-    ok    Textures/Dust Cloud erzeugt Klang
-    ok    Textures/Frozen Light erzeugt Klang
-    ok    Textures/Glitch Rain erzeugt Klang
-    ok    Textures/Ice Particles erzeugt Klang
-    ok    Textures/Broken Satellite erzeugt Klang
-    ok    Textures/Metal Rain erzeugt Klang
-    ok    Textures/Spectral Smear erzeugt Klang
-    ok    Textures/Stutter Dust erzeugt Klang
-    ok    Textures/Wind Organ erzeugt Klang
-    ok    Textures/Glass Insects erzeugt Klang
-    ok    Bells/Glass Hours erzeugt Klang
-    ok    Bells/Velvet Tower erzeugt Klang
-    ok    Bells/Frozen Lake erzeugt Klang
-    ok    Bells/Black Ice Chime erzeugt Klang
-    ok    Bells/Ritual Ring erzeugt Klang
-    ok    Bells/Rising Bells erzeugt Klang
-    ok    Bells/Tine And Bell erzeugt Klang
-    ok    Plucks/Ghost Harp erzeugt Klang
-    ok    Plucks/Midnight Kalimba erzeugt Klang
-    ok    Plucks/Basement Lute erzeugt Klang
-    ok    Plucks/Comb Harp erzeugt Klang
-    ok    Plucks/Stutter Pluck erzeugt Klang
-    ok    Plucks/Shifted Koto erzeugt Klang
-    ok    Plucks/Laser Pluck erzeugt Klang
-    ok    Plucks/Rubber Band erzeugt Klang
-    ok    Air/Breath On Glass erzeugt Klang
-    ok    Air/Lonely Aah erzeugt Klang
-    ok    Air/Low Hum Voices erzeugt Klang
-    ok    Layers/Tine Choir erzeugt Klang
-    ok    Layers/Pluck Over Comb Pad erzeugt Klang
-    ok    Layers/Piano Particles erzeugt Klang
-    ok    Leads/Siren Fade erzeugt Klang
-    ok    Leads/Thin Pulse Lead erzeugt Klang
-    ok    Leads/Drill Bell Lead erzeugt Klang
-    ok    Leads/Wire Lead erzeugt Klang
-    ok    Leads/Velvet Whistle erzeugt Klang
-    ok    Leads/Dark Portamento erzeugt Klang
-    ok    Leads/Ring Lead erzeugt Klang
-    ok    Leads/Formant Lead erzeugt Klang
-    ok    Leads/Laser Whistle erzeugt Klang
-    ok    Future/Mirror World erzeugt Klang
-    ok    Future/Pulse Of The City erzeugt Klang
-    ok    Future/Glitch Angel erzeugt Klang
-    ok    Future/Quantum Keys erzeugt Klang
-    ok    Future/Hologram Choir erzeugt Klang
-    ok    Future/Neural Rain erzeugt Klang
-    ok    Future/Crushed Angel erzeugt Klang
-    ok    Future/Time Freeze erzeugt Klang
-    ok    Future/Pitch Ghost erzeugt Klang
-    ok    Future/Bloom Gate erzeugt Klang
-    ok    Future/Tomorrow Signal erzeugt Klang
-    ok    kleinster Abstand zweier Presets 10.1 (Keys/Velvet Tines / Keys/Tine Stutter, Grenze 9.5)
-    ok    1726 gedrehte Fassungen gegen 91 Presets: kleinster Abstand 8.0 (Formant/Vowel Machine (XY +gross) ~ Future/Glitch Angel, Grenze 7.5)
+    ok    Keys/Muffled Grand erzeugt Klang
+    ok    Keys/Felt Night erzeugt Klang
+    ok    Keys/Warm Tines erzeugt Klang
+    ok    Pads/Moonlit Pad erzeugt Klang
+    ok    Pads/Slow Dusk erzeugt Klang
+    ok    Pads/Warm Choir erzeugt Klang
+    ok    Plucks/Dark Pluck erzeugt Klang
+    ok    Plucks/Soft Bell erzeugt Klang
+    ok    Leads/Soft Lead erzeugt Klang
+    ok    kleinster Abstand zweier Presets 12.4 (Keys/Muffled Grand / Plucks/Dark Pluck, Grenze 9.5)
+    ok    186 gedrehte Fassungen gegen 9 Presets: kleinster Abstand 8.3 (Keys/Felt Night (XY dunkel+trocken) ~ Keys/Warm Tines, Grenze 7.5)
 
 == Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld
-    ok    Piano/Bright Piano erzeugt Klang
-    ok    Piano/Grand Piano erzeugt Klang
-    ok    Piano/Music Box Piano erzeugt Klang
-    ok    E-Piano/Bent E-Piano erzeugt Klang
-    ok    E-Piano/Bright E-Piano erzeugt Klang
-    ok    E-Piano/Classic E-Piano erzeugt Klang
-    ok    E-Piano/Growl E-Piano erzeugt Klang
-    ok    E-Piano/Rising E-Piano erzeugt Klang
-    ok    Bells/Glass Bell erzeugt Klang
-    ok    Bells/Ice Chime erzeugt Klang
-    ok    Bells/Low Gong erzeugt Klang
-    ok    Bells/Rising Bell erzeugt Klang
+    ok    Piano/Felt Night erzeugt Klang
+    ok    Piano/Muffled Grand erzeugt Klang
+    ok    E-Piano/Warm Tines erzeugt Klang
     ok    Bells/Soft Bell erzeugt Klang
-    ok    Bells/Sparkle Bell erzeugt Klang
-    ok    Bells/Tiny Bell erzeugt Klang
-    ok    Plucks/Bright Harp erzeugt Klang
-    ok    Plucks/Kalimba erzeugt Klang
-    ok    Plucks/Laser Pluck erzeugt Klang
-    ok    Plucks/Low Lute erzeugt Klang
-    ok    Plucks/Soft Harp erzeugt Klang
-    ok    Pads/Bright Wide Pad erzeugt Klang
-    ok    Pads/Dark Low Pad erzeugt Klang
-    ok    Pads/Falling Pad erzeugt Klang
-    ok    Pads/Pulse Pad erzeugt Klang
-    ok    Pads/Slow Dark Pad erzeugt Klang
-    ok    Pads/Sub Swell erzeugt Klang
-    ok    Pads/Warm Pad erzeugt Klang
-    ok    Choirs/Aah Choir erzeugt Klang
-    ok    Choirs/Breath Choir erzeugt Klang
-    ok    Choirs/Laser Whistle erzeugt Klang
-    ok    Choirs/Low Ooh Choir erzeugt Klang
-    ok    Choirs/Slow Ooh Choir erzeugt Klang
-    ok    Choirs/Soft Whistle erzeugt Klang
-    ok    Formant/Aah Vowel erzeugt Klang
-    ok    Formant/Bright Aah Lead erzeugt Klang
-    ok    Formant/Dark Ooh Swell erzeugt Klang
-    ok    Formant/High Ooh Scoop erzeugt Klang
-    ok    Formant/Low Throat erzeugt Klang
-    ok    Formant/Throat Drop erzeugt Klang
-    ok    Formant/Vowel Blip erzeugt Klang
-    ok    Formant/Vowel Siren erzeugt Klang
-    ok    Particles/Glass Insects erzeugt Klang
-    ok    Particles/Grain Cloud erzeugt Klang
-    ok    Particles/Grain Flicker erzeugt Klang
-    ok    Particles/Grain Rain erzeugt Klang
-    ok    Particles/Grain Swell erzeugt Klang
-    ok    Particles/Starfield erzeugt Klang
-    ok    kleinster Abstand zweier Klaenge 10.1 (Choirs/Aah Choir / Choirs/Soft Whistle, Grenze 9.5)
-    ok    470 gedrehte Fassungen gegen 47 Klaenge: kleinster Abstand 8.2 (Particles/Starfield (DENSITY +) ~ Particles/Grain Rain, Grenze 7.5)
+    ok    Plucks/Dark Pluck erzeugt Klang
+    ok    Pads/Moonlit Pad erzeugt Klang
+    ok    Pads/Slow Dusk erzeugt Klang
+    ok    Pads/Sub erzeugt Klang
+    ok    Choirs/Warm Choir erzeugt Klang
+    ok    Leads/Soft Lead erzeugt Klang
+    ok    kleinster Abstand zweier Klaenge 9.3 (Piano/Muffled Grand / E-Piano/Warm Tines, Grenze 7.5)
+    ok    100 gedrehte Fassungen gegen 10 Klaenge: kleinster Abstand 7.8 (Piano/Felt Night (TONE -) ~ E-Piano/Warm Tines, Grenze 6.0)
 
 == Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 3.34 % (Glass Tine Bell),  16 Stimmen: 4.87 % (Glass Tine Bell)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.34 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (4.87 %)
-    Pads     8 Stimmen: 2.57 % (Resonant Fog),  16 Stimmen: 3.96 % (Gated Halo)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (2.57 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (3.96 %)
-    Formant  8 Stimmen: 3.42 % (Low Throat),  16 Stimmen: 5.08 % (Ghost Vowel)
-    ok    Formant: 8 Stimmen unter 5 % eines Kerns (3.42 %)
-    ok    Formant: 16 Stimmen unter 10 % eines Kerns (5.08 %)
-    Textures 8 Stimmen: 4.22 % (Dust Cloud),  16 Stimmen: 7.30 % (Dust Cloud)
-    ok    Textures: 8 Stimmen unter 5 % eines Kerns (4.22 %)
-    ok    Textures: 16 Stimmen unter 10 % eines Kerns (7.30 %)
-    Bells    8 Stimmen: 3.00 % (Velvet Tower),  16 Stimmen: 4.95 % (Tine And Bell)
-    ok    Bells: 8 Stimmen unter 5 % eines Kerns (3.00 %)
-    ok    Bells: 16 Stimmen unter 10 % eines Kerns (4.95 %)
-    Plucks   8 Stimmen: 1.95 % (Rubber Band),  16 Stimmen: 2.83 % (Rubber Band)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (1.95 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (2.83 %)
-    Air      8 Stimmen: 2.46 % (Breath On Glass),  16 Stimmen: 4.65 % (Low Hum Voices)
-    ok    Air: 8 Stimmen unter 5 % eines Kerns (2.46 %)
-    ok    Air: 16 Stimmen unter 10 % eines Kerns (4.65 %)
-    Layers   8 Stimmen: 4.06 % (Piano Particles),  16 Stimmen: 5.10 % (Piano Particles)
-    ok    Layers: 8 Stimmen unter 5 % eines Kerns (4.06 %)
-    ok    Layers: 16 Stimmen unter 10 % eines Kerns (5.10 %)
-    Leads    8 Stimmen: 1.52 % (Velvet Whistle),  16 Stimmen: 1.55 % (Thin Pulse Lead)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.52 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.55 %)
-    Future   8 Stimmen: 4.31 % (Time Freeze),  16 Stimmen: 7.23 % (Mirror World)
-    ok    Future: 8 Stimmen unter 5 % eines Kerns (4.31 %)
-    ok    Future: 16 Stimmen unter 10 % eines Kerns (7.23 %)
+    Keys     8 Stimmen: 3.38 % (Muffled Grand),  16 Stimmen: 5.21 % (Muffled Grand)
+    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.38 %)
+    ok    Keys: 16 Stimmen unter 10 % eines Kerns (5.21 %)
+    Pads     8 Stimmen: 3.04 % (Warm Choir),  16 Stimmen: 4.83 % (Warm Choir)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (3.04 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (4.83 %)
+    Plucks   8 Stimmen: 2.44 % (Soft Bell),  16 Stimmen: 3.70 % (Soft Bell)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.44 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (3.70 %)
+    Leads    8 Stimmen: 1.11 % (Soft Lead),  16 Stimmen: 1.12 % (Soft Lead)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.11 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.12 %)
 
-884 checks, 0 failed
+426 checks, 0 failed

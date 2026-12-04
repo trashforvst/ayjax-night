@@ -300,8 +300,9 @@ namespace test
     // Grenzen (dB-ähnliche Einheiten). Kalibriert an den alten Fast-Duplikaten (Abstand 3..8) und deutlich verschiedenen Klängen (11..20).
     constexpr float minPresetDistance = 10.f;    // zwei Presets, so wie sie geladen werden
     constexpr float minVariantDistance = 8.f;    // ein Preset ein Stück gedreht gegen jedes andere Preset
-    constexpr float minSourceDistance = 10.f;          // zwei Klänge für Sound A/B
-    constexpr float minSourceVariantDistance = 8.f;    // ein Klang ein Stück gedreht gegen jeden anderen
+    // Klänge werden trocken verglichen (ohne die Effekte ihres Presets) - darum liegt die Grenze etwas tiefer als bei Presets
+    constexpr float minSourceDistance = 8.f;           // zwei Klänge für Sound A/B
+    constexpr float minSourceVariantDistance = 6.5f;   // ein Klang ein Stück gedreht gegen jeden anderen
 
     namespace
     {

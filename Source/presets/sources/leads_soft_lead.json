@@ -1,0 +1,18 @@
+{
+  "name": "Soft Lead",
+  "family": "Leads",
+  "params": {
+    "engine": "PAD",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 400,
+    "reso": 5,
+    "padMorph": 12,
+    "padUnison": 0,
+    "cutoff": 1400,
+    "keytrack": 60,
+    "attack": 15,
+    "level": -7.9
+  }
+}

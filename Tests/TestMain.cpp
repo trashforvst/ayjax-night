@@ -229,6 +229,28 @@ int main (int argc, char** argv)
         return ctx.failures == 0 ? 0 : 1;
     }
     if (args.contains ("--source-levels")) { test::sourceLevels(); return 0; }
+    if (const int i = args.indexOf ("--render-json"); i >= 0 && i + 1 < args.size())
+    {
+        // Preset-Datei mit einem Akkord rendern (Vergleich mit Referenzen):
+        // --render-json F.json --notes 38,57,65,74 [--vel 0.8] [--hold 2] [--seconds 3.5] [--out x.wav] [--sr 44100]
+        auto opt = [&] (const char* k, const char* d) { const int j = args.indexOf (k); return j >= 0 && j + 1 < args.size() ? args[j + 1] : juce::String (d); };
+        ayx::Preset pr;
+        juce::String err;
+        if (! ayx::PresetLibrary::parse (juce::File::getCurrentWorkingDirectory().getChildFile (args[i + 1]).loadFileAsString(), pr, err))
+        { std::printf ("Fehler: %s\n", err.toRawUTF8()); return 1; }
+        const double rsr = opt ("--sr", "44100").getDoubleValue();
+        auto p = test::makeProc (rsr, 512);
+        p->applyPreset (pr, "render");
+        test::set (*p, ayx::params::Humanize, 0.f);
+        juce::StringArray ns; ns.addTokens (opt ("--notes", "38,57,65,74"), ",", "");
+        const float vel = opt ("--vel", "0.8").getFloatValue();
+        const double hold = opt ("--hold", "2").getDoubleValue();
+        std::vector<test::Ev> ev;
+        for (auto& n : ns) { ev.push_back (test::on (rsr, 0.0, n.getIntValue(), vel)); ev.push_back (test::off (rsr, hold, n.getIntValue())); }
+        auto b = test::render (*p, ev, rsr, opt ("--seconds", "3.5").getDoubleValue(), 512);
+        test::writeWav (juce::File::getCurrentWorkingDirectory().getChildFile (opt ("--out", "render.wav")), b, rsr);
+        return 0;
+    }
     if (const int i = args.indexOf ("--sim-pairs"); i >= 0)
     {
         juce::StringArray pairs;

@@ -1,0 +1,18 @@
+{
+  "name": "Slow Dusk",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 3000,
+    "reso": 6.2,
+    "padMorph": 50,
+    "padUnison": 40,
+    "cutoff": 800,
+    "keytrack": 50,
+    "attack": 1200,
+    "level": -3.7
+  }
+}

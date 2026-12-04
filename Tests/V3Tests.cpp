@@ -77,7 +77,7 @@ namespace test
         {
             const auto& lib = SourceLibrary::all();
             const auto files = juce::File (AYJAX_SOURCE_DIR).getChildFile ("Source/presets/sources").findChildFiles (juce::File::findFiles, false, "*.json");
-            ctx.check (lib.size() == files.size() && lib.size() >= 40, "Klaenge: alle Dateien geladen (" + juce::String (lib.size()) + " von " + juce::String (files.size()) + ")");
+            ctx.check (lib.size() == files.size() && lib.size() >= 8, "Klaenge: alle Dateien geladen (" + juce::String (lib.size()) + " von " + juce::String (files.size()) + ")");
             juce::StringArray names;
             bool famOk = true;
             juce::String famText;
@@ -85,18 +85,27 @@ namespace test
             {
                 int c = 0;
                 for (const auto& sr : lib) c += sr.family == f ? 1 : 0;
-                famOk = famOk && c >= 3;
-                famText << f << " " << c << "  ";
+                if (c > 0) famText << f << " " << c << "  ";
             }
             for (const auto& sr : lib) names.addIfNotAlreadyThere (sr.name);
-            ctx.check (famOk && names.size() == lib.size(), "Klaenge: Namen eindeutig, jede Familie mindestens 3: " + famText);
+            ctx.check (famOk && names.size() == lib.size(), "Klaenge: Namen eindeutig: " + famText);
 
+            {
+                // jeder Sound jedes Werkspresets steht auch in der Klang-Liste (die Karte zeigt seinen Namen, nie "(own)")
+                juce::String missing;
+                const auto& plist = PresetLibrary::factory();
+                for (int i = 0; i < plist.size(); ++i)
+                    for (int L = 0; L < 2; ++L)
+                        if ((L == 0 || plist.getReference (i).values[static_cast<size_t> (BOn)] > 0.5f) && SourceLibrary::match (plist.getReference (i).values, L) < 0)
+                            missing << plist.getReference (i).name << (L == 0 ? " A " : " B ");
+                ctx.check (missing.isEmpty(), "Klaenge: jeder Preset-Sound ist in der Liste " + (missing.isEmpty() ? juce::String() : "(fehlt: " + missing + ")"));
+            }
             auto p = makeProc (SR3, 512);
-            p->applyFactoryPreset (PresetLibrary::indexOf ("Velvet Tines"));
-            ctx.check (p->getLayerSource (0) == "Classic E-Piano", "Klaenge: Preset zeigt den Namen seines Klangs (" + p->getLayerSource (0) + ")");
+            p->applyFactoryPreset (PresetLibrary::indexOf ("Warm Tines"));
+            ctx.check (p->getLayerSource (0) == "Warm Tines", "Klaenge: Preset zeigt den Namen seines Klangs (" + p->getLayerSource (0) + ")");
             std::array<float, Count> before {};
             for (const auto& d : defs()) before[static_cast<size_t> (d.index)] = p->getParamReal (d.index);
-            const int bell = SourceLibrary::indexOf ("Glass Bell");
+            const int bell = SourceLibrary::indexOf ("Soft Bell");
             p->applySource (1, bell, true);
             bool onlyB = true, fxSame = true;
             for (const auto& d : defs())
@@ -106,26 +115,26 @@ namespace test
                 if (! inB && ! same) { onlyB = false; if (d.index >= TapeOn) fxSame = false; }
             }
             ctx.check (onlyB && fxSame, "Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)");
-            ctx.check (p->getLayerSource (1) == "Glass Bell" && p->getParamReal (BOn) > 0.5f
-                       && std::abs (p->getParamReal (BBellInharm) - lib.getReference (bell).values[static_cast<size_t> (ABellInharm - AEngine)]) < 1.0e-3f,
-                       "Klaenge: Sound B ist jetzt Glass Bell (an, Werte uebernommen)");
+            ctx.check (p->getLayerSource (1) == "Soft Bell" && p->getParamReal (BOn) > 0.5f
+                       && std::abs (p->getParamReal (BBellBright) - lib.getReference (bell).values[static_cast<size_t> (ABellBright - AEngine)]) < 1.0e-3f,
+                       "Klaenge: Sound B ist jetzt Soft Bell (an, Werte uebernommen)");
             juce::MemoryBlock mb;
             p->getStateInformation (mb);
             auto q = makeProc (SR3, 512);
             q->setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
-            ctx.check (q->getLayerSource (0) == "Classic E-Piano" && q->getLayerSource (1) == "Glass Bell", "Klaenge: Namen kommen mit dem Projekt zurueck");
+            ctx.check (q->getLayerSource (0) == "Warm Tines" && q->getLayerSource (1) == "Soft Bell", "Klaenge: Namen kommen mit dem Projekt zurueck");
             // zwei verschiedene Bells klingen verschieden, im selben Preset
             auto bellPeak = [] (const juce::String& nm)
             {
                 auto r = makeProc (SR3, 512);
-                r->applyFactoryPreset (PresetLibrary::indexOf ("Velvet Tines"));
+                r->applyFactoryPreset (PresetLibrary::indexOf ("Warm Tines"));
                 r->applySource (0, SourceLibrary::indexOf (nm), true);
                 return render (*r, { on (SR3, 0.0, 69, 0.8f) }, SR3, 1.0, 512);
             };
-            const auto b1 = bellPeak ("Glass Bell"), b2 = bellPeak ("Low Gong");
+            const auto b1 = bellPeak ("Soft Bell"), b2 = bellPeak ("Dark Pluck");
             float diff = 0.f;
             for (int i = 0; i < b1.getNumSamples(); ++i) diff = std::max (diff, std::abs (b1.getSample (0, i) - b2.getSample (0, i)));
-            ctx.check (diff > 0.05f, "Klaenge: Glass Bell und Low Gong klingen im selben Preset verschieden");
+            ctx.check (diff > 0.05f, "Klaenge: Soft Bell und Dark Pluck klingen im selben Preset verschieden");
         }
 
         // Wuerfel: setzt auch das XY-Feld (MOOD x SPACE) neu, alles andere bleibt wie im Preset

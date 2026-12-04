@@ -1,0 +1,23 @@
+{
+  "name": "Sub",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 900,
+    "reso": 5,
+    "padMorph": 0,
+    "padUnison": 0,
+    "octave": -1,
+    "cutoff": 80.0,
+    "keytrack": 0,
+    "attack": 8,
+    "level": -6.0,
+    "fattack": 800.0,
+    "fdecay": 3000.0,
+    "fsustain": 40.0,
+    "frelease": 2500.0
+  }
+}

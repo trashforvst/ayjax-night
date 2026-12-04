@@ -1,5 +1,5 @@
 
-== Bildschirmfotos -> /tmp/shots4
-    ganzes Fenster zeichnen: 12.04 ms pro Bild (Budget bei 30 fps: 33 ms)
+== Bildschirmfotos -> /tmp/sh5
+    ganzes Fenster zeichnen: 12.40 ms pro Bild (Budget bei 30 fps: 33 ms)
 
 24 checks, 0 failed

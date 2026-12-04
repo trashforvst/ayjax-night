@@ -4,13 +4,23 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3 (TINE, WARP, Pitch-Hüllkurve), Ähnlichkeit, Presets, Rechenzeit | 884 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, Ähnlichkeit, Presets, Rechenzeit | 426 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
 
-## Neu: Klänge statt Instrument-Umschalter (automatisch geprüft)
+## Neu: wenige Presets in der Klangfarbe der Referenzen
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Referenzen | Fingerabdrücke (25 Bänder, Breite, Wackeln, Rauschen) von zwei Referenz-Ausschnitten: Ambient-Synth-Loop und Type-Beat-Intro. Beide sehr dunkel (90 % der Energie unter 76 bzw. 269 Hz), fast mono (Seite −25 / −14 dB), kein Rauschen. Das alte Preset-Set lag bei Abstand 13 … 19 | `Tools/reference_prints.json` |
+| Presets | 9 Presets, Klangfarbe automatisch angepasst: Abstand zur nächsten Referenz 5.3 … 9.5 (Soft Bell als heller Kontrast 11.8) | `fit_reference.py report` |
+| | untereinander klar verschieden (≥ 10, gedreht ≥ 8), alle −20 LUFS, jede Datei geladen | grün |
+| Klänge | 11 Klänge; jeder Sound jedes Presets steht in der Liste (die Karte zeigt nie „(own)“); trocken verglichen ≥ 8, gedreht ≥ 6.5 | grün |
+| Gruppen | Keys, Pads, Plucks, Leads; alte Gruppen eigener Presets werden beim Laden zugeordnet | grün |
+
+## Klänge statt Instrument-Umschalter (automatisch geprüft)
 
 | Bereich | Was | Ergebnis |
 |---|---|---|

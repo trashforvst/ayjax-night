@@ -1,187 +1,22 @@
-Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity).
-Grenzen: zwei Presets >= 10, ein Preset ein Stück gedreht (XY-Feld, GRIT, MOTION, BLEND, Kartenregler je +/-25 %) gegen jedes andere >= 8.
+Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity). Grenzen 10 / gedreht 8.
 
-  10.6  Keys/Midnight Grand  ->  Keys/Drop Keys
-  11.4  Keys/Old Upright  ->  Keys/Midnight Grand
-  11.1  Keys/Crystal Steps  ->  Future/Quantum Keys
-  15.5  Keys/Broken Music Box  ->  Future/Quantum Keys
-  10.1  Keys/Velvet Tines  ->  Keys/Tine Stutter
-  14.9  Keys/Bark At Midnight  ->  Keys/Underwater Tines
-  11.7  Keys/Dream Tines  ->  Keys/Rewind Tines
-  10.8  Keys/Lofi Tines  ->  Keys/Glass Tine Bell
-  10.8  Keys/Glass Tine Bell  ->  Keys/Lofi Tines
-  10.1  Keys/Tine Stutter  ->  Keys/Velvet Tines
-  14.9  Keys/Underwater Tines  ->  Keys/Bark At Midnight
-  11.3  Keys/Rewind Tines  ->  Future/Pitch Ghost
-  12.7  Keys/Prepared Piano  ->  Keys/Old Upright
-  14.4  Keys/Felt Resonator  ->  Bells/Velvet Tower
-  21.9  Keys/Close Mic Piano  ->  Keys/Midnight Grand
-  10.6  Keys/Drop Keys  ->  Keys/Midnight Grand
-  17.8  Keys/Shiver Tines  ->  Keys/Glass Tine Bell
-  10.2  Pads/Underpass  ->  Pads/Ring Fog
-  11.5  Pads/Grey Cathedral  ->  Pads/Underpass
-  10.8  Pads/Phase Cathedral  ->  Pads/Gravity Drop
-  12.5  Pads/Spiral Staircase  ->  Pads/Ring Fog
-  12.8  Pads/Gated Halo  ->  Air/Breath On Glass
-  13.3  Pads/Resonant Fog  ->  Air/Lonely Aah
-  15.4  Pads/Sub Swell  ->  Vox/Dark Angel
-  10.2  Pads/Ring Fog  ->  Pads/Underpass
-  10.8  Pads/Gravity Drop  ->  Pads/Phase Cathedral
-  10.8  Vox/Ghost Chop  ->  Future/Glitch Angel
-  10.8  Vox/Oh Yeah Chop  ->  Vox/Radio Voice
-  13.8  Vox/Pitched Up Hook  ->  Future/Crushed Angel
-  10.6  Vox/Low Choir Chop  ->  Vox/Formant Spiral
-  12.3  Vox/Ee Glide Lead  ->  Vox/Oh Yeah Chop
-  10.8  Vox/Radio Voice  ->  Vox/Oh Yeah Chop
-  16.7  Vox/Hey Chop  ->  Vox/Radio Voice
-  10.5  Vox/Robot Choir  ->  Future/Glitch Angel
-  10.6  Vox/Formant Spiral  ->  Vox/Low Choir Chop
-  11.4  Vox/Chop Machine  ->  Vox/Radio Voice
-  10.7  Vox/Throat Drop  ->  Vox/Robot Choir
-  12.0  Vox/Dark Angel  ->  Vox/Low Choir Chop
-  12.4  Vox/Vocal Siren  ->  Vox/Ee Glide Lead
-  10.3  Textures/Starfield  ->  Future/Tomorrow Signal
-  10.6  Textures/Dust Cloud  ->  Future/Glitch Angel
-  12.6  Textures/Frozen Light  ->  Textures/Starfield
-  11.3  Textures/Glitch Rain  ->  Layers/Pluck Over Comb Pad
-  10.6  Textures/Ice Particles  ->  Textures/Glass Insects
-  12.7  Textures/Broken Satellite  ->  Pads/Grey Cathedral
-  14.2  Textures/Metal Rain  ->  Textures/Starfield
-  12.3  Textures/Spectral Smear  ->  Future/Time Freeze
-  12.5  Textures/Stutter Dust  ->  Textures/Glitch Rain
-  13.6  Textures/Wind Organ  ->  Pads/Resonant Fog
-  10.6  Textures/Glass Insects  ->  Textures/Ice Particles
-  12.0  Bells/Glass Hours  ->  Keys/Drop Keys
-  11.5  Bells/Velvet Tower  ->  Keys/Glass Tine Bell
-  12.1  Bells/Frozen Lake  ->  Future/Tomorrow Signal
-  13.9  Bells/Black Ice Chime  ->  Bells/Tine And Bell
-  12.5  Bells/Ritual Ring  ->  Bells/Frozen Lake
-  12.7  Bells/Rising Bells  ->  Bells/Velvet Tower
-  13.9  Bells/Tine And Bell  ->  Bells/Black Ice Chime
-  11.9  Plucks/Ghost Harp  ->  Layers/Pluck Over Comb Pad
-  16.5  Plucks/Midnight Kalimba  ->  Future/Neural Rain
-  13.9  Plucks/Basement Lute  ->  Plucks/Rubber Band
-  12.2  Plucks/Comb Harp  ->  Leads/Wire Lead
-  14.8  Plucks/Stutter Pluck  ->  Plucks/Laser Pluck
-  11.5  Plucks/Shifted Koto  ->  Plucks/Laser Pluck
-  11.5  Plucks/Laser Pluck  ->  Plucks/Shifted Koto
-  13.9  Plucks/Rubber Band  ->  Plucks/Basement Lute
-  11.8  Air/Breath On Glass  ->  Future/Hologram Choir
-  11.5  Air/Lonely Aah  ->  Future/Hologram Choir
-  11.8  Air/Low Hum Voices  ->  Vox/Formant Spiral
-  14.1  Layers/Tine Choir  ->  Air/Low Hum Voices
-  11.3  Layers/Pluck Over Comb Pad  ->  Textures/Glitch Rain
-  10.5  Layers/Piano Particles  ->  Future/Mirror World
-  10.6  Leads/Siren Fade  ->  Leads/Thin Pulse Lead
-  10.6  Leads/Thin Pulse Lead  ->  Leads/Siren Fade
-  14.3  Leads/Drill Bell Lead  ->  Plucks/Rubber Band
-  12.2  Leads/Wire Lead  ->  Plucks/Comb Harp
-  10.9  Leads/Velvet Whistle  ->  Future/Glitch Angel
-  12.6  Leads/Dark Portamento  ->  Keys/Drop Keys
-  12.2  Leads/Ring Lead  ->  Layers/Pluck Over Comb Pad
-  13.9  Leads/Formant Lead  ->  Vox/Pitched Up Hook
-  13.4  Leads/Laser Whistle  ->  Vox/Radio Voice
-  10.5  Future/Mirror World  ->  Pads/Underpass
-  12.1  Future/Pulse Of The City  ->  Leads/Thin Pulse Lead
-  10.5  Future/Glitch Angel  ->  Vox/Robot Choir
-  11.1  Future/Quantum Keys  ->  Keys/Crystal Steps
-  10.7  Future/Hologram Choir  ->  Pads/Ring Fog
-  13.4  Future/Neural Rain  ->  Plucks/Comb Harp
-  12.1  Future/Crushed Angel  ->  Vox/Radio Voice
-  12.3  Future/Time Freeze  ->  Textures/Spectral Smear
-  11.3  Future/Pitch Ghost  ->  Keys/Rewind Tines
-  11.3  Future/Bloom Gate  ->  Future/Mirror World
-  10.3  Future/Tomorrow Signal  ->  Textures/Starfield
+  12.4  Keys/Muffled Grand  ->  Plucks/Dark Pluck
+  19.1  Keys/Felt Night  ->  Keys/Warm Tines
+  12.8  Keys/Warm Tines  ->  Keys/Muffled Grand
+  15.3  Pads/Moonlit Pad  ->  Pads/Warm Choir
+  19.2  Pads/Slow Dusk  ->  Leads/Soft Lead
+  15.3  Pads/Warm Choir  ->  Pads/Moonlit Pad
+  12.4  Plucks/Dark Pluck  ->  Keys/Muffled Grand
+  19.2  Plucks/Soft Bell  ->  Plucks/Dark Pluck
+  17.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
 
---- gedreht: kleinster Abstand je Preset ---
-   9.5  Keys/Midnight Grand
-   8.9  Keys/Old Upright
-   9.7  Keys/Crystal Steps
-  13.6  Keys/Broken Music Box
-   8.9  Keys/Velvet Tines
-  12.9  Keys/Bark At Midnight
-  10.8  Keys/Dream Tines
-   9.2  Keys/Lofi Tines
-   8.6  Keys/Glass Tine Bell
-   9.4  Keys/Tine Stutter
-  11.6  Keys/Underwater Tines
-  10.8  Keys/Rewind Tines
-   9.9  Keys/Prepared Piano
-  10.3  Keys/Felt Resonator
-   9.7  Keys/Close Mic Piano
-   8.9  Keys/Drop Keys
-  16.6  Keys/Shiver Tines
-   8.9  Pads/Underpass
-   8.9  Pads/Grey Cathedral
-   8.2  Pads/Phase Cathedral
-  10.7  Pads/Spiral Staircase
-   9.6  Pads/Gated Halo
-   9.8  Pads/Resonant Fog
-  12.6  Pads/Sub Swell
-   9.5  Pads/Ring Fog
-  10.0  Pads/Gravity Drop
-   8.8  Vox/Ghost Chop
-   8.2  Vox/Oh Yeah Chop
-  12.5  Vox/Pitched Up Hook
-   9.1  Vox/Low Choir Chop
-   8.2  Vox/Ee Glide Lead
-   9.2  Vox/Radio Voice
-  12.5  Vox/Hey Chop
-   9.0  Vox/Robot Choir
-   9.0  Vox/Formant Spiral
-   8.0  Vox/Chop Machine
-   9.9  Vox/Throat Drop
-  10.8  Vox/Dark Angel
-   8.2  Vox/Vocal Siren
-   8.6  Textures/Starfield
-   9.8  Textures/Dust Cloud
-  10.8  Textures/Frozen Light
-   9.2  Textures/Glitch Rain
-   9.5  Textures/Ice Particles
-   9.7  Textures/Broken Satellite
-  12.0  Textures/Metal Rain
-   9.8  Textures/Spectral Smear
-   9.9  Textures/Stutter Dust
-  12.7  Textures/Wind Organ
-   9.6  Textures/Glass Insects
-   8.5  Bells/Glass Hours
-   8.6  Bells/Velvet Tower
-   9.6  Bells/Frozen Lake
-  11.8  Bells/Black Ice Chime
-  11.0  Bells/Ritual Ring
-   9.4  Bells/Rising Bells
-  11.1  Bells/Tine And Bell
-   9.1  Plucks/Ghost Harp
-  11.5  Plucks/Midnight Kalimba
-   9.8  Plucks/Basement Lute
-   9.7  Plucks/Comb Harp
-  11.3  Plucks/Stutter Pluck
-   9.5  Plucks/Shifted Koto
-   9.8  Plucks/Laser Pluck
-   9.7  Plucks/Rubber Band
-   8.3  Air/Breath On Glass
-   8.4  Air/Lonely Aah
-   9.4  Air/Low Hum Voices
-   8.6  Layers/Tine Choir
-   9.8  Layers/Pluck Over Comb Pad
-   8.3  Layers/Piano Particles
-   9.0  Leads/Siren Fade
-   8.4  Leads/Thin Pulse Lead
-  13.3  Leads/Drill Bell Lead
-   8.6  Leads/Wire Lead
-   9.4  Leads/Velvet Whistle
-  10.6  Leads/Dark Portamento
-  10.4  Leads/Ring Lead
-  13.4  Leads/Formant Lead
-  11.4  Leads/Laser Whistle
-   8.9  Future/Mirror World
-   8.7  Future/Pulse Of The City
-   8.6  Future/Glitch Angel
-   9.9  Future/Quantum Keys
-   9.1  Future/Hologram Choir
-  11.3  Future/Neural Rain
-  11.1  Future/Crushed Angel
-  10.1  Future/Time Freeze
-   9.8  Future/Pitch Ghost
-   8.8  Future/Bloom Gate
-   9.2  Future/Tomorrow Signal
+--- gedreht: kleinster Abstand je Eintrag ---
+   9.2  Keys/Muffled Grand
+   8.3  Keys/Felt Night
+  10.9  Keys/Warm Tines
+  11.9  Pads/Moonlit Pad
+  16.8  Pads/Slow Dusk
+  13.3  Pads/Warm Choir
+  11.8  Plucks/Dark Pluck
+  16.8  Plucks/Soft Bell
+  16.2  Leads/Soft Lead

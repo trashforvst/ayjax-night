@@ -260,7 +260,7 @@ namespace test
         // Alles am Anschlag (Rückkopplung, Shimmer, Reverse, Wobble, Crush): stabil, begrenzt, klingt aus
         {
             auto p = makeProc (SR, 512);
-            usePreset (*p, "Grey Cathedral");
+            usePreset (*p, "Slow Dusk");
             for (int i : { TapeDrive, TapeCrush, TapeNoise, WobDepth, WobRate, ChoMix, ChoDepth, DlyMix, RevMix, RevSize, ShimMix, RvsMix, Width, L1Depth, L2Depth,
                            Mood, Space, Grit, Motion })
                 set (*p, i, def (i).max);
@@ -282,7 +282,7 @@ namespace test
         // Effekte während des Spielens umschalten: keine Sprünge
         {
             auto p = makeProc (SR, 128);
-            usePreset (*p, "Underpass");
+            usePreset (*p, "Moonlit Pad");
             set (*p, Out, -6.f);
             int blockNo = 0;
             const int toggles[] = { TapeOn, WobOn, ChoOn, DlyOn, RevOn };
@@ -300,7 +300,7 @@ namespace test
             float typical = 0.f;
             {
                 auto q = makeProc (SR, 128);
-                usePreset (*q, "Underpass");
+                usePreset (*q, "Moonlit Pad");
                 set (*q, Out, -6.f);
                 typical = maxJump (render (*q, { on (SR, 0.0, 53, 0.8f), on (SR, 0.0, 60, 0.8f), on (SR, 0.0, 65, 0.8f) }, SR, 6.0, 128));
             }
@@ -444,7 +444,7 @@ namespace test
         // Modulationsrad -> MOOD
         {
             auto p = makeProc (SR, 512);
-            usePreset (*p, "Underpass");
+            usePreset (*p, "Moonlit Pad");
             set (*p, Mood, 0.f);
             render (*p, { cc (SR, 0.0, 1, 0) }, SR, 0.2, 512);
             const float before = p->effectiveNorm (ACutoff);
@@ -459,7 +459,7 @@ namespace test
     {
         ctx.begin ("Presets: Bibliothek, eigene Presets, Favoriten, Umschalten");
         const auto& list = PresetLibrary::factory();
-        ctx.check (list.size() >= 80, "mindestens 80 Werkspresets (" + juce::String (list.size()) + ")");
+        ctx.check (list.size() >= 8, "mindestens 8 Werkspresets (" + juce::String (list.size()) + ")");
         juce::String counts;
         bool each = true;
         for (const auto& c : PresetLibrary::categories())
@@ -467,9 +467,9 @@ namespace test
             int n = 0;
             for (const auto& p : list) n += p.category == c;
             counts << c << " " << n << "  ";
-            each = each && n >= 3 && n <= 20;
+            each = each && n >= 1 && n <= 20;
         }
-        ctx.check (each, "3-20 Presets je Kategorie (Doppelte entfernt): " + counts);
+        ctx.check (each, "1-20 Presets je Kategorie: " + counts);
         {
             // jede Preset-Datei muss auch geladen werden (ein Wert außerhalb des Bereichs würde das Preset still verwerfen)
             const auto files = juce::File (AYJAX_SOURCE_DIR).getChildFile ("Source/presets/factory").findChildFiles (juce::File::findFiles, false, "*.json");
@@ -486,7 +486,7 @@ namespace test
                     auto p = makeProc (SR, 512);
                     p->applyFactoryPreset (i);
                     for (int k = Mood; k <= Motion; ++k) set (*p, k, m);
-                    auto b = render (*p, { on (SR, 0.0, 60, 0.8f), on (SR, 0.0, 67, 0.8f), off (SR, 1.0, 60), off (SR, 1.0, 67) }, SR, 1.5, 512);
+                    auto b = render (*p, { on (SR, 0.0, 60, 0.8f), on (SR, 0.0, 67, 0.8f), off (SR, 2.0, 60), off (SR, 2.0, 67) }, SR, 2.5, 512);   // 2 s: auch langsame Pads sind dann da
                     const float pk = peak (b);
                     if (pk < 0.003f) { ++quiet; which << list.getReference (i).name << " "; }
                     if (! allFinite (b) || pk > 1.f) { ++loud; which << list.getReference (i).name << "! "; }
@@ -500,7 +500,7 @@ namespace test
         PresetLibrary::setUserRootForTests (dir);
         {
             auto p = makeProc (SR, 512);
-            usePreset (*p, "Underpass");
+            usePreset (*p, "Moonlit Pad");
             set (*p, Mood, 12.f); set (*p, ACutoff, 1234.f); set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 3.f);
             auto table = p->getMacroTable();
             table.set (MacroSpace, ShimMix, 0.4f, 1.5f);
@@ -530,10 +530,10 @@ namespace test
             ctx.check (rerr.isEmpty() && renamed && ! written.existsAsFile(), "umbenennen " + rerr);
 
             PresetLibrary::setFavorite (ref2.key(), true);
-            PresetLibrary::setFavorite ("factory:Glass Hours", true);
-            ctx.check (PresetLibrary::isFavorite (ref2.key()) && PresetLibrary::isFavorite ("factory:Glass Hours") && ! PresetLibrary::isFavorite ("factory:Ashes"), "Favoriten merken");
-            PresetLibrary::setFavorite ("factory:Glass Hours", false);
-            ctx.check (! PresetLibrary::isFavorite ("factory:Glass Hours"), "Favorit entfernen");
+            PresetLibrary::setFavorite ("factory:Soft Bell", true);
+            ctx.check (PresetLibrary::isFavorite (ref2.key()) && PresetLibrary::isFavorite ("factory:Soft Bell") && ! PresetLibrary::isFavorite ("factory:Ashes"), "Favoriten merken");
+            PresetLibrary::setFavorite ("factory:Soft Bell", false);
+            ctx.check (! PresetLibrary::isFavorite ("factory:Soft Bell"), "Favorit entfernen");
 
             const auto derr = PresetLibrary::remove (ref2);
             int userCount = 0;
@@ -563,26 +563,26 @@ namespace test
         // Umschalten während Töne klingen: kurzes Ausblenden, kein Knacken, danach das neue Preset
         {
             auto p = makeProc (SR, 128);
-            usePreset (*p, "Underpass");
+            usePreset (*p, "Moonlit Pad");
             juce::AudioBuffer<float> all (2, 0);
             int blocks = 0, switchedAt = -1;
             auto b = render (*p, { on (SR, 0.0, 48, 0.9f), on (SR, 0.0, 55, 0.9f), on (SR, 0.0, 63, 0.9f) }, SR, 3.0, 128, [&] (int)
             {
                 ++blocks;
-                if (blocks == 600) p->requestPreset (list.getReference (PresetLibrary::indexOf ("Glass Hours")), "factory:Glass Hours");
+                if (blocks == 600) p->requestPreset (list.getReference (PresetLibrary::indexOf ("Soft Bell")), "factory:Soft Bell");
                 if (blocks % 3 == 0) callTimer (*p);
-                if (switchedAt < 0 && p->getPresetName() == "Glass Hours") switchedAt = blocks;
+                if (switchedAt < 0 && p->getPresetName() == "Soft Bell") switchedAt = blocks;
             });
             const float jump = maxJump (b);
             float typical = 0.f;
             {
                 auto q = makeProc (SR, 128);
-                usePreset (*q, "Underpass");
+                usePreset (*q, "Moonlit Pad");
                 typical = maxJump (render (*q, { on (SR, 0.0, 48, 0.9f), on (SR, 0.0, 55, 0.9f), on (SR, 0.0, 63, 0.9f) }, SR, 1.6, 128));
             }
             ctx.check (switchedAt > 0 && (switchedAt - 600) * 128 < static_cast<int> (0.15 * SR), "Preset-Wechsel nach " + juce::String ((switchedAt - 600) * 128 / SR * 1000.0, 0) + " ms");
             ctx.check (jump <= typical * 1.5f + 1.0e-3f, "Preset-Wechsel ohne Knacken (groesster Sprung " + juce::String (jump, 4) + ", normal " + juce::String (typical, 4) + ")");
-            ctx.check (std::abs (p->getParamReal (ABellBright) - list.getReference (PresetLibrary::indexOf ("Glass Hours")).values[ABellBright]) < 0.01f, "neues Preset ist aktiv");
+            ctx.check (std::abs (p->getParamReal (ABellBright) - list.getReference (PresetLibrary::indexOf ("Soft Bell")).values[ABellBright]) < 0.01f, "neues Preset ist aktiv");
         }
 
         // Presets lassen Spielhilfen und IDEA in Ruhe
@@ -602,7 +602,7 @@ namespace test
         ctx.begin ("Zustand: altes Projekt (Version 2) und neue Teile");
         juce::ValueTree v2 ("AyjaxNightState");
         v2.setProperty ("stateVersion", 2, nullptr);
-        v2.setProperty ("preset", "Ghost Harp", nullptr);
+        v2.setProperty ("preset", "Dark Pluck", nullptr);
         auto add = [&v2] (const juce::String& id, double v)
         {
             juce::ValueTree c ("PARAM");
@@ -643,7 +643,7 @@ namespace test
         {
             juce::ValueTree v3 ("AyjaxNightState");
             v3.setProperty ("stateVersion", 3, nullptr);
-            v3.setProperty ("preset", "Underpass", nullptr);
+            v3.setProperty ("preset", "Moonlit Pad", nullptr);
             auto addP = [&v3] (const juce::String& id, double val)
             {
                 juce::ValueTree c ("PARAM");
@@ -922,13 +922,13 @@ namespace test
             ayx::gui::PresetBrowser br (*p);
             br.selectCategoryForTests (0);
             const int allN = br.numShown();
-            br.searchForTests ("rain");
+            br.searchForTests ("pad");
             const int rain = br.numShown();
-            br.searchForTests ("keys piano");
+            br.searchForTests ("warm");
             const int keysPiano = br.numShown();
             br.searchForTests ("zzzz");
-            ctx.check (allN >= 80 && rain >= 2 && rain < 10 && keysPiano >= 2 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"rain\" "
-                       + juce::String (rain) + ", \"keys piano\" " + juce::String (keysPiano) + ", Unsinn 0");
+            ctx.check (allN >= 8 && rain >= 2 && rain < allN && keysPiano >= 2 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"pad\" "
+                       + juce::String (rain) + ", \"warm\" " + juce::String (keysPiano) + ", Unsinn 0");
         }
     }
 }

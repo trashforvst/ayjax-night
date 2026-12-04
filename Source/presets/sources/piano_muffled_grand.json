@@ -1,0 +1,19 @@
+{
+  "name": "Muffled Grand",
+  "family": "Piano",
+  "params": {
+    "engine": "KEYS",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 700,
+    "reso": 10.1,
+    "keysTone": 30,
+    "keysWarm": 75,
+    "keysDecay": 6,
+    "cutoff": 331.1,
+    "keytrack": 20.4,
+    "attack": 10,
+    "level": 0.9
+  }
+}
