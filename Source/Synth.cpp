@@ -131,12 +131,14 @@ namespace ayx
             glideTotal = glidePos = 0;
         }
         fadeLeft = 0; fadeTotal = 0; pendingNote = -1;
+        if (! (glideFromCurrent && active)) vibFade = 0.f;
         for (auto& lay : layers) lay.active = false;
         begin (n, velocity, c, false);
     }
 
     void Voice::retrigger (int n, float velocity, const VoiceContext& c)
     {
+        vibFade = 0.f;
         glideTo (n, c);
         begin (n, velocity, c, true);
     }
@@ -213,7 +215,8 @@ namespace ayx
         }
         const float dInc = c.driftRate * static_cast<float> (n) / sr;
         const float dp = c.driftPitch * 0.01f * driftPitch.next (dInc);
-        const float semis = pitch + c.bendSemis + c.tuneSemis + dp + humanCents * 0.01f;
+        vibFade = std::min (1.f, vibFade + static_cast<float> (n) / (std::max (0.01f, c.vibDelay) * sr));
+        const float semis = pitch + c.bendSemis + c.tuneSemis + dp + humanCents * 0.01f + c.vibSemis * vibFade * vibFade;
         const float cutDrift = c.driftCutoff * 1.5f * driftCut.next (dInc * 0.8f);
         const float panDrift = c.driftPan * driftPan.next (dInc * 0.6f);
         const float vb = velBright (vel, c.velSens), vg = velGain (vel, c.velSens);
@@ -444,6 +447,8 @@ namespace ayx
             lc.fatt = q (AFAttack) * 0.001f; lc.fdec = q (AFDecay) * 0.001f; lc.fsus = q (AFSustain) * 0.01f; lc.frel = q (AFRelease) * 0.001f;
         }
         ctx.tuneSemis  = v (Tune) * 0.01f;
+        // VIBRATO: gemeinsame Sinus-Phase, setzt pro Ton verzögert ein
+        ctx.vibSemis = v (VibDepth) * 0.01f * std::sin (2.f * dsp::pi * vibPhase);
         ctx.bendSemis  = bendNow * v (BendRange);
         ctx.velSens    = v (VelSens) * 0.01f;
         ctx.driftRate   = v (DriftRate);
@@ -464,6 +469,8 @@ namespace ayx
     void Synth::advanceLfos (int n) noexcept
     {
         auto v = [this] (int p) { return real[static_cast<size_t> (p)]; };
+        vibPhase += v (VibRate) * static_cast<float> (n) / sr;      // VIBRATO-Phase
+        vibPhase -= std::floor (vibPhase);
         const double bpm = std::clamp (hostInfo.bpm, 20.0, 400.0);
         const double ppqNow = hostInfo.ppq + static_cast<double> (blockPos) / static_cast<double> (sr) * bpm / 60.0;
 

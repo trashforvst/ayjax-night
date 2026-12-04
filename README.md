@@ -4,12 +4,12 @@ Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – o
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
 **Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
-wählt man pro Sound einen von 10 fertigen Klängen (statt das Instrument umzuschalten),
+wählt man pro Sound einen von 16 fertigen Klängen (statt das Instrument umzuschalten),
 Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-12 Werkspresets (wenige, dafür warm, dunkel, fokussiert; dazu drei Trap-trifft-Trance-Sounds) mit Browser,
-ARP (Arpeggiator im Takt) und PUMP (Sidechain-Pumpen im Takt), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
+15 Werkspresets (wenige, dafür warm, dunkel, fokussiert; dazu Trap-trifft-Trance und drei besonders weiche) mit Browser,
+ARP (Arpeggiator im Takt), PUMP (Sidechain-Pumpen im Takt) und VIBRATO (setzt nach dem Anschlag ein), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
 

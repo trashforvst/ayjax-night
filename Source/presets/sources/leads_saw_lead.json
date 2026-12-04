@@ -1,0 +1,19 @@
+{
+  "name": "Saw Lead",
+  "family": "Leads",
+  "params": {
+    "engine": "PAD",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 500,
+    "reso": 10,
+    "padMorph": 75,
+    "padUnison": 0,
+    "cutoff": 2000,
+    "keytrack": 60,
+    "attack": 25,
+    "level": -9.7,
+    "octave": 1
+  }
+}

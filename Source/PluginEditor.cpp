@@ -116,7 +116,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
                         AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease, APitchEnv, APitchTime })
             addKnob (lp (L, pa), AreaEdit, L == 0 ? TabSoundA : TabSoundB);
     // EDIT: MOD
-    for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm, ArpOct, ArpGate })
+    for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm, ArpOct, ArpGate, VibDepth, VibRate })
         addKnob (i, AreaEdit, TabMod);
     addChoice (ArpMode, "", AreaEdit, TabMod);
     addKnob (PumpAmount, AreaEdit, TabFx);
@@ -459,7 +459,7 @@ void AyjaxNightEditor::resized()
         title (48.f, y2, "VOICE", TabMod);
         placeAll (PolyMode, false, 48.f, y2 + 8.f, 76.f, 24.f);
         placeAll (Legato, false, 48.f, y2 + 40.f, 76.f, 24.f);
-        knobRow ({ Glide }, 132.f, y2);
+        knobRow ({ Glide, VibDepth, VibRate }, 132.f, y2);
         title (360.f, y2, "PLAY", TabMod);
         knobRow ({ VelSens, BendRange, Tune, Width, Bpm }, 360.f, y2);
         title (700.f, y2, "ARP", TabMod);

@@ -4,11 +4,19 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, Ähnlichkeit, Presets, Rechenzeit | 457 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Ähnlichkeit, Presets, Rechenzeit | 480 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: weiche Sounds und VIBRATO
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| VIBRATO | 40 ct bei 5 Hz: nach dem Einsetzen ±41 ct, direkt nach dem Anschlag höchstens 2.6 ct (setzt verzögert ein) | grün |
+| weich | Astral Lead, Psych Tines, Lucid Choir, Moonlit Pad: Anstieg ≥ 8 ms (kein harter Anschlag), Energie über 6 kHz < −25 dB | 14 … 750 ms; −29 … −77 dB |
+| Presets | 15 Presets, 17 Klänge, alle verschieden (Presets ≥ 10 / gedreht ≥ 8; Klänge ≥ 8 / gedreht ≥ 6.5); ein „Warble Pad“ wieder entfernt, weil es nur ein bestehender Pad mit Effekt war | grün |
 
 ## Neu: ARP, PUMP und Trance-Sounds
 

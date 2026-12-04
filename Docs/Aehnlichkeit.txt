@@ -1,28 +1,34 @@
 Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity). Grenzen 10 / gedreht 8.
 
   12.4  Keys/Muffled Grand  ->  Plucks/Dark Pluck
-  19.1  Keys/Felt Night  ->  Keys/Warm Tines
-  12.8  Keys/Warm Tines  ->  Keys/Muffled Grand
+  18.0  Keys/Felt Night  ->  Keys/Psych Tines
+  11.0  Keys/Psych Tines  ->  Plucks/Dark Pluck
+  12.4  Keys/Warm Tines  ->  Keys/Psych Tines
   15.3  Pads/Moonlit Pad  ->  Pads/Warm Choir
-  19.0  Pads/Slow Dusk  ->  Pads/Trance Saws
+  12.5  Pads/Slow Dusk  ->  Pads/Lucid Choir
   15.3  Pads/Warm Choir  ->  Pads/Moonlit Pad
   14.9  Pads/Trance Saws  ->  Plucks/Emo Pluck
-  12.4  Plucks/Dark Pluck  ->  Keys/Muffled Grand
+  12.5  Pads/Lucid Choir  ->  Pads/Slow Dusk
+  11.0  Plucks/Dark Pluck  ->  Keys/Psych Tines
   21.2  Plucks/Soft Bell  ->  Keys/Felt Night
   17.0  Plucks/Trance Arp  ->  Pads/Trance Saws
   14.9  Plucks/Emo Pluck  ->  Pads/Trance Saws
   17.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
+  19.9  Leads/Astral Lead  ->  Pads/Lucid Choir
 
 --- gedreht: kleinster Abstand je Eintrag ---
    9.2  Keys/Muffled Grand
    8.3  Keys/Felt Night
+  10.6  Keys/Psych Tines
   10.9  Keys/Warm Tines
   11.9  Pads/Moonlit Pad
-  13.9  Pads/Slow Dusk
+  10.6  Pads/Slow Dusk
   13.3  Pads/Warm Choir
   10.9  Pads/Trance Saws
-  11.8  Plucks/Dark Pluck
+  11.6  Pads/Lucid Choir
+  10.0  Plucks/Dark Pluck
   15.7  Plucks/Soft Bell
   10.4  Plucks/Trance Arp
    9.7  Plucks/Emo Pluck
   13.8  Leads/Soft Lead
+  16.8  Leads/Astral Lead

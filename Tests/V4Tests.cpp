@@ -128,5 +128,58 @@ namespace test
                 worst = std::max (worst, std::abs (b.getSample (0, i) - 2.f * b.getSample (0, i - 1) + b.getSample (0, i - 2)));
             ctx.check (allFinite (b) && worst < 0.02f, "PUMP 100 %: ohne Knacken (groesster Sprung " + juce::String (worst, 4) + ")");
         }
+
+        // VIBRATO: setzt nach dem Anschlag ein, Tiefe und Tempo stimmen
+        {
+            auto p = makeProc (SR4, 512);
+            for (const auto& d : defs()) set (*p, d.index, d.def);
+            set (*p, AEngine, 2.f); set (*p, APadMorph, 0.f); set (*p, APadUnison, 0.f); set (*p, AAttack, 5.f); set (*p, ACutoff, 20000.f);
+            set (*p, DriftPitch, 0.f); set (*p, DriftCutoff, 0.f); set (*p, ChoOn, 0.f); set (*p, RevOn, 0.f); set (*p, TapeOn, 0.f);
+            set (*p, VibDepth, 40.f); set (*p, VibRate, 5.f);
+            auto b = render (*p, { on (SR4, 0.0, 69, 0.8f) }, SR4, 2.0, 512);
+            // Tonhöhe über Nulldurchgänge in 20-ms-Fenstern
+            auto pitchAt = [&b] (double t)
+            {
+                const int a = static_cast<int> (t * SR4), len = static_cast<int> (0.02 * SR4);
+                int zc = 0; double first = -1, last = -1;
+                for (int i = a + 1; i < a + len; ++i)
+                    if (b.getSample (0, i - 1) <= 0.f && b.getSample (0, i) > 0.f)
+                    {
+                        const double fr = (i - 1) + b.getSample (0, i - 1) / (b.getSample (0, i - 1) - b.getSample (0, i));
+                        if (first < 0) first = fr;
+                        last = fr;
+                        ++zc;
+                    }
+                return zc > 1 ? (zc - 1) * SR4 / (last - first) : 0.0;
+            };
+            double lo = 1e9, hi = 0, early = 0;
+            for (double t = 1.0; t < 1.6; t += 0.01) { const double f = pitchAt (t); lo = std::min (lo, f); hi = std::max (hi, f); }
+            for (double t = 0.02; t < 0.07; t += 0.01) early = std::max (early, std::abs (1200.0 * std::log2 (pitchAt (t) / 440.0)));
+            const double swing = 1200.0 * std::log2 (hi / lo) / 2.0;
+            ctx.check (swing > 28.0 && swing < 50.0 && early < 8.0, "VIBRATO 40 ct: nach dem Einsetzen +/-" + juce::String (swing, 1) + " ct, kurz nach dem Anschlag hoechstens "
+                       + juce::String (early, 1) + " ct");
+        }
+
+        // weiche Presets: kein harter Anschlag, keine scharfen Höhen
+        for (const char* nm : { "Astral Lead", "Psych Tines", "Lucid Choir", "Moonlit Pad" })
+        {
+            auto p = makeProc (SR4, 512);
+            p->applyFactoryPreset (PresetLibrary::indexOf (nm));
+            auto b = render (*p, { on (SR4, 0.1, 60, 0.9f), on (SR4, 0.1, 67, 0.9f), off (SR4, 1.6, 60), off (SR4, 1.6, 67) }, SR4, 2.0, 512);
+            // Anstieg 10 -> 90 % der Spitze (1-ms-Fenster)
+            std::vector<float> env;
+            for (int i = static_cast<int> (0.1 * SR4); i < static_cast<int> (1.5 * SR4); i += 48) env.push_back (rms (b, i, 48));
+            const float pk = *std::max_element (env.begin(), env.end());
+            size_t i10 = 0, i90 = 0;
+            while (i10 < env.size() && env[i10] < 0.1f * pk) ++i10;
+            while (i90 < env.size() && env[i90] < 0.9f * pk) ++i90;
+            const float attackMs = static_cast<float> (i90 - i10);
+            int nfft = 0;
+            const auto ps = powerSpectrum (b, 0, static_cast<int> (0.1 * SR4), 32768, nfft);
+            double hiE = 0, all = 0;
+            for (size_t bin = 1; bin < ps.size(); ++bin) { all += ps[bin]; if (static_cast<double> (bin) * SR4 / nfft > 6000.0) hiE += ps[bin]; }
+            const float hf = static_cast<float> (10.0 * std::log10 (hiE / all + 1e-12));
+            ctx.check (attackMs >= 8.f && hf < -25.f, juce::String ("weich: ") + nm + " - Anstieg " + juce::String (attackMs, 0) + " ms, Anteil ueber 6 kHz " + juce::String (hf, 1) + " dB");
+        }
     }
 }

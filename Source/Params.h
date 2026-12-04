@@ -56,6 +56,7 @@ namespace ayx::params
         AtmosType, AtmosLevel,
         // ARP (Arpeggiator) und PUMP (Sidechain-Pumpen im Takt) - gehören zum Sound eines Presets
         ArpOn, ArpMode, ArpDiv, ArpOct, ArpGate, PumpAmount, PumpDiv,
+        VibDepth, VibRate,
         Bpm,
         Count
     };

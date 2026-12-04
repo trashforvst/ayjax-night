@@ -2,29 +2,35 @@ Klang-Abstand jedes Klangs (Sound A/B) zum nächsten anderen (NightTests --sourc
 
   10.9  Piano/Felt Night  ->  E-Piano/Warm Tines
    9.3  Piano/Muffled Grand  ->  E-Piano/Warm Tines
+   9.5  E-Piano/Mellow Tines  ->  Piano/Muffled Grand
    9.3  E-Piano/Warm Tines  ->  Piano/Muffled Grand
   16.9  Bells/Soft Bell  ->  Piano/Felt Night
   16.6  Plucks/Clean Pluck  ->  Pads/Supersaw
-  10.9  Plucks/Dark Pluck  ->  Piano/Muffled Grand
+   9.5  Plucks/Dark Pluck  ->  E-Piano/Mellow Tines
   18.3  Plucks/Trance Pluck  ->  Plucks/Clean Pluck
    9.7  Pads/Moonlit Pad  ->  Choirs/Warm Choir
-  15.6  Pads/Slow Dusk  ->  Pads/Supersaw
+  11.8  Pads/Slow Dusk  ->  Choirs/Slow Choir
   28.4  Pads/Sub  ->  Pads/Moonlit Pad
-  15.6  Pads/Supersaw  ->  Pads/Slow Dusk
+  12.5  Pads/Supersaw  ->  Choirs/Slow Choir
+  11.8  Choirs/Slow Choir  ->  Pads/Slow Dusk
    9.7  Choirs/Warm Choir  ->  Pads/Moonlit Pad
+  14.8  Leads/Saw Lead  ->  Pads/Supersaw
   12.8  Leads/Soft Lead  ->  Pads/Moonlit Pad
 
 --- gedreht: kleinster Abstand je Eintrag ---
    7.8  Piano/Felt Night
-   9.0  Piano/Muffled Grand
-   8.7  E-Piano/Warm Tines
+   8.3  Piano/Muffled Grand
+   6.8  E-Piano/Mellow Tines
+   7.3  E-Piano/Warm Tines
   14.2  Bells/Soft Bell
   11.0  Plucks/Clean Pluck
-  10.1  Plucks/Dark Pluck
+   9.0  Plucks/Dark Pluck
   14.7  Plucks/Trance Pluck
    9.7  Pads/Moonlit Pad
-  12.0  Pads/Slow Dusk
+  11.1  Pads/Slow Dusk
   24.2  Pads/Sub
-  14.2  Pads/Supersaw
+  10.6  Pads/Supersaw
+  10.4  Choirs/Slow Choir
    9.4  Choirs/Warm Choir
+  13.8  Leads/Saw Lead
   10.6  Leads/Soft Lead

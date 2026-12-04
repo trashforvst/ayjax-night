@@ -174,6 +174,8 @@ namespace ayx::params
             add (ArpGate,    "arp_gate",    "Arp Gate",    "GATE",   K::Float,  5.f, 100.f, 60.f, 0.f, "%", "How long each arp note sounds (short = staccato).", 6);
             add (PumpAmount, "pump_amount", "Pump",        "PUMP",   K::Float,  0.f, 100.f, 0.f, 0.f, "%", "Sidechain pumping in time: the sound ducks on every beat and swells back.", 6);
             add (PumpDiv,    "pump_div",    "Pump Rate",   "RATE",   K::Choice, 0.f, 10.f, 2.f, 0.f, "", "How often it pumps (1/4 = every beat).", 6);
+            add (VibDepth,   "vib_depth",   "Vibrato",     "VIBRATO", K::Float, 0.f, 100.f, 0.f, 0.f, "ct", "Pitch vibrato on every note; it fades in after the attack, like a singer.", 6);
+            add (VibRate,    "vib_rate",    "Vibrato Rate", "RATE",   K::Float, 1.f, 8.f, 5.f, 0.f, "Hz", "Speed of the vibrato.", 6);
             add (Bpm,         "bpm",          "Tempo",        "BPM",     K::Int,    60.f, 200.f, 140.f, 0.f, "", "Tempo when there is no host (standalone). In a DAW the song tempo is used.", 2);
             return t;
         }

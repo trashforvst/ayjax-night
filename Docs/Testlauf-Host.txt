@@ -21,9 +21,9 @@
     ok    MIDI rein, kein MIDI raus
     ok    keine Audio-Eingaenge, Stereo-Ausgang (0/2)
     ok    Ton auf MIDI-Note (Spitze -12.8 dBFS)
-    ok    automatisierbare Parameter: 164 (dazu die versteckten MIDI-CC-Parameter des VST3-Wrappers)
+    ok    automatisierbare Parameter: 166 (dazu die versteckten MIDI-CC-Parameter des VST3-Wrappers)
     ok    alle Parameter haben Namen
-    ok    Zustand ueber den Host gespeichert und geladen (13240 Bytes)
+    ok    Zustand ueber den Host gespeichert und geladen (13332 Bytes)
     ok    Oberflaeche oeffnet (1100x720)
     ok    Instanz bei 96000 Hz / 64 
     ok    MIDI rein, kein MIDI raus

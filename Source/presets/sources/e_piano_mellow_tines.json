@@ -1,0 +1,19 @@
+{
+  "name": "Mellow Tines",
+  "family": "E-Piano",
+  "params": {
+    "engine": "TINE",
+    "decay": 20000,
+    "sustain": 100,
+    "fenvAmt": 0,
+    "release": 900,
+    "reso": 5,
+    "tineTone": 30,
+    "tineBark": 25,
+    "tineDecay": 9,
+    "cutoff": 1800,
+    "keytrack": 70,
+    "attack": 8,
+    "level": -2.8
+  }
+}

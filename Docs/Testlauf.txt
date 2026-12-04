@@ -8,6 +8,10 @@
     ok    Felt Night: Pegel ok (Spitze -10.8 dBFS)
     ok    Felt Night: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Felt Night: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Psych Tines: keine NaN/Inf
+    ok    Psych Tines: Pegel ok (Spitze -8.3 dBFS)
+    ok    Psych Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Psych Tines: keine Haenger-Noten (aktive Stimmen 0)
     ok    Warm Tines: keine NaN/Inf
     ok    Warm Tines: Pegel ok (Spitze -8.1 dBFS)
     ok    Warm Tines: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -28,6 +32,10 @@
     ok    Trance Saws: Pegel ok (Spitze -12.3 dBFS)
     ok    Trance Saws: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Trance Saws: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Lucid Choir: keine NaN/Inf
+    ok    Lucid Choir: Pegel ok (Spitze -16.3 dBFS)
+    ok    Lucid Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Lucid Choir: keine Haenger-Noten (aktive Stimmen 0)
     ok    Dark Pluck: keine NaN/Inf
     ok    Dark Pluck: Pegel ok (Spitze -10.1 dBFS)
     ok    Dark Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -48,6 +56,10 @@
     ok    Soft Lead: Pegel ok (Spitze -16.6 dBFS)
     ok    Soft Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Soft Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Astral Lead: keine NaN/Inf
+    ok    Astral Lead: Pegel ok (Spitze -14.7 dBFS)
+    ok    Astral Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Astral Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    BELL: keine NaN/Inf
     ok    BELL: nie mehr als 16 Stimmen (16)
     ok    BELL: Mono spielt eine Stimme (+1 beim Ausblenden) (1)
@@ -216,11 +228,11 @@
     ok    Maximum: keine Uebersteuerung (-1.0 dBFS)
     ok    BELL Zufall (3750 Bloecke): keine NaN/Inf
     ok    BELL Zufall: keine Uebersteuerung (-4.9 dBFS)
-    ok    BELL Zufall: kein Gleichanteil (0.00002)
+    ok    BELL Zufall: kein Gleichanteil (-0.00002)
     ok    PLUCK Zufall (3750 Bloecke): keine NaN/Inf
-    ok    PLUCK Zufall: keine Uebersteuerung (-7.3 dBFS)
-    ok    PLUCK Zufall: kein Gleichanteil (0.00002)
-    ok    Makros durchfahren: sauber (-3.3 dBFS)
+    ok    PLUCK Zufall: keine Uebersteuerung (-6.6 dBFS)
+    ok    PLUCK Zufall: kein Gleichanteil (-0.00003)
+    ok    Makros durchfahren: sauber (-0.2 dBFS)
 
 == Puffergroessen und Sample-Rates
     ok    44.1 kHz, Block 512: RMS -21.43 dBFS (Bezug -21.43)
@@ -258,7 +270,7 @@
     ok    Speichern schreibt die aktuelle Version
     ok    Muell-Daten werden ignoriert
     ok    unbekannte Makro-Eintraege werden uebersprungen
-    ok    Werkspresets geladen: 12
+    ok    Werkspresets geladen: 15
     ok    Preset-Namen eindeutig
     ok    keine Kuenstler- oder Markennamen in Presets
     ok    Parser: unbekannter Parameter wird erkannt
@@ -352,9 +364,9 @@
     ok    Modulationsrad oeffnet MOOD (Filter 0.067 -> 0.667)
 
 == Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
-    ok    mindestens 8 Werkspresets (12)
-    ok    1-20 Presets je Kategorie: Keys 3  Pads 4  Plucks 4  Leads 1  
-    ok    alle Preset-Dateien geladen: 12 von 12
+    ok    mindestens 8 Werkspresets (15)
+    ok    1-20 Presets je Kategorie: Keys 4  Pads 5  Plucks 4  Leads 2  
+    ok    alle Preset-Dateien geladen: 15 von 15
     ok    alle Presets klingen bei Makros 0 % und 100 % ()
     ok    eigenes Preset gespeichert: My Night  Test.json 
     ok    gleicher Name: nicht ohne Nachfrage ueberschrieben
@@ -366,7 +378,7 @@
     ok    Favorit entfernen
     ok    loeschen 
     ok    kaputte Preset-Datei wird uebersprungen
-    ok    Pfeiltasten: alle 12 Presets, dann wieder das erste
+    ok    Pfeiltasten: alle 15 Presets, dann wieder das erste
     ok    Preset-Wechsel nach 16 ms
     ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0095, normal 0.0095)
     ok    neues Preset ist aktiv
@@ -392,15 +404,15 @@
     ok    ATMOS WIND: hörbar beim Spielen (-21.3 dB), danach still
     ok    ATMOS TAPE: hörbar beim Spielen (-25.1 dB), danach still
     ok    ATMOS STATIC: hörbar beim Spielen (-21.2 dB), danach still
-    ok    Preset-Suche: alle 12, "pad" 4, "warm" 2, Unsinn 0
+    ok    Preset-Suche: alle 15, "pad" 5, "warm" 2, Unsinn 0
 
 == v3: TINE, Pitch-Huellkurve, WARP
     ok    TINE: harter Anschlag hat mehr Obertoene (-20.5 -> -10.5 dB)
     ok    TINE: BARK laesst hart gespielte Toene bellen (-10.5 -> -0.5 dB)
     ok    TINE: Filzdaempfer beim Loslassen (208.9 dB leiser nach 0.6 s)
     ok    TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)
-    ok    Klaenge: alle Dateien geladen (13 von 13)
-    ok    Klaenge: Namen eindeutig: Piano 2  E-Piano 1  Bells 1  Plucks 3  Pads 4  Choirs 1  Leads 1  
+    ok    Klaenge: alle Dateien geladen (16 von 16)
+    ok    Klaenge: Namen eindeutig: Piano 2  E-Piano 2  Bells 1  Plucks 3  Pads 4  Choirs 2  Leads 2  
     ok    Klaenge: jeder Preset-Sound ist in der Liste 
     ok    Klaenge: Preset zeigt den Namen seines Klangs (Warm Tines)
     ok    Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)
@@ -446,26 +458,35 @@
     ok    ARP im Plugin: 2 s mit 1/8 ergibt einzelne Anschlaege (9, erwartet 8)
     ok    PUMP: Pegel-Schwankung ohne 2.1 dB, mit 80 % 13.5 dB
     ok    PUMP 100 %: ohne Knacken (groesster Sprung 0.0004)
+    ok    VIBRATO 40 ct: nach dem Einsetzen +/-41.1 ct, kurz nach dem Anschlag hoechstens 2.6 ct
+    ok    weich: Astral Lead - Anstieg 356 ms, Anteil ueber 6 kHz -28.7 dB
+    ok    weich: Psych Tines - Anstieg 14 ms, Anteil ueber 6 kHz -68.4 dB
+    ok    weich: Lucid Choir - Anstieg 750 ms, Anteil ueber 6 kHz -51.4 dB
+    ok    weich: Moonlit Pad - Anstieg 377 ms, Anteil ueber 6 kHz -76.9 dB
 
 == Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern
     ok    Keys/Muffled Grand erzeugt Klang
     ok    Keys/Felt Night erzeugt Klang
+    ok    Keys/Psych Tines erzeugt Klang
     ok    Keys/Warm Tines erzeugt Klang
     ok    Pads/Moonlit Pad erzeugt Klang
     ok    Pads/Slow Dusk erzeugt Klang
     ok    Pads/Warm Choir erzeugt Klang
     ok    Pads/Trance Saws erzeugt Klang
+    ok    Pads/Lucid Choir erzeugt Klang
     ok    Plucks/Dark Pluck erzeugt Klang
     ok    Plucks/Soft Bell erzeugt Klang
     ok    Plucks/Trance Arp erzeugt Klang
     ok    Plucks/Emo Pluck erzeugt Klang
     ok    Leads/Soft Lead erzeugt Klang
-    ok    kleinster Abstand zweier Presets 12.4 (Keys/Muffled Grand / Plucks/Dark Pluck, Grenze 9.5)
-    ok    240 gedrehte Fassungen gegen 12 Presets: kleinster Abstand 8.3 (Keys/Felt Night (XY dunkel+trocken) ~ Keys/Warm Tines, Grenze 7.5)
+    ok    Leads/Astral Lead erzeugt Klang
+    ok    kleinster Abstand zweier Presets 11.0 (Keys/Psych Tines / Plucks/Dark Pluck, Grenze 9.5)
+    ok    294 gedrehte Fassungen gegen 15 Presets: kleinster Abstand 8.3 (Keys/Felt Night (XY dunkel+trocken) ~ Keys/Warm Tines, Grenze 7.5)
 
 == Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld
     ok    Piano/Felt Night erzeugt Klang
     ok    Piano/Muffled Grand erzeugt Klang
+    ok    E-Piano/Mellow Tines erzeugt Klang
     ok    E-Piano/Warm Tines erzeugt Klang
     ok    Bells/Soft Bell erzeugt Klang
     ok    Plucks/Clean Pluck erzeugt Klang
@@ -475,23 +496,25 @@
     ok    Pads/Slow Dusk erzeugt Klang
     ok    Pads/Sub erzeugt Klang
     ok    Pads/Supersaw erzeugt Klang
+    ok    Choirs/Slow Choir erzeugt Klang
     ok    Choirs/Warm Choir erzeugt Klang
+    ok    Leads/Saw Lead erzeugt Klang
     ok    Leads/Soft Lead erzeugt Klang
     ok    kleinster Abstand zweier Klaenge 9.3 (Piano/Muffled Grand / E-Piano/Warm Tines, Grenze 7.5)
-    ok    130 gedrehte Fassungen gegen 13 Klaenge: kleinster Abstand 7.8 (Piano/Felt Night (TONE -) ~ E-Piano/Warm Tines, Grenze 6.0)
+    ok    160 gedrehte Fassungen gegen 16 Klaenge: kleinster Abstand 6.8 (E-Piano/Mellow Tines (BARK +) ~ E-Piano/Warm Tines, Grenze 6.0)
 
 == Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 3.35 % (Muffled Grand),  16 Stimmen: 5.23 % (Muffled Grand)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.35 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (5.23 %)
-    Pads     8 Stimmen: 3.19 % (Warm Choir),  16 Stimmen: 5.14 % (Warm Choir)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (3.19 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (5.14 %)
-    Plucks   8 Stimmen: 2.76 % (Emo Pluck),  16 Stimmen: 3.96 % (Soft Bell)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.76 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (3.96 %)
-    Leads    8 Stimmen: 1.96 % (Soft Lead),  16 Stimmen: 1.21 % (Soft Lead)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.96 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.21 %)
+    Keys     8 Stimmen: 3.36 % (Muffled Grand),  16 Stimmen: 5.30 % (Muffled Grand)
+    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.36 %)
+    ok    Keys: 16 Stimmen unter 10 % eines Kerns (5.30 %)
+    Pads     8 Stimmen: 3.31 % (Warm Choir),  16 Stimmen: 5.27 % (Warm Choir)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (3.31 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (5.27 %)
+    Plucks   8 Stimmen: 2.58 % (Soft Bell),  16 Stimmen: 3.87 % (Soft Bell)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.58 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (3.87 %)
+    Leads    8 Stimmen: 1.47 % (Astral Lead),  16 Stimmen: 1.46 % (Astral Lead)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.47 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.46 %)
 
-457 checks, 0 failed
+480 checks, 0 failed

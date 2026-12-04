@@ -52,6 +52,8 @@ namespace ayx
         float glideSeconds = 0.f;
         float lfoCutOct = 0.f;            // LFO 1 -> Filter (Oktaven)
         float humanize = 0.f;             // 0..1: zufällige Verstimmung pro Ton
+        float vibSemis = 0.f;             // VIBRATO: aktuelle Auslenkung (Halbtöne), für alle Stimmen gleich
+        float vibDelay = 0.3f;            // Sekunden, bis das Vibrato voll da ist
     };
 
     class Voice
@@ -105,6 +107,7 @@ namespace ayx
         int note = 60;
         float vel = 1.f;
         float humanCents = 0.f;
+        float vibFade = 0.f;            // 0 -> 1 nach dem Anschlag (verzögertes Vibrato)
         dsp::Rng rng { 1u };
 
         float pitch = 60.f, glideFrom = 60.f, glideTarget = 60.f;
@@ -203,6 +206,7 @@ namespace ayx
         dsp::Atmos atmos;
         dsp::Warp warp;
         double pumpFree = 0.0;          // PUMP ohne Songposition: frei laufender Zähler
+        float vibPhase = 0.f;           // VIBRATO (gemeinsame Phase)
         dsp::SoftLimiter limiter;
         dsp::Interp tapeOnI, revOnI, outI, widthI, revWetI, revDryI, shimI, rvsI, lfo2I;
         dsp::Reverb::Params revPrm;
