@@ -1,14 +1,43 @@
-# TESTPLAN – AYJAX NIGHT (v3, Ambient Trap)
+# TESTPLAN – AYJAX NIGHT (v5, Klangqualität)
 
 Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests/`). Rückgabewert 0 = alles grün.
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Ähnlichkeit, Presets, Rechenzeit | 480 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 748 Prüfungen, 0 Fehler |
+| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 206 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
-| `Docs/Pegel.txt` | Lautheit aller 91 Presets | alle −20 LUFS ±0.5 |
+| `Docs/Pegel.txt` | Lautheit aller 24 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu in v5: Klangqualität (automatisch geprüft)
+
+Grundlage ist eine Recherche, wie professionelle Sounddesigner gute Klänge bauen (Regeln und Quellen in `Docs/SOUNDDESIGN.md`).
+Jede Regel ist eine Messung über alle 24 Presets (`Tests/QualityTests.cpp`):
+
+| Regel | Messung | Grenze |
+|---|---|---|
+| Bass mono | Seitensignal unter 110 Hz im Akkord mit Bass | ≤ −18 dB zur Mitte (Leads ohne Tiefen ausgenommen) |
+| keine stechende Resonanz | Akkord in 6 Lagen gemittelt, 1/12-Oktav-Band gegen umliegende Oktave, 1.5–8 kHz | < 7.5 dB |
+| Bewegung (Pads, Leads) | ein gehaltener Ton, 5.5 s, Streuung der Bandpegel ohne Verlauf | > 0.4 dB |
+| Spitzen | True Peak (4-fach), voller Akkord, voller Anschlag; Gleichanteil | < 0 dBFS; < 0.002 |
+| Lagen | Töne 36 / 60 / 84 | alle hörbar, ≤ 15 dB auseinander |
+| Anschlag | fest gegen leise | ≥ 2 dB Pegel oder ≥ 2 dB mehr Höhen (Anteil über 1 kHz) |
+| Modulationsrad | ganz auf (→ MOOD) | ≥ 2 dB mehr Höhen oder ≥ 1.5 dB Pegel |
+| nicht dumpf | Anteil über 1 kHz im Akkord | > −48 dB |
+
+Gegenproben (damit die Messungen etwas taugen): eine starre Säge misst 0.12 dB Bewegung (durchgefallen), dieselbe mit Chorus und Drift
+1.0 dB (bestanden), Filter-Resonanz 92 % bei 3 kHz misst knapp 8 dB Spitze (durchgefallen) – alle drei grün.
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| LOW CUT | Hochpass 12 dB/Okt. pro Layer, 20 Hz = aus (keine Rechenzeit) | über die Qualitäts- und Ähnlichkeitsprüfung |
+| CLICK | Rauschband 1.5–7 kHz, ~3 ms, mit dem Anschlag lauter | über die Qualitätsprüfung (Night Organ, Glass Mallet, 808 …) |
+| Bass mono | Seitensignal-Hochpass 24 dB/Okt. bei 140 Hz in der Ausgangsstufe | alle Presets ≤ −19 dB |
+| analoge Toleranzen | Filter ±0.05 Okt., Hüllkurven ±4 % pro Stimme; Tonhöhe ±1.2 ct nur mit DRIFT PITCH | Stimmungstests (1 ct) weiter grün |
+| AIR | dritter Formant Q 11 → 6, leiser: kein Pfeifen bei 2.7 kHz | Lucid Choir 8.0 → unter 7.5 dB |
+| Presets | 9 neue (Crystal Keys, Night Organ, Particle Haze, Velvet Strings, Glass Mallet, Vowel Lead, Breath Flute, Silk Sub, Night 808), neue Gruppe BASS; 6 alte nach Messung korrigiert | 24 Presets, 31 Klänge, alle verschieden |
 
 ## Neu: weiche Sounds und VIBRATO
 
@@ -120,6 +149,6 @@ abklingenden Teiltönen, VOX ohne Pumpen bei hohen Tönen, GRAIN ohne Sub-Bass. 
 - **Echtes FL Studio und andere DAWs** (Windows/Mac). Der Windows-Workflow baut, testet, prüft das VST3 von außen und lässt pluginval laufen.
 - **macOS** (AU) – Workflow mitgeliefert, von Hand zu starten.
 - Mit echtem MIDI-Keyboard / Controller (MIDI Learn ist mit simulierten CC-Nachrichten getestet), hochauflösendem Bildschirm.
-- **Klang mit Ohren** – nur gemessen. Ob TINE wie ein E-Piano mit Zungen klingt und die neuen Presets wirklich spannend sind, entscheidet das Hören.
+- **Klang mit Ohren** – nur gemessen. Die Qualitätsprüfung fängt typische Fehler (Matsch, Pfeifen, Starre, Dumpfheit), ersetzt aber kein Hören. Ob TINE wie ein E-Piano mit Zungen klingt und die neuen Presets wirklich spannend sind, entscheidet das Hören.
   Die Ähnlichkeits-Prüfung misst Unterschiede, nicht Geschmack.
 - v3: keine Hörproben mehr (auf Wunsch). `--render` gibt es weiterhin.

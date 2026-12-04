@@ -1,34 +1,50 @@
-Klang-Abstand jedes Presets zum nächsten anderen (NightTests --similarity). Grenzen 10 / gedreht 8.
-
-  12.4  Keys/Muffled Grand  ->  Plucks/Dark Pluck
-  18.0  Keys/Felt Night  ->  Keys/Psych Tines
-  11.0  Keys/Psych Tines  ->  Plucks/Dark Pluck
-  12.4  Keys/Warm Tines  ->  Keys/Psych Tines
-  15.3  Pads/Moonlit Pad  ->  Pads/Warm Choir
-  12.5  Pads/Slow Dusk  ->  Pads/Lucid Choir
-  15.3  Pads/Warm Choir  ->  Pads/Moonlit Pad
-  14.9  Pads/Trance Saws  ->  Plucks/Emo Pluck
-  12.5  Pads/Lucid Choir  ->  Pads/Slow Dusk
-  11.0  Plucks/Dark Pluck  ->  Keys/Psych Tines
-  21.2  Plucks/Soft Bell  ->  Keys/Felt Night
-  17.0  Plucks/Trance Arp  ->  Pads/Trance Saws
-  14.9  Plucks/Emo Pluck  ->  Pads/Trance Saws
-  17.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
-  19.9  Leads/Astral Lead  ->  Pads/Lucid Choir
+  12.7  Keys/Muffled Grand  ->  Keys/Warm Tines
+  17.2  Keys/Felt Night  ->  Keys/Psych Tines
+  11.1  Keys/Psych Tines  ->  Plucks/Dark Pluck
+  12.3  Keys/Warm Tines  ->  Keys/Psych Tines
+  11.8  Keys/Crystal Keys  ->  Plucks/Emo Pluck
+  11.0  Keys/Night Organ  ->  Pads/Trance Saws
+  15.0  Pads/Moonlit Pad  ->  Pads/Warm Choir
+  11.3  Pads/Slow Dusk  ->  Pads/Lucid Choir
+  15.0  Pads/Warm Choir  ->  Pads/Moonlit Pad
+  11.0  Pads/Trance Saws  ->  Leads/Breath Flute
+  11.3  Pads/Lucid Choir  ->  Pads/Slow Dusk
+  13.0  Pads/Particle Haze  ->  Pads/Slow Dusk
+  13.8  Pads/Velvet Strings  ->  Pads/Trance Saws
+  11.1  Plucks/Dark Pluck  ->  Keys/Psych Tines
+  21.1  Plucks/Soft Bell  ->  Keys/Felt Night
+  14.3  Plucks/Trance Arp  ->  Keys/Night Organ
+  11.8  Plucks/Emo Pluck  ->  Keys/Crystal Keys
+  13.5  Plucks/Glass Mallet  ->  Keys/Crystal Keys
+  14.0  Leads/Soft Lead  ->  Leads/Vowel Lead
+  18.2  Leads/Astral Lead  ->  Leads/Breath Flute
+  14.0  Leads/Vowel Lead  ->  Leads/Soft Lead
+  11.0  Leads/Breath Flute  ->  Pads/Trance Saws
+  16.0  Bass/Silk Sub  ->  Bass/Night 808
+  16.0  Bass/Night 808  ->  Bass/Silk Sub
 
 --- gedreht: kleinster Abstand je Eintrag ---
-   9.2  Keys/Muffled Grand
-   8.3  Keys/Felt Night
-  10.6  Keys/Psych Tines
-  10.9  Keys/Warm Tines
-  11.9  Pads/Moonlit Pad
-  10.6  Pads/Slow Dusk
-  13.3  Pads/Warm Choir
-  10.9  Pads/Trance Saws
-  11.6  Pads/Lucid Choir
-  10.0  Plucks/Dark Pluck
-  15.7  Plucks/Soft Bell
-  10.4  Plucks/Trance Arp
+   9.9  Keys/Muffled Grand
+   9.3  Keys/Felt Night
+  10.1  Keys/Psych Tines
+  10.1  Keys/Warm Tines
+   9.7  Keys/Crystal Keys
+   8.7  Keys/Night Organ
+  11.8  Pads/Moonlit Pad
+   9.0  Pads/Slow Dusk
+  13.0  Pads/Warm Choir
+   8.5  Pads/Trance Saws
+  10.5  Pads/Lucid Choir
+  11.2  Pads/Particle Haze
+  10.7  Pads/Velvet Strings
+  10.3  Plucks/Dark Pluck
+  15.1  Plucks/Soft Bell
+  10.2  Plucks/Trance Arp
    9.7  Plucks/Emo Pluck
-  13.8  Leads/Soft Lead
-  16.8  Leads/Astral Lead
+  12.6  Plucks/Glass Mallet
+   8.2  Leads/Soft Lead
+  15.5  Leads/Astral Lead
+  12.1  Leads/Vowel Lead
+   9.4  Leads/Breath Flute
+  12.7  Bass/Silk Sub
+  14.6  Bass/Night 808

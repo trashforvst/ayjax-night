@@ -1,0 +1,145 @@
+# Sounddesign-Wissen für AYJAX NIGHT
+
+Dieses Dokument ist das Gedächtnis für jede künftige Arbeit an Klängen. Es fasst zusammen, was professionelle Sounddesigner über gute Synth-Klänge sagen (Quellen unten). Es beschreibt auch, wie diese Regeln in AYJAX NIGHT umgesetzt und automatisch geprüft werden.
+
+Grundsatz: Niemand hört hier mit. Darum wird jede Regel als Messung formuliert und in `Tests/QualityTests.cpp` geprüft. Für jede Messung gibt es eine Gegenprobe, die zeigt, dass die Messung wirklich unterscheidet.
+
+---
+
+## 1. Die Regeln
+
+### Klang im Instrument bauen, Effekte nur zum Veredeln
+Effekte sollen einen Klang verbessern, nicht erschaffen. Die eigentliche Arbeit passiert in Oszillator, Filter und Hüllkurve. Dann bleibt der Mix leichter, und der Klang hält auch trocken.
+- Umsetzung: Die Klänge für Sound A/B werden **trocken** verglichen (`--source-similarity`). Ein Klang muss ohne Hall und Chorus eigenständig sein.
+
+### Schichten mit Rollen statt einem Oszillator
+Große Klänge entstehen aus mehreren Schichten, und jede hat eine Aufgabe:
+- **Körper/Sub**: tief, mono, ohne Effekte
+- **Mitte/Charakter**: die Klangfarbe
+- **Luft/Glanz**: nur Höhen
+
+Klassisch ist ein Bass aus einer verzerrten Mitten-Schicht und einem tiefen Sub. Ebenso beliebt: ein erkennbarer Klang (Klavier) mit einem abstrakten (Glocke, Atem) darüber.
+- Umsetzung: Layer A und B mit **LOW CUT** pro Layer (12 dB/Okt.). Die obere Schicht bekommt die Tiefen weggeschnitten, dann wird es nicht matschig.
+- Faustregel für LOW CUT: unter dem tiefsten Grundton bleiben, den die Schicht im üblichen Spielbereich erzeugt. Eine Glocke eine Oktave höher braucht ca. 350 Hz, nicht 700 Hz. Sonst fehlen die Grundtöne, und die Schicht verschwindet (so in diesem Durchgang passiert und gemessen).
+- Vorsicht bei Pegeln: Die Engines sind unterschiedlich laut (BELL ist deutlich leiser als KEYS). Jede Schicht deshalb einzeln anhören bzw. messen (`--render-json` mit `a_on=false`).
+
+### Bass mono
+Unter ca. 150 Hz gehört der Bass in die Mitte. Clubanlagen sind oft mono, und das Ohr ortet tiefe Töne kaum. Mastering-Ingenieure fassen den Bass unter 150 Hz ohnehin mono zusammen.
+- Umsetzung: In der Ausgangsstufe wird das Seitensignal unter ~140 Hz mit 24 dB/Okt. entfernt (immer an).
+- Prüfung: Unter 110 Hz liegt das Seitensignal mindestens 18 dB unter der Mitte.
+
+### Kein Hall und kein Delay auf Bässen
+Hall und Delay machen Bässe matschig.
+- Umsetzung: Die Bass-Presets haben HALL aus und WIDTH 0. Der Hall-Eingang hat sowieso einen Hochpass (12 dB/Okt. ab ~140 Hz).
+
+### Hochpass gegen Matsch, Tiefpass gegen Härte, Sättigung für Obertöne
+- Ein Tiefpass glättet harte Höhen.
+- Ein Hochpass verhindert Matsch.
+- Sättigung fügt Obertöne hinzu, damit dünne Klänge dicker werden und auch auf kleinen Boxen hörbar sind.
+- „Bandbreite begrenzen“ mit steilen Hoch- und Tiefpässen macht digitale Klänge wärmer.
+- Umsetzung: LOW CUT und CUTOFF pro Layer, GRIT/Tape mit 4-fachem Oversampling. Der 808 bekommt deutlich Bandsättigung, damit er auf Handy-Lautsprechern zu hören ist.
+
+### Keine stechenden Resonanzen
+Schmale Spitzen zwischen 1.5 und 8 kHz klingen billig, nasal oder pfeifend.
+- Prüfung: Der Akkord wird in sechs Lagen (Ganztonschritte) gespielt und die Spektren werden gemittelt. Obertöne wandern mit, feste Resonanzen bleiben stehen. Kein 1/12-Oktav-Band darf mehr als 7.5 dB über der umliegenden Oktave liegen.
+- Gegenprobe: Filter-Resonanz 92 % bei 3 kHz misst knapp 8 dB und fällt durch.
+- Gefunden und behoben: Der dritte Formant der AIR-Engine war zu schmal (Q 11) und pfiff bei ~2.7 kHz. Jetzt Q 6 und leiser.
+
+### Bewegung, aber nicht taktgebunden
+Statische Klänge wirken maschinenhaft. Bewegung entsteht durch LFOs auf Tonhöhe, Filter und Panorama, durch leichte Verstimmung wie bei analogen Synths und durch Chorus/Unison. Freie (nicht taktgebundene) Raten wirken organischer.
+- Umsetzung:
+  - **Analoge Toleranzen**: Jede der 16 Stimmen hat minimal andere Filter-Lage (±0.05 Okt.) und Hüllkurvenzeiten (±4 %), wie die Bauteile einer echten Polyphonie. Die Tonhöhen-Toleranz (±1.2 Cent) gibt es nur mit DRIFT PITCH, damit die Stimmung präzise bleibt, wenn man sie braucht.
+  - HUMANIZE streut zusätzlich pro Ton das Filter.
+  - Neue Presets nutzen freie LFO-Raten (z. B. 0.12 Hz Filter, 4.2–5.6 Hz Tremolo/Rotor).
+- Prüfung (Flächen und Leads): Ein gehaltener Ton (kein Akkord, weil Akkorde immer schweben) wird 5.5 s lang beobachtet. Die Bandpegel müssen nach Abzug des Verlaufs mindestens 0.4 dB streuen.
+- Gegenprobe: Eine starre Säge misst 0.12 dB, dieselbe mit Chorus und Drift 1.0 dB.
+
+### Ein kurzer Klick am Anfang
+Ein kurzes Geräusch am Anfang eines Klangs (Stockklick, Rauschstoß) gibt ihm einen definierten Anschlag. Bei Orgeln ist es der Tastenklick, bei Flöten das Anblasgeräusch.
+- Umsetzung: **CLICK** pro Layer. Das ist ein Rauschband von ca. 1.5–7 kHz, das in ca. 3 ms abklingt und bei hartem Anschlag lauter ist.
+
+### Ausdruck: Anschlag und Modulationsrad
+- Anschlag kann jeden Parameter steuern, nicht nur die Lautstärke.
+- Das Modulationsrad soll immer belegt sein.
+- Prüfung:
+  - Fest gegen leise angeschlagen gibt mindestens 2 dB mehr Pegel oder mindestens 2 dB mehr Höhen.
+  - Das Modulationsrad ganz auf (Rad → MOOD) gibt mindestens 2 dB mehr Höhen oder mindestens 1.5 dB Pegeländerung.
+- Lehre: Der Schwerpunkt (Centroid) taugt nicht als Helligkeitsmaß. Bei weichen Klängen sitzt er immer auf dem Grundton. Gemessen wird deshalb der Energieanteil über 1 kHz.
+- Lehre: Wenn eine Engine schon an ihrer hellsten Stelle steht oder das Filter offen ist, kann MOOD nichts mehr tun. Dann das Filter tiefer setzen, damit MOOD Platz hat. Oder eine Schicht dazunehmen, deren Helligkeit MOOD steuert (BELL-Brightness).
+
+### Über die ganze Tastatur testen
+Jeder Klang muss tief, mittel und hoch funktionieren, leise und fest angeschlagen und mit dem Modulationsrad.
+- Prüfung: Die Töne 36 / 60 / 84 müssen alle hörbar sein und dürfen höchstens 15 dB auseinanderliegen.
+- Gefunden: „Muffled Grand“ war oben 20 dB leiser, weil KEY TRACK fast 0 war. Jetzt 40 %.
+
+### Nicht dumpf
+- Prüfung: Im Akkord muss der Anteil über 1 kHz größer als −48 dB sein. Sonst klingt es wie durch eine Decke.
+
+### Pegel und Spitzen
+- Alle Presets werden auf −20 LUFS abgeglichen (±0.5), Klänge auf ±0.3. Das hält einen Vergleich fair, denn lauter wirkt sonst „besser“.
+- Als Industrie-Richtwerte gelten etwa Bass/Lead zwischen −1 und 0 dB und Flächen bei −6 dB. AYJAX gleicht stattdessen nach Lautheit ab.
+- Prüfung: True Peak (4-fach überabgetastet) bei vollem Anschlag und vollem Akkord unter 0 dBFS. Kein Gleichanteil.
+
+### Namen
+- Nur englische Namen, keine Firmen-, Künstler- oder Songnamen. Der Test hat eine Verbotsliste.
+
+### Sich nicht ähneln
+- Jedes Preset ist auch nach Drehen an XY-Feld, GRIT, MOTION, BLEND und den Karten-Reglern noch eigenständig (`--similarity`, Grenzen 10 / 8).
+- Für die Klänge gilt dasselbe trocken (`--source-similarity`, 8 / 6.5).
+- Lehre: Einen vorhandenen Klang als Schicht wiederzuverwenden, hält die Klang-Liste klein. Das Preset kann dadurch aber einem anderen zu ähnlich werden („Crystal Keys“ mit dem Felt-Night-Klavier war es).
+
+---
+
+## 2. Ablauf für einen neuen Klang
+
+1. **Idee mit Rollen**: Was ist Körper, was Charakter, was Luft? Welche Engine trägt was?
+2. **Startwerte** in `Tools/make_presets_v5.py` eintragen und `python3 Tools/make_presets_v5.py --only "Name"` ausführen. Das schreibt das Preset und seine Klänge.
+3. Bauen: `cmake --build build`
+4. **Pegel**: `./build/NightTests --levels > /tmp/l.txt && python3 Tools/level_presets.py /tmp/l.txt`. Wiederholen, bis „0 presets adjusted“ erscheint.
+5. **Qualität**: `./build/NightTests --quality`. Die Tabelle zeigt jede Messung.
+6. **Ähnlichkeit**: `./build/NightTests --similarity` und `--source-similarity`
+7. Einzelne Regler eines fertigen Presets ändern: `python3 Tools/edit_preset.py "Name" a_cutoff=800 tape_tone=45`. Der passende Klang wird automatisch mitgezogen.
+8. Gezielt messen: `./build/NightTests --render-json datei.json --notes 48,55,63 --out x.wav` und dann in Python analysieren. Mit `a_on=false` oder `b_on=false` lässt sich jede Schicht einzeln prüfen.
+
+---
+
+## 3. Die neuen Presets (v5) und ihre Rollen
+
+| Preset | Kategorie | A (Rolle) | B (Rolle) | Besonderes |
+|---|---|---|---|---|
+| Crystal Keys | Keys | helles, kurzes Hammer-Klavier mit Klick (Körper) | Glocke +1 Okt., LOW CUT 350 Hz (Glanz) | MOOD öffnet Klavier-Filter und Glocken-Helligkeit |
+| Night Organ | Keys | hohle Pulswelle + Tastenklick (Charakter) | Sinus +1 Okt. (Fußlage) | freier Rotor (AUTOPAN 5.6 Hz), Chorus, Bandsättigung |
+| Particle Haze | Pads | Kornwolke, LOW CUT 300 Hz (Charakter) | dunkle Fläche (Körper, MOOD öffnet sie) | freier Filter-LFO 0.12 Hz, Shimmer, breit |
+| Velvet Strings | Pads | weiche Sägen-Ensemble mit langsamem Filter-Einschwingen | Atem-Luft +1 Okt., LOW CUT 1.5 kHz | Streicher-Vibrato, Chorus-Ensemble |
+| Glass Mallet | Plucks | klare Glocke mit Klick | kurzer Holz-Körper −1 Okt. | freies Motor-Tremolo 5.2 Hz |
+| Vowel Lead | Leads | Formant-Stimme mit Vokal-Gleiten | – | MONO, Glide, verzögertes Vibrato |
+| Breath Flute | Leads | hauchige Stimme mit Anblas-Klick | weicher Kern (Soft-Lead-Klang) | MONO, Glide |
+| Silk Sub | Bass | Sinus-Sub −1 Okt. (mono) | Mitten-Säge mit Filter-Zupfer, LOW CUT 220 Hz | kein Hall, WIDTH 0, Sättigung |
+| Night 808 | Bass | Sinus mit Tonhöhen-Sturz, langes Ausklingen, Klick | Obertöne für kleine Boxen, LOW CUT 300 Hz | kein Hall, starke Bandsättigung, Glide |
+
+Dazu korrigiert durch die Qualitätsprüfung:
+- Muffled Grand (hohe Lage)
+- Warm Tines (Modulationsrad, Tremolo)
+- Psych Tines (Filter)
+- Lucid Choir (Formant)
+- Soft Lead (Bewegung)
+- Dark Pluck (zu dumpf)
+
+---
+
+## Quellen
+
+- MusicRadar, „10 ways to design better synth patches“ (Effekte veredeln, nicht erschaffen)
+- MusicRadar, „8 essential synthesis tips for beginners“ (Schichten, Mitten-Bass + Sub)
+- Magnetic Magazine, Diva-Tipps (analoge Verstimmung, Schichten)
+- KVR Audio Forum, „5 Advanced Sound Design Techniques“ (Bewegung durch LFOs auf Tonhöhe, Filter, Pan)
+- Sound On Sound, „Spicing Up Your Synth Sounds“ (Klick/Rauschstoß am Anfang, erkennbar + abstrakt schichten)
+- Steinberg HALion Preset Guideline (Modulationsrad immer belegt, Pegel-Richtwerte, keine Firmen-/Künstlernamen)
+- MusicRadar, „How to design an expressive synth patch for performance“ (Anschlag auf beliebige Parameter)
+- Designing Sound, „Synthesis Tips for the Non-Synthesist“ (über Lagen, Anschlag und Modulationsrad testen)
+- MusicRadar, „6 synth bass mixing tips“ (Bass mono unter 150 Hz)
+- MusicRadar, „Better synth bass in 9 easy steps“ (kein Hall/Delay auf Bass)
+- Soundtrap, „How To Process Synths“ (Tiefpass glättet, Hochpass gegen Matsch, Sättigung)
+- Native Instruments Blog, „How to add warmth to your software synths“ (Bandbreite begrenzen)
+- MusicRadar, „Synth skills: how not to lose your synths in the mix“ (trocken bauen, wenig Hall)
+- MusicRadar, „20 speedy synth and synthesis tips“ (Sägen + Unison + Hall für Streicher)

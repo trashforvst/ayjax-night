@@ -1,5 +1,5 @@
 
-== Bildschirmfotos -> /tmp/sh8
-    ganzes Fenster zeichnen: 14.04 ms pro Bild (Budget bei 30 fps: 33 ms)
+== Bildschirmfotos -> /home/claude/ayjax-night/Docs/Screenshots
+    ganzes Fenster zeichnen: 13.04 ms pro Bild (Budget bei 30 fps: 33 ms)
 
 24 checks, 0 failed

@@ -3,15 +3,17 @@
 Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – ohne Samples, alles in Echtzeit erzeugt.
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
-**Stand: v3 (Ambient Trap)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
-wählt man pro Sound einen von 16 fertigen Klängen (statt das Instrument umzuschalten),
-Pitch-Hüllkurve je Sound, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
+**Stand: v5 (Klangqualität)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
+wählt man pro Sound einen von 31 fertigen Klängen (statt das Instrument umzuschalten),
+Pitch-Hüllkurve, LOW CUT und CLICK je Sound, Bass mono unter ~140 Hz, analoge Toleranzen pro Stimme, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-15 Werkspresets (wenige, dafür warm, dunkel, fokussiert; dazu Trap-trifft-Trance und drei besonders weiche) mit Browser,
+24 Werkspresets in fünf Gruppen (Keys, Pads, Plucks, Leads, Bass; geschichtet nach Rollen Körper/Charakter/Luft) mit Browser,
 ARP (Arpeggiator im Takt), PUMP (Sidechain-Pumpen im Takt) und VIBRATO (setzt nach dem Anschlag ein), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
+v5 prüft zusätzlich die Klangqualität jedes Presets per Messung (`--quality`): Bass mono, keine stechenden Resonanzen,
+Bewegung beim Halten, True Peak, Lagen, Anschlag, Modulationsrad, nicht dumpf. Regeln und Quellen: [Docs/SOUNDDESIGN.md](Docs/SOUNDDESIGN.md).
 
 ## Bauen unter Linux Mint
 
@@ -39,6 +41,7 @@ cmake --build build
 ./build/NightTests --similarity /tmp/sim.txt     # nur die Ähnlichkeits-Prüfung (~3 min), Bericht + Abstands-Tabelle (.csv)
 ./build/NightTests --source-similarity /tmp/s.txt # dasselbe für die Klänge (Sound A/B)
 ./build/NightTests --source-levels               # Lautheit jedes Klangs allein
+./build/NightTests --quality [/tmp/q.txt]       # Klangqualität aller Presets als Tabelle (Regeln: Docs/SOUNDDESIGN.md)
 ./build/NightTests --engine-demo EngineDemos            # rohe Beispiele der neuen Engines und der ATMOS-Arten
 xvfb-run -a ./build/NightTests --shots Docs/Screenshots
 xvfb-run -a ./build/NightHostCheck_artefacts/Release/NightHostCheck "build/AyjaxNight_artefacts/Release/VST3/AYJAX NIGHT.vst3"
@@ -61,8 +64,8 @@ macOS ist vorbereitet (`build-macos.yml`, von Hand starten): Universal Binary mi
 Source/Params.*            alle Parameter in EINER Tabelle (ID, Name, Bereich, Standard, Einheit, Tooltip)
 Source/Macros.*            MOOD/SPACE/GRIT/MOTION: Tabelle "Makro -> Parameter, Weite, Kurve", Übergabe an den Audio-Thread ohne Sperren
 Source/Synth.*             Audio-Thread: 16 Stimmen x 2 Layer, MIDI (probengenau), Glättung, LFOs,
-                           Tape -> Wobble -> Chorus -> WARP -> Delay -> Hall (+Shimmer, Reverse) -> Breite -> OUT -> Begrenzer
-Source/PluginProcessor.*   Parameter, Zustand (Version 5 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
+                           Tape -> Wobble -> Chorus -> WARP -> Delay -> Hall (+Shimmer, Reverse) -> Breite (Bass mono) -> OUT -> Begrenzer
+Source/PluginProcessor.*   Parameter, Zustand (Version 7 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
                            (mit kurzem Aus-/Einblenden)
 Source/PluginEditor.*      Oberfläche
 Source/engines/            Engine.h (Schnittstelle), BellEngine (FM), PluckEngine (Karplus-Strong),
@@ -82,7 +85,9 @@ Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetB
                            ui/shared = gemeinsame AYJAX-Optik (wie Visuals/Places)
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
 Tools/make_presets.py      erzeugt die älteren Werkspresets (ohne die in removed_presets.txt)
-Tools/make_presets_v4.py   erzeugt die Ausgangswerte der heutigen Werkspresets
+Tools/make_presets_v4.py   erzeugt die Ausgangswerte der v4-Werkspresets
+Tools/make_presets_v5.py   erzeugt die Ausgangswerte der neuen, geschichteten Presets (v5) samt ihrer Klänge
+Tools/edit_preset.py       ändert ein Werkspreset und zieht den passenden Klang (Sound A/B) mit
 Tools/fit_reference.py     passt die Klangfarbe an Referenz-Fingerabdrücke an (reference_prints.json, ohne Audio)
 Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets oder Klänge
 Tools/make_sources.py      leitet Klang-Kandidaten aus den Layern der Werkspresets ab
@@ -97,12 +102,12 @@ Tools/analyze.py           Hörproben als Spektrogramm/Kennzahlen prüfen
 3. In `Params.cpp` den Namen **hinten** an `engineNames()` hängen, eigene Regler hinten an die Parametertabelle.
 
 ### Neues Preset
-Eine JSON-Datei in `Source/presets/factory/` (Format steht in `PresetLibrary.h`) oder ein Eintrag in
-`Tools/make_presets_v3.py`. Fehlende Parameter = Standard. Danach die Pegel abgleichen und die Ähnlichkeit prüfen
-(`./build/NightTests --similarity /tmp/sim.txt` muss grün sein, sonst ist das Preset zu nah an einem anderen):
+Ablauf und Regeln: [Docs/SOUNDDESIGN.md](Docs/SOUNDDESIGN.md). Kurz: Eintrag in `Tools/make_presets_v5.py`
+(schreibt Preset und Klänge), Pegel abgleichen, dann müssen `--quality`, `--similarity` und `--source-similarity` grün sein.
+Fehlende Parameter = Standard. Jeder Layer jedes Werkspresets muss als Klang in `sources/` stehen (Test).
 
 ```bash
-(cd Tools && python3 make_presets_v3.py)        # nur nötig, wenn das Skript geändert wurde (Pegel bleiben erhalten)
+python3 Tools/make_presets_v5.py --only "Name"  # nur das neue/geänderte Preset (setzt seine Pegel zurück)
 cmake --build build --target NightTests
 ./build/NightTests --levels > /tmp/levels.txt   # Lautheit jedes Presets (Melodie mit Bass; Pads/Air/Textures: Akkorde; Leads/Mono: einstimmig)
 python3 Tools/level_presets.py /tmp/levels.txt  # a_level / b_level auf -20 LUFS; neu bauen und wiederholen, bis 0 angepasst

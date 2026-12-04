@@ -9,3 +9,4 @@ build-*/
 
 # Hörproben (WAV, ~2.6 GB) werden mit dem Test-Programm erzeugt, nicht eingecheckt
 Hoerproben/**/*.wav
+__pycache__/

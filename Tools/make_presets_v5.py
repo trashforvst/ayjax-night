@@ -44,7 +44,7 @@ PRESETS = [
          b=layer(engine="BELL", octave=1, bellBright=20, bellInharm=8, bellDecay=2.2, cutoff=6000, keytrack=30, reso=5, fenvAmt=0,
                  lowcut=350, attack=0, decay=20000, sustain=100, release=500, fattack=1, fdecay=700, fsustain=0, frelease=900, level=4)),
     # Orgel: hohle Pulswelle + Sinus-Fußlage, Tastenklick, langsam kreisender Lautsprecher (frei laufend, nicht im Takt)
-    dict(name="Night Organ", category="Keys", file="keys_06_night_organ", srcA=("Organ", "Hollow Drawbar"), srcB=("Organ", "Sine Footage"),
+    dict(name="Night Organ", category="Keys", file="keys_06_night_organ", srcA=("Organ", "Hollow Drawbar"), srcB=("Organ", "Sine Drawbar"),
          fx=dict(warp_type="AUTOPAN", warp_sync=False, warp_rate=5.6, warp_amount=35, warp_mix=55, cho_mix=25, cho_rate=0.8, cho_depth=35,
                  tape_drive=30, rev_mix=16, rev_size=40, rev_decay=1.8, velSens=45),
          a=layer(engine="PAD", padMorph=85, padUnison=0, cutoff=2600, keytrack=50, reso=5, fenvAmt=0,
