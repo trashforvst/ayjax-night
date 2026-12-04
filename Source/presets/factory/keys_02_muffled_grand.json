@@ -29,7 +29,7 @@
     "a_keysWarm": 75,
     "a_keysDecay": 6,
     "a_cutoff": 331.1,
-    "a_keytrack": 20.4,
+    "a_keytrack": 40,
     "a_attack": 10,
     "b_on": true,
     "b_engine": "PAD",

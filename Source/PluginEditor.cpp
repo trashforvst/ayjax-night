@@ -113,7 +113,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     // EDIT: SOUND A / SOUND B
     for (int L = 0; L < 2; ++L)
         for (int pa : { ALevel, AOctave, ADetune, APan, ACutoff, AReso, AFenvAmt, AKeytrack,
-                        AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease, APitchEnv, APitchTime })
+                        AAttack, ADecay, ASustain, ARelease, AFAttack, AFDecay, AFSustain, AFRelease, APitchEnv, APitchTime, ALowCut, AClick })
             addKnob (lp (L, pa), AreaEdit, L == 0 ? TabSoundA : TabSoundB);
     // EDIT: MOD
     for (int i : { L1Rate, L1Depth, L2Rate, L2Depth, DriftRate, DriftPitch, DriftCutoff, DriftPan, Glide, VelSens, BendRange, Tune, Width, Bpm, ArpOct, ArpGate, VibDepth, VibRate })
@@ -440,6 +440,8 @@ void AyjaxNightEditor::resized()
             knobRow ({ AFAttack, AFDecay, AFSustain, AFRelease }, 330.f, y2, L);
             title (612.f, y1, "PITCH ENVELOPE", tab);
             knobRow ({ APitchEnv, APitchTime }, 612.f, y1, L);
+            title (612.f, y2, "LOW CUT AND CLICK", tab);
+            knobRow ({ ALowCut, AClick }, 612.f, y2, L);
         }
 
         // MOD

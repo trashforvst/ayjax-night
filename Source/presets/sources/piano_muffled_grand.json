@@ -12,7 +12,7 @@
     "keysWarm": 75,
     "keysDecay": 6,
     "cutoff": 331.1,
-    "keytrack": 20.4,
+    "keytrack": 40,
     "attack": 10,
     "level": 0.9
   }

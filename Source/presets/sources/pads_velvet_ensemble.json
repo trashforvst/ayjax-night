@@ -1,0 +1,23 @@
+{
+  "name": "Velvet Ensemble",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 20,
+    "padUnison": 60,
+    "cutoff": 1500,
+    "keytrack": 55,
+    "reso": 12,
+    "fenvAmt": 22,
+    "fattack": 1500,
+    "fdecay": 3000,
+    "fsustain": 50,
+    "frelease": 2000,
+    "attack": 650,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 1600,
+    "lowcut": 140,
+    "level": -5
+  }
+}

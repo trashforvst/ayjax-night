@@ -11,8 +11,9 @@
     "airVowel": 70,
     "airBreath": 25,
     "airVibrato": 30,
-    "cutoff": 2500,
+    "cutoff": 1800,
     "keytrack": 30,
-    "attack": 900
+    "attack": 900,
+    "level": 0.0
   }
 }

@@ -59,6 +59,8 @@ namespace ayx::params
             { "frelease", "Filter Release", "RELEASE", K::Float, 1.f, 20000.f, 900.f, 2500.f, 1000.f, "ms", "Filter envelope: fall after release." },
             { "pitchEnv", "Pitch Env", "PITCH", K::Float, -24.f, 24.f, 0.f, 0.f, 0.f, "st", "Every note starts this many semitones away and slides into tune (minus = from below)." },
             { "pitchTime", "Pitch Time", "TIME", K::Float, 1.f, 3000.f, 120.f, 120.f, 200.f, "ms", "How long the slide into tune takes." },
+            { "lowcut", "Low Cut", "LOW CUT", K::Float, 20.f, 2000.f, 20.f, 20.f, 200.f, "Hz", "High-pass of this layer (12 dB/oct): takes away low end so stacked layers stay clean instead of muddy. 20 Hz = off." },
+            { "click", "Click", "CLICK", K::Float, 0.f, 100.f, 0.f, 0.f, 0.f, "%", "A short tick at the start of every note (louder when you play harder): gives soft sounds a defined, expensive attack." },
         };
         static_assert (sizeof (layerTemplates) / sizeof (layerTemplates[0]) == static_cast<size_t> (LayerStride), "Layer-Vorlage passt nicht zu AYX_LAYER_PARAMS");
 
@@ -95,8 +97,9 @@ namespace ayx::params
                     const bool old = layer == 0 && ! (suf == "on" || suf.startsWith ("pad") || suf.startsWith ("air"));
                     const bool v4 = suf.startsWith ("keys") || suf.startsWith ("vox") || suf.startsWith ("grain");
                     const bool v5 = suf.startsWith ("tine") || suf.startsWith ("pitch");
+                    const bool v7 = suf == "lowcut" || suf == "click";
                     t.push_back ({ static_cast<P> (lp (layer, AEngine + k)), pre + suf, namePre + lt.name, lt.label, lt.kind, lt.min, lt.max,
-                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v5 ? 5 : (v4 ? 4 : (old ? 1 : 2)) });
+                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v7 ? 7 : (v5 ? 5 : (v4 ? 4 : (old ? 1 : 2))) });
                 }
             }
 

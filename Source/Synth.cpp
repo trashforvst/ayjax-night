@@ -40,6 +40,9 @@ namespace ayx
             lay.filt.prepare (sr);
         }
         rng = dsp::Rng (seed * 13u + 7u);
+        tolPitch = 0.012f * rng.bi();         // +/- 1.2 Cent (nur mit DRIFT PITCH, siehe render)
+        tolCut   = 0.05f * rng.bi();          // +/- 0.05 Oktaven
+        tolEnv   = 1.f + 0.04f * rng.bi();    // +/- 4 % Hüllkurvenzeiten
         driftPitch.rng = dsp::Rng (seed * 3u + 1u);
         driftPan.rng   = dsp::Rng (seed * 7u + 5u);
         driftCut.rng   = dsp::Rng (seed * 11u + 9u);
@@ -55,6 +58,8 @@ namespace ayx
             lay.amp.reset(); lay.filt.reset();
             lay.active = false;
             lay.ic1L = lay.ic2L = lay.ic1R = lay.ic2R = 0.f;
+            lay.hc1L = lay.hc2L = lay.hc1R = lay.hc2R = 0.f;
+            lay.clickEnv = lay.cLo = lay.cHi = 0.f;
         }
         active = false; held = false; sustained = false;
         fadeLeft = 0; fadeTotal = 0; pendingNote = -1;
@@ -79,7 +84,7 @@ namespace ayx
     {
         note = n;
         vel = std::clamp (velocity, 0.f, 1.f);
-        if (! legato) humanCents = c.humanize * 12.f * rng.bi();
+        if (! legato) { humanCents = c.humanize * 12.f * rng.bi(); noteCut = c.humanize * 0.3f * rng.bi(); }
 
         bool any = false;
         for (size_t L = 0; L < 2; ++L)
@@ -98,16 +103,19 @@ namespace ayx
             {
                 lay.amp.reset(); lay.filt.reset();
                 lay.ic1L = lay.ic2L = lay.ic1R = lay.ic2R = 0.f;
+                lay.hc1L = lay.hc2L = lay.hc1R = lay.hc2R = 0.f;
                 lay.first = true;
                 lay.penv = 1.f;
+                lay.clickEnv = lc.click > 0.0005f ? 1.f : 0.f;
+                lay.cLo = lay.cHi = 0.f;
             }
             lay.type = lc.engine;
             lay.eng = lay.engines[static_cast<size_t> (lay.type)].get();
             EngineParams ep = lc.ep;
             ep.velBright = velBright (vel, c.velSens);
             lay.eng->start (dsp::noteToHz (pitch + c.bendSemis + c.tuneSemis + lc.layerSemis + lc.pitchEnv * lay.penv), vel, ep, layerLegato);
-            lay.amp.set (lc.att, lc.dec, lc.sus, lc.rel);
-            lay.filt.set (lc.fatt, lc.fdec, lc.fsus, lc.frel);
+            lay.amp.set (lc.att * tolEnv, lc.dec * tolEnv, lc.sus, lc.rel * tolEnv);
+            lay.filt.set (lc.fatt * tolEnv, lc.fdec * tolEnv, lc.fsus, lc.frel * tolEnv);
             lay.amp.noteOn();
             lay.filt.noteOn();
             lay.active = true;
@@ -216,7 +224,7 @@ namespace ayx
         const float dInc = c.driftRate * static_cast<float> (n) / sr;
         const float dp = c.driftPitch * 0.01f * driftPitch.next (dInc);
         vibFade = std::min (1.f, vibFade + static_cast<float> (n) / (std::max (0.01f, c.vibDelay) * sr));
-        const float semis = pitch + c.bendSemis + c.tuneSemis + dp + humanCents * 0.01f + c.vibSemis * vibFade * vibFade;
+        const float semis = pitch + c.bendSemis + c.tuneSemis + dp + humanCents * 0.01f + tolPitch * std::min (1.f, c.driftPitch * 0.34f) + c.vibSemis * vibFade * vibFade;
         const float cutDrift = c.driftCutoff * 1.5f * driftCut.next (dInc * 0.8f);
         const float panDrift = c.driftPan * driftPan.next (dInc * 0.6f);
         const float vb = velBright (vel, c.velSens), vg = velGain (vel, c.velSens);
@@ -244,11 +252,28 @@ namespace ayx
                 if (lay.penv < 1.0e-4f) lay.penv = 0.f;
             }
 
-            lay.amp.set (lc.att, lc.dec, lc.sus, lc.rel);
-            lay.filt.set (lc.fatt, lc.fdec, lc.fsus, lc.frel);
+            lay.amp.set (lc.att * tolEnv, lc.dec * tolEnv, lc.sus, lc.rel * tolEnv);
+            lay.filt.set (lc.fatt * tolEnv, lc.fdec * tolEnv, lc.fsus, lc.frel * tolEnv);
 
             const float keyOct = lc.keytrack * (pitch + lc.layerSemis - 60.f) / 12.f;
-            const float baseOct = keyOct + vb * 2.5f + cutDrift + c.lfoCutOct;
+            const float baseOct = keyOct + vb * 2.5f + cutDrift + c.lfoCutOct + tolCut + noteCut;
+
+            // LOW CUT: Koeffizienten nur bei Änderung neu
+            const bool hpOn = lc.lowcut > 20.5f;
+            if (hpOn && std::abs (lc.lowcut - lay.hFc) > 0.01f)
+            {
+                lay.hFc = lc.lowcut;
+                const float g = std::tan (dsp::pi * std::clamp (lc.lowcut, 16.f, 0.45f * sr) / sr);
+                lay.h1 = 1.f / (1.f + g * (g + 1.41421356f));
+                lay.h2 = g * lay.h1;
+                lay.h3 = g * lay.h2;
+            }
+            // CLICK: Rauschband ca. 1.5-7 kHz, Abklingzeit ca. 3 ms, lauter bei hartem Anschlag
+            const bool clickOn = lay.clickEnv > 1.0e-4f;
+            const float clickAmp = lc.click * (0.25f + 0.75f * vel) * 0.9f;
+            const float clickDec = std::exp (-1.f / (0.003f * sr));
+            const float cLoK = 1.f - std::exp (-2.f * dsp::pi * 7000.f / sr);
+            const float cHiK = 1.f - std::exp (-2.f * dsp::pi * 1500.f / sr);
             lay.k = 1.f / (0.6f + std::pow (std::clamp (lc.reso, 0.f, 1.f), 1.5f) * 9.f);
             const float p = std::clamp (lc.pan + panDrift, -1.f, 1.f);
             const float tgtL = std::min (1.f, 1.f - p), tgtR = std::min (1.f, 1.f + p);
@@ -264,24 +289,52 @@ namespace ayx
                 if ((i & 15) == 0) lay.setCutoff (lc.cutoff * std::exp2 (baseOct + fenvOct * fe), sr);
                 float a = lay.amp.next() * gain;
                 if (fading) a *= fade[si];
+                float ck = 0.f;
+                if (clickOn)
+                {
+                    const float wn = rng.bi();
+                    lay.cLo += (wn - lay.cLo) * cLoK;
+                    lay.cHi += (lay.cLo - lay.cHi) * cHiK;
+                    ck = (lay.cLo - lay.cHi) * lay.clickEnv * clickAmp * gain * (fading ? fade[si] : 1.f);
+                    lay.clickEnv *= clickDec;
+                }
                 {
                     const float v3 = tmpL[si] - lay.ic2L;
                     const float v1 = lay.a1 * lay.ic1L + lay.a2 * v3;
                     const float v2 = lay.ic2L + lay.a2 * lay.ic1L + lay.a3 * v3;
                     lay.ic1L = 2.f * v1 - lay.ic1L; lay.ic2L = 2.f * v2 - lay.ic2L;
+                    float y = v2;
+                    if (hpOn)
+                    {
+                        const float h3v = y - lay.hc2L;
+                        const float h1v = lay.h1 * lay.hc1L + lay.h2 * h3v;
+                        const float h2v = lay.hc2L + lay.h2 * lay.hc1L + lay.h3 * h3v;
+                        lay.hc1L = 2.f * h1v - lay.hc1L; lay.hc2L = 2.f * h2v - lay.hc2L;
+                        y = y - 1.41421356f * h1v - h2v;
+                    }
                     lay.gainL += stepL;
-                    outL[i] += v2 * a * lay.gainL;
+                    outL[i] += (y * a + ck) * lay.gainL;
                 }
                 {
                     const float v3 = tmpR[si] - lay.ic2R;
                     const float v1 = lay.a1 * lay.ic1R + lay.a2 * v3;
                     const float v2 = lay.ic2R + lay.a2 * lay.ic1R + lay.a3 * v3;
                     lay.ic1R = 2.f * v1 - lay.ic1R; lay.ic2R = 2.f * v2 - lay.ic2R;
+                    float y = v2;
+                    if (hpOn)
+                    {
+                        const float h3v = y - lay.hc2R;
+                        const float h1v = lay.h1 * lay.hc1R + lay.h2 * h3v;
+                        const float h2v = lay.hc2R + lay.h2 * lay.hc1R + lay.h3 * h3v;
+                        lay.hc1R = 2.f * h1v - lay.hc1R; lay.hc2R = 2.f * h2v - lay.hc2R;
+                        y = y - 1.41421356f * h1v - h2v;
+                    }
                     lay.gainR += stepR;
-                    outR[i] += v2 * a * lay.gainR;
+                    outR[i] += (y * a + ck) * lay.gainR;
                 }
             }
             lay.gainL = tgtL; lay.gainR = tgtR;
+            if (lay.clickEnv <= 1.0e-4f) lay.clickEnv = 0.f;
 
             if (! fading && pendingNote < 0 && (lay.amp.idle() || lay.eng->silent()))
             {
@@ -327,6 +380,13 @@ namespace ayx
         chorus.prepare (sr);
         delay.prepare (sr);
         reverb.prepare (sr, 200.f, 270.f, 0xa11c3u);
+        {
+            // zwei SVF-Hochpässe (Q 0.54 und 1.31 = Butterworth 4. Ordnung) bei 140 Hz
+            const float g = std::tan (dsp::pi * 140.f / sr);
+            monoK1 = 1.f / 0.5412f; monoK2 = 1.f / 1.3066f;
+            monoG1 = 1.f / (1.f + g * (g + monoK1)); monoG2 = g * monoG1; monoG3 = g * monoG2;
+            monoH1 = 1.f / (1.f + g * (g + monoK2)); monoH2 = g * monoH1; monoH3 = g * monoH2;
+        }
         shimmer.prepare (sr);
         reverser.prepare (sr);
         atmos.prepare (sr);
@@ -342,6 +402,7 @@ namespace ayx
     {
         for (auto& v : voices) v.reset();
         tape.reset(); wobble.reset(); chorus.reset(); delay.reset(); reverb.reset(); shimmer.reset(); reverser.reset(); atmos.reset(); warp.reset();
+        ms1a = ms2a = ms1b = ms2b = 0.f;
         limiter.reset();
         shL.fill (0.f); shR.fill (0.f);
         stackSize = 0;
@@ -445,6 +506,8 @@ namespace ayx
             lc.keytrack   = q (AKeytrack) * 0.01f;
             lc.att = q (AAttack) * 0.001f;  lc.dec = q (ADecay) * 0.001f;  lc.sus = q (ASustain) * 0.01f;  lc.rel = q (ARelease) * 0.001f;
             lc.fatt = q (AFAttack) * 0.001f; lc.fdec = q (AFDecay) * 0.001f; lc.fsus = q (AFSustain) * 0.01f; lc.frel = q (AFRelease) * 0.001f;
+            lc.lowcut = q (ALowCut);
+            lc.click  = q (AClick) * 0.01f;
         }
         ctx.tuneSemis  = v (Tune) * 0.01f;
         // VIBRATO: gemeinsame Sinus-Phase, setzt pro Ton verzögert ein
@@ -864,7 +927,20 @@ namespace ayx
                 g *= 1.f - pumpAmt * static_cast<float> (env);
             }
             fadeGain = fadeTarget > fadeGain ? std::min (fadeTarget, fadeGain + fadeStep) : std::max (fadeTarget, fadeGain - fadeStep);
-            const float mid = 0.5f * (busL[s] + busR[s]), side = 0.5f * (busL[s] - busR[s]) * w;
+            const float mid = 0.5f * (busL[s] + busR[s]);
+            float side = 0.5f * (busL[s] - busR[s]) * w;
+            {
+                float v3 = side - ms2a;
+                float v1 = monoG1 * ms1a + monoG2 * v3;
+                float v2 = ms2a + monoG2 * ms1a + monoG3 * v3;
+                ms1a = 2.f * v1 - ms1a; ms2a = 2.f * v2 - ms2a;
+                const float hp1 = side - monoK1 * v1 - v2;
+                v3 = hp1 - ms2b;
+                v1 = monoH1 * ms1b + monoH2 * v3;
+                v2 = ms2b + monoH2 * ms1b + monoH3 * v3;
+                ms1b = 2.f * v1 - ms1b; ms2b = 2.f * v2 - ms2b;
+                side = hp1 - monoK2 * v1 - v2;
+            }
             l[i] = (mid + side) * g * fadeGain;
             r[i] = (mid - side) * g * fadeGain;
         }

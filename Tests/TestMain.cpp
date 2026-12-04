@@ -11,6 +11,7 @@
 //   NightTests --verbose            auch bestandene Prüfungen mit Messwerten ausgeben
 //   NightTests --profile NAME       Rechenzeit eines Presets nach Stimmenzahl (--voices 0,1,8,16)
 //   NightTests --similarity [FILE] nur die Ähnlichkeits-Prüfung (mit gedrehten Fassungen), Bericht nach FILE
+//   NightTests --quality [FILE]    Klangqualitaet aller Presets (Tabelle)
 //   NightTests --sim-pairs "A|B" ..  Klang-Abstand einzelner Preset-Paare
 //   NightTests --debug-note E N     ein sauberer Ton (Engine E, Note N) nach /tmp/dbg.wav (--sr RATE)
 //
@@ -117,6 +118,14 @@ namespace test
     std::vector<Ev> phraseFor (const ayx::Preset& p, double sr, double& lengthSeconds)
     {
         if (slowCategory (p.category)) return chordPhrase (sr, lengthSeconds);
+        if (p.category == "Bass")
+        {
+            // die Basslinie aus darkPhrase (einstimmig, tief)
+            auto ev = darkPhrase (sr, lengthSeconds);
+            std::vector<Ev> out;
+            for (auto& e : ev) if (e.msg.getNoteNumber() < 60) out.push_back (e);
+            return out;
+        }
         if (p.category == "Leads" || p.values[static_cast<size_t> (ayx::params::PolyMode)] > 0.5f) return leadPhrase (sr, lengthSeconds);
         return darkPhrase (sr, lengthSeconds);
     }
@@ -228,6 +237,16 @@ int main (int argc, char** argv)
         for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
         return ctx.failures == 0 ? 0 : 1;
     }
+    if (const int i = args.indexOf ("--quality"); i >= 0)
+    {
+        // Klangqualität aller Presets, Tabelle nach FILE (oder Bildschirm)
+        const juce::String f = i + 1 < args.size() && ! args[i + 1].startsWith ("--") ? args[i + 1] : juce::String();
+        ctx.verbose = ctx.verbose || f.isEmpty();
+        test::qualityTests (ctx, f.isEmpty() ? juce::File() : juce::File::getCurrentWorkingDirectory().getChildFile (f));
+        std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures);
+        for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
+        return ctx.failures == 0 ? 0 : 1;
+    }
     if (args.contains ("--source-levels")) { test::sourceLevels(); return 0; }
     if (const int i = args.indexOf ("--render-json"); i >= 0 && i + 1 < args.size())
     {
@@ -281,6 +300,7 @@ int main (int argc, char** argv)
             test::v2Tests (ctx);
             test::v3Tests (ctx);
             test::v4Tests (ctx);
+            test::qualityTests (ctx, juce::File());
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             test::sourceSimilarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);

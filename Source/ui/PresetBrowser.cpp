@@ -6,7 +6,7 @@ namespace ayx::gui
     {
         const juce::StringArray& catNames()
         {
-            static const juce::StringArray c { "ALL", "FAVORITES", "KEYS", "PADS", "PLUCKS", "LEADS", "USER" };
+            static const juce::StringArray c { "ALL", "FAVORITES", "KEYS", "PADS", "PLUCKS", "LEADS", "BASS", "USER" };
             return c;
         }
     }

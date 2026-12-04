@@ -1,0 +1,19 @@
+{
+  "name": "Hollow Drawbar",
+  "family": "Organ",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 85,
+    "padUnison": 0,
+    "cutoff": 2600,
+    "keytrack": 50,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 140,
+    "click": 40,
+    "level": -6
+  }
+}

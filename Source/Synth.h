@@ -39,6 +39,8 @@ namespace ayx
         float cutoff = 9000.f, reso = 0.1f, fenvAmt = 0.2f, keytrack = 0.5f;
         float att = 0.001f, dec = 1.5f, sus = 1.f, rel = 1.5f;
         float fatt = 0.001f, fdec = 0.7f, fsus = 0.f, frel = 0.9f;
+        float lowcut = 20.f;     // Hz, Hochpass 12 dB/Okt. (20 = aus)
+        float click = 0.f;       // 0..1, Anschlag-Klick
     };
 
     // Was jede Stimme pro Abschnitt braucht (geglättete Werte in echten Einheiten)
@@ -95,6 +97,11 @@ namespace ayx
             float a1 = 1.f, a2 = 0.f, a3 = 0.f, k = 1.4f;
             float ic1L = 0.f, ic2L = 0.f, ic1R = 0.f, ic2R = 0.f;
             float gainL = 1.f, gainR = 1.f;
+            // LOW CUT: Hochpass (SVF, Butterworth) nach dem Tiefpass
+            float h1 = 1.f, h2 = 0.f, h3 = 0.f, hFc = -1.f;
+            float hc1L = 0.f, hc2L = 0.f, hc1R = 0.f, hc2R = 0.f;
+            // CLICK: kurzes Rauschband zu Beginn jedes Tons
+            float clickEnv = 0.f, cLo = 0.f, cHi = 0.f;
             void setCutoff (float hz, float sr) noexcept;
         };
 
@@ -107,6 +114,9 @@ namespace ayx
         int note = 60;
         float vel = 1.f;
         float humanCents = 0.f;
+        // Analoge Toleranzen: jede Stimme ist minimal anders (wie Bauteile einer echten Polyphonie),
+        // dazu pro Ton eine kleine Filter-Streuung mit HUMANIZE
+        float tolPitch = 0.f, tolCut = 0.f, tolEnv = 1.f, noteCut = 0.f;
         float vibFade = 0.f;            // 0 -> 1 nach dem Anschlag (verzögertes Vibrato)
         dsp::Rng rng { 1u };
 
@@ -205,6 +215,9 @@ namespace ayx
         dsp::Reverser reverser;
         dsp::Atmos atmos;
         dsp::Warp warp;
+        // Bass mono: Seitensignal unter ~140 Hz weg (Hochpass 24 dB/Okt., zwei Butterworth-SVF) - tiefe Töne bleiben in der Mitte
+        float monoG1 = 0.f, monoG2 = 0.f, monoG3 = 0.f, monoK1 = 1.f, monoK2 = 1.f, monoH1 = 0.f, monoH2 = 0.f, monoH3 = 0.f;
+        float ms1a = 0.f, ms2a = 0.f, ms1b = 0.f, ms2b = 0.f;
         double pumpFree = 0.0;          // PUMP ohne Songposition: frei laufender Zähler
         float vibPhase = 0.f;           // VIBRATO (gemeinsame Phase)
         dsp::SoftLimiter limiter;

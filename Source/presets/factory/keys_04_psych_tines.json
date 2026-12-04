@@ -37,7 +37,7 @@
     "cho_mix": 30,
     "drift_pitch": 4,
     "tape_drive": 15,
-    "tape_tone": 45,
+    "tape_tone": 25,
     "warp_amount": 60,
     "warp_mix": 65,
     "warp_sync": false,

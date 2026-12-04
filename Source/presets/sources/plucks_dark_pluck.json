@@ -11,8 +11,8 @@
     "pluckDamp": 33,
     "pluckPick": 90,
     "pluckDecay": 3,
-    "cutoff": 292.4,
-    "keytrack": 8.6,
+    "cutoff": 470,
+    "keytrack": 30,
     "attack": 4,
     "level": 3.5
   }

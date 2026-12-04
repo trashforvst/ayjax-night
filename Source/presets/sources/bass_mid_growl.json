@@ -1,0 +1,24 @@
+{
+  "name": "Mid Growl",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "cutoff": 900,
+    "fenvAmt": 35,
+    "attack": 3,
+    "decay": 20000,
+    "release": 150,
+    "fattack": 1,
+    "fdecay": 380,
+    "fsustain": 15,
+    "frelease": 300,
+    "padMorph": 32,
+    "padUnison": 0,
+    "keytrack": 40,
+    "reso": 18,
+    "sustain": 100,
+    "lowcut": 220,
+    "click": 8,
+    "level": -12
+  }
+}

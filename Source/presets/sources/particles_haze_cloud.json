@@ -1,0 +1,20 @@
+{
+  "name": "Haze Cloud",
+  "family": "Particles",
+  "params": {
+    "engine": "GRAIN",
+    "grainDensity": 42,
+    "grainSize": 50,
+    "grainSpread": 68,
+    "cutoff": 2600,
+    "keytrack": 30,
+    "reso": 8,
+    "fenvAmt": 0,
+    "lowcut": 300,
+    "attack": 500,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 3000,
+    "level": -4
+  }
+}

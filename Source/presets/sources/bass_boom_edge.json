@@ -1,0 +1,25 @@
+{
+  "name": "Boom Edge",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "cutoff": 1800,
+    "fenvAmt": 0,
+    "attack": 1,
+    "decay": 1600,
+    "release": 250,
+    "fattack": 1,
+    "fdecay": 700,
+    "fsustain": 0,
+    "frelease": 900,
+    "padMorph": 18,
+    "padUnison": 0,
+    "pitchEnv": 7,
+    "pitchTime": 70,
+    "keytrack": 30,
+    "reso": 5,
+    "sustain": 0,
+    "lowcut": 300,
+    "level": -15
+  }
+}

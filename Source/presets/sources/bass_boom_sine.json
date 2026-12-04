@@ -1,0 +1,22 @@
+{
+  "name": "Boom Sine",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "octave": -1,
+    "padMorph": 0,
+    "padUnison": 0,
+    "pitchEnv": 7,
+    "pitchTime": 70,
+    "cutoff": 600,
+    "keytrack": 0,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 1,
+    "decay": 2600,
+    "sustain": 0,
+    "release": 300,
+    "click": 22,
+    "level": -2
+  }
+}

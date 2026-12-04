@@ -24,11 +24,11 @@
     "a_sustain": 100,
     "a_fenvAmt": 0,
     "a_release": 800,
-    "a_reso": 35.0,
+    "a_reso": 45,
     "a_tineTone": 85,
     "a_tineBark": 80,
     "a_tineDecay": 9,
-    "a_cutoff": 1139.8,
+    "a_cutoff": 800,
     "a_keytrack": 100.0,
     "a_attack": 5,
     "width": 91.1,
@@ -37,8 +37,12 @@
     "cho_mix": 8.3,
     "drift_pitch": 6.4,
     "tape_drive": 0.0,
-    "tape_tone": 90.0,
+    "tape_tone": 90,
     "b_on": false,
-    "a_level": -0.8
+    "a_level": -0.7,
+    "lfo2_shape": "SINE",
+    "lfo2_sync": false,
+    "lfo2_rate": 4.2,
+    "lfo2_depth": 28
   }
 }

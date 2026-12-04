@@ -1,0 +1,19 @@
+{
+  "name": "Deep Sine",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "octave": -1,
+    "padMorph": 0,
+    "padUnison": 0,
+    "cutoff": 400,
+    "keytrack": 0,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 4,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 160,
+    "level": -3
+  }
+}

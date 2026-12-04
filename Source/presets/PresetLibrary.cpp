@@ -11,7 +11,7 @@ namespace ayx
 
     const juce::StringArray& PresetLibrary::categories()
     {
-        static const juce::StringArray c { "Keys", "Pads", "Plucks", "Leads" };
+        static const juce::StringArray c { "Keys", "Pads", "Plucks", "Leads", "Bass" };
         return c;
     }
 

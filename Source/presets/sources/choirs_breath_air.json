@@ -1,0 +1,25 @@
+{
+  "name": "Breath Air",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "cutoff": 7000,
+    "fenvAmt": 0,
+    "attack": 700,
+    "decay": 20000,
+    "release": 1600,
+    "fattack": 1,
+    "fdecay": 700,
+    "fsustain": 0,
+    "frelease": 900,
+    "octave": 1,
+    "airVowel": 15,
+    "airBreath": 45,
+    "airVibrato": 15,
+    "keytrack": 30,
+    "reso": 5,
+    "sustain": 100,
+    "lowcut": 1500,
+    "level": -16
+  }
+}

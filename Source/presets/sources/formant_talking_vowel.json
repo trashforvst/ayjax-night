@@ -1,0 +1,23 @@
+{
+  "name": "Talking Vowel",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "voxVowel": 25,
+    "voxFormant": 45,
+    "voxMove": 55,
+    "cutoff": 1800,
+    "keytrack": 40,
+    "reso": 5,
+    "fenvAmt": 10,
+    "fattack": 1,
+    "fdecay": 600,
+    "fsustain": 0,
+    "frelease": 900,
+    "attack": 12,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 350,
+    "level": -4
+  }
+}

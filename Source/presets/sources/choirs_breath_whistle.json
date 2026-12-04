@@ -1,0 +1,20 @@
+{
+  "name": "Breath Whistle",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 70,
+    "airBreath": 60,
+    "airVibrato": 30,
+    "cutoff": 2200,
+    "keytrack": 30,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 40,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 450,
+    "click": 10,
+    "level": -4
+  }
+}

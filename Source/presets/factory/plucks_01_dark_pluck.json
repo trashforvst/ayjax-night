@@ -28,8 +28,8 @@
     "a_pluckDamp": 33,
     "a_pluckPick": 90,
     "a_pluckDecay": 3,
-    "a_cutoff": 292.4,
-    "a_keytrack": 8.6,
+    "a_cutoff": 470,
+    "a_keytrack": 30,
     "a_attack": 4,
     "width": 45.8,
     "rev_mix": 40.0,
@@ -39,6 +39,6 @@
     "tape_drive": 30.3,
     "tape_tone": 87.0,
     "b_on": false,
-    "a_level": 3.3
+    "a_level": 0.4
   }
 }

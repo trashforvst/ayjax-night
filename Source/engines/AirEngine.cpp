@@ -9,8 +9,9 @@ namespace ayx
     {
         // Formanten (Hz) und relative Pegel der Vokale A, O, U (gemittelte Chor-Werte)
         constexpr float vowelF[3][3] = { { 800.f, 1150.f, 2900.f }, { 450.f, 800.f, 2830.f }, { 325.f, 700.f, 2530.f } };
-        constexpr float formantGain[3] = { 1.f, 0.55f, 0.16f };
-        constexpr float formantQ[3] = { 5.f, 7.f, 11.f };
+        // dritter Formant breiter (Q 6 statt 11) und dafür leiser: kein pfeifender, stechender Ton um 2.7 kHz
+        constexpr float formantGain[3] = { 1.f, 0.55f, 0.11f };
+        constexpr float formantQ[3] = { 5.f, 7.f, 6.f };
         constexpr float detune[2][3] = { { -7.f, 0.f, 7.f }, { -5.f, 0.f, 5.f } };      // Cent je Säge, links / rechts (symmetrisch: Mitte = richtige Stimmung)
     }
 
