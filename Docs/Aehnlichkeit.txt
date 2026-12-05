@@ -1,50 +1,46 @@
-  15.1  Keys/Muffled Grand  ->  Plucks/Dark Pluck
-  15.6  Keys/Felt Night  ->  Keys/Warm Tines
-  13.7  Keys/Psych Tines  ->  Keys/Warm Tines
-  13.7  Keys/Warm Tines  ->  Keys/Psych Tines
-  13.3  Keys/Crystal Keys  ->  Plucks/Glass Mallet
-  12.6  Keys/Night Organ  ->  Pads/Trance Saws
+  16.1  Keys/Muffled Grand  ->  Pads/Warm Choir
+  20.0  Keys/Felt Night  ->  Keys/Muffled Grand
+  11.8  Keys/Night Organ  ->  Plucks/Square Stab
+  11.9  Keys/Dirty Organ  ->  Keys/Night Organ
   15.0  Pads/Moonlit Pad  ->  Pads/Warm Choir
-  11.3  Pads/Slow Dusk  ->  Pads/Lucid Choir
+  11.4  Pads/Slow Dusk  ->  Pads/Lucid Choir
   15.0  Pads/Warm Choir  ->  Pads/Moonlit Pad
-  10.9  Pads/Trance Saws  ->  Leads/Breath Flute
-  11.3  Pads/Lucid Choir  ->  Pads/Slow Dusk
+  10.8  Pads/Trance Saws  ->  Plucks/Square Stab
+  11.4  Pads/Lucid Choir  ->  Pads/Slow Dusk
   13.0  Pads/Particle Haze  ->  Pads/Slow Dusk
   13.8  Pads/Velvet Strings  ->  Pads/Trance Saws
-  15.1  Plucks/Dark Pluck  ->  Keys/Muffled Grand
-  19.2  Plucks/Soft Bell  ->  Keys/Warm Tines
+  13.7  Pads/Rust Pad  ->  Pads/Slow Dusk
   13.5  Plucks/Trance Arp  ->  Keys/Night Organ
-  14.7  Plucks/Emo Pluck  ->  Pads/Trance Saws
-  13.3  Plucks/Glass Mallet  ->  Keys/Crystal Keys
+  10.8  Plucks/Square Stab  ->  Pads/Trance Saws
   14.7  Leads/Soft Lead  ->  Leads/Vowel Lead
-  18.1  Leads/Astral Lead  ->  Leads/Breath Flute
-  14.7  Leads/Vowel Lead  ->  Leads/Soft Lead
-  10.9  Leads/Breath Flute  ->  Pads/Trance Saws
-  15.4  Bass/Silk Sub  ->  Leads/Soft Lead
-  17.1  Bass/Night 808  ->  Plucks/Glass Mallet
+  16.4  Leads/Astral Lead  ->  Leads/Rage Lead
+  14.6  Leads/Vowel Lead  ->  Pads/Lucid Choir
+  13.0  Leads/Rage Lead  ->  Pads/Trance Saws
+  13.4  Bass/Silk Sub  ->  Bass/Reese Bass
+  16.5  Bass/Night 808  ->  Bass/Hard 808
+  13.4  Bass/Reese Bass  ->  Bass/Silk Sub
+  16.5  Bass/Hard 808  ->  Bass/Night 808
 
 --- gedreht: kleinster Abstand je Eintrag ---
   11.3  Keys/Muffled Grand
   10.6  Keys/Felt Night
-  10.4  Keys/Psych Tines
-  11.0  Keys/Warm Tines
-  11.5  Keys/Crystal Keys
   10.4  Keys/Night Organ
-  11.8  Pads/Moonlit Pad
-   9.0  Pads/Slow Dusk
+   9.9  Keys/Dirty Organ
+  10.4  Pads/Moonlit Pad
+   8.1  Pads/Slow Dusk
   13.0  Pads/Warm Choir
    8.6  Pads/Trance Saws
-  10.5  Pads/Lucid Choir
+  10.8  Pads/Lucid Choir
   11.2  Pads/Particle Haze
-  10.7  Pads/Velvet Strings
-  10.4  Plucks/Dark Pluck
-  15.8  Plucks/Soft Bell
-  10.2  Plucks/Trance Arp
-   9.7  Plucks/Emo Pluck
-  12.3  Plucks/Glass Mallet
-   9.2  Leads/Soft Lead
-  15.5  Leads/Astral Lead
-  12.7  Leads/Vowel Lead
-   9.4  Leads/Breath Flute
-  13.0  Bass/Silk Sub
-  15.7  Bass/Night 808
+  11.5  Pads/Velvet Strings
+  12.3  Pads/Rust Pad
+   9.3  Plucks/Trance Arp
+   9.6  Plucks/Square Stab
+  10.1  Leads/Soft Lead
+  14.5  Leads/Astral Lead
+  13.0  Leads/Vowel Lead
+   9.8  Leads/Rage Lead
+  11.1  Bass/Silk Sub
+  14.4  Bass/Night 808
+  12.2  Bass/Reese Bass
+  15.2  Bass/Hard 808

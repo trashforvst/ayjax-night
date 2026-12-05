@@ -1,7 +1,7 @@
 # AYJAX NIGHT – Quick Guide
 
-AYJAX NIGHT makes dark, melodic sounds for ambient trap – electric piano with real tine bark, clean pianos, organ,
-grain textures, wide pads and strings, breathy choirs, glassy bells and plucks, talking leads, sub and 808 bass – in real time.
+AYJAX NIGHT makes dark, melodic sounds for ambient trap – soft pianos, clean and dirty organ, wide pads and strings,
+breathy choirs, grain textures, smooth and aggressive leads, stabs, sub, reese and 808 bass – in real time.
 No samples, no downloads.
 Pick a preset, drag the dot, play.
 
@@ -11,25 +11,18 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **24 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and focused
-  (muffled keys, soft pads, sub underneath). Three bring trap-meets-trance (**Trance Arp**, **Trance Saws**, **Emo Pluck**),
-  three are extra smooth and psychedelic: **Astral Lead** (singing saw lead with glide, delayed vibrato and long echoes),
-  **Psych Tines** (mellow electric piano through a slow phaser) and **Lucid Choir** (slow choir with reverse swells).
-  Too dark? Move the pad to the right (**MOOD**).
+- **22 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and smooth
+  (muffled keys, soft pads, choirs, sub underneath), some hit harder. Too dark? Move the pad to the right (**MOOD**).
   All are level-matched, so you compare sounds, not volume.
-- **Built in layers, like expensive presets:** each new sound has a body, a character layer and air on top,
-  with the low end cut from the upper layer so nothing gets muddy:
-  | Preset | What it is |
+  | Group | Presets |
   |---|---|
-  | **Crystal Keys** | bright, short hammer piano with a soft bell an octave higher |
-  | **Night Organ** | hollow organ with key click and a slowly spinning speaker |
-  | **Particle Haze** | a shimmering grain cloud over a dark pad, slowly breathing |
-  | **Velvet Strings** | soft string ensemble that swells in, with breath on top and string vibrato |
-  | **Glass Mallet** | clear glass mallet with a short wooden body and motor tremolo |
-  | **Vowel Lead** | talking vowel lead with glide and delayed vibrato |
-  | **Breath Flute** | breathy lead with a soft attack chiff |
-  | **Silk Sub** | mono sine sub plus a plucky mid layer that stays audible on small speakers |
-  | **Night 808** | 808-style boom with a pitch drop, long tail and tape drive |
+  | **Keys** | **Muffled Grand**, **Felt Night**, **Night Organ** (hollow organ, key click, slowly spinning speaker), **Dirty Organ** (overdriven organ, fast rotor, sub drawbar) |
+  | **Pads** | **Moonlit Pad**, **Slow Dusk**, **Warm Choir**, **Lucid Choir** (slow choir with reverse swells), **Velvet Strings**, **Particle Haze** (grain cloud over a dark pad), **Trance Saws**, **Rust Pad** (dark, resonant saw wall with a slow phaser) |
+  | **Plucks** | **Trance Arp**, **Square Stab** (hard, resonant square stab with echo) |
+  | **Leads** | **Soft Lead**, **Astral Lead** (singing saw lead with glide and long echoes), **Vowel Lead** (talking vowel lead), **Rage Lead** (one resonant saw, heavy drive, glide) |
+  | **Bass** | **Silk Sub**, **Night 808**, **Reese Bass** (detuned saws, slowly breathing filter, sub underneath), **Hard 808** (short, heavily driven 808 with a deep pitch drop) |
+- **Built in layers, like expensive presets:** body, character and air on separate layers, with the low end cut from the
+  upper layer so nothing gets muddy. The basses carry overtones so they stay audible on phone speakers.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
   Every preset is built differently (attack, rhythm, pitch movement, effects), not just brighter or darker.
 - **Arrows** left/right of the name (or the arrow keys) step through all presets. The **dice** picks a random one and drops the dot on the MOOD × SPACE pad somewhere new (not right at the edges), so every roll sounds different.
@@ -60,35 +53,30 @@ Small dots on any slider or knob show where the pad and the sliders are pushing 
 ## Sound A and Sound B (left)
 Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
 Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
-There are 31 sounds, and every one sounds clearly different from all the others
+There are 29 sounds, and every one sounds clearly different from all the others
 (tested: also when you turn the three knobs of the card or move the pad a bit). Every preset is built from these sounds.
 
 | Group | Sounds |
 |---|---|
-| **Piano** | Crystal Piano, Felt Night, Muffled Grand |
-| **E-Piano** | Mellow Tines, Warm Tines |
-| **Organ** | Hollow Drawbar, Sine Drawbar |
-| **Bells** | Clear Mallet, Glass Overtone, Soft Bell |
-| **Plucks** | Clean Pluck, Dark Pluck, Trance Pluck, Wood Body |
-| **Pads** | Moonlit Pad, Slow Dusk, Sub, Supersaw, Velvet Ensemble |
-| **Choirs** | Breath Air, Breath Whistle, Slow Choir, Warm Choir |
-| **Leads** | Saw Lead, Soft Lead |
+| **Piano** | Felt Night, Muffled Grand |
+| **Organ** | Dirty Drawbar, Hollow Drawbar, Sine Drawbar, Sub Drawbar |
+| **Plucks** | Square Stab, Stab Shine, Trance Pluck |
+| **Pads** | Moonlit Pad, Rust Saws, Slow Dusk, Sub, Supersaw, Velvet Ensemble |
+| **Choirs** | Breath Air, Slow Choir, Warm Choir |
+| **Leads** | Rage Saw, Saw Lead, Soft Lead |
 | **Formant** | Talking Vowel |
 | **Particles** | Haze Cloud |
-| **Bass** | Boom Edge, Boom Sine, Deep Sine, Mid Growl |
+| **Bass** | Boom Edge, Boom Sine, Deep Sine, Hard Boom, Mid Growl, Reese Saws |
 
 Each card tells you in one line what kind of sound it is, and the little picture shows what the three knobs do:
 
 | Group | Knobs |
 |---|---|
-| **E-Piano** | **TONE** soft round hammer ↔ hard hammer with a glassy ping, **BARK** clean and mellow ↔ growls when you play hard, **DECAY** how long the tines ring |
 | **Piano** | **TONE** soft felt ↔ bright, **DECAY** how long it rings, **WARM** perfectly tuned ↔ warm, slightly detuned strings |
 | **Formant** | a synthetic vowel tone – not a real voice. **VOWEL** AH · EH · EE · OH · OO, **SIZE** big, dark throat ↔ small, bright throat, **GLIDE** steady ↔ every note starts with a vowel glide |
 | **Particles** | **DENSITY** single sparkles ↔ dense cloud, **SIZE** short glitch ↔ long and soft, **SPREAD** on the note ↔ octaves, fifths, shimmer |
-| **Pads, Organ, Leads, Bass** | **SHAPE** soft ↔ buzzy ↔ hollow, **VOICES** 1 to 7 stacked voices (wider), **ATTACK** how slowly it fades in |
+| **Pads, Organ, Plucks, Leads, Bass** | **SHAPE** soft ↔ buzzy ↔ hollow, **VOICES** 1 to 7 stacked voices (wider), **ATTACK** how slowly it fades in |
 | **Choirs** | **VOWEL** aah ↔ ooh, **BREATH** air in the voice, **VIBRATO** slow, slightly uneven |
-| **Bells** | **BRIGHT** shine, **DECAY** ring time, **INHARM** soft and tonal ↔ metallic |
-| **Plucks** | **DAMP** bright ↔ soft, **PICK** thin ↔ round, **DECAY** ring time |
 
 ## ARP, PUMP and VIBRATO
 - **ARP** (in the CHORDS panel, next to it the note value): held notes – or the chord of one key – play one after

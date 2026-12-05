@@ -1,0 +1,22 @@
+{
+  "name": "Rage Saw",
+  "family": "Leads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 50,
+    "padUnison": 0,
+    "cutoff": 1100,
+    "keytrack": 50,
+    "reso": 35,
+    "fenvAmt": 30,
+    "fattack": 1,
+    "fdecay": 350,
+    "fsustain": 30,
+    "frelease": 300,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 250,
+    "level": -4
+  }
+}

@@ -6,6 +6,21 @@ Grundsatz: Niemand hört hier mit. Darum wird jede Regel als Messung formuliert 
 
 ---
 
+## 0. Was beim Probehören ankam (05.12.2026) – wichtiger als jede Messung
+
+| gut / nice | okay | weg |
+|---|---|---|
+| Night Organ, Soft Lead, Moonlit Pad, Slow Dusk, Lucid Choir, Velvet Strings | Muffled Grand, Felt Night, Warm Choir, Particle Haze, Trance Arp, Vowel Lead, Silk Sub, Night 808; Trance Saws „mid“ | Psych Tines, Warm Tines, Crystal Keys, Night-Glocken (Soft Bell, Glass Mallet), Dark Pluck, Emo Pluck, Breath Flute |
+
+**Richtung daraus:**
+- Weiche, gehaltene, warme Klänge kommen an: Orgel, dunkle Flächen, Chöre, ein dunkler Säge-Lead.
+- Perkussiv-helle Klänge fallen durch: FM-Glocken, gezupfte Saiten (Karplus), E-Piano-Zungen, Glas-Klavier, Atem-Lead.
+- Rauschen stört (Lucid Choir: Atem und Shimmer reduziert).
+- Ein hörbares Wabern im Lead nervt (Astral Lead: Vibrato raus). Bewegung lieber versteckt (Drift, Chorus, Hall) statt als deutliches LFO-Zittern.
+- Gewünscht: mehr hochwertige Sounds, auch aggressivere. Dafür kamen dazu: Rage Lead, Reese Bass, Hard 808, Rust Pad, Square Stab, Dirty Organ.
+
+---
+
 ## 1. Die Regeln
 
 ### Klang im Instrument bauen, Effekte nur zum Veredeln
@@ -109,6 +124,22 @@ Ein 808 oder Sub, der im Studio groß klingt, verschwindet auf Handy- und Laptop
   - Flöte 6: Anblasgeräusch
 - Ein dunkler Klang verträgt viel weniger CLICK als ein heller, weil der Klick sonst heraussticht.
 
+### Aggressive Sounds
+- Verzerrte Leads: Den Tiefpass erst schließen und dann verzerren, das gibt eine warme Kante. Resonanz schärft. Eine Puls-Unteroktave bringt kehliges Brummen.
+- Verzerrung verträgt sich schlecht mit starker Unison-Schwebung, es wabert unschön. Rage Lead hat deshalb eine einzelne Säge ohne Unison.
+- Reese-Bass: zwei verstimmte Sägen, Tiefpass um 650 Hz ohne Key Track, langsamer freier LFO auf dem Filter (ohne ihn klingt er tot), Verzerrung, Sinus-Sub darunter.
+- Harter 808: kürzer, tieferer Tonhöhen-Sturz, mehr Säge im Sinus, sehr starke Bandsättigung.
+- Lehre: Zwei ähnliche Bauarten (zwei Sinus-808, zwei Puls-Orgeln, drei Sägen) kollidieren sofort in der Ähnlichkeitsprüfung. Jeder neue Sound braucht eine eigene Grundform:
+  - Hard 808: mehr Säge, kürzer, ohne zweite Schicht
+  - Dirty Organ: weiche Säge mit Unison statt Puls
+  - Dark Brass: gestrichen, weil zu nah an Trance Saws
+
+### MOOD bei Säge/Puls-Sounds
+- MOOD schiebt SHAPE etwas nach rechts. Unter der Mitte (Sinus → Säge) wird es dadurch heller, über der Mitte (Säge → hohler Puls) dunkler.
+- Für Sounds mit SHAPE ≥ 50 setzt das Preset deshalb eine eigene MOOD-Belegung (`"macros"` im Preset): SHAPE bleibt, das Filter öffnet weiter.
+- Das Modulationsrad zählt auch, wenn es die Klangfarbe deutlich verschiebt (≥ 3 dB mittlere Änderung der Terzbänder), etwa bei einem Resonanz-Sweep. Der Anteil über 1 kHz bleibt dabei oft gleich.
+- Vorsicht: Eine größere MOOD-Tiefe öffnet nicht nur weiter, sie schließt auch weiter. Bei MOOD 0 darf das Preset nicht verstummen (Test „alle Presets klingen bei Makros 0 % und 100 %“).
+
 ### Pegel und Spitzen
 - Alle Presets werden auf −20 LUFS abgeglichen (±0.5), Klänge auf ±0.3. Das hält einen Vergleich fair, denn lauter wirkt sonst „besser“.
 - Als Industrie-Richtwerte gelten etwa Bass/Lead zwischen −1 und 0 dB und Flächen bei −6 dB. AYJAX gleicht stattdessen nach Lautheit ab.
@@ -162,6 +193,17 @@ Dazu korrigiert durch die Qualitätsprüfung:
 
 ---
 
+## 4. Die aggressiven Presets (v5b)
+
+| Preset | Kategorie | Bauart |
+|---|---|---|
+| Rage Lead | Leads | eine resonante Säge, Filter-Zupfer, Band-Verzerrung 80, MONO mit Glide, Echo |
+| Reese Bass | Bass | verstimmte Sägen −1 Okt., Tiefpass 650 Hz, freier Filter-LFO 0.7 Hz, Verzerrung, Sinus-Sub |
+| Hard 808 | Bass | Sinus mit Säge-Anteil, Tonhöhen-Sturz +12 st / 45 ms, kurz, Verzerrung 95, Klick |
+| Rust Pad | Pads | resonante Sägenwand mit 80 % Unison, freier Phaser 0.12 Hz, Bandsättigung, Sub |
+| Square Stab | Plucks | resonanter Puls-Stich mit Filter-Zupfer, Verzerrung, punktiertes Echo, Glanz +1 Okt. |
+| Dirty Organ | Keys | weiche Säge mit Unison, Resonanz, Tastenklick, Band-Verzerrung 80, schneller Rotor 6.8 Hz, 16-Fuß-Sinus |
+
 ## Quellen
 
 - MusicRadar, „10 ways to design better synth patches“ (Effekte veredeln, nicht erschaffen)
@@ -187,3 +229,8 @@ Dazu korrigiert durch die Qualitätsprüfung:
 - Unison Audio, „Transforming your 808s“ (Sub und Mitten getrennt, Sättigung)
 - Apple, Vintage Electric Piano (Tremolo: Suitcase stereo, Zungen-Piano der anderen Bauart mono 5.5 Hz; Tine Bell, Damper Noise)
 - Attack Magazine, „FM electric piano“ (Klangfarbe an den Anschlag koppeln)
+- Syntorial, „Making the Daft Punk Derezzed Synth Lead“ (Puls-Unteroktave, Filter vor Verzerrung, Resonanz)
+- Syntorial, „Synth Tutorial: Daft Punk Derezzed“ (Unison und Verzerrung vertragen sich schlecht)
+- Beat Kitchen, „Bass Design and the Low End“ (Reese: LFO auf dem Cutoff, Verstimmung 3–20 Cent)
+- Native Instruments Blog, „Reese bass“ (zwei Sägen, Tiefpass um 650 Hz)
+- Avid, „How to make a Reese bass“ (Key Tracking zurücknehmen)

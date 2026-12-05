@@ -1,0 +1,24 @@
+{
+  "name": "Stab Shine",
+  "family": "Plucks",
+  "params": {
+    "engine": "PAD",
+    "cutoff": 3000,
+    "fenvAmt": 0,
+    "attack": 1,
+    "decay": 400,
+    "release": 200,
+    "fattack": 1,
+    "fdecay": 700,
+    "fsustain": 0,
+    "frelease": 900,
+    "octave": 1,
+    "padMorph": 50,
+    "padUnison": 0,
+    "keytrack": 30,
+    "reso": 5,
+    "sustain": 0,
+    "lowcut": 500,
+    "level": -14
+  }
+}

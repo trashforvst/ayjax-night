@@ -1,0 +1,23 @@
+{
+  "name": "Sub Drawbar",
+  "family": "Organ",
+  "params": {
+    "engine": "PAD",
+    "cutoff": 6000,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "release": 120,
+    "fattack": 1,
+    "fdecay": 700,
+    "fsustain": 0,
+    "frelease": 900,
+    "octave": -1,
+    "padMorph": 0,
+    "padUnison": 0,
+    "keytrack": 0,
+    "reso": 5,
+    "sustain": 100,
+    "level": -9
+  }
+}

@@ -1,64 +1,60 @@
-  11.4  Piano/Crystal Piano  ->  Bells/Clear Mallet
-  12.1  Piano/Felt Night  ->  E-Piano/Warm Tines
-   9.8  Piano/Muffled Grand  ->  E-Piano/Mellow Tines
-   9.8  E-Piano/Mellow Tines  ->  Piano/Muffled Grand
-  11.5  E-Piano/Warm Tines  ->  E-Piano/Mellow Tines
-   9.6  Organ/Hollow Drawbar  ->  Pads/Supersaw
+  13.6  Piano/Felt Night  ->  Leads/Soft Lead
+  14.1  Piano/Muffled Grand  ->  Piano/Felt Night
+   9.5  Organ/Dirty Drawbar  ->  Organ/Hollow Drawbar
+   9.1  Organ/Hollow Drawbar  ->  Leads/Rage Saw
   13.8  Organ/Sine Drawbar  ->  Leads/Saw Lead
-  11.4  Bells/Clear Mallet  ->  Piano/Crystal Piano
-  11.1  Bells/Glass Overtone  ->  Bells/Soft Bell
-  11.1  Bells/Soft Bell  ->  Bells/Glass Overtone
-  12.7  Plucks/Clean Pluck  ->  Piano/Crystal Piano
-  10.0  Plucks/Dark Pluck  ->  E-Piano/Mellow Tines
-  14.5  Plucks/Trance Pluck  ->  Bells/Clear Mallet
-  16.7  Plucks/Wood Body  ->  Bells/Clear Mallet
+  16.8  Organ/Sub Drawbar  ->  Bass/Boom Sine
+  11.4  Plucks/Square Stab  ->  Organ/Hollow Drawbar
+   9.6  Plucks/Stab Shine  ->  Bass/Boom Edge
+  14.0  Plucks/Trance Pluck  ->  Bass/Hard Boom
   10.1  Pads/Moonlit Pad  ->  Choirs/Warm Choir
-  11.1  Pads/Slow Dusk  ->  Choirs/Slow Choir
+   9.3  Pads/Rust Saws  ->  Choirs/Slow Choir
+  11.3  Pads/Slow Dusk  ->  Choirs/Slow Choir
   14.8  Pads/Sub  ->  Bass/Deep Sine
-   9.6  Pads/Supersaw  ->  Organ/Hollow Drawbar
-  10.9  Pads/Velvet Ensemble  ->  Choirs/Slow Choir
+   8.3  Pads/Supersaw  ->  Leads/Rage Saw
+  10.7  Pads/Velvet Ensemble  ->  Pads/Rust Saws
   26.5  Choirs/Breath Air  ->  Leads/Saw Lead
-  11.4  Choirs/Breath Whistle  ->  Pads/Supersaw
-  10.9  Choirs/Slow Choir  ->  Pads/Velvet Ensemble
+   9.3  Choirs/Slow Choir  ->  Pads/Rust Saws
   10.1  Choirs/Warm Choir  ->  Pads/Moonlit Pad
-  13.8  Leads/Saw Lead  ->  Organ/Sine Drawbar
-  11.9  Leads/Soft Lead  ->  E-Piano/Mellow Tines
+   8.3  Leads/Rage Saw  ->  Pads/Supersaw
+  13.5  Leads/Saw Lead  ->  Leads/Rage Saw
+  12.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
   12.5  Formant/Talking Vowel  ->  Choirs/Warm Choir
-  13.4  Particles/Haze Cloud  ->  Choirs/Slow Choir
-  13.6  Bass/Boom Edge  ->  Bells/Glass Overtone
-  20.3  Bass/Boom Sine  ->  Bass/Deep Sine
+  13.0  Particles/Haze Cloud  ->  Pads/Rust Saws
+   9.6  Bass/Boom Edge  ->  Plucks/Stab Shine
+  16.8  Bass/Boom Sine  ->  Organ/Sub Drawbar
   14.8  Bass/Deep Sine  ->  Pads/Sub
+  14.0  Bass/Hard Boom  ->  Plucks/Trance Pluck
   10.1  Bass/Mid Growl  ->  Organ/Hollow Drawbar
+  13.7  Bass/Reese Saws  ->  Choirs/Warm Choir
 
 --- gedreht: kleinster Abstand je Eintrag ---
-   8.7  Piano/Crystal Piano
   10.4  Piano/Felt Night
-   9.7  Piano/Muffled Grand
-   9.1  E-Piano/Mellow Tines
-   9.5  E-Piano/Warm Tines
-   9.4  Organ/Hollow Drawbar
+  11.9  Piano/Muffled Grand
+   7.9  Organ/Dirty Drawbar
+   9.1  Organ/Hollow Drawbar
   10.0  Organ/Sine Drawbar
-   8.7  Bells/Clear Mallet
-  10.1  Bells/Glass Overtone
-   9.7  Bells/Soft Bell
-  10.8  Plucks/Clean Pluck
-  10.0  Plucks/Dark Pluck
-  12.6  Plucks/Trance Pluck
-  13.3  Plucks/Wood Body
+  16.3  Organ/Sub Drawbar
+  10.9  Plucks/Square Stab
+   8.8  Plucks/Stab Shine
+  12.9  Plucks/Trance Pluck
    9.8  Pads/Moonlit Pad
-  10.1  Pads/Slow Dusk
+   7.8  Pads/Rust Saws
+  10.3  Pads/Slow Dusk
   14.3  Pads/Sub
-   9.0  Pads/Supersaw
+   7.9  Pads/Supersaw
    9.4  Pads/Velvet Ensemble
   24.8  Choirs/Breath Air
-  10.5  Choirs/Breath Whistle
-   9.7  Choirs/Slow Choir
+   7.3  Choirs/Slow Choir
    9.5  Choirs/Warm Choir
-  13.2  Leads/Saw Lead
-  10.4  Leads/Soft Lead
-  11.8  Formant/Talking Vowel
-  12.3  Particles/Haze Cloud
-  10.2  Bass/Boom Edge
-  16.4  Bass/Boom Sine
-  14.5  Bass/Deep Sine
-   9.1  Bass/Mid Growl
+   6.7  Leads/Rage Saw
+  12.9  Leads/Saw Lead
+   8.7  Leads/Soft Lead
+  11.7  Formant/Talking Vowel
+  10.5  Particles/Haze Cloud
+   9.4  Bass/Boom Edge
+  15.8  Bass/Boom Sine
+  13.8  Bass/Deep Sine
+  12.9  Bass/Hard Boom
+   9.0  Bass/Mid Growl
+  12.7  Bass/Reese Saws

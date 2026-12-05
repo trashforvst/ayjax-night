@@ -4,12 +4,21 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 796 Prüfungen, 0 Fehler |
-| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 254 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 765 Prüfungen, 0 Fehler |
+| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 235 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
-| `Docs/Pegel.txt` | Lautheit aller 24 Presets | alle −20 LUFS ±0.5 |
+| `Docs/Pegel.txt` | Lautheit aller 22 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: nach dem Probehören (05.12.2026)
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| entfernt | Psych Tines, Warm Tines, Crystal Keys, Dark Pluck, Soft Bell, Emo Pluck, Glass Mallet, Breath Flute + 10 Klänge, die nur sie nutzten; Tests auf verbliebene Presets umgestellt | grün |
+| korrigiert | Lucid Choir weniger Rauschen (Atem 25 → 8, Shimmer 12 → 6); Astral Lead ohne Vibrato | grün |
+| neu (aggressiver) | Rage Lead, Reese Bass, Hard 808, Rust Pad, Square Stab, Dirty Organ; Dark Brass verworfen (zu nah an Trance Saws) | 22 Presets, 29 Klänge, alle verschieden, Qualität 235/235 |
+| MOOD | eigene MOOD-Belegung pro Preset für Säge/Puls-Sounds (SHAPE nicht Richtung Puls) | alle klingen bei Makros 0 % und 100 % |
 
 ## Neu in v5: Klangqualität (automatisch geprüft)
 
@@ -24,7 +33,7 @@ Jede Regel ist eine Messung über alle 24 Presets (`Tests/QualityTests.cpp`):
 | Spitzen | True Peak (4-fach), voller Akkord, voller Anschlag; Gleichanteil | < 0 dBFS; < 0.002 |
 | Lagen | Töne 36 / 60 / 84 | alle hörbar, ≤ 15 dB auseinander |
 | Anschlag | fest gegen leise | ≥ 2 dB Pegel oder ≥ 2 dB mehr Höhen (Anteil über 1 kHz) |
-| Modulationsrad | ganz auf (→ MOOD) | ≥ 2 dB mehr Höhen oder ≥ 1.5 dB Pegel |
+| Modulationsrad | ganz auf (→ MOOD) | ≥ 2 dB mehr Höhen, ≥ 1.5 dB Pegel oder ≥ 3 dB Klangfarben-Änderung (Terzbänder, z. B. Resonanz-Sweep) |
 | nicht dumpf | Anteil über 1 kHz im Akkord | > −48 dB |
 | mono-tauglich | (L+R)/2 gegen Stereo-Pegel | > −4 dB (alle 0 … −1.1 dB) |
 | auf dem Handy hörbar | Pegel durch Hochpass 300 Hz, 24 dB/Okt. (Bässe: Basslinie, Leads: Melodie) | > −20 dB (808 vorher −33, jetzt ca. −16) |

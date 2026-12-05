@@ -1,0 +1,19 @@
+{
+  "name": "Dirty Drawbar",
+  "family": "Organ",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 15,
+    "padUnison": 50,
+    "cutoff": 1500,
+    "keytrack": 40,
+    "reso": 30,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 120,
+    "click": 45,
+    "level": -6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Rust Saws",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 55,
+    "padUnison": 80,
+    "cutoff": 750,
+    "keytrack": 40,
+    "reso": 32,
+    "fenvAmt": 15,
+    "fattack": 1500,
+    "fdecay": 3000,
+    "fsustain": 60,
+    "frelease": 1800,
+    "attack": 500,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 1800,
+    "lowcut": 150,
+    "level": -4
+  }
+}

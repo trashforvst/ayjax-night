@@ -85,6 +85,61 @@ PRESETS = [
                  attack=1, decay=2600, sustain=0, release=300, click=22, level=-2),
          b=layer(engine="PAD", padMorph=18, padUnison=0, pitchEnv=7, pitchTime=70, cutoff=1800, keytrack=30, reso=5, fenvAmt=0,
                  attack=1, decay=1600, sustain=0, release=250, lowcut=300, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-15)),
+    # MOOD-Abweichung bei verzerrten Säge/Puls-Sounds: SHAPE nicht Richtung Puls schieben (klingt sonst dunkler), Filter weiter öffnen
+    # ---- v5b: nach dem Probehören (gefallen: Orgel, Soft Lead, Flächen, Bässe) - mehr Druck, auch aggressiv ----
+    # Rage Lead: Säge mit wenig Unison (Verzerrung verträgt keine starke Schwebung), Filter erst zu, dann Band-Verzerrung,
+    # Resonanz schärft; Puls eine Oktave tiefer als kehliges Fundament
+    dict(name="Rage Lead", category="Leads", file="leads_05_rage_lead", srcA=("Leads", "Rage Saw"), srcB=None, b_off=True,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.3, 1.1], "b_cutoff": [0.3, 1.1]}},
+         fx=dict(polyMode="MONO", legato=True, glide=50, tape_drive=80, tape_tone=20, dly_mix=18, dly_div="1/8.", dly_feedback=30,
+                 rev_mix=18, rev_size=45, cho_mix=0, width=90, velSens=70, drift_pitch=3),
+         a=layer(engine="PAD", padMorph=50, padUnison=0, cutoff=1100, keytrack=50, reso=35, fenvAmt=30, fattack=1, fdecay=350, fsustain=30,
+                 frelease=300, attack=3, decay=20000, sustain=100, release=250, level=-4),
+         b=layer(engine="PAD", octave=-1, padMorph=85, padUnison=0, cutoff=900, keytrack=40, reso=5, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=250, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-8)),
+    # Reese: verstimmte Sägen, Tiefpass um 650 Hz ohne Key Track, langsamer freier Filter-LFO (ohne ihn klingt er tot),
+    # Verzerrung; Sinus-Sub darunter
+    dict(name="Reese Bass", category="Bass", file="bass_03_reese_bass", srcA=("Bass", "Reese Saws"), srcB=None,
+         fx=dict(polyMode="MONO", legato=True, glide=40, rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, tape_drive=65, tape_tone=15, width=30,
+                 lfo1_shape="SINE", lfo1_sync=False, lfo1_rate=0.7, lfo1_depth=18, drift_pitch=2),
+         a=layer(engine="PAD", octave=-1, padMorph=55, padUnison=30, cutoff=650, keytrack=0, reso=14, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=180, level=-4),
+         b=layer(engine="PAD", octave=-1, padMorph=0, padUnison=0, cutoff=80.0, keytrack=0, reso=5, fenvAmt=0,
+                 attack=8, decay=20000, sustain=100, release=900, level=-6)),
+    # harter 808: mehr Tonhöhen-Sturz, kurz, stark verzerrt, Obertöne-Schicht eine Oktave höher
+    dict(name="Hard 808", category="Bass", file="bass_04_hard_808", srcA=("Bass", "Hard Boom"), srcB=None, b_off=True,
+         fx=dict(polyMode="MONO", legato=True, glide=70, rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, tape_drive=95, tape_tone=5, width=0,
+                 drift_pitch=0, drift_cutoff=0),
+         a=layer(engine="PAD", octave=-1, padMorph=35, padUnison=0, pitchEnv=12, pitchTime=45, cutoff=1400, keytrack=0, reso=5, fenvAmt=0,
+                 attack=1, decay=1000, sustain=0, release=200, click=18, level=-2),
+         b=layer(engine="PAD", octave=1, padMorph=40, padUnison=0, pitchEnv=12, pitchTime=45, cutoff=2500, keytrack=30, reso=5, fenvAmt=0,
+                 attack=1, decay=1200, sustain=0, release=200, lowcut=250, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-6)),
+    # Rust Pad: dunkle, resonante Sägenwand mit langsamem freiem Phaser und Bandsättigung; Sub als Körper
+    dict(name="Rust Pad", category="Pads", file="pads_09_rust_pad", srcA=("Pads", "Rust Saws"), srcB=None,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.45, 1.1], "b_cutoff": [0.45, 1.1]}},
+         fx=dict(warp_type="PHASER", warp_sync=False, warp_rate=0.12, warp_amount=50, warp_mix=50, tape_drive=60, tape_tone=30,
+                 rev_mix=40, rev_size=70, rev_decay=4.0, drift_cutoff=15, width=115),
+         a=layer(engine="PAD", padMorph=55, padUnison=80, cutoff=750, keytrack=40, reso=32, fenvAmt=15, fattack=1500, fdecay=3000, fsustain=60,
+                 frelease=1800, attack=500, decay=20000, sustain=100, release=1800, lowcut=150, level=-4),
+         b=layer(engine="PAD", octave=-1, padMorph=0, padUnison=0, cutoff=80.0, keytrack=0, reso=5, fenvAmt=0,
+                 attack=8, decay=20000, sustain=100, release=900, level=-10)),
+    # Square Stab: kurzer, harter Puls-Stich mit Filter-Zupfer und Verzerrung, Glanz eine Oktave höher
+    dict(name="Square Stab", category="Plucks", file="plucks_06_square_stab", srcA=("Plucks", "Square Stab"), srcB=("Plucks", "Stab Shine"),
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.45, 1.1], "b_cutoff": [0.45, 1.1]}},
+         fx=dict(tape_drive=50, tape_tone=20, dly_mix=30, dly_div="1/8.", dly_feedback=35, rev_mix=22, rev_size=50, width=100),
+         a=layer(engine="PAD", padMorph=90, padUnison=0, cutoff=1200, keytrack=40, reso=40, fenvAmt=45, fattack=1, fdecay=300, fsustain=0,
+                 frelease=200, attack=1, decay=900, sustain=15, release=200, level=-4),
+         b=layer(engine="PAD", octave=1, padMorph=50, padUnison=0, cutoff=3000, keytrack=30, reso=5, fenvAmt=0,
+                 attack=1, decay=400, sustain=0, release=200, lowcut=500, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-14)),
+    # Dirty Organ: übersteuerte Orgel (Band stark), schneller Rotor, kräftiger Tastenklick, 16-Fuß-Sinus darunter
+    dict(name="Dirty Organ", category="Keys", file="keys_07_dirty_organ", srcA=("Organ", "Dirty Drawbar"), srcB=("Organ", "Sub Drawbar"),
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.45, 1.1], "b_cutoff": [0.45, 1.1]}},
+         fx=dict(warp_type="AUTOPAN", warp_sync=False, warp_rate=6.8, warp_amount=45, warp_mix=60, tape_drive=80, tape_tone=30,
+                 cho_mix=0, rev_mix=18, rev_size=40, rev_decay=1.6, velSens=45),
+         a=layer(engine="PAD", padMorph=15, padUnison=50, cutoff=1500, keytrack=40, reso=30, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=120, click=45, level=-6),
+         b=layer(engine="PAD", octave=-1, padMorph=0, padUnison=0, cutoff=6000, keytrack=0, reso=5, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=120, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-9)),
 ]
 
 def slug(s):
@@ -118,6 +173,8 @@ def main():
         for k, v in b.items():
             params["b_" + k] = v
         doc = {"name": pr["name"], "category": pr["category"], "params": params}
+        if pr.get("macros"):
+            doc["macros"] = pr["macros"]
         fn = os.path.join(FACT, pr["file"] + ".json")
         json.dump(doc, open(fn, "w"), indent=2)
         open(fn, "a").write("\n")

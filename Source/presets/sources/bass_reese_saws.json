@@ -1,0 +1,19 @@
+{
+  "name": "Reese Saws",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "octave": -1,
+    "padMorph": 55,
+    "padUnison": 30,
+    "cutoff": 650,
+    "keytrack": 0,
+    "reso": 14,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 180,
+    "level": -4
+  }
+}

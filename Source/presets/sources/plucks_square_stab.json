@@ -1,0 +1,22 @@
+{
+  "name": "Square Stab",
+  "family": "Plucks",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 90,
+    "padUnison": 0,
+    "cutoff": 1200,
+    "keytrack": 40,
+    "reso": 40,
+    "fenvAmt": 45,
+    "fattack": 1,
+    "fdecay": 300,
+    "fsustain": 0,
+    "frelease": 200,
+    "attack": 1,
+    "decay": 900,
+    "sustain": 15,
+    "release": 200,
+    "level": -4
+  }
+}

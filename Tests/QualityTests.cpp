@@ -127,6 +127,7 @@ namespace test
             float lowDb = 0.f, midDb = 0.f, highDb = 0.f;     // Töne 36 / 60 / 84
             float velDb = 0.f, velBright = 0.f;               // fest gegen leise angeschlagen (Pegel, Helligkeit in dB)
             float wheelBright = 0.f, wheelDb = 0.f;           // Modulationsrad ganz auf
+            float wheelSpec = 0.f;                            // mittlere Änderung der Terzband-Pegel (ohne Gesamtpegel)
             float dullDb = 0.f;                               // Anteil über 1 kHz im Akkord (Grundeinstellung)
         };
 
@@ -306,6 +307,23 @@ namespace test
                 q.dullDb = static_cast<float> (c0);
                 q.wheelBright = static_cast<float> (c1 - c0);
                 q.wheelDb = dB (rms (w1, s0, l0)) - dB (rms (w0, s0, l0));
+                // Klangfarben-Änderung: ein Filter-Sweep mit Resonanz verschiebt Energie innerhalb der Höhen,
+                // ohne den Anteil über 1 kHz zu ändern - hörbar ist er trotzdem
+                {
+                    std::vector<double> a0, a1;
+                    for (double lo = 200.0; lo < 8000.0; lo *= std::pow (2.0, 1.0 / 3.0))
+                    {
+                        a0.push_back (10.0 * std::log10 (bandEnergy (sp0, m, lo, lo * std::pow (2.0, 1.0 / 3.0)) + 1e-20));
+                        a1.push_back (10.0 * std::log10 (bandEnergy (sp1, m, lo, lo * std::pow (2.0, 1.0 / 3.0)) + 1e-20));
+                    }
+                    const double top = std::max (*std::max_element (a0.begin(), a0.end()), *std::max_element (a1.begin(), a1.end()));
+                    double off = 0.0; int cnt = 0;
+                    for (size_t k = 0; k < a0.size(); ++k) if (std::max (a0[k], a1[k]) > top - 40.0) { off += a1[k] - a0[k]; ++cnt; }
+                    off /= std::max (1, cnt);
+                    double acc = 0.0;
+                    for (size_t k = 0; k < a0.size(); ++k) if (std::max (a0[k], a1[k]) > top - 40.0) acc += std::abs (a1[k] - a0[k] - off);
+                    q.wheelSpec = static_cast<float> (acc / std::max (1, cnt));
+                }
             }
             return q;
         }
@@ -318,7 +336,7 @@ namespace test
         constexpr float maxDc = 0.002f;
         constexpr float maxRegisterGapDb = 15.f;
         constexpr float minVelDb = 2.f, minVelBright = 2.f;
-        constexpr float minWheelBright = 2.f, minWheelDb = 1.5f;
+        constexpr float minWheelBright = 2.f, minWheelDb = 1.5f, minWheelSpec = 3.f;
         constexpr float minBrightDb = -48.f;
         constexpr float minMonoDb = -4.f;
         constexpr float minPhoneDb = -20.f;
@@ -337,8 +355,9 @@ namespace test
                        nm + "spielbar ueber die Tastatur - tief " + juce::String (q.lowDb, 1) + " / mitte " + juce::String (q.midDb, 1) + " / hoch " + juce::String (q.highDb, 1) + " dBFS");
             ctx.check (q.velDb > minVelDb || q.velBright > minVelBright,
                        nm + "Anschlag wirkt - fest gegen leise " + juce::String (q.velDb, 1) + " dB, Hoehen " + juce::String (q.velBright, 1) + " dB");
-            ctx.check (q.wheelBright > minWheelBright || std::abs (q.wheelDb) > minWheelDb,
-                       nm + "Modulationsrad wirkt - Hoehen " + juce::String (q.wheelBright, 1) + " dB, Pegel " + juce::String (q.wheelDb, 1) + " dB");
+            ctx.check (q.wheelBright > minWheelBright || std::abs (q.wheelDb) > minWheelDb || q.wheelSpec > minWheelSpec,
+                       nm + "Modulationsrad wirkt - Hoehen " + juce::String (q.wheelBright, 1) + " dB, Pegel " + juce::String (q.wheelDb, 1) + " dB, Klangfarbe "
+                       + juce::String (q.wheelSpec, 1) + " dB");
             ctx.check (q.dullDb > minBrightDb, nm + "nicht dumpf - Anteil ueber 1 kHz " + juce::String (q.dullDb, 1) + " dB");
             ctx.check (q.monoDb > minMonoDb, nm + "mono-tauglich - Pegel in Mono " + juce::String (q.monoDb, 1) + " dB");
             ctx.check (q.phone > minPhoneDb, nm + "auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass " + juce::String (q.phone, 1) + " dB");
