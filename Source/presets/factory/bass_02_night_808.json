@@ -3,10 +3,10 @@
   "category": "Bass",
   "params": {
     "tape_on": true,
-    "tape_drive": 48,
+    "tape_drive": 72,
     "tape_noise": 0,
     "tape_crush": 0,
-    "tape_tone": 20,
+    "tape_tone": 5,
     "wob_on": true,
     "wob_depth": 0,
     "cho_on": true,
@@ -55,8 +55,8 @@
     "a_decay": 2600,
     "a_sustain": 0,
     "a_release": 300,
-    "a_click": 22,
-    "a_level": 3.6,
+    "a_click": 12,
+    "a_level": 1.1,
     "b_on": true,
     "b_engine": "PAD",
     "b_cutoff": 1800,
@@ -68,7 +68,7 @@
     "b_fdecay": 700,
     "b_fsustain": 0,
     "b_frelease": 900,
-    "b_padMorph": 18,
+    "b_padMorph": 45,
     "b_padUnison": 0,
     "b_pitchEnv": 7,
     "b_pitchTime": 70,
@@ -76,6 +76,7 @@
     "b_reso": 5,
     "b_sustain": 0,
     "b_lowcut": 300,
-    "b_level": -9.4
+    "b_level": 1.2,
+    "b_octave": 1
   }
 }

@@ -7,6 +7,8 @@
 //   - spielbar über die Tastatur: tiefe, mittlere und hohe Töne alle hörbar und im Gleichgewicht
 //   - ausdrucksstark: Anschlag ändert Lautstärke oder Helligkeit, das Modulationsrad ändert hörbar den Klang
 //   - nicht dumpf: genug Energie über 1 kHz (sonst klingt es wie durch eine Decke)
+//   - mono-tauglich: in Mono kein großer Pegelverlust durch Phasen-Auslöschung
+//   - auf dem Handy hörbar: durch einen Hochpass bei 300 Hz (kleine Lautsprecher) bleibt genug übrig
 #include "TestUtil.h"
 
 namespace test
@@ -87,11 +89,36 @@ namespace test
             return pk;
         }
 
+        // Handy-Lautsprecher: Hochpass 24 dB/Okt. bei 300 Hz (kleine Lautsprecher geben darunter fast nichts wieder).
+        // Ergebnis: Pegel durch den "Handy" relativ zum vollen Pegel, in dB
+        float phoneDb (const std::vector<float>& x, int start, int len)
+        {
+            const float g = std::tan (juce::MathConstants<float>::pi * 300.f / static_cast<float> (QSR));
+            const float ks[2] = { 1.f / 0.5412f, 1.f / 1.3066f };
+            float ic1[2] = { 0.f, 0.f }, ic2[2] = { 0.f, 0.f };
+            double eFull = 0.0, eHp = 0.0;
+            for (int i = 0; i < start + len; ++i)
+            {
+                float y = x[static_cast<size_t> (i)];
+                for (int st = 0; st < 2; ++st)
+                {
+                    const float a1 = 1.f / (1.f + g * (g + ks[st])), a2 = g * a1, a3 = g * a2;
+                    const float v3 = y - ic2[st], v1 = a1 * ic1[st] + a2 * v3, v2 = ic2[st] + a2 * ic1[st] + a3 * v3;
+                    ic1[st] = 2.f * v1 - ic1[st]; ic2[st] = 2.f * v2 - ic2[st];
+                    y = y - ks[st] * v1 - v2;
+                }
+                if (i >= start) { eFull += static_cast<double> (x[static_cast<size_t> (i)]) * x[static_cast<size_t> (i)]; eHp += static_cast<double> (y) * y; }
+            }
+            return static_cast<float> (10.0 * std::log10 ((eHp + 1e-20) / (eFull + 1e-20)));
+        }
+
         struct Quality
         {
             juce::String name, category;
             float lowSideDb = 0.f;       // Seitensignal unter 110 Hz relativ zur Mitte
             float lowShareDb = 0.f;      // Anteil unter 110 Hz an allem (Leads: kaum Tiefen -> Prüfung ohne Bedeutung)
+            float monoDb = 0.f;          // Pegel in Mono gegen Stereo (Phasen-Auslöschung)
+            float phone = 0.f;           // Pegel durch einen Handy-Lautsprecher gegen voll
             float harshDb = 0.f;         // stärkste schmale Spitze 1.5-8 kHz über den Nachbarbändern
             float harshHz = 0.f;
             float motionDb = 0.f;        // Bewegung beim Halten (Streuung der Bandpegel, ohne Verlauf)
@@ -209,6 +236,40 @@ namespace test
             for (int k = 0; k < b.getNumSamples(); ++k) { dcl += b.getSample (0, k); dcr += b.getSample (1, k); }
             q.dc = std::max (std::abs (dcl), std::abs (dcr)) / static_cast<float> (b.getNumSamples());
 
+            // Mono-Tauglichkeit: (L+R)/2 gegen den mittleren Pegel der Seiten. Gleich = 0 dB, unkorreliert = -3 dB,
+            // gegenphasig (Haas, harte Unison-Breite) deutlich darunter
+            {
+                double em = 0.0, es = 0.0;
+                for (int k = start; k < start + len; ++k)
+                {
+                    const double l = b.getSample (0, k), r = b.getSample (1, k);
+                    em += 0.25 * (l + r) * (l + r); es += 0.5 * (l * l + r * r);
+                }
+                q.monoDb = static_cast<float> (10.0 * std::log10 ((em + 1e-20) / (es + 1e-20)));
+            }
+
+            // Handy: Bässe spielen eine Basslinie (A1-G2), Leads eine Melodie, alle anderen den Akkord
+            if (category == "Bass")
+            {
+                std::vector<Ev> line;
+                const int notes[] = { 33, 36, 40, 43, 36, 31 };
+                for (int k = 0; k < 6; ++k) { line.push_back (on (QSR, 0.5 * k, notes[k], 0.85f)); line.push_back (off (QSR, 0.5 * k + 0.42, notes[k])); }
+                const auto bl = play (i, line, 3.2);
+                const auto ml = midOf (bl);
+                q.phone = phoneDb (ml, static_cast<int> (0.02 * QSR), static_cast<int> (3.0 * QSR));
+            }
+            else if (category == "Leads")
+            {
+                // Leads spielen eine Melodie (eine Stimme), keinen tiefen Akkord
+                std::vector<Ev> mel;
+                const int notes[] = { 60, 63, 67, 70, 67, 72 };
+                for (int k = 0; k < 6; ++k) { mel.push_back (on (QSR, 0.5 * k, notes[k], 0.8f)); mel.push_back (off (QSR, 0.5 * k + 0.45, notes[k])); }
+                const auto bm = play (i, mel, 3.2);
+                q.phone = phoneDb (midOf (bm), static_cast<int> (0.02 * QSR), static_cast<int> (3.0 * QSR));
+            }
+            else
+                q.phone = phoneDb (mid, start, len);
+
             // fester Anschlag, voller Akkord: True Peak
             {
                 std::vector<Ev> hard;
@@ -259,6 +320,8 @@ namespace test
         constexpr float minVelDb = 2.f, minVelBright = 2.f;
         constexpr float minWheelBright = 2.f, minWheelDb = 1.5f;
         constexpr float minBrightDb = -48.f;
+        constexpr float minMonoDb = -4.f;
+        constexpr float minPhoneDb = -20.f;
 
         void checkAll (Ctx& ctx, const Quality& q)
         {
@@ -277,6 +340,8 @@ namespace test
             ctx.check (q.wheelBright > minWheelBright || std::abs (q.wheelDb) > minWheelDb,
                        nm + "Modulationsrad wirkt - Hoehen " + juce::String (q.wheelBright, 1) + " dB, Pegel " + juce::String (q.wheelDb, 1) + " dB");
             ctx.check (q.dullDb > minBrightDb, nm + "nicht dumpf - Anteil ueber 1 kHz " + juce::String (q.dullDb, 1) + " dB");
+            ctx.check (q.monoDb > minMonoDb, nm + "mono-tauglich - Pegel in Mono " + juce::String (q.monoDb, 1) + " dB");
+            ctx.check (q.phone > minPhoneDb, nm + "auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass " + juce::String (q.phone, 1) + " dB");
         }
     }
 
@@ -284,7 +349,7 @@ namespace test
     {
         ctx.begin ("Klangqualitaet aller Presets (Bass mono, Resonanzen, Bewegung, Spitzen, Lagen, Anschlag, Modulationsrad)");
         juce::String txt;
-        txt << "Preset                 | Bass-Seite | Spitze 1.5-8k     | Bewegung | True Peak | tief/mitte/hoch     | Anschlag dB/Hoehen | Mod-Rad Hoehen/dB | ueber 1k\n";
+        txt << "Preset                 | Bass-Seite | Spitze 1.5-8k     | Bewegung | True Peak | tief/mitte/hoch     | Anschlag dB/Hoehen | Mod-Rad Hoehen/dB | ueber 1k | Mono  | Handy\n";
         // Gegenproben: die Messungen unterscheiden wirklich (sonst wären die Grenzen wertlos)
         {
             auto base = [] (Proc& p)
@@ -313,7 +378,7 @@ namespace test
                 << juce::String (q.harshDb, 1).paddedLeft (' ', 5) << " dB @" << juce::String (juce::roundToInt (q.harshHz)).paddedLeft (' ', 5) << " | "
                 << juce::String (q.motionDb, 2).paddedLeft (' ', 5) << " dB | " << juce::String (q.truePeakDb, 2).paddedLeft (' ', 6) << " dB | "
                 << (juce::String (juce::roundToInt (q.lowDb)) + " / " + juce::String (juce::roundToInt (q.midDb)) + " / " + juce::String (juce::roundToInt (q.highDb)) + " dBFS").paddedRight (' ', 19) << " | "
-                << juce::String (q.velDb, 1).paddedLeft (' ', 4) << " dB " << juce::String (q.velBright, 1).paddedLeft (' ', 5) << " | " << juce::String (q.wheelBright, 1).paddedLeft (' ', 5) << " " << juce::String (q.wheelDb, 1).paddedLeft (' ', 5) << " | " << juce::String (q.dullDb, 1) << "\n";
+                << juce::String (q.velDb, 1).paddedLeft (' ', 4) << " dB " << juce::String (q.velBright, 1).paddedLeft (' ', 5) << " | " << juce::String (q.wheelBright, 1).paddedLeft (' ', 5) << " " << juce::String (q.wheelDb, 1).paddedLeft (' ', 5) << " | " << juce::String (q.dullDb, 1).paddedLeft (' ', 5) << " | " << juce::String (q.monoDb, 1).paddedLeft (' ', 5) << " | " << juce::String (q.phone, 1).paddedLeft (' ', 5) << "\n";
         }
         if (report != juce::File()) report.replaceWithText (txt);
         if (ctx.verbose || report != juce::File()) std::printf ("%s", txt.toRawUTF8());

@@ -43,6 +43,7 @@
     "warp_sync": false,
     "warp_rate": 0.15,
     "b_on": false,
-    "a_level": -1.6
+    "a_level": -1.6,
+    "a_click": 4
   }
 }

@@ -75,10 +75,45 @@ Jeder Klang muss tief, mittel und hoch funktionieren, leise und fest angeschlage
 ### Nicht dumpf
 - Prüfung: Im Akkord muss der Anteil über 1 kHz größer als −48 dB sein. Sonst klingt es wie durch eine Decke.
 
+### Mono-tauglich bleiben
+Breiten-Tricks (Unison-Spreizung, Haas-Verzögerung, gegenphasige Schichten) klingen in Stereo groß, löschen sich aber in Mono aus. Mono-Wiedergabe gibt es auf Handys, Smart-Speakern und in Clubs.
+- Prüfung: Der Akkord wird zu (L+R)/2 summiert und gegen den mittleren Pegel der Seiten verglichen. Gleich ergibt 0 dB, unkorreliert −3 dB, gegenphasig deutlich weniger. Grenze: −4 dB.
+- Stand: Alle Presets liegen zwischen 0 und −1.1 dB. AYJAX hat keine Haas-Tricks, und die Breite kommt aus Chorus, Drift und Hall.
+
+### Auf dem Handy hörbar
+Ein 808 oder Sub, der im Studio groß klingt, verschwindet auf Handy- und Laptop-Lautsprechern. Er braucht Obertöne darüber: Sättigung, eine Dreieck- oder Sägen-Schicht.
+- Prüfung: Der Klang geht durch einen Hochpass bei 300 Hz mit 24 dB/Okt., als Modell eines kleinen Lautsprechers. Was übrig bleibt, darf höchstens 20 dB unter dem vollen Pegel liegen. Bässe spielen dafür eine Basslinie (A1–G2), Leads eine Melodie, alle anderen einen Akkord.
+- Gefunden und behoben:
+  - Night 808 lag bei −33 dB. Die Obertöne-Schicht liegt jetzt eine Oktave höher und ist lauter, das Band-Tiefpassfilter ist fast offen (TAPE TONE dunkelt sonst die Obertöne ab). Ergebnis: ca. −16 dB.
+  - Silk Sub: Mitten-Schicht lauter.
+- Lehre: Eine Obertöne-Schicht muss mit ihrem Grundton über ~300 Hz liegen oder sehr obertonreich sein. Sonst schneidet der Handy-Lautsprecher sie mit weg. LOW CUT unter dem eigenen Grundton macht die Schicht dagegen fast stumm.
+
+### E-Piano (Zungen)
+- Zum Suitcase-Klang gehört ein Stereo-Tremolo (Seiten gegenphasig, also AUTOPAN). Ein Mono-Tremolo mit fest 5.5 Hz gehört eher zu Zungen-Pianos der anderen Bauart.
+  - Umsetzung: Warm Tines nutzt jetzt WARP AUTOPAN (frei, 4.6 Hz) statt Lautstärke-LFO.
+- Der Hammer macht beim Anschlag ein Geräusch. Auch die „Glocke“ der Zunge (unharmonischer Hochanteil) gehört dazu, ebenso das Dämpfer-Geräusch.
+  - Umsetzung: CLICK leise (Warm Tines 10, Psych Tines 4). Der Glocken-Anteil kommt aus TINE TONE.
+- Anschlag soll die Klangfarbe steuern, nicht nur die Lautstärke. Die TINE-Engine macht das schon: fest angeschlagen gibt es über 30 dB mehr Höhen.
+
+### 808
+- Grundlage: Sinus mit kurzem Tonhöhen-Sturz am Anfang (der „Knock“) und langem Ausklingen. Das Gewicht steckt im Ausklingen.
+- Sättigung bringt die Obertöne für kleine Lautsprecher.
+- Eine Dreieck-Schicht macht den Klang heller, ohne den Sub zu verlieren.
+- Aufteilen in Sub (nur tief) und Mitten mit Verzerrung.
+- Umsetzung: Night 808 = Sinus-Sub (A, PITCH +7 st / 70 ms) + obertonreiche Schicht eine Oktave höher (B). Starke Bandsättigung, kein Hall, mono.
+
+### CLICK richtig dosieren
+- Gemessen wird die Energie über 2 kHz in den ersten 8 ms gegen den Körper des Tons:
+  - Orgel 40: Tastenklick klar hörbar (+11 dB gegenüber ohne)
+  - E-Piano 4–10: dezent
+  - Flöte 6: Anblasgeräusch
+- Ein dunkler Klang verträgt viel weniger CLICK als ein heller, weil der Klick sonst heraussticht.
+
 ### Pegel und Spitzen
 - Alle Presets werden auf −20 LUFS abgeglichen (±0.5), Klänge auf ±0.3. Das hält einen Vergleich fair, denn lauter wirkt sonst „besser“.
 - Als Industrie-Richtwerte gelten etwa Bass/Lead zwischen −1 und 0 dB und Flächen bei −6 dB. AYJAX gleicht stattdessen nach Lautheit ab.
 - Prüfung: True Peak (4-fach überabgetastet) bei vollem Anschlag und vollem Akkord unter 0 dBFS. Kein Gleichanteil.
+- Der Ausgangsbegrenzer begrenzt weich auf höchstens 0.94 (−0.5 dBFS) statt 0.99. So bleibt Reserve für Zwischenwerte, die erst beim Wandeln entstehen. Glass Mallet lag vorher bei +0.1 dBTP.
 
 ### Namen
 - Nur englische Namen, keine Firmen-, Künstler- oder Songnamen. Der Test hat eine Verbotsliste.
@@ -115,11 +150,11 @@ Jeder Klang muss tief, mittel und hoch funktionieren, leise und fest angeschlage
 | Vowel Lead | Leads | Formant-Stimme mit Vokal-Gleiten | – | MONO, Glide, verzögertes Vibrato |
 | Breath Flute | Leads | hauchige Stimme mit Anblas-Klick | weicher Kern (Soft-Lead-Klang) | MONO, Glide |
 | Silk Sub | Bass | Sinus-Sub −1 Okt. (mono) | Mitten-Säge mit Filter-Zupfer, LOW CUT 220 Hz | kein Hall, WIDTH 0, Sättigung |
-| Night 808 | Bass | Sinus mit Tonhöhen-Sturz, langes Ausklingen, Klick | Obertöne für kleine Boxen, LOW CUT 300 Hz | kein Hall, starke Bandsättigung, Glide |
+| Night 808 | Bass | Sinus mit Tonhöhen-Sturz, langes Ausklingen, Klick | obertonreiche Schicht +1 Okt. für Handy-Lautsprecher | kein Hall, starke Bandsättigung, Glide |
 
 Dazu korrigiert durch die Qualitätsprüfung:
 - Muffled Grand (hohe Lage)
-- Warm Tines (Modulationsrad, Tremolo)
+- Warm Tines (Modulationsrad, jetzt Stereo-Tremolo und Hammer-Klick)
 - Psych Tines (Filter)
 - Lucid Choir (Formant)
 - Soft Lead (Bewegung)
@@ -143,3 +178,12 @@ Dazu korrigiert durch die Qualitätsprüfung:
 - Native Instruments Blog, „How to add warmth to your software synths“ (Bandbreite begrenzen)
 - MusicRadar, „Synth skills: how not to lose your synths in the mix“ (trocken bauen, wenig Hall)
 - MusicRadar, „20 speedy synth and synthesis tips“ (Sägen + Unison + Hall für Streicher)
+- Computer Music, „‘Stereoising’ synths“ (Breite gegen Mono-Tauglichkeit)
+- Ableton, „Pad It Out: 10 Ways to Make Distinctive Pad Sounds“ (Unison-Panorama und Phasenprobleme)
+- MusicTech, „How to get more control over your mix’s stereo width“ (Haas-Effekt in Mono)
+- MusicRadar, „How to get the perfect 808s“ (auf kleinen Systemen prüfen, Sättigung für Obertöne)
+- Icon Collective, „808 mixing tips“ (Sinus + Tonhöhen-Hüllkurve, kleine Lautsprecher)
+- LiveSchool, „808 tutorial“ (Dreieck für hellere 808)
+- Unison Audio, „Transforming your 808s“ (Sub und Mitten getrennt, Sättigung)
+- Apple, Vintage Electric Piano (Tremolo: Suitcase stereo, Zungen-Piano der anderen Bauart mono 5.5 Hz; Tine Bell, Damper Noise)
+- Attack Magazine, „FM electric piano“ (Klangfarbe an den Anschlag koppeln)

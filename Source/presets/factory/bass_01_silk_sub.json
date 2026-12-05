@@ -53,7 +53,7 @@
     "a_decay": 20000,
     "a_sustain": 100,
     "a_release": 160,
-    "a_level": -4.3,
+    "a_level": -4.6,
     "b_on": true,
     "b_engine": "PAD",
     "b_cutoff": 900,
@@ -72,6 +72,6 @@
     "b_sustain": 100,
     "b_lowcut": 220,
     "b_click": 8,
-    "b_level": -13.3
+    "b_level": -8.3
   }
 }

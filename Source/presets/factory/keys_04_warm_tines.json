@@ -11,7 +11,7 @@
     "dly_mix": 0,
     "shim_mix": 0,
     "rvs_mix": 0,
-    "warp_type": "OFF",
+    "warp_type": "AUTOPAN",
     "atmos_type": "OFF",
     "cho_rate": 0.3,
     "cho_depth": 40,
@@ -39,10 +39,15 @@
     "tape_drive": 0.0,
     "tape_tone": 90,
     "b_on": false,
-    "a_level": -0.7,
+    "a_level": -2.0,
     "lfo2_shape": "SINE",
     "lfo2_sync": false,
     "lfo2_rate": 4.2,
-    "lfo2_depth": 28
+    "lfo2_depth": 0,
+    "warp_sync": false,
+    "warp_rate": 4.6,
+    "warp_amount": 40,
+    "warp_mix": 60,
+    "a_click": 10
   }
 }

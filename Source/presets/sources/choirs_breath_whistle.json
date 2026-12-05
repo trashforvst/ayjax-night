@@ -14,7 +14,7 @@
     "decay": 20000,
     "sustain": 100,
     "release": 450,
-    "click": 10,
+    "click": 6,
     "level": -4
   }
 }

@@ -12,7 +12,7 @@
     "fdecay": 700,
     "fsustain": 0,
     "frelease": 900,
-    "padMorph": 18,
+    "padMorph": 45,
     "padUnison": 0,
     "pitchEnv": 7,
     "pitchTime": 70,
@@ -20,6 +20,7 @@
     "reso": 5,
     "sustain": 0,
     "lowcut": 300,
+    "octave": 1,
     "level": -15
   }
 }

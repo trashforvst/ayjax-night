@@ -180,8 +180,9 @@ namespace ayx::dsp
         static float clip (float x) noexcept
         {
             const float a = std::abs (x);
-            if (a <= 0.9f) return x;
-            return std::copysign (0.9f + 0.09f * fastTanh ((a - 0.9f) / 0.09f), x);      // nie über 0.99
+            if (a <= 0.85f) return x;
+            // nie über 0.94 (-0.5 dBFS): Reserve für Zwischenwerte (True Peak) nach dem Wandeln
+            return std::copysign (0.85f + 0.09f * fastTanh ((a - 0.85f) / 0.09f), x);
         }
 
         float att = 0.1f, rel = 0.001f, g = 1.f;

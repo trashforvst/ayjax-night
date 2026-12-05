@@ -142,6 +142,9 @@ Click **EDIT** again (or press Esc) to go back.
 - **Living voices:** like a real analog polysynth, every voice is a tiny bit different (filter and envelope);
   with DRIFT PITCH also a hint of tuning. Chords sound fuller and never machine-like.
 - **Mod wheel:** always does something – it pushes the pad brighter (MOOD).
+- **Phone-proof bass:** the bass presets carry overtones, so your 808 and sub stay audible on phone and laptop speakers.
+- **Mono-safe:** no stereo tricks that disappear when the track is played in mono.
+- **Clean peaks:** the output limiter leaves headroom for inter-sample peaks, so nothing clips after export.
 - Every preset is checked by measurement: mono low end, no harsh whistling resonances, movement on held notes,
   no clipping, playable across the whole keyboard, responds to velocity and the mod wheel.
 

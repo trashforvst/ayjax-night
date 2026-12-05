@@ -36,7 +36,7 @@
     "cho_mix": 10,
     "drift_pitch": 4,
     "tape_drive": 20,
-    "tape_tone": 45,
+    "tape_tone": 25,
     "polyMode": "MONO",
     "legato": true,
     "glide": 80,

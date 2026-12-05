@@ -14,6 +14,7 @@
     "cutoff": 1800,
     "keytrack": 70,
     "attack": 8,
+    "click": 4,
     "level": -2.8
   }
 }

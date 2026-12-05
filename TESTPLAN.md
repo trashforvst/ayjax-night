@@ -4,8 +4,8 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 748 Prüfungen, 0 Fehler |
-| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 206 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 796 Prüfungen, 0 Fehler |
+| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 254 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 24 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
@@ -26,6 +26,8 @@ Jede Regel ist eine Messung über alle 24 Presets (`Tests/QualityTests.cpp`):
 | Anschlag | fest gegen leise | ≥ 2 dB Pegel oder ≥ 2 dB mehr Höhen (Anteil über 1 kHz) |
 | Modulationsrad | ganz auf (→ MOOD) | ≥ 2 dB mehr Höhen oder ≥ 1.5 dB Pegel |
 | nicht dumpf | Anteil über 1 kHz im Akkord | > −48 dB |
+| mono-tauglich | (L+R)/2 gegen Stereo-Pegel | > −4 dB (alle 0 … −1.1 dB) |
+| auf dem Handy hörbar | Pegel durch Hochpass 300 Hz, 24 dB/Okt. (Bässe: Basslinie, Leads: Melodie) | > −20 dB (808 vorher −33, jetzt ca. −16) |
 
 Gegenproben (damit die Messungen etwas taugen): eine starre Säge misst 0.12 dB Bewegung (durchgefallen), dieselbe mit Chorus und Drift
 1.0 dB (bestanden), Filter-Resonanz 92 % bei 3 kHz misst knapp 8 dB Spitze (durchgefallen) – alle drei grün.
@@ -37,6 +39,8 @@ Gegenproben (damit die Messungen etwas taugen): eine starre Säge misst 0.12 dB 
 | Bass mono | Seitensignal-Hochpass 24 dB/Okt. bei 140 Hz in der Ausgangsstufe | alle Presets ≤ −19 dB |
 | analoge Toleranzen | Filter ±0.05 Okt., Hüllkurven ±4 % pro Stimme; Tonhöhe ±1.2 ct nur mit DRIFT PITCH | Stimmungstests (1 ct) weiter grün |
 | AIR | dritter Formant Q 11 → 6, leiser: kein Pfeifen bei 2.7 kHz | Lucid Choir 8.0 → unter 7.5 dB |
+| Begrenzer | weiche Kennlinie endet bei 0.94 (−0.5 dBFS) statt 0.99: Reserve für Zwischenwerte | True Peak aller Presets < 0 dBFS |
+| CLICK | 4× lauter, 4 ms: Orgel-Tastenklick +11 dB über 2 kHz im Anschlag, E-Piano dezent | gemessen pro Preset |
 | Presets | 9 neue (Crystal Keys, Night Organ, Particle Haze, Velvet Strings, Glass Mallet, Vowel Lead, Breath Flute, Silk Sub, Night 808), neue Gruppe BASS; 6 alte nach Messung korrigiert | 24 Presets, 31 Klänge, alle verschieden |
 
 ## Neu: weiche Sounds und VIBRATO

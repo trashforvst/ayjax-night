@@ -270,8 +270,8 @@ namespace ayx
             }
             // CLICK: Rauschband ca. 1.5-7 kHz, Abklingzeit ca. 3 ms, lauter bei hartem Anschlag
             const bool clickOn = lay.clickEnv > 1.0e-4f;
-            const float clickAmp = lc.click * (0.25f + 0.75f * vel) * 0.9f;
-            const float clickDec = std::exp (-1.f / (0.003f * sr));
+            const float clickAmp = lc.click * (0.25f + 0.75f * vel) * 3.6f;
+            const float clickDec = std::exp (-1.f / (0.004f * sr));
             const float cLoK = 1.f - std::exp (-2.f * dsp::pi * 7000.f / sr);
             const float cHiK = 1.f - std::exp (-2.f * dsp::pi * 1500.f / sr);
             lay.k = 1.f / (0.6f + std::pow (std::clamp (lc.reso, 0.f, 1.f), 1.5f) * 9.f);

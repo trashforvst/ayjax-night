@@ -53,7 +53,7 @@
     "a_decay": 20000,
     "a_sustain": 100,
     "a_release": 450,
-    "a_click": 10,
+    "a_click": 6,
     "a_level": -2.1,
     "b_on": true,
     "b_engine": "PAD",
