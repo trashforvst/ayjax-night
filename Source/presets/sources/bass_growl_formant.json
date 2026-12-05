@@ -1,0 +1,20 @@
+{
+  "name": "Growl Formant",
+  "family": "Bass",
+  "params": {
+    "engine": "FORMANT",
+    "octave": -1,
+    "voxVowel": 30,
+    "voxFormant": 20,
+    "voxMove": 30,
+    "cutoff": 1200,
+    "keytrack": 20,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 150,
+    "level": -4
+  }
+}

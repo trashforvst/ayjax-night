@@ -267,6 +267,14 @@ namespace test
                 for (int k = 0; k < 6; ++k) { mel.push_back (on (QSR, 0.5 * k, notes[k], 0.8f)); mel.push_back (off (QSR, 0.5 * k + 0.45, notes[k])); }
                 const auto bm = play (i, mel, 3.2);
                 q.phone = phoneDb (midOf (bm), static_cast<int> (0.02 * QSR), static_cast<int> (3.0 * QSR));
+                // Bass mono auch an der Melodie messen: ein MONO-Lead spielt im Akkord sonst den tiefsten Ton (C2),
+                // den er in echt nie spielt
+                int nn = 0;
+                const auto pmL = spectrumOf (midOf (bm), static_cast<int> (0.02 * QSR), static_cast<int> (3.0 * QSR), nn);
+                const auto psL = spectrumOf (sideOf (bm), static_cast<int> (0.02 * QSR), static_cast<int> (3.0 * QSR), nn);
+                q.lowSideDb = static_cast<float> (10.0 * std::log10 ((bandEnergy (psL, nn, 20.0, 110.0) + 1e-20) / (bandEnergy (pmL, nn, 20.0, 110.0) + 1e-20)));
+                q.lowShareDb = static_cast<float> (10.0 * std::log10 ((bandEnergy (pmL, nn, 20.0, 110.0) + bandEnergy (psL, nn, 20.0, 110.0) + 1e-20)
+                                                                      / (bandEnergy (pmL, nn, 20.0, 20000.0) + bandEnergy (psL, nn, 20.0, 20000.0) + 1e-20)));
             }
             else
                 q.phone = phoneDb (mid, start, len);

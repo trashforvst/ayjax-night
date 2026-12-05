@@ -1,0 +1,24 @@
+{
+  "name": "Choir Bed",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "cutoff": 3000,
+    "fenvAmt": 0,
+    "attack": 400,
+    "decay": 20000,
+    "release": 2000,
+    "fattack": 1,
+    "fdecay": 700,
+    "fsustain": 0,
+    "frelease": 900,
+    "airVowel": 10,
+    "airBreath": 5,
+    "airVibrato": 20,
+    "keytrack": 30,
+    "reso": 5,
+    "sustain": 100,
+    "lowcut": 200,
+    "level": -8
+  }
+}

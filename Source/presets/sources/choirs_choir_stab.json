@@ -1,0 +1,19 @@
+{
+  "name": "Choir Stab",
+  "family": "Choirs",
+  "params": {
+    "engine": "AIR",
+    "airVowel": 10,
+    "airBreath": 5,
+    "airVibrato": 0,
+    "cutoff": 3500,
+    "keytrack": 30,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 1,
+    "decay": 900,
+    "sustain": 60,
+    "release": 400,
+    "level": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Square Pluck Lead",
+  "family": "Leads",
+  "params": {
+    "engine": "PAD",
+    "octave": 1,
+    "padMorph": 95,
+    "padUnison": 0,
+    "cutoff": 1400,
+    "keytrack": 30,
+    "reso": 15,
+    "fenvAmt": 35,
+    "fattack": 1,
+    "fdecay": 300,
+    "fsustain": 20,
+    "frelease": 300,
+    "attack": 1,
+    "decay": 500,
+    "sustain": 25,
+    "release": 250,
+    "level": -4
+  }
+}

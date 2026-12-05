@@ -1,0 +1,21 @@
+{
+  "name": "Vocal Pad",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "octave": -1,
+    "voxVowel": 10,
+    "voxFormant": 30,
+    "voxMove": 60,
+    "cutoff": 2500,
+    "keytrack": 30,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 700,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 2500,
+    "lowcut": 80,
+    "level": -4
+  }
+}

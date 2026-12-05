@@ -56,7 +56,7 @@
     "a_sustain": 100,
     "a_release": 1600,
     "a_lowcut": 140,
-    "a_level": -5,
+    "a_level": -4.6,
     "b_on": true,
     "b_engine": "AIR",
     "b_cutoff": 7000,
@@ -76,6 +76,6 @@
     "b_reso": 5,
     "b_sustain": 100,
     "b_lowcut": 1500,
-    "b_level": -16
+    "b_level": -15.6
   }
 }

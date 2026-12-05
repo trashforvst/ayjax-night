@@ -33,6 +33,19 @@ BASE = {
     "lfo1_depth": 0, "lfo2_depth": 0, "velSens": 70, "width": 100,
 }
 
+def src(name, **over):
+    """Layer = genau ein vorhandener Klang (für Wiederverwendung; fehlende Werte = Standard von Layer A)."""
+    for f in os.listdir(SRC):
+        d = json.load(open(os.path.join(SRC, f)))
+        if d["name"] == name:
+            lay = {k: v for k, v in d["params"].items() if k != "level"}
+            for k, v in A_DEFAULTS.items():
+                lay.setdefault(k, v)
+            lay.update(over)
+            return lay
+    raise SystemExit("Klang nicht gefunden: " + name)
+
+
 def layer(**kw):
     return kw
 
@@ -140,6 +153,97 @@ PRESETS = [
                  attack=3, decay=20000, sustain=100, release=120, click=45, level=-6),
          b=layer(engine="PAD", octave=-1, padMorph=0, padUnison=0, cutoff=6000, keytrack=0, reso=5, fenvAmt=0,
                  attack=3, decay=20000, sustain=100, release=120, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-9)),
+    # ---- v6: 20 neue Sounds (Richtung: weich/warm wie Orgel, Soft Lead, Flächen, Chöre, Bässe; einige aggressiv) ----
+    # Viele Flächen nutzen vorhandene Klänge und unterscheiden sich über Effekte (Comb, Ring, Pumpen, Reverse, Stutter)
+    dict(name="Tape Keys", category="Keys", file="keys_08_tape_keys", srcA=("Piano", "Tape Piano"), srcB=None, b_off=True,
+         fx=dict(wob_depth=45, wob_rate=30, tape_drive=35, tape_tone=40, cho_mix=15, rev_mix=25, rev_size=50, velSens=60),
+         a=layer(engine="KEYS", octave=1, keysTone=50, keysWarm=90, keysDecay=3, cutoff=3000, keytrack=40, reso=0, fenvAmt=0,
+                 attack=1, decay=20000, sustain=100, release=500, level=-3)),
+    dict(name="Felt Choir", category="Keys", file="keys_09_felt_choir", srcA=None, srcB=("Choirs", "Choir Bed"),
+         fx=dict(rev_mix=35, rev_size=70, rev_decay=4.0, cho_mix=10, width=110),
+         a=src("Felt Night", level=-3),
+         b=layer(engine="AIR", airVowel=10, airBreath=5, airVibrato=20, cutoff=3000, keytrack=30, reso=5, fenvAmt=0,
+                 attack=400, decay=20000, sustain=100, release=2000, lowcut=200, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-8)),
+    dict(name="Vocal Pad", category="Pads", file="pads_16_vocal_pad", srcA=("Formant", "Vocal Pad"), srcB=None, b_off=True,
+         fx=dict(cho_mix=30, cho_rate=0.25, rev_mix=50, rev_size=75, rev_decay=5.0, width=115, drift_cutoff=10),
+         a=layer(engine="FORMANT", octave=-1, voxVowel=10, voxFormant=30, voxMove=60, cutoff=2500, keytrack=30, reso=5, fenvAmt=0,
+                 attack=700, decay=20000, sustain=100, release=2500, lowcut=80, level=-4)),
+    dict(name="Angel Choir", category="Pads", file="pads_10_angel_choir", srcA=("Choirs", "Aah Choir"), srcB=None,
+         fx=dict(shim_mix=25, rev_mix=50, rev_size=85, rev_decay=5.5, rev_predelay=30, width=115),
+         a=layer(engine="AIR", octave=1, airVowel=5, airBreath=5, airVibrato=25, cutoff=4500, keytrack=30, reso=5, fenvAmt=0,
+                 attack=600, decay=20000, sustain=100, release=3000, level=-4),
+         b=src("Slow Choir", level=-8)),
+    dict(name="Metal Dream", category="Pads", file="pads_11_metal_dream", srcA=("Pads", "Hollow Pulse Pad"), srcB=None, b_off=True,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.3, 1.1]}},
+         fx=dict(warp_type="COMB", warp_sync=False, warp_rate=0.2, warp_amount=35, warp_mix=45, rev_mix=40, rev_size=70, rev_decay=4.0, width=110),
+         a=layer(engine="PAD", padMorph=100, padUnison=0, cutoff=3000, keytrack=30, reso=5, fenvAmt=0,
+                 attack=400, decay=20000, sustain=100, release=2500, lowcut=150, level=-4)),
+    dict(name="Pump Pad", category="Pads", file="pads_12_pump_pad", srcA=("Pads", "Sine Swarm"), srcB=None,
+         fx=dict(pump_amount=85, pump_div="1/8", rev_mix=20, rev_size=50, cho_mix=10, width=115),
+         a=layer(engine="PAD", padMorph=0, padUnison=50, cutoff=1200, keytrack=40, reso=5, fenvAmt=0,
+                 attack=30, decay=20000, sustain=100, release=400, level=-4),
+         b=src("Sub", level=-10)),
+    dict(name="Haunted Pad", category="Pads", file="pads_13_haunted_pad", srcA=None, srcB=None, b_off=True,
+         fx=dict(warp_type="RING", warp_sync=False, warp_rate=0.3, warp_amount=40, warp_mix=45, rvs_mix=30, rvs_len=1200, rev_mix=50, rev_size=80, rev_decay=5.0),
+         a=src("Moonlit Pad", level=-4)),
+    dict(name="Reverse Pad", category="Pads", file="pads_14_reverse_pad", srcA=("Pads", "High Air Pad"), srcB=None, b_off=True,
+         fx=dict(rvs_mix=70, rvs_len=1500, rev_mix=45, rev_size=75, rev_decay=4.5, cho_mix=15, width=120),
+         a=layer(engine="PAD", octave=1, padMorph=40, padUnison=70, cutoff=2500, keytrack=30, reso=5, fenvAmt=0,
+                 attack=1500, decay=20000, sustain=100, release=3000, lowcut=300, level=-4)),
+    dict(name="Deep Drone", category="Pads", file="pads_15_deep_drone", srcA=("Particles", "Drone Grains"), srcB=None,
+         fx=dict(lfo1_shape="SINE", lfo1_sync=False, lfo1_rate=0.05, lfo1_depth=20, rev_mix=45, rev_size=85, rev_decay=6.0, drift_cutoff=12, width=110),
+         a=layer(engine="GRAIN", octave=-1, grainDensity=80, grainSize=90, grainSpread=40, cutoff=2400, keytrack=30, reso=10, fenvAmt=0,
+                 attack=2000, decay=20000, sustain=100, release=4000, lowcut=60, level=-4),
+         b=src("Sub", level=-10)),
+    dict(name="Night Arp", category="Plucks", file="plucks_07_night_arp", srcA=("Plucks", "Night Pluck"), srcB=None, b_off=True,
+         fx=dict(arp_on=True, arp_mode="RANDOM", arp_div="1/8T", arp_oct=3, arp_gate=80, dly_mix=25, dly_div="1/4.", dly_feedback=35, rev_mix=50, rev_size=75),
+         a=layer(engine="PAD", octave=-1, padMorph=10, padUnison=0, cutoff=600, keytrack=40, reso=8, fenvAmt=30, fattack=1, fdecay=300, fsustain=0, frelease=300,
+                 attack=1, decay=900, sustain=0, release=300, level=-4)),
+    dict(name="Round Pluck", category="Plucks", file="plucks_08_round_pluck", srcA=("Plucks", "Round Pluck"), srcB=None, b_off=True,
+         fx=dict(tape_drive=40, tape_tone=30, dly_mix=20, dly_div="1/8", rev_mix=20, rev_size=45),
+         a=layer(engine="PAD", padMorph=15, padUnison=0, cutoff=700, keytrack=40, reso=8, fenvAmt=30, fattack=1, fdecay=200, fsustain=0, frelease=300,
+                 attack=1, decay=700, sustain=0, release=300, click=10, level=-4)),
+    dict(name="Glitch Choir", category="Plucks", file="plucks_09_glitch_choir", srcA=("Choirs", "Choir Stab"), srcB=None, b_off=True,
+         fx=dict(warp_type="STUTTER", warp_sync=True, warp_div="1/16T", warp_amount=70, warp_mix=45, dly_mix=15, dly_div="1/8.", rev_mix=30, rev_size=60),
+         a=layer(engine="AIR", airVowel=10, airBreath=5, airVibrato=0, cutoff=3500, keytrack=30, reso=5, fenvAmt=0,
+                 attack=1, decay=900, sustain=60, release=400, level=0)),
+    dict(name="Vox Chop", category="Plucks", file="plucks_10_vox_chop", srcA=("Formant", "Vox Chop"), srcB=None, b_off=True,
+         fx=dict(dly_mix=30, dly_div="1/8.", dly_feedback=35, rev_mix=30, rev_size=55),
+         a=layer(engine="FORMANT", voxVowel=50, voxFormant=60, voxMove=80, cutoff=3000, keytrack=30, reso=5, fenvAmt=0,
+                 attack=2, decay=450, sustain=15, release=150, lowcut=150, level=0)),
+    dict(name="Whistle Lead", category="Leads", file="leads_06_whistle_lead", srcA=None, srcB=None, b_off=True,
+         fx=dict(polyMode="MONO", legato=True, glide=180, dly_mix=30, dly_div="1/4.", dly_feedback=45, rev_mix=35, rev_size=65, shim_mix=20, width=90),
+         a=src("Sine Drawbar", level=-4)),
+    dict(name="Acid Lead", category="Leads", file="leads_07_acid_lead", srcA=("Leads", "Acid Saw"), srcB=None, b_off=True,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0}},
+         fx=dict(polyMode="MONO", legato=True, glide=80, tape_drive=60, tape_tone=20, dly_mix=15, dly_div="1/16.", rev_mix=15, rev_size=40),
+         a=layer(engine="PAD", padMorph=45, padUnison=0, cutoff=500, keytrack=40, reso=55, fenvAmt=60, fattack=1, fdecay=250, fsustain=10, frelease=200,
+                 attack=1, decay=20000, sustain=100, release=150, level=-4)),
+    dict(name="Shift Lead", category="Leads", file="leads_08_shift_lead", srcA=None, srcB=None, b_off=True,
+         fx=dict(polyMode="MONO", legato=True, glide=100, warp_type="SHIFT", warp_sync=False, warp_rate=0.5, warp_amount=15, warp_mix=35,
+                 dly_mix=35, dly_div="1/8.", rev_mix=40, rev_size=65, cho_mix=10, drift_pitch=8, drift_cutoff=20),
+         a=src("Soft Lead", level=-4)),
+    dict(name="Square Lead", category="Leads", file="leads_09_square_lead", srcA=("Leads", "Square Pluck Lead"), srcB=None, b_off=True,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0, "a_cutoff": [0.3, 1.1]}},
+         fx=dict(polyMode="MONO", legato=False, glide=40, dly_mix=35, dly_div="1/8.", dly_feedback=40, tape_drive=35, rev_mix=25, width=90),
+         a=layer(engine="PAD", octave=1, padMorph=95, padUnison=0, cutoff=1400, keytrack=30, reso=15, fenvAmt=35, fattack=1, fdecay=300, fsustain=20,
+                 frelease=300, attack=1, decay=500, sustain=25, release=250, level=-4)),
+    dict(name="Growl Bass", category="Bass", file="bass_05_growl_bass", srcA=("Bass", "Growl Formant"), srcB=None,
+         fx=dict(polyMode="MONO", legato=True, glide=40, tape_drive=75, tape_tone=15, rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, width=0),
+         a=layer(engine="FORMANT", octave=-1, voxVowel=30, voxFormant=20, voxMove=30, cutoff=1200, keytrack=20, reso=5, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=150, level=-4),
+         b=src("Sub", level=-6)),
+    dict(name="Rubber Bass", category="Bass", file="bass_06_rubber_bass", srcA=("Bass", "Rubber Saw"), srcB=None, b_off=True,
+         fx=dict(polyMode="MONO", legato=True, glide=30, tape_drive=40, tape_tone=15, rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, width=0),
+         a=layer(engine="PAD", octave=-1, padMorph=45, padUnison=0, cutoff=350, keytrack=30, reso=65, fenvAmt=85, fattack=1, fdecay=120, fsustain=10,
+                 frelease=150, attack=1, decay=400, sustain=45, release=120, level=0)),
+    dict(name="Wobble Bass", category="Bass", file="bass_07_wobble_bass", srcA=("Bass", "Wobble Square"), srcB=None,
+         macros={"mood": {"a_padMorph": 0.0, "b_padMorph": 0.0}},
+         fx=dict(polyMode="MONO", legato=True, glide=40, lfo1_shape="SINE", lfo1_sync=True, lfo1_div="1/8", lfo1_depth=60, tape_drive=70, tape_tone=15,
+                 rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, width=30),
+         a=layer(engine="PAD", octave=-1, padMorph=90, padUnison=0, cutoff=300, keytrack=0, reso=40, fenvAmt=0,
+                 attack=3, decay=20000, sustain=100, release=150, level=-4),
+         b=src("Sub", level=-6)),
 ]
 
 def slug(s):
@@ -169,7 +273,7 @@ def main():
         # B: alle Werte ausdrücklich (andere Standardwerte als A)
         params["b_on"] = True
         b = dict(B_DEFAULTS)
-        b.update(pr["b"])
+        b.update(pr.get("b", {}))
         for k, v in b.items():
             params["b_" + k] = v
         doc = {"name": pr["name"], "category": pr["category"], "params": params}

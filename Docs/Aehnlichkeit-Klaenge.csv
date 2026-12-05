@@ -1,407 +1,1036 @@
 a;b;base;var_ab;var_ba
 Piano/Felt Night;Piano/Muffled Grand;14.07;10.39;12.83
+Piano/Felt Night;Piano/Tape Piano;19.54;16.60;17.02
 Piano/Felt Night;Organ/Dirty Drawbar;17.40;16.61;16.14
 Piano/Felt Night;Organ/Hollow Drawbar;16.69;15.41;16.44
 Piano/Felt Night;Organ/Sine Drawbar;23.35;22.78;23.18
 Piano/Felt Night;Organ/Sub Drawbar;29.24;28.87;25.23
+Piano/Felt Night;Plucks/Night Pluck;30.23;27.37;24.02
+Piano/Felt Night;Plucks/Round Pluck;24.98;21.52;22.23
 Piano/Felt Night;Plucks/Square Stab;17.63;15.77;10.95
 Piano/Felt Night;Plucks/Stab Shine;32.10;29.39;30.49
 Piano/Felt Night;Plucks/Trance Pluck;29.80;27.04;18.59
+Piano/Felt Night;Pads/High Air Pad;27.18;25.49;23.63
+Piano/Felt Night;Pads/Hollow Pulse Pad;21.37;19.76;20.78
 Piano/Felt Night;Pads/Moonlit Pad;18.52;15.79;15.48
 Piano/Felt Night;Pads/Rust Saws;15.58;14.05;14.68
+Piano/Felt Night;Pads/Sine Swarm;19.66;17.20;12.09
 Piano/Felt Night;Pads/Slow Dusk;17.95;16.63;16.36
 Piano/Felt Night;Pads/Sub;39.22;36.77;35.02
 Piano/Felt Night;Pads/Supersaw;16.42;14.91;14.44
 Piano/Felt Night;Pads/Velvet Ensemble;19.52;18.64;17.97
+Piano/Felt Night;Choirs/Aah Choir;23.94;22.44;22.40
 Piano/Felt Night;Choirs/Breath Air;39.91;38.12;38.32
+Piano/Felt Night;Choirs/Choir Bed;19.89;19.15;18.80
+Piano/Felt Night;Choirs/Choir Stab;17.17;16.11;15.79
 Piano/Felt Night;Choirs/Slow Choir;17.54;16.72;17.01
 Piano/Felt Night;Choirs/Warm Choir;20.04;18.36;18.69
+Piano/Felt Night;Leads/Acid Saw;10.48;8.61;10.16
 Piano/Felt Night;Leads/Rage Saw;14.28;12.48;11.29
 Piano/Felt Night;Leads/Saw Lead;19.89;18.34;19.77
 Piano/Felt Night;Leads/Soft Lead;13.59;11.56;10.37
+Piano/Felt Night;Leads/Square Pluck Lead;20.36;18.90;18.87
 Piano/Felt Night;Formant/Talking Vowel;15.38;13.51;12.82
+Piano/Felt Night;Formant/Vocal Pad;21.03;20.14;18.82
+Piano/Felt Night;Formant/Vox Chop;15.63;15.25;15.37
+Piano/Felt Night;Particles/Drone Grains;26.31;25.61;24.99
 Piano/Felt Night;Particles/Haze Cloud;16.78;15.82;15.68
 Piano/Felt Night;Bass/Boom Edge;25.65;23.66;23.79
 Piano/Felt Night;Bass/Boom Sine;28.04;26.91;23.82
 Piano/Felt Night;Bass/Deep Sine;32.79;29.94;26.15
+Piano/Felt Night;Bass/Growl Formant;26.34;24.04;20.72
 Piano/Felt Night;Bass/Hard Boom;28.74;26.37;26.11
 Piano/Felt Night;Bass/Mid Growl;15.78;14.64;15.46
 Piano/Felt Night;Bass/Reese Saws;16.58;15.39;16.38
+Piano/Felt Night;Bass/Rubber Saw;14.29;13.19;14.26
+Piano/Felt Night;Bass/Wobble Square;27.27;24.79;26.04
+Piano/Muffled Grand;Piano/Tape Piano;27.10;25.52;25.37
 Piano/Muffled Grand;Organ/Dirty Drawbar;23.87;22.87;22.55
 Piano/Muffled Grand;Organ/Hollow Drawbar;25.81;24.64;25.29
 Piano/Muffled Grand;Organ/Sine Drawbar;27.74;26.91;27.66
 Piano/Muffled Grand;Organ/Sub Drawbar;31.37;30.69;31.13
+Piano/Muffled Grand;Plucks/Night Pluck;27.50;23.59;24.56
+Piano/Muffled Grand;Plucks/Round Pluck;27.43;23.90;22.24
 Piano/Muffled Grand;Plucks/Square Stab;27.08;25.96;20.25
 Piano/Muffled Grand;Plucks/Stab Shine;39.31;37.01;36.62
 Piano/Muffled Grand;Plucks/Trance Pluck;36.74;33.97;24.62
+Piano/Muffled Grand;Pads/High Air Pad;36.01;34.88;30.70
+Piano/Muffled Grand;Pads/Hollow Pulse Pad;30.63;29.03;30.27
 Piano/Muffled Grand;Pads/Moonlit Pad;14.16;11.94;13.99
 Piano/Muffled Grand;Pads/Rust Saws;24.02;22.32;21.86
+Piano/Muffled Grand;Pads/Sine Swarm;17.44;16.25;16.42
 Piano/Muffled Grand;Pads/Slow Dusk;23.19;21.12;20.92
 Piano/Muffled Grand;Pads/Sub;32.74;31.78;28.54
 Piano/Muffled Grand;Pads/Supersaw;26.39;25.08;22.78
 Piano/Muffled Grand;Pads/Velvet Ensemble;27.25;26.22;25.07
+Piano/Muffled Grand;Choirs/Aah Choir;32.46;31.33;29.35
 Piano/Muffled Grand;Choirs/Breath Air;48.13;47.05;46.42
+Piano/Muffled Grand;Choirs/Choir Bed;26.93;25.88;25.53
+Piano/Muffled Grand;Choirs/Choir Stab;25.76;24.63;23.02
 Piano/Muffled Grand;Choirs/Slow Choir;22.09;20.66;20.94
 Piano/Muffled Grand;Choirs/Warm Choir;17.66;15.78;16.23
+Piano/Muffled Grand;Leads/Acid Saw;19.28;17.45;14.81
 Piano/Muffled Grand;Leads/Rage Saw;25.72;24.23;20.45
 Piano/Muffled Grand;Leads/Saw Lead;29.22;28.14;28.64
 Piano/Muffled Grand;Leads/Soft Lead;15.17;13.54;15.15
+Piano/Muffled Grand;Leads/Square Pluck Lead;28.61;27.58;26.60
 Piano/Muffled Grand;Formant/Talking Vowel;14.16;13.04;12.76
+Piano/Muffled Grand;Formant/Vocal Pad;20.69;18.93;20.56
+Piano/Muffled Grand;Formant/Vox Chop;16.93;16.09;15.20
+Piano/Muffled Grand;Particles/Drone Grains;27.19;25.69;26.03
 Piano/Muffled Grand;Particles/Haze Cloud;24.21;23.02;22.80
 Piano/Muffled Grand;Bass/Boom Edge;33.67;32.43;29.77
 Piano/Muffled Grand;Bass/Boom Sine;26.46;25.67;24.79
 Piano/Muffled Grand;Bass/Deep Sine;26.65;25.52;21.73
+Piano/Muffled Grand;Bass/Growl Formant;21.80;20.50;19.63
 Piano/Muffled Grand;Bass/Hard Boom;33.52;30.86;30.13
 Piano/Muffled Grand;Bass/Mid Growl;24.69;23.53;22.43
 Piano/Muffled Grand;Bass/Reese Saws;18.16;16.54;18.16
+Piano/Muffled Grand;Bass/Rubber Saw;20.87;19.34;14.73
+Piano/Muffled Grand;Bass/Wobble Square;22.84;21.41;22.06
+Piano/Tape Piano;Organ/Dirty Drawbar;25.14;22.85;24.33
+Piano/Tape Piano;Organ/Hollow Drawbar;24.04;20.34;23.90
+Piano/Tape Piano;Organ/Sine Drawbar;26.93;23.00;25.36
+Piano/Tape Piano;Organ/Sub Drawbar;34.47;33.15;29.84
+Piano/Tape Piano;Plucks/Night Pluck;32.74;31.58;26.19
+Piano/Tape Piano;Plucks/Round Pluck;22.99;20.91;20.68
+Piano/Tape Piano;Plucks/Square Stab;18.36;17.44;17.39
+Piano/Tape Piano;Plucks/Stab Shine;18.68;16.55;17.91
+Piano/Tape Piano;Plucks/Trance Pluck;23.04;20.25;16.49
+Piano/Tape Piano;Pads/High Air Pad;24.58;21.60;22.82
+Piano/Tape Piano;Pads/Hollow Pulse Pad;27.11;23.20;26.35
+Piano/Tape Piano;Pads/Moonlit Pad;32.03;29.77;29.55
+Piano/Tape Piano;Pads/Rust Saws;24.60;21.07;24.28
+Piano/Tape Piano;Pads/Sine Swarm;31.51;29.82;25.43
+Piano/Tape Piano;Pads/Slow Dusk;28.31;25.46;27.51
+Piano/Tape Piano;Pads/Sub;46.48;45.57;43.46
+Piano/Tape Piano;Pads/Supersaw;23.41;19.92;22.97
+Piano/Tape Piano;Pads/Velvet Ensemble;24.49;22.73;24.21
+Piano/Tape Piano;Choirs/Aah Choir;23.39;19.26;22.63
+Piano/Tape Piano;Choirs/Breath Air;34.10;31.48;32.80
+Piano/Tape Piano;Choirs/Choir Bed;22.14;18.73;21.28
+Piano/Tape Piano;Choirs/Choir Stab;20.90;17.72;19.74
+Piano/Tape Piano;Choirs/Slow Choir;25.32;22.58;23.78
+Piano/Tape Piano;Choirs/Warm Choir;31.93;29.98;30.32
+Piano/Tape Piano;Leads/Acid Saw;23.29;18.83;22.35
+Piano/Tape Piano;Leads/Rage Saw;22.78;18.08;22.54
+Piano/Tape Piano;Leads/Saw Lead;21.16;15.34;20.63
+Piano/Tape Piano;Leads/Soft Lead;27.60;24.72;23.78
+Piano/Tape Piano;Leads/Square Pluck Lead;16.46;13.88;15.93
+Piano/Tape Piano;Formant/Talking Vowel;27.36;25.22;23.94
+Piano/Tape Piano;Formant/Vocal Pad;30.85;28.26;28.38
+Piano/Tape Piano;Formant/Vox Chop;21.97;20.91;20.40
+Piano/Tape Piano;Particles/Drone Grains;35.39;33.80;33.98
+Piano/Tape Piano;Particles/Haze Cloud;23.93;21.47;22.88
+Piano/Tape Piano;Bass/Boom Edge;14.66;13.97;14.31
+Piano/Tape Piano;Bass/Boom Sine;32.34;31.74;28.09
+Piano/Tape Piano;Bass/Deep Sine;42.29;41.14;37.24
+Piano/Tape Piano;Bass/Growl Formant;37.04;35.30;31.80
+Piano/Tape Piano;Bass/Hard Boom;26.30;24.37;25.14
+Piano/Tape Piano;Bass/Mid Growl;23.68;19.85;22.57
+Piano/Tape Piano;Bass/Reese Saws;29.24;27.23;29.13
+Piano/Tape Piano;Bass/Rubber Saw;25.10;22.47;25.09
+Piano/Tape Piano;Bass/Wobble Square;38.64;36.66;37.70
 Organ/Dirty Drawbar;Organ/Hollow Drawbar;9.52;7.87;9.17
 Organ/Dirty Drawbar;Organ/Sine Drawbar;20.48;19.55;20.01
 Organ/Dirty Drawbar;Organ/Sub Drawbar;23.67;22.76;18.19
+Organ/Dirty Drawbar;Plucks/Night Pluck;32.47;31.07;27.36
+Organ/Dirty Drawbar;Plucks/Round Pluck;21.94;21.36;20.95
 Organ/Dirty Drawbar;Plucks/Square Stab;13.97;13.15;13.81
 Organ/Dirty Drawbar;Plucks/Stab Shine;30.11;28.89;28.81
 Organ/Dirty Drawbar;Plucks/Trance Pluck;25.46;24.53;21.55
+Organ/Dirty Drawbar;Pads/High Air Pad;22.29;18.74;20.11
+Organ/Dirty Drawbar;Pads/Hollow Pulse Pad;15.43;11.66;14.93
 Organ/Dirty Drawbar;Pads/Moonlit Pad;21.64;20.88;19.53
 Organ/Dirty Drawbar;Pads/Rust Saws;15.65;14.14;15.05
+Organ/Dirty Drawbar;Pads/Sine Swarm;18.52;15.00;12.79
 Organ/Dirty Drawbar;Pads/Slow Dusk;19.08;18.73;17.83
 Organ/Dirty Drawbar;Pads/Sub;39.20;35.97;35.76
 Organ/Dirty Drawbar;Pads/Supersaw;12.30;9.50;10.80
 Organ/Dirty Drawbar;Pads/Velvet Ensemble;13.16;12.90;11.72
+Organ/Dirty Drawbar;Choirs/Aah Choir;20.84;18.06;20.28
 Organ/Dirty Drawbar;Choirs/Breath Air;32.85;30.06;31.75
+Organ/Dirty Drawbar;Choirs/Choir Bed;18.87;18.30;18.02
+Organ/Dirty Drawbar;Choirs/Choir Stab;15.14;14.66;14.88
 Organ/Dirty Drawbar;Choirs/Slow Choir;17.99;17.43;17.07
 Organ/Dirty Drawbar;Choirs/Warm Choir;21.63;21.22;20.37
+Organ/Dirty Drawbar;Leads/Acid Saw;14.54;13.54;13.52
 Organ/Dirty Drawbar;Leads/Rage Saw;14.43;11.31;12.46
 Organ/Dirty Drawbar;Leads/Saw Lead;18.68;16.75;17.94
 Organ/Dirty Drawbar;Leads/Soft Lead;15.72;14.01;13.11
+Organ/Dirty Drawbar;Leads/Square Pluck Lead;17.90;17.14;17.70
 Organ/Dirty Drawbar;Formant/Talking Vowel;19.72;19.13;18.30
+Organ/Dirty Drawbar;Formant/Vocal Pad;23.01;22.57;20.62
+Organ/Dirty Drawbar;Formant/Vox Chop;18.47;17.78;18.10
+Organ/Dirty Drawbar;Particles/Drone Grains;26.91;26.38;25.97
 Organ/Dirty Drawbar;Particles/Haze Cloud;19.35;18.95;18.06
 Organ/Dirty Drawbar;Bass/Boom Edge;25.33;24.13;24.74
 Organ/Dirty Drawbar;Bass/Boom Sine;25.18;23.19;20.81
 Organ/Dirty Drawbar;Bass/Deep Sine;33.11;30.07;27.67
+Organ/Dirty Drawbar;Bass/Growl Formant;28.15;27.19;23.44
 Organ/Dirty Drawbar;Bass/Hard Boom;24.10;23.77;22.73
 Organ/Dirty Drawbar;Bass/Mid Growl;11.80;10.24;11.12
 Organ/Dirty Drawbar;Bass/Reese Saws;18.67;18.14;18.23
+Organ/Dirty Drawbar;Bass/Rubber Saw;13.34;13.09;12.89
+Organ/Dirty Drawbar;Bass/Wobble Square;29.36;28.23;28.05
 Organ/Hollow Drawbar;Organ/Sine Drawbar;18.96;18.95;15.75
 Organ/Hollow Drawbar;Organ/Sub Drawbar;24.18;23.95;16.34
+Organ/Hollow Drawbar;Plucks/Night Pluck;35.97;35.49;30.06
+Organ/Hollow Drawbar;Plucks/Round Pluck;24.74;23.93;22.82
 Organ/Hollow Drawbar;Plucks/Square Stab;11.44;11.09;11.43
 Organ/Hollow Drawbar;Plucks/Stab Shine;29.65;28.30;28.98
 Organ/Hollow Drawbar;Plucks/Trance Pluck;25.67;23.83;23.19
+Organ/Hollow Drawbar;Pads/High Air Pad;20.78;19.44;19.48
+Organ/Hollow Drawbar;Pads/Hollow Pulse Pad;11.01;10.58;10.09
 Organ/Hollow Drawbar;Pads/Moonlit Pad;24.15;23.62;21.19
 Organ/Hollow Drawbar;Pads/Rust Saws;15.63;15.31;15.16
+Organ/Hollow Drawbar;Pads/Sine Swarm;23.05;22.19;15.48
 Organ/Hollow Drawbar;Pads/Slow Dusk;19.54;19.15;17.11
 Organ/Hollow Drawbar;Pads/Sub;41.55;40.86;37.84
 Organ/Hollow Drawbar;Pads/Supersaw;9.63;9.36;9.35
 Organ/Hollow Drawbar;Pads/Velvet Ensemble;14.31;13.01;12.27
+Organ/Hollow Drawbar;Choirs/Aah Choir;19.28;18.62;19.17
 Organ/Hollow Drawbar;Choirs/Breath Air;30.48;29.30;29.40
+Organ/Hollow Drawbar;Choirs/Choir Bed;18.71;18.58;17.77
+Organ/Hollow Drawbar;Choirs/Choir Stab;14.45;14.16;14.01
 Organ/Hollow Drawbar;Choirs/Slow Choir;19.59;19.20;17.69
 Organ/Hollow Drawbar;Choirs/Warm Choir;24.92;24.53;23.03
+Organ/Hollow Drawbar;Leads/Acid Saw;13.02;12.81;12.99
 Organ/Hollow Drawbar;Leads/Rage Saw;9.14;9.10;8.69
 Organ/Hollow Drawbar;Leads/Saw Lead;14.63;14.25;14.13
 Organ/Hollow Drawbar;Leads/Soft Lead;17.00;16.28;10.89
+Organ/Hollow Drawbar;Leads/Square Pluck Lead;16.20;16.17;15.20
 Organ/Hollow Drawbar;Formant/Talking Vowel;22.95;22.48;18.43
+Organ/Hollow Drawbar;Formant/Vocal Pad;25.29;24.88;22.24
+Organ/Hollow Drawbar;Formant/Vox Chop;21.18;20.70;20.52
+Organ/Hollow Drawbar;Particles/Drone Grains;28.92;28.50;27.78
 Organ/Hollow Drawbar;Particles/Haze Cloud;19.93;19.56;18.46
 Organ/Hollow Drawbar;Bass/Boom Edge;24.39;23.47;23.88
 Organ/Hollow Drawbar;Bass/Boom Sine;28.44;27.95;23.48
 Organ/Hollow Drawbar;Bass/Deep Sine;36.31;35.51;30.37
+Organ/Hollow Drawbar;Bass/Growl Formant;31.52;30.92;25.92
 Organ/Hollow Drawbar;Bass/Hard Boom;25.44;24.27;24.48
 Organ/Hollow Drawbar;Bass/Mid Growl;10.13;10.13;9.09
 Organ/Hollow Drawbar;Bass/Reese Saws;20.60;20.25;20.00
+Organ/Hollow Drawbar;Bass/Rubber Saw;14.20;14.08;14.17
+Organ/Hollow Drawbar;Bass/Wobble Square;31.85;31.18;30.50
 Organ/Sine Drawbar;Organ/Sub Drawbar;25.12;25.04;21.73
+Organ/Sine Drawbar;Plucks/Night Pluck;36.94;36.76;32.87
+Organ/Sine Drawbar;Plucks/Round Pluck;28.41;27.65;28.14
 Organ/Sine Drawbar;Plucks/Square Stab;23.06;19.58;22.79
 Organ/Sine Drawbar;Plucks/Stab Shine;31.37;27.14;30.05
 Organ/Sine Drawbar;Plucks/Trance Pluck;31.70;27.90;29.66
+Organ/Sine Drawbar;Pads/High Air Pad;22.48;16.67;19.11
+Organ/Sine Drawbar;Pads/Hollow Pulse Pad;22.36;17.90;22.03
 Organ/Sine Drawbar;Pads/Moonlit Pad;26.21;26.11;24.31
 Organ/Sine Drawbar;Pads/Rust Saws;22.66;21.58;22.20
+Organ/Sine Drawbar;Pads/Sine Swarm;24.70;24.61;20.89
 Organ/Sine Drawbar;Pads/Slow Dusk;25.31;24.16;23.19
 Organ/Sine Drawbar;Pads/Sub;40.01;40.01;36.86
 Organ/Sine Drawbar;Pads/Supersaw;19.43;16.83;18.77
 Organ/Sine Drawbar;Pads/Velvet Ensemble;22.46;20.96;20.82
+Organ/Sine Drawbar;Choirs/Aah Choir;19.69;15.72;19.36
 Organ/Sine Drawbar;Choirs/Breath Air;29.07;22.06;27.21
+Organ/Sine Drawbar;Choirs/Choir Bed;19.11;18.03;19.01
+Organ/Sine Drawbar;Choirs/Choir Stab;18.70;18.01;18.54
 Organ/Sine Drawbar;Choirs/Slow Choir;22.68;21.44;22.08
 Organ/Sine Drawbar;Choirs/Warm Choir;27.23;26.93;24.96
+Organ/Sine Drawbar;Leads/Acid Saw;21.92;21.73;21.90
 Organ/Sine Drawbar;Leads/Rage Saw;20.97;18.03;19.49
 Organ/Sine Drawbar;Leads/Saw Lead;13.81;9.97;13.16
 Organ/Sine Drawbar;Leads/Soft Lead;20.85;20.72;18.98
+Organ/Sine Drawbar;Leads/Square Pluck Lead;15.86;13.50;15.85
 Organ/Sine Drawbar;Formant/Talking Vowel;25.69;25.36;21.56
+Organ/Sine Drawbar;Formant/Vocal Pad;26.22;25.59;24.24
+Organ/Sine Drawbar;Formant/Vox Chop;21.94;21.53;21.38
+Organ/Sine Drawbar;Particles/Drone Grains;32.98;32.30;31.20
 Organ/Sine Drawbar;Particles/Haze Cloud;26.29;25.20;25.19
 Organ/Sine Drawbar;Bass/Boom Edge;25.86;22.36;24.86
 Organ/Sine Drawbar;Bass/Boom Sine;30.43;30.37;27.19
 Organ/Sine Drawbar;Bass/Deep Sine;36.01;36.00;31.74
+Organ/Sine Drawbar;Bass/Growl Formant;31.84;31.79;26.60
 Organ/Sine Drawbar;Bass/Hard Boom;30.28;28.79;29.62
 Organ/Sine Drawbar;Bass/Mid Growl;21.31;19.25;20.49
 Organ/Sine Drawbar;Bass/Reese Saws;24.71;24.57;24.53
+Organ/Sine Drawbar;Bass/Rubber Saw;23.04;22.85;23.01
+Organ/Sine Drawbar;Bass/Wobble Square;33.52;33.46;32.31
+Organ/Sub Drawbar;Plucks/Night Pluck;26.98;26.24;26.86
+Organ/Sub Drawbar;Plucks/Round Pluck;29.73;26.54;29.24
 Organ/Sub Drawbar;Plucks/Square Stab;27.00;19.32;26.27
 Organ/Sub Drawbar;Plucks/Stab Shine;38.02;32.31;36.76
 Organ/Sub Drawbar;Plucks/Trance Pluck;33.75;26.62;31.96
+Organ/Sub Drawbar;Pads/High Air Pad;32.94;25.63;30.12
+Organ/Sub Drawbar;Pads/Hollow Pulse Pad;26.98;19.24;26.23
 Organ/Sub Drawbar;Pads/Moonlit Pad;28.00;27.75;27.13
 Organ/Sub Drawbar;Pads/Rust Saws;28.55;23.33;27.44
+Organ/Sub Drawbar;Pads/Sine Swarm;25.17;25.02;24.27
 Organ/Sub Drawbar;Pads/Slow Dusk;27.21;23.74;26.20
 Organ/Sub Drawbar;Pads/Sub;27.38;27.16;25.36
 Organ/Sub Drawbar;Pads/Supersaw;25.71;17.91;23.88
 Organ/Sub Drawbar;Pads/Velvet Ensemble;25.34;19.23;23.53
+Organ/Sub Drawbar;Choirs/Aah Choir;31.33;25.12;29.92
 Organ/Sub Drawbar;Choirs/Breath Air;38.31;32.34;37.82
+Organ/Sub Drawbar;Choirs/Choir Bed;28.83;25.24;28.73
+Organ/Sub Drawbar;Choirs/Choir Stab;27.06;21.87;26.33
 Organ/Sub Drawbar;Choirs/Slow Choir;27.19;24.82;25.64
 Organ/Sub Drawbar;Choirs/Warm Choir;27.98;27.60;25.97
+Organ/Sub Drawbar;Leads/Acid Saw;27.57;22.98;25.92
 Organ/Sub Drawbar;Leads/Rage Saw;27.61;20.05;24.27
 Organ/Sub Drawbar;Leads/Saw Lead;27.91;21.58;27.68
 Organ/Sub Drawbar;Leads/Soft Lead;23.65;23.10;23.45
+Organ/Sub Drawbar;Leads/Square Pluck Lead;27.34;21.25;27.02
 Organ/Sub Drawbar;Formant/Talking Vowel;30.46;29.62;29.99
+Organ/Sub Drawbar;Formant/Vocal Pad;26.33;25.97;25.87
+Organ/Sub Drawbar;Formant/Vox Chop;28.33;26.92;27.87
+Organ/Sub Drawbar;Particles/Drone Grains;27.48;27.18;26.25
 Organ/Sub Drawbar;Particles/Haze Cloud;29.43;25.79;29.10
 Organ/Sub Drawbar;Bass/Boom Edge;33.74;27.88;32.97
 Organ/Sub Drawbar;Bass/Boom Sine;16.83;16.63;16.76
 Organ/Sub Drawbar;Bass/Deep Sine;23.23;23.23;20.70
+Organ/Sub Drawbar;Bass/Growl Formant;26.02;25.84;25.28
 Organ/Sub Drawbar;Bass/Hard Boom;26.01;21.07;23.81
 Organ/Sub Drawbar;Bass/Mid Growl;27.65;21.21;25.88
 Organ/Sub Drawbar;Bass/Reese Saws;20.48;20.14;18.87
+Organ/Sub Drawbar;Bass/Rubber Saw;22.33;17.69;16.82
+Organ/Sub Drawbar;Bass/Wobble Square;25.05;24.90;24.06
+Plucks/Night Pluck;Plucks/Round Pluck;24.11;18.52;21.84
+Plucks/Night Pluck;Plucks/Square Stab;32.94;25.85;29.12
+Plucks/Night Pluck;Plucks/Stab Shine;38.10;32.05;34.79
+Plucks/Night Pluck;Plucks/Trance Pluck;33.26;26.13;25.48
+Plucks/Night Pluck;Pads/High Air Pad;41.97;36.25;36.82
+Plucks/Night Pluck;Pads/Hollow Pulse Pad;39.09;33.41;36.66
+Plucks/Night Pluck;Pads/Moonlit Pad;29.83;27.65;29.53
+Plucks/Night Pluck;Pads/Rust Saws;35.07;29.53;32.46
+Plucks/Night Pluck;Pads/Sine Swarm;28.25;26.36;27.98
+Plucks/Night Pluck;Pads/Slow Dusk;32.53;28.07;30.39
+Plucks/Night Pluck;Pads/Sub;31.50;30.08;29.13
+Plucks/Night Pluck;Pads/Supersaw;35.76;29.47;32.67
+Plucks/Night Pluck;Pads/Velvet Ensemble;33.46;27.86;29.92
+Plucks/Night Pluck;Choirs/Aah Choir;40.55;35.20;37.92
+Plucks/Night Pluck;Choirs/Breath Air;51.84;47.32;50.93
+Plucks/Night Pluck;Choirs/Choir Bed;35.50;30.88;34.44
+Plucks/Night Pluck;Choirs/Choir Stab;33.95;28.33;31.81
+Plucks/Night Pluck;Choirs/Slow Choir;31.55;27.51;30.19
+Plucks/Night Pluck;Choirs/Warm Choir;29.11;26.81;27.62
+Plucks/Night Pluck;Leads/Acid Saw;33.77;28.28;31.18
+Plucks/Night Pluck;Leads/Rage Saw;37.24;30.71;33.06
+Plucks/Night Pluck;Leads/Saw Lead;39.23;33.62;38.45
+Plucks/Night Pluck;Leads/Soft Lead;29.95;26.37;28.55
+Plucks/Night Pluck;Leads/Square Pluck Lead;34.94;28.95;33.66
+Plucks/Night Pluck;Formant/Talking Vowel;30.28;27.10;30.22
+Plucks/Night Pluck;Formant/Vocal Pad;28.76;27.06;28.35
+Plucks/Night Pluck;Formant/Vox Chop;27.71;23.91;25.23
+Plucks/Night Pluck;Particles/Drone Grains;29.25;27.55;26.77
+Plucks/Night Pluck;Particles/Haze Cloud;32.98;27.90;30.01
+Plucks/Night Pluck;Bass/Boom Edge;34.87;28.56;30.40
+Plucks/Night Pluck;Bass/Boom Sine;15.21;15.13;13.99
+Plucks/Night Pluck;Bass/Deep Sine;25.37;23.86;22.88
+Plucks/Night Pluck;Bass/Growl Formant;25.46;25.04;25.17
+Plucks/Night Pluck;Bass/Hard Boom;24.11;18.28;18.92
+Plucks/Night Pluck;Bass/Mid Growl;35.71;29.95;31.42
+Plucks/Night Pluck;Bass/Reese Saws;24.90;21.70;22.22
+Plucks/Night Pluck;Bass/Rubber Saw;28.69;23.36;23.67
+Plucks/Night Pluck;Bass/Wobble Square;26.14;25.80;25.01
+Plucks/Round Pluck;Plucks/Square Stab;18.72;15.79;16.98
+Plucks/Round Pluck;Plucks/Stab Shine;22.61;18.91;19.95
+Plucks/Round Pluck;Plucks/Trance Pluck;14.54;9.14;10.28
+Plucks/Round Pluck;Pads/High Air Pad;29.52;26.65;26.43
+Plucks/Round Pluck;Pads/Hollow Pulse Pad;28.96;26.72;27.23
+Plucks/Round Pluck;Pads/Moonlit Pad;30.15;25.87;29.37
+Plucks/Round Pluck;Pads/Rust Saws;28.71;27.37;26.98
+Plucks/Round Pluck;Pads/Sine Swarm;27.60;23.37;25.39
+Plucks/Round Pluck;Pads/Slow Dusk;30.02;28.64;28.64
+Plucks/Round Pluck;Pads/Sub;42.97;39.14;39.91
+Plucks/Round Pluck;Pads/Supersaw;26.18;24.10;24.56
+Plucks/Round Pluck;Pads/Velvet Ensemble;23.61;22.37;23.03
+Plucks/Round Pluck;Choirs/Aah Choir;29.82;27.73;28.30
+Plucks/Round Pluck;Choirs/Breath Air;38.09;35.36;37.18
+Plucks/Round Pluck;Choirs/Choir Bed;27.14;26.48;26.34
+Plucks/Round Pluck;Choirs/Choir Stab;23.80;22.48;22.18
+Plucks/Round Pluck;Choirs/Slow Choir;27.63;26.34;26.66
+Plucks/Round Pluck;Choirs/Warm Choir;30.51;27.10;29.19
+Plucks/Round Pluck;Leads/Acid Saw;28.00;25.34;26.91
+Plucks/Round Pluck;Leads/Rage Saw;28.25;25.98;26.23
+Plucks/Round Pluck;Leads/Saw Lead;29.92;27.93;28.73
+Plucks/Round Pluck;Leads/Soft Lead;26.74;22.97;25.13
+Plucks/Round Pluck;Leads/Square Pluck Lead;23.06;20.94;21.50
+Plucks/Round Pluck;Formant/Talking Vowel;28.21;24.51;28.06
+Plucks/Round Pluck;Formant/Vocal Pad;31.78;29.02;30.30
+Plucks/Round Pluck;Formant/Vox Chop;22.46;20.02;20.09
+Plucks/Round Pluck;Particles/Drone Grains;34.26;32.05;32.96
+Plucks/Round Pluck;Particles/Haze Cloud;28.64;27.22;25.35
+Plucks/Round Pluck;Bass/Boom Edge;21.39;17.93;19.12
+Plucks/Round Pluck;Bass/Boom Sine;23.48;21.08;19.58
+Plucks/Round Pluck;Bass/Deep Sine;38.31;33.72;34.17
+Plucks/Round Pluck;Bass/Growl Formant;35.45;31.31;32.10
+Plucks/Round Pluck;Bass/Hard Boom;14.10;12.10;14.09
+Plucks/Round Pluck;Bass/Mid Growl;25.28;23.57;22.32
+Plucks/Round Pluck;Bass/Reese Saws;28.61;25.73;28.61
+Plucks/Round Pluck;Bass/Rubber Saw;25.72;23.66;25.31
+Plucks/Round Pluck;Bass/Wobble Square;36.95;32.53;35.73
 Plucks/Square Stab;Plucks/Stab Shine;22.25;21.75;21.64
 Plucks/Square Stab;Plucks/Trance Pluck;17.48;16.63;15.50
+Plucks/Square Stab;Pads/High Air Pad;21.11;20.41;20.75
+Plucks/Square Stab;Pads/Hollow Pulse Pad;16.59;16.52;15.73
 Plucks/Square Stab;Pads/Moonlit Pad;28.22;23.01;25.61
 Plucks/Square Stab;Pads/Rust Saws;19.35;17.33;18.99
+Plucks/Square Stab;Pads/Sine Swarm;26.13;21.07;19.26
 Plucks/Square Stab;Pads/Slow Dusk;23.45;21.05;22.82
 Plucks/Square Stab;Pads/Sub;44.37;40.89;40.91
 Plucks/Square Stab;Pads/Supersaw;13.79;13.62;13.48
 Plucks/Square Stab;Pads/Velvet Ensemble;15.54;15.43;14.58
+Plucks/Square Stab;Choirs/Aah Choir;20.85;20.46;20.55
 Plucks/Square Stab;Choirs/Breath Air;30.70;29.88;29.80
+Plucks/Square Stab;Choirs/Choir Bed;20.00;19.06;19.95
+Plucks/Square Stab;Choirs/Choir Stab;14.82;14.50;14.50
 Plucks/Square Stab;Choirs/Slow Choir;22.49;19.61;19.80
 Plucks/Square Stab;Choirs/Warm Choir;28.68;24.08;26.73
+Plucks/Square Stab;Leads/Acid Saw;17.08;13.44;16.22
 Plucks/Square Stab;Leads/Rage Saw;13.58;13.54;13.39
 Plucks/Square Stab;Leads/Saw Lead;17.66;17.32;16.90
 Plucks/Square Stab;Leads/Soft Lead;21.32;16.03;16.13
+Plucks/Square Stab;Leads/Square Pluck Lead;13.76;13.38;12.36
 Plucks/Square Stab;Formant/Talking Vowel;25.64;20.12;21.84
+Plucks/Square Stab;Formant/Vocal Pad;28.99;24.76;25.77
+Plucks/Square Stab;Formant/Vox Chop;21.52;17.11;20.13
+Plucks/Square Stab;Particles/Drone Grains;31.44;28.09;30.14
 Plucks/Square Stab;Particles/Haze Cloud;20.90;18.08;20.53
 Plucks/Square Stab;Bass/Boom Edge;18.22;17.82;18.22
 Plucks/Square Stab;Bass/Boom Sine;28.20;26.57;22.83
 Plucks/Square Stab;Bass/Deep Sine;39.25;34.82;33.50
+Plucks/Square Stab;Bass/Growl Formant;34.99;30.26;29.66
 Plucks/Square Stab;Bass/Hard Boom;20.42;19.19;19.33
 Plucks/Square Stab;Bass/Mid Growl;14.83;14.64;13.91
 Plucks/Square Stab;Bass/Reese Saws;24.16;19.56;23.92
+Plucks/Square Stab;Bass/Rubber Saw;17.15;15.44;17.02
+Plucks/Square Stab;Bass/Wobble Square;35.54;30.65;34.19
 Plucks/Stab Shine;Plucks/Trance Pluck;16.54;15.71;15.02
+Plucks/Stab Shine;Pads/High Air Pad;24.01;23.43;23.84
+Plucks/Stab Shine;Pads/Hollow Pulse Pad;30.89;30.27;29.38
 Plucks/Stab Shine;Pads/Moonlit Pad;42.89;40.20;40.81
 Plucks/Stab Shine;Pads/Rust Saws;32.54;30.91;31.14
+Plucks/Stab Shine;Pads/Sine Swarm;40.67;38.22;35.40
 Plucks/Stab Shine;Pads/Slow Dusk;37.77;35.97;36.68
 Plucks/Stab Shine;Pads/Sub;55.35;53.13;52.79
 Plucks/Stab Shine;Pads/Supersaw;30.62;29.97;30.34
 Plucks/Stab Shine;Pads/Velvet Ensemble;28.52;26.82;27.61
+Plucks/Stab Shine;Choirs/Aah Choir;25.91;24.96;25.13
 Plucks/Stab Shine;Choirs/Breath Air;28.27;27.39;27.38
+Plucks/Stab Shine;Choirs/Choir Bed;26.96;25.93;25.93
+Plucks/Stab Shine;Choirs/Choir Stab;25.29;23.87;23.86
 Plucks/Stab Shine;Choirs/Slow Choir;33.67;31.40;30.80
 Plucks/Stab Shine;Choirs/Warm Choir;42.08;39.25;39.89
+Plucks/Stab Shine;Leads/Acid Saw;33.75;32.18;32.33
 Plucks/Stab Shine;Leads/Rage Saw;31.17;30.37;30.90
 Plucks/Stab Shine;Leads/Saw Lead;27.66;26.01;26.88
 Plucks/Stab Shine;Leads/Soft Lead;37.51;35.45;33.67
+Plucks/Stab Shine;Leads/Square Pluck Lead;20.01;19.05;19.08
 Plucks/Stab Shine;Formant/Talking Vowel;38.16;35.15;34.33
+Plucks/Stab Shine;Formant/Vocal Pad;40.37;37.85;37.51
+Plucks/Stab Shine;Formant/Vox Chop;30.59;28.05;28.50
+Plucks/Stab Shine;Particles/Drone Grains;43.57;40.82;42.36
 Plucks/Stab Shine;Particles/Haze Cloud;31.72;30.05;30.11
 Plucks/Stab Shine;Bass/Boom Edge;9.58;8.78;9.43
 Plucks/Stab Shine;Bass/Boom Sine;36.67;34.23;32.09
 Plucks/Stab Shine;Bass/Deep Sine;50.81;48.02;46.32
+Plucks/Stab Shine;Bass/Growl Formant;46.65;43.71;41.36
 Plucks/Stab Shine;Bass/Hard Boom;23.65;22.51;22.86
 Plucks/Stab Shine;Bass/Mid Growl;28.60;26.91;26.86
 Plucks/Stab Shine;Bass/Reese Saws;38.89;36.59;38.89
+Plucks/Stab Shine;Bass/Rubber Saw;33.81;32.23;33.00
+Plucks/Stab Shine;Bass/Wobble Square;48.12;45.10;47.05
+Plucks/Trance Pluck;Pads/High Air Pad;26.02;25.16;25.87
+Plucks/Trance Pluck;Pads/Hollow Pulse Pad;27.89;27.01;25.43
 Plucks/Trance Pluck;Pads/Moonlit Pad;38.82;28.72;36.78
 Plucks/Trance Pluck;Pads/Rust Saws;30.29;23.80;27.84
+Plucks/Trance Pluck;Pads/Sine Swarm;36.67;27.23;31.35
 Plucks/Trance Pluck;Pads/Slow Dusk;33.41;26.10;32.14
 Plucks/Trance Pluck;Pads/Sub;52.19;44.97;48.88
 Plucks/Trance Pluck;Pads/Supersaw;26.10;22.06;25.76
 Plucks/Trance Pluck;Pads/Velvet Ensemble;24.10;21.47;22.62
+Plucks/Trance Pluck;Choirs/Aah Choir;28.40;27.38;26.21
 Plucks/Trance Pluck;Choirs/Breath Air;32.95;31.76;32.32
+Plucks/Trance Pluck;Choirs/Choir Bed;28.95;24.61;28.45
+Plucks/Trance Pluck;Choirs/Choir Stab;24.89;20.65;23.37
 Plucks/Trance Pluck;Choirs/Slow Choir;31.70;24.51;28.45
 Plucks/Trance Pluck;Choirs/Warm Choir;37.83;28.23;36.20
+Plucks/Trance Pluck;Leads/Acid Saw;31.50;22.60;30.00
 Plucks/Trance Pluck;Leads/Rage Saw;28.35;23.04;27.71
 Plucks/Trance Pluck;Leads/Saw Lead;29.68;26.72;28.32
 Plucks/Trance Pluck;Leads/Soft Lead;34.13;24.94;30.41
+Plucks/Trance Pluck;Leads/Square Pluck Lead;22.57;21.06;21.18
 Plucks/Trance Pluck;Formant/Talking Vowel;35.47;24.69;33.15
+Plucks/Trance Pluck;Formant/Vocal Pad;37.88;29.08;34.92
+Plucks/Trance Pluck;Formant/Vox Chop;29.32;20.24;27.60
+Plucks/Trance Pluck;Particles/Drone Grains;39.06;31.36;37.77
 Plucks/Trance Pluck;Particles/Haze Cloud;31.10;23.37;29.04
 Plucks/Trance Pluck;Bass/Boom Edge;17.95;16.82;17.41
 Plucks/Trance Pluck;Bass/Boom Sine;31.72;27.05;26.18
 Plucks/Trance Pluck;Bass/Deep Sine;47.76;39.09;42.51
+Plucks/Trance Pluck;Bass/Growl Formant;43.61;33.95;38.74
 Plucks/Trance Pluck;Bass/Hard Boom;14.01;12.95;12.95
 Plucks/Trance Pluck;Bass/Mid Growl;26.95;22.73;25.00
 Plucks/Trance Pluck;Bass/Reese Saws;34.51;25.38;34.51
+Plucks/Trance Pluck;Bass/Rubber Saw;29.20;21.61;28.34
+Plucks/Trance Pluck;Bass/Wobble Square;45.00;35.53;43.57
+Pads/High Air Pad;Pads/Hollow Pulse Pad;17.15;16.43;16.06
+Pads/High Air Pad;Pads/Moonlit Pad;34.37;29.03;31.59
+Pads/High Air Pad;Pads/Rust Saws;19.21;16.82;18.37
+Pads/High Air Pad;Pads/Sine Swarm;34.00;28.21;26.78
+Pads/High Air Pad;Pads/Slow Dusk;24.96;22.30;24.37
+Pads/High Air Pad;Pads/Sub;51.35;46.21;47.97
+Pads/High Air Pad;Pads/Supersaw;18.89;18.07;17.96
+Pads/High Air Pad;Pads/Velvet Ensemble;17.03;14.82;13.24
+Pads/High Air Pad;Choirs/Aah Choir;8.46;8.41;8.33
+Pads/High Air Pad;Choirs/Breath Air;19.50;18.99;18.26
+Pads/High Air Pad;Choirs/Choir Bed;15.87;12.30;12.11
+Pads/High Air Pad;Choirs/Choir Stab;16.86;14.33;13.42
+Pads/High Air Pad;Choirs/Slow Choir;21.24;16.93;17.74
+Pads/High Air Pad;Choirs/Warm Choir;32.35;27.32;30.74
+Pads/High Air Pad;Leads/Acid Saw;24.91;22.26;23.60
+Pads/High Air Pad;Leads/Rage Saw;21.30;19.54;20.92
+Pads/High Air Pad;Leads/Saw Lead;17.93;14.80;16.14
+Pads/High Air Pad;Leads/Soft Lead;30.51;25.70;24.88
+Pads/High Air Pad;Leads/Square Pluck Lead;17.65;16.01;16.27
+Pads/High Air Pad;Formant/Talking Vowel;29.85;24.41;24.26
+Pads/High Air Pad;Formant/Vocal Pad;29.55;24.86;25.62
+Pads/High Air Pad;Formant/Vox Chop;25.43;19.97;23.95
+Pads/High Air Pad;Particles/Drone Grains;34.51;30.90;33.59
+Pads/High Air Pad;Particles/Haze Cloud;22.29;19.27;21.72
+Pads/High Air Pad;Bass/Boom Edge;20.51;19.99;20.42
+Pads/High Air Pad;Bass/Boom Sine;37.11;32.84;32.38
+Pads/High Air Pad;Bass/Deep Sine;46.58;41.00;40.95
+Pads/High Air Pad;Bass/Growl Formant;39.57;34.30;32.19
+Pads/High Air Pad;Bass/Hard Boom;29.34;28.27;28.23
+Pads/High Air Pad;Bass/Mid Growl;19.12;17.70;17.62
+Pads/High Air Pad;Bass/Reese Saws;31.42;27.12;30.58
+Pads/High Air Pad;Bass/Rubber Saw;26.04;23.39;25.29
+Pads/High Air Pad;Bass/Wobble Square;41.76;36.75;40.43
+Pads/Hollow Pulse Pad;Pads/Moonlit Pad;26.74;26.68;23.74
+Pads/Hollow Pulse Pad;Pads/Rust Saws;13.03;13.03;13.03
+Pads/Hollow Pulse Pad;Pads/Sine Swarm;27.48;27.17;19.57
+Pads/Hollow Pulse Pad;Pads/Slow Dusk;17.32;16.34;15.75
+Pads/Hollow Pulse Pad;Pads/Sub;44.88;43.97;41.26
+Pads/Hollow Pulse Pad;Pads/Supersaw;11.57;11.05;11.28
+Pads/Hollow Pulse Pad;Pads/Velvet Ensemble;12.28;11.16;9.58
+Pads/Hollow Pulse Pad;Choirs/Aah Choir;16.23;15.34;16.02
+Pads/Hollow Pulse Pad;Choirs/Breath Air;28.90;27.73;27.86
+Pads/Hollow Pulse Pad;Choirs/Choir Bed;17.66;17.18;15.61
+Pads/Hollow Pulse Pad;Choirs/Choir Stab;15.63;15.02;13.84
+Pads/Hollow Pulse Pad;Choirs/Slow Choir;17.77;17.77;15.10
+Pads/Hollow Pulse Pad;Choirs/Warm Choir;26.11;26.11;24.54
+Pads/Hollow Pulse Pad;Leads/Acid Saw;16.30;15.55;15.56
+Pads/Hollow Pulse Pad;Leads/Rage Saw;12.09;11.12;12.07
+Pads/Hollow Pulse Pad;Leads/Saw Lead;17.45;16.76;16.25
+Pads/Hollow Pulse Pad;Leads/Soft Lead;22.38;21.87;15.91
+Pads/Hollow Pulse Pad;Leads/Square Pluck Lead;20.07;19.61;18.76
+Pads/Hollow Pulse Pad;Formant/Talking Vowel;25.40;25.09;20.14
+Pads/Hollow Pulse Pad;Formant/Vocal Pad;24.84;24.71;21.17
+Pads/Hollow Pulse Pad;Formant/Vox Chop;24.04;23.71;23.21
+Pads/Hollow Pulse Pad;Particles/Drone Grains;27.56;25.43;26.45
+Pads/Hollow Pulse Pad;Particles/Haze Cloud;18.17;18.14;16.46
+Pads/Hollow Pulse Pad;Bass/Boom Edge;25.96;25.36;25.77
+Pads/Hollow Pulse Pad;Bass/Boom Sine;32.48;31.43;27.74
+Pads/Hollow Pulse Pad;Bass/Deep Sine;39.75;39.57;33.72
+Pads/Hollow Pulse Pad;Bass/Growl Formant;33.67;33.57;27.02
+Pads/Hollow Pulse Pad;Bass/Hard Boom;28.47;25.89;27.41
+Pads/Hollow Pulse Pad;Bass/Mid Growl;12.07;11.23;10.70
+Pads/Hollow Pulse Pad;Bass/Reese Saws;23.81;23.63;22.91
+Pads/Hollow Pulse Pad;Bass/Rubber Saw;17.61;17.16;17.31
+Pads/Hollow Pulse Pad;Bass/Wobble Square;34.21;34.11;32.94
 Pads/Moonlit Pad;Pads/Rust Saws;20.64;17.44;17.96
+Pads/Moonlit Pad;Pads/Sine Swarm;13.05;11.66;12.69
 Pads/Moonlit Pad;Pads/Slow Dusk;16.90;13.73;12.80
 Pads/Moonlit Pad;Pads/Sub;28.67;25.76;24.48
 Pads/Moonlit Pad;Pads/Supersaw;23.42;19.96;19.46
 Pads/Moonlit Pad;Pads/Velvet Ensemble;23.49;21.05;19.76
+Pads/Moonlit Pad;Choirs/Aah Choir;30.57;27.80;27.66
 Pads/Moonlit Pad;Choirs/Breath Air;46.70;44.35;45.14
+Pads/Moonlit Pad;Choirs/Choir Bed;25.71;23.60;24.09
+Pads/Moonlit Pad;Choirs/Choir Stab;25.40;22.98;22.67
 Pads/Moonlit Pad;Choirs/Slow Choir;17.69;15.53;16.46
 Pads/Moonlit Pad;Choirs/Warm Choir;10.14;9.84;9.52
+Pads/Moonlit Pad;Leads/Acid Saw;18.20;14.99;13.50
 Pads/Moonlit Pad;Leads/Rage Saw;24.18;20.56;18.81
 Pads/Moonlit Pad;Leads/Saw Lead;28.54;25.52;28.03
 Pads/Moonlit Pad;Leads/Soft Lead;12.66;11.59;12.40
+Pads/Moonlit Pad;Leads/Square Pluck Lead;29.93;27.39;28.42
 Pads/Moonlit Pad;Formant/Talking Vowel;13.83;13.00;11.80
+Pads/Moonlit Pad;Formant/Vocal Pad;14.96;13.88;14.78
+Pads/Moonlit Pad;Formant/Vox Chop;18.96;17.79;17.84
+Pads/Moonlit Pad;Particles/Drone Grains;20.59;18.50;19.02
 Pads/Moonlit Pad;Particles/Haze Cloud;23.18;20.69;21.80
 Pads/Moonlit Pad;Bass/Boom Edge;37.20;34.90;33.94
 Pads/Moonlit Pad;Bass/Boom Sine;26.76;26.70;25.67
 Pads/Moonlit Pad;Bass/Deep Sine;23.65;21.70;18.90
+Pads/Moonlit Pad;Bass/Growl Formant;19.38;18.79;16.36
 Pads/Moonlit Pad;Bass/Hard Boom;35.07;33.49;32.32
 Pads/Moonlit Pad;Bass/Mid Growl;23.80;21.09;21.27
 Pads/Moonlit Pad;Bass/Reese Saws;15.27;13.47;14.94
+Pads/Moonlit Pad;Bass/Rubber Saw;18.43;15.67;12.03
+Pads/Moonlit Pad;Bass/Wobble Square;19.64;19.61;18.82
+Pads/Rust Saws;Pads/Sine Swarm;21.97;18.61;13.11
 Pads/Rust Saws;Pads/Slow Dusk;11.76;11.41;10.95
 Pads/Rust Saws;Pads/Sub;42.44;40.04;38.46
 Pads/Rust Saws;Pads/Supersaw;11.36;11.03;10.43
 Pads/Rust Saws;Pads/Velvet Ensemble;10.70;9.19;10.00
+Pads/Rust Saws;Choirs/Aah Choir;16.37;16.29;15.38
 Pads/Rust Saws;Choirs/Breath Air;34.06;33.66;32.42
+Pads/Rust Saws;Choirs/Choir Bed;13.46;13.15;11.09
+Pads/Rust Saws;Choirs/Choir Stab;12.70;12.07;12.11
 Pads/Rust Saws;Choirs/Slow Choir;9.28;7.79;7.29
 Pads/Rust Saws;Choirs/Warm Choir;18.34;15.73;16.86
+Pads/Rust Saws;Leads/Acid Saw;12.50;11.21;11.05
 Pads/Rust Saws;Leads/Rage Saw;12.82;11.88;11.61
 Pads/Rust Saws;Leads/Saw Lead;18.61;17.90;17.49
 Pads/Rust Saws;Leads/Soft Lead;18.16;15.84;12.85
+Pads/Rust Saws;Leads/Square Pluck Lead;21.01;20.77;20.55
 Pads/Rust Saws;Formant/Talking Vowel;16.57;13.95;11.71
+Pads/Rust Saws;Formant/Vocal Pad;17.38;15.74;13.01
+Pads/Rust Saws;Formant/Vox Chop;16.99;14.70;16.45
+Pads/Rust Saws;Particles/Drone Grains;22.58;21.29;21.08
 Pads/Rust Saws;Particles/Haze Cloud;13.03;12.61;10.47
 Pads/Rust Saws;Bass/Boom Edge;26.35;25.74;25.48
 Pads/Rust Saws;Bass/Boom Sine;31.43;29.26;26.96
 Pads/Rust Saws;Bass/Deep Sine;35.90;33.07;29.14
+Pads/Rust Saws;Bass/Growl Formant;27.27;24.91;19.53
 Pads/Rust Saws;Bass/Hard Boom;30.22;27.81;28.74
 Pads/Rust Saws;Bass/Mid Growl;12.24;11.28;11.60
 Pads/Rust Saws;Bass/Reese Saws;17.97;16.19;16.70
+Pads/Rust Saws;Bass/Rubber Saw;15.30;14.95;15.26
+Pads/Rust Saws;Bass/Wobble Square;28.99;26.61;27.61
+Pads/Sine Swarm;Pads/Slow Dusk;21.76;14.77;18.22
+Pads/Sine Swarm;Pads/Sub;29.83;28.70;27.12
+Pads/Sine Swarm;Pads/Supersaw;22.76;13.40;17.74
+Pads/Sine Swarm;Pads/Velvet Ensemble;22.62;15.39;16.40
+Pads/Sine Swarm;Choirs/Aah Choir;30.43;23.41;28.11
+Pads/Sine Swarm;Choirs/Breath Air;44.32;39.10;42.72
+Pads/Sine Swarm;Choirs/Choir Bed;23.74;18.12;22.66
+Pads/Sine Swarm;Choirs/Choir Stab;22.84;15.89;21.35
+Pads/Sine Swarm;Choirs/Slow Choir;19.25;13.38;18.64
+Pads/Sine Swarm;Choirs/Warm Choir;15.59;14.00;15.23
+Pads/Sine Swarm;Leads/Acid Saw;19.90;11.45;13.98
+Pads/Sine Swarm;Leads/Rage Saw;24.39;15.08;17.62
+Pads/Sine Swarm;Leads/Saw Lead;27.50;20.39;26.48
+Pads/Sine Swarm;Leads/Soft Lead;9.96;8.19;7.48
+Pads/Sine Swarm;Leads/Square Pluck Lead;27.85;21.77;26.08
+Pads/Sine Swarm;Formant/Talking Vowel;15.28;12.02;13.87
+Pads/Sine Swarm;Formant/Vocal Pad;19.35;16.58;19.26
+Pads/Sine Swarm;Formant/Vox Chop;17.24;13.56;16.29
+Pads/Sine Swarm;Particles/Drone Grains;25.90;22.64;24.67
+Pads/Sine Swarm;Particles/Haze Cloud;23.94;17.19;22.91
+Pads/Sine Swarm;Bass/Boom Edge;35.07;29.02;31.75
+Pads/Sine Swarm;Bass/Boom Sine;24.12;24.07;23.36
+Pads/Sine Swarm;Bass/Deep Sine;23.04;22.23;19.90
+Pads/Sine Swarm;Bass/Growl Formant;20.54;20.26;18.78
+Pads/Sine Swarm;Bass/Hard Boom;32.96;29.05;30.22
+Pads/Sine Swarm;Bass/Mid Growl;23.65;15.76;18.75
+Pads/Sine Swarm;Bass/Reese Saws;15.79;12.00;15.79
+Pads/Sine Swarm;Bass/Rubber Saw;19.60;12.48;15.17
+Pads/Sine Swarm;Bass/Wobble Square;21.69;21.48;20.83
 Pads/Slow Dusk;Pads/Sub;37.09;32.64;32.73
 Pads/Slow Dusk;Pads/Supersaw;15.71;13.39;14.65
 Pads/Slow Dusk;Pads/Velvet Ensemble;16.08;14.97;15.63
+Pads/Slow Dusk;Choirs/Aah Choir;22.17;21.52;20.85
 Pads/Slow Dusk;Choirs/Breath Air;39.36;38.75;38.23
+Pads/Slow Dusk;Choirs/Choir Bed;20.85;20.03;17.93
+Pads/Slow Dusk;Choirs/Choir Stab;20.60;18.69;18.43
 Pads/Slow Dusk;Choirs/Slow Choir;11.30;10.34;10.11
 Pads/Slow Dusk;Choirs/Warm Choir;14.97;11.76;14.00
+Pads/Slow Dusk;Leads/Acid Saw;15.00;11.60;14.36
 Pads/Slow Dusk;Leads/Rage Saw;17.30;13.79;16.23
 Pads/Slow Dusk;Leads/Saw Lead;23.53;20.83;22.18
 Pads/Slow Dusk;Leads/Soft Lead;18.91;16.85;15.54
+Pads/Slow Dusk;Leads/Square Pluck Lead;25.79;25.01;25.30
 Pads/Slow Dusk;Formant/Talking Vowel;18.16;16.55;16.45
+Pads/Slow Dusk;Formant/Vocal Pad;13.50;10.88;10.73
+Pads/Slow Dusk;Formant/Vox Chop;20.72;19.53;20.55
+Pads/Slow Dusk;Particles/Drone Grains;15.33;14.14;13.23
 Pads/Slow Dusk;Particles/Haze Cloud;16.12;15.51;13.67
 Pads/Slow Dusk;Bass/Boom Edge;32.34;31.51;31.20
 Pads/Slow Dusk;Bass/Boom Sine;29.49;27.63;25.96
 Pads/Slow Dusk;Bass/Deep Sine;32.07;27.51;25.37
+Pads/Slow Dusk;Bass/Growl Formant;24.35;20.50;18.02
 Pads/Slow Dusk;Bass/Hard Boom;31.12;29.95;29.52
 Pads/Slow Dusk;Bass/Mid Growl;19.25;16.66;18.55
 Pads/Slow Dusk;Bass/Reese Saws;16.30;15.10;15.07
+Pads/Slow Dusk;Bass/Rubber Saw;14.92;14.37;14.92
+Pads/Slow Dusk;Bass/Wobble Square;25.86;21.99;24.58
 Pads/Sub;Pads/Supersaw;42.76;38.78;39.04
 Pads/Sub;Pads/Velvet Ensemble;42.14;38.46;36.85
+Pads/Sub;Choirs/Aah Choir;48.06;44.79;45.19
 Pads/Sub;Choirs/Breath Air;58.08;56.04;57.05
+Pads/Sub;Choirs/Choir Bed;43.92;40.96;43.06
+Pads/Sub;Choirs/Choir Stab;44.23;40.91;41.83
 Pads/Sub;Choirs/Slow Choir;38.19;34.55;36.27
 Pads/Sub;Choirs/Warm Choir;31.51;27.11;28.85
+Pads/Sub;Leads/Acid Saw;39.13;35.10;34.89
 Pads/Sub;Leads/Rage Saw;43.55;39.67;38.05
 Pads/Sub;Leads/Saw Lead;44.35;41.13;42.82
 Pads/Sub;Leads/Soft Lead;32.00;28.42;28.95
+Pads/Sub;Leads/Square Pluck Lead;44.08;41.04;42.49
 Pads/Sub;Formant/Talking Vowel;36.53;32.70;34.86
+Pads/Sub;Formant/Vocal Pad;31.81;27.78;29.34
+Pads/Sub;Formant/Vox Chop;38.49;34.91;37.12
+Pads/Sub;Particles/Drone Grains;32.50;28.28;27.07
 Pads/Sub;Particles/Haze Cloud;41.90;38.40;40.70
 Pads/Sub;Bass/Boom Edge;51.43;48.44;48.15
 Pads/Sub;Bass/Boom Sine;26.96;24.78;24.93
 Pads/Sub;Bass/Deep Sine;14.85;14.25;14.48
+Pads/Sub;Bass/Growl Formant;26.86;23.23;25.02
 Pads/Sub;Bass/Hard Boom;44.17;40.83;39.57
 Pads/Sub;Bass/Mid Growl;43.83;40.04;39.52
 Pads/Sub;Bass/Reese Saws;29.86;25.28;25.63
+Pads/Sub;Bass/Rubber Saw;35.38;31.09;28.15
+Pads/Sub;Bass/Wobble Square;24.58;20.99;24.15
 Pads/Supersaw;Pads/Velvet Ensemble;11.28;8.97;9.39
+Pads/Supersaw;Choirs/Aah Choir;17.00;16.59;17.00
 Pads/Supersaw;Choirs/Breath Air;30.83;30.48;29.64
+Pads/Supersaw;Choirs/Choir Bed;16.69;15.89;15.18
+Pads/Supersaw;Choirs/Choir Stab;12.83;12.38;11.98
 Pads/Supersaw;Choirs/Slow Choir;16.04;14.08;13.46
 Pads/Supersaw;Choirs/Warm Choir;22.59;19.17;21.06
+Pads/Supersaw;Leads/Acid Saw;12.87;11.97;12.03
 Pads/Supersaw;Leads/Rage Saw;8.30;7.87;6.69
 Pads/Supersaw;Leads/Saw Lead;14.53;14.37;13.27
 Pads/Supersaw;Leads/Soft Lead;18.12;13.84;11.00
+Pads/Supersaw;Leads/Square Pluck Lead;17.18;16.98;16.02
 Pads/Supersaw;Formant/Talking Vowel;20.86;17.31;16.07
+Pads/Supersaw;Formant/Vocal Pad;22.79;20.30;18.91
+Pads/Supersaw;Formant/Vox Chop;19.46;16.16;18.86
+Pads/Supersaw;Particles/Drone Grains;26.89;25.24;25.20
 Pads/Supersaw;Particles/Haze Cloud;18.12;17.10;15.76
 Pads/Supersaw;Bass/Boom Edge;24.68;24.48;24.57
 Pads/Supersaw;Bass/Boom Sine;30.36;27.51;25.32
 Pads/Supersaw;Bass/Deep Sine;37.51;33.59;31.03
+Pads/Supersaw;Bass/Growl Formant;30.51;27.12;23.95
 Pads/Supersaw;Bass/Hard Boom;26.68;26.36;25.63
 Pads/Supersaw;Bass/Mid Growl;13.02;12.84;11.43
 Pads/Supersaw;Bass/Reese Saws;19.59;16.58;18.46
+Pads/Supersaw;Bass/Rubber Saw;13.93;12.71;13.91
+Pads/Supersaw;Bass/Wobble Square;32.19;28.94;30.67
+Pads/Velvet Ensemble;Choirs/Aah Choir;16.86;13.79;16.08
 Pads/Velvet Ensemble;Choirs/Breath Air;30.79;26.72;29.62
+Pads/Velvet Ensemble;Choirs/Choir Bed;15.04;14.50;13.72
+Pads/Velvet Ensemble;Choirs/Choir Stab;12.85;10.77;12.16
 Pads/Velvet Ensemble;Choirs/Slow Choir;13.11;12.94;10.72
 Pads/Velvet Ensemble;Choirs/Warm Choir;21.73;18.84;20.62
+Pads/Velvet Ensemble;Leads/Acid Saw;17.13;14.91;15.26
 Pads/Velvet Ensemble;Leads/Rage Saw;15.23;12.92;14.44
 Pads/Velvet Ensemble;Leads/Saw Lead;19.82;17.12;18.34
 Pads/Velvet Ensemble;Leads/Soft Lead;19.81;16.70;15.63
+Pads/Velvet Ensemble;Leads/Square Pluck Lead;18.96;17.78;18.03
 Pads/Velvet Ensemble;Formant/Talking Vowel;20.47;18.64;18.45
+Pads/Velvet Ensemble;Formant/Vocal Pad;21.89;19.87;18.29
+Pads/Velvet Ensemble;Formant/Vox Chop;18.39;16.82;17.72
+Pads/Velvet Ensemble;Particles/Drone Grains;25.10;24.31;24.17
 Pads/Velvet Ensemble;Particles/Haze Cloud;16.12;15.56;15.10
 Pads/Velvet Ensemble;Bass/Boom Edge;23.56;22.98;23.44
 Pads/Velvet Ensemble;Bass/Boom Sine;28.85;25.75;24.33
 Pads/Velvet Ensemble;Bass/Deep Sine;36.55;31.22;30.57
+Pads/Velvet Ensemble;Bass/Growl Formant;30.22;26.75;24.18
 Pads/Velvet Ensemble;Bass/Hard Boom;25.12;23.76;24.39
 Pads/Velvet Ensemble;Bass/Mid Growl;13.27;10.40;11.70
 Pads/Velvet Ensemble;Bass/Reese Saws;20.84;19.26;19.94
+Pads/Velvet Ensemble;Bass/Rubber Saw;16.63;15.45;15.92
+Pads/Velvet Ensemble;Bass/Wobble Square;31.77;28.19;30.35
+Choirs/Aah Choir;Choirs/Breath Air;20.54;17.03;18.77
+Choirs/Aah Choir;Choirs/Choir Bed;11.56;10.88;7.84
+Choirs/Aah Choir;Choirs/Choir Stab;13.64;13.20;10.94
+Choirs/Aah Choir;Choirs/Slow Choir;18.11;15.60;15.06
+Choirs/Aah Choir;Choirs/Warm Choir;28.98;25.80;27.20
+Choirs/Aah Choir;Leads/Acid Saw;21.25;19.90;20.26
+Choirs/Aah Choir;Leads/Rage Saw;18.48;18.34;18.21
+Choirs/Aah Choir;Leads/Saw Lead;14.94;14.80;13.35
+Choirs/Aah Choir;Leads/Soft Lead;26.68;24.80;21.32
+Choirs/Aah Choir;Leads/Square Pluck Lead;16.80;16.76;15.93
+Choirs/Aah Choir;Formant/Talking Vowel;26.59;23.27;19.69
+Choirs/Aah Choir;Formant/Vocal Pad;25.83;22.68;21.48
+Choirs/Aah Choir;Formant/Vox Chop;22.52;19.72;21.23
+Choirs/Aah Choir;Particles/Drone Grains;31.85;29.67;30.57
+Choirs/Aah Choir;Particles/Haze Cloud;20.07;18.71;18.61
+Choirs/Aah Choir;Bass/Boom Edge;21.47;21.23;20.98
+Choirs/Aah Choir;Bass/Boom Sine;35.70;33.42;31.37
+Choirs/Aah Choir;Bass/Deep Sine;43.29;40.19;37.77
+Choirs/Aah Choir;Bass/Growl Formant;36.49;33.46;28.55
+Choirs/Aah Choir;Bass/Hard Boom;30.80;28.91;29.87
+Choirs/Aah Choir;Bass/Mid Growl;17.32;16.37;15.56
+Choirs/Aah Choir;Bass/Reese Saws;28.19;26.17;27.27
+Choirs/Aah Choir;Bass/Rubber Saw;23.60;22.43;23.41
+Choirs/Aah Choir;Bass/Wobble Square;38.55;35.48;37.29
+Choirs/Breath Air;Choirs/Choir Bed;26.54;24.36;21.20
+Choirs/Breath Air;Choirs/Choir Stab;27.82;25.78;22.88
 Choirs/Breath Air;Choirs/Slow Choir;35.56;33.89;31.99
 Choirs/Breath Air;Choirs/Warm Choir;46.00;44.45;44.09
+Choirs/Breath Air;Leads/Acid Saw;37.66;36.07;36.84
 Choirs/Breath Air;Leads/Rage Saw;32.75;31.38;32.38
 Choirs/Breath Air;Leads/Saw Lead;26.54;24.78;25.23
 Choirs/Breath Air;Leads/Soft Lead;41.04;39.37;36.43
+Choirs/Breath Air;Leads/Square Pluck Lead;26.20;24.69;24.89
 Choirs/Breath Air;Formant/Talking Vowel;43.50;41.67;36.64
+Choirs/Breath Air;Formant/Vocal Pad;42.88;41.36;39.21
+Choirs/Breath Air;Formant/Vox Chop;37.59;35.66;36.08
+Choirs/Breath Air;Particles/Drone Grains;47.74;46.68;46.91
 Choirs/Breath Air;Particles/Haze Cloud;36.57;35.08;35.93
 Choirs/Breath Air;Bass/Boom Edge;28.12;26.68;28.01
 Choirs/Breath Air;Bass/Boom Sine;45.24;44.51;41.63
 Choirs/Breath Air;Bass/Deep Sine;55.42;54.26;51.43
+Choirs/Breath Air;Bass/Growl Formant;51.55;50.10;44.70
 Choirs/Breath Air;Bass/Hard Boom;37.13;36.48;36.31
 Choirs/Breath Air;Bass/Mid Growl;31.71;30.10;30.07
 Choirs/Breath Air;Bass/Reese Saws;43.52;42.17;42.93
+Choirs/Breath Air;Bass/Rubber Saw;38.76;37.61;38.24
+Choirs/Breath Air;Bass/Wobble Square;53.33;51.87;52.12
+Choirs/Choir Bed;Choirs/Choir Stab;8.67;8.62;8.48
+Choirs/Choir Bed;Choirs/Slow Choir;13.35;11.36;12.77
+Choirs/Choir Bed;Choirs/Warm Choir;24.41;22.19;22.06
+Choirs/Choir Bed;Leads/Acid Saw;18.55;16.56;17.66
+Choirs/Choir Bed;Leads/Rage Saw;17.96;16.62;17.24
+Choirs/Choir Bed;Leads/Saw Lead;16.56;15.61;15.31
+Choirs/Choir Bed;Leads/Soft Lead;20.76;19.84;17.60
+Choirs/Choir Bed;Leads/Square Pluck Lead;17.34;16.98;16.82
+Choirs/Choir Bed;Formant/Talking Vowel;21.17;19.21;14.72
+Choirs/Choir Bed;Formant/Vocal Pad;22.13;19.93;18.46
+Choirs/Choir Bed;Formant/Vox Chop;15.48;14.38;14.14
+Choirs/Choir Bed;Particles/Drone Grains;29.69;27.82;28.44
+Choirs/Choir Bed;Particles/Haze Cloud;16.52;15.30;15.77
+Choirs/Choir Bed;Bass/Boom Edge;21.29;20.69;20.04
+Choirs/Choir Bed;Bass/Boom Sine;31.75;31.23;28.19
+Choirs/Choir Bed;Bass/Deep Sine;37.81;36.72;32.75
+Choirs/Choir Bed;Bass/Growl Formant;31.14;29.98;23.68
+Choirs/Choir Bed;Bass/Hard Boom;30.14;29.78;29.03
+Choirs/Choir Bed;Bass/Mid Growl;15.63;13.92;14.90
+Choirs/Choir Bed;Bass/Reese Saws;23.70;22.75;23.06
+Choirs/Choir Bed;Bass/Rubber Saw;21.84;20.20;21.81
+Choirs/Choir Bed;Bass/Wobble Square;33.13;31.96;31.99
+Choirs/Choir Stab;Choirs/Slow Choir;14.94;12.94;13.38
+Choirs/Choir Stab;Choirs/Warm Choir;24.26;21.07;21.27
+Choirs/Choir Stab;Leads/Acid Saw;15.38;14.49;14.31
+Choirs/Choir Stab;Leads/Rage Saw;13.81;13.80;13.53
+Choirs/Choir Stab;Leads/Saw Lead;15.37;14.44;14.83
+Choirs/Choir Stab;Leads/Soft Lead;18.74;17.61;14.26
+Choirs/Choir Stab;Leads/Square Pluck Lead;15.06;14.21;14.78
+Choirs/Choir Stab;Formant/Talking Vowel;20.17;17.50;13.93
+Choirs/Choir Stab;Formant/Vocal Pad;23.25;20.51;19.31
+Choirs/Choir Stab;Formant/Vox Chop;15.43;13.96;13.73
+Choirs/Choir Stab;Particles/Drone Grains;29.34;26.62;28.22
+Choirs/Choir Stab;Particles/Haze Cloud;16.90;15.88;16.26
+Choirs/Choir Stab;Bass/Boom Edge;19.02;17.96;18.29
+Choirs/Choir Stab;Bass/Boom Sine;29.74;28.27;25.25
+Choirs/Choir Stab;Bass/Deep Sine;37.49;35.46;31.76
+Choirs/Choir Stab;Bass/Growl Formant;30.85;28.89;23.54
+Choirs/Choir Stab;Bass/Hard Boom;26.37;25.47;25.39
+Choirs/Choir Stab;Bass/Mid Growl;11.33;11.27;10.59
+Choirs/Choir Stab;Bass/Reese Saws;21.48;19.81;20.85
+Choirs/Choir Stab;Bass/Rubber Saw;18.41;17.07;18.31
+Choirs/Choir Stab;Bass/Wobble Square;32.31;30.41;30.95
 Choirs/Slow Choir;Choirs/Warm Choir;14.17;12.93;13.57
+Choirs/Slow Choir;Leads/Acid Saw;15.63;14.36;14.52
 Choirs/Slow Choir;Leads/Rage Saw;18.20;15.69;16.37
 Choirs/Slow Choir;Leads/Saw Lead;21.46;19.50;19.79
 Choirs/Slow Choir;Leads/Soft Lead;17.59;17.33;15.60
+Choirs/Slow Choir;Leads/Square Pluck Lead;22.74;20.34;21.98
 Choirs/Slow Choir;Formant/Talking Vowel;14.10;12.69;12.28
+Choirs/Slow Choir;Formant/Vocal Pad;12.81;11.56;9.57
+Choirs/Slow Choir;Formant/Vox Chop;14.18;14.00;14.10
+Choirs/Slow Choir;Particles/Drone Grains;20.59;19.03;19.12
 Choirs/Slow Choir;Particles/Haze Cloud;14.02;13.32;12.90
 Choirs/Slow Choir;Bass/Boom Edge;27.92;25.52;26.18
 Choirs/Slow Choir;Bass/Boom Sine;28.90;27.86;25.72
 Choirs/Slow Choir;Bass/Deep Sine;31.91;30.37;26.19
+Choirs/Slow Choir;Bass/Growl Formant;23.73;22.28;16.22
 Choirs/Slow Choir;Bass/Hard Boom;30.48;27.72;28.81
 Choirs/Slow Choir;Bass/Mid Growl;16.76;15.32;15.68
 Choirs/Slow Choir;Bass/Reese Saws;17.05;16.23;15.85
+Choirs/Slow Choir;Bass/Rubber Saw;16.88;15.81;16.86
+Choirs/Slow Choir;Bass/Wobble Square;25.93;24.63;24.77
+Choirs/Warm Choir;Leads/Acid Saw;19.08;17.38;14.66
 Choirs/Warm Choir;Leads/Rage Saw;24.61;22.64;20.51
 Choirs/Warm Choir;Leads/Saw Lead;28.59;26.26;27.65
 Choirs/Warm Choir;Leads/Soft Lead;16.61;15.25;15.91
+Choirs/Warm Choir;Leads/Square Pluck Lead;29.91;27.65;28.65
 Choirs/Warm Choir;Formant/Talking Vowel;12.49;11.50;11.98
+Choirs/Warm Choir;Formant/Vocal Pad;10.16;8.42;10.05
+Choirs/Warm Choir;Formant/Vox Chop;17.39;15.83;17.03
+Choirs/Warm Choir;Particles/Drone Grains;18.30;15.69;16.44
 Choirs/Warm Choir;Particles/Haze Cloud;22.25;21.23;21.00
 Choirs/Warm Choir;Bass/Boom Edge;36.33;33.98;33.31
 Choirs/Warm Choir;Bass/Boom Sine;26.87;25.28;25.03
 Choirs/Warm Choir;Bass/Deep Sine;24.86;22.37;19.24
+Choirs/Warm Choir;Bass/Growl Formant;16.90;14.42;12.25
 Choirs/Warm Choir;Bass/Hard Boom;33.91;32.18;31.46
 Choirs/Warm Choir;Bass/Mid Growl;23.63;21.24;21.77
 Choirs/Warm Choir;Bass/Reese Saws;13.69;11.65;12.70
+Choirs/Warm Choir;Bass/Rubber Saw;17.74;16.36;11.32
+Choirs/Warm Choir;Bass/Wobble Square;18.81;16.73;17.68
+Leads/Acid Saw;Leads/Rage Saw;9.36;9.32;7.95
+Leads/Acid Saw;Leads/Saw Lead;16.86;16.84;16.73
+Leads/Acid Saw;Leads/Soft Lead;13.41;7.53;7.27
+Leads/Acid Saw;Leads/Square Pluck Lead;19.60;19.17;18.76
+Leads/Acid Saw;Formant/Talking Vowel;16.30;12.41;12.29
+Leads/Acid Saw;Formant/Vocal Pad;19.37;15.89;16.64
+Leads/Acid Saw;Formant/Vox Chop;18.11;16.23;17.89
+Leads/Acid Saw;Particles/Drone Grains;23.75;21.85;22.30
+Leads/Acid Saw;Particles/Haze Cloud;15.94;14.85;13.59
+Leads/Acid Saw;Bass/Boom Edge;27.36;26.11;25.76
+Leads/Acid Saw;Bass/Boom Sine;28.85;26.10;24.80
+Leads/Acid Saw;Bass/Deep Sine;32.38;27.41;25.93
+Leads/Acid Saw;Bass/Growl Formant;25.93;22.38;19.77
+Leads/Acid Saw;Bass/Hard Boom;30.47;29.50;27.96
+Leads/Acid Saw;Bass/Mid Growl;11.89;11.02;11.46
+Leads/Acid Saw;Bass/Reese Saws;15.92;13.28;14.98
+Leads/Acid Saw;Bass/Rubber Saw;10.69;10.67;10.65
+Leads/Acid Saw;Bass/Wobble Square;26.05;22.17;24.87
 Leads/Rage Saw;Leads/Saw Lead;13.54;13.54;12.88
 Leads/Rage Saw;Leads/Soft Lead;17.50;10.13;8.74
+Leads/Rage Saw;Leads/Square Pluck Lead;17.27;17.19;16.20
 Leads/Rage Saw;Formant/Talking Vowel;22.24;17.94;15.87
+Leads/Rage Saw;Formant/Vocal Pad;24.33;21.23;20.48
+Leads/Rage Saw;Formant/Vox Chop;21.64;17.75;20.87
+Leads/Rage Saw;Particles/Drone Grains;27.48;25.40;26.03
 Leads/Rage Saw;Particles/Haze Cloud;17.66;16.65;14.99
 Leads/Rage Saw;Bass/Boom Edge;25.01;24.84;24.16
 Leads/Rage Saw;Bass/Boom Sine;31.82;27.48;26.83
 Leads/Rage Saw;Bass/Deep Sine;37.88;31.92;31.29
+Leads/Rage Saw;Bass/Growl Formant;31.82;27.10;25.29
 Leads/Rage Saw;Bass/Hard Boom;29.02;28.51;27.74
 Leads/Rage Saw;Bass/Mid Growl;11.28;10.91;9.05
 Leads/Rage Saw;Bass/Reese Saws;20.16;15.65;19.23
+Leads/Rage Saw;Bass/Rubber Saw;13.68;12.07;13.64
+Leads/Rage Saw;Bass/Wobble Square;32.10;27.10;30.76
 Leads/Saw Lead;Leads/Soft Lead;21.89;21.54;15.99
+Leads/Saw Lead;Leads/Square Pluck Lead;10.51;10.39;10.20
 Leads/Saw Lead;Formant/Talking Vowel;25.97;25.52;19.58
+Leads/Saw Lead;Formant/Vocal Pad;26.83;25.54;23.84
+Leads/Saw Lead;Formant/Vox Chop;22.62;21.89;21.66
+Leads/Saw Lead;Particles/Drone Grains;32.73;31.56;31.09
 Leads/Saw Lead;Particles/Haze Cloud;21.99;20.96;20.23
 Leads/Saw Lead;Bass/Boom Edge;21.65;20.97;20.33
 Leads/Saw Lead;Bass/Boom Sine;33.07;32.36;28.75
 Leads/Saw Lead;Bass/Deep Sine;39.40;37.94;34.12
+Leads/Saw Lead;Bass/Growl Formant;33.98;33.23;27.70
 Leads/Saw Lead;Bass/Hard Boom;30.45;29.14;29.53
 Leads/Saw Lead;Bass/Mid Growl;16.85;16.66;14.44
 Leads/Saw Lead;Bass/Reese Saws;24.90;24.63;24.49
+Leads/Saw Lead;Bass/Rubber Saw;19.54;19.05;19.51
+Leads/Saw Lead;Bass/Wobble Square;35.07;34.26;33.90
+Leads/Soft Lead;Leads/Square Pluck Lead;23.40;18.92;21.79
 Leads/Soft Lead;Formant/Talking Vowel;14.74;14.39;13.30
+Leads/Soft Lead;Formant/Vocal Pad;19.20;18.42;18.53
+Leads/Soft Lead;Formant/Vox Chop;16.17;15.27;15.46
+Leads/Soft Lead;Particles/Drone Grains;24.87;23.95;23.62
 Leads/Soft Lead;Particles/Haze Cloud;20.50;17.00;19.27
 Leads/Soft Lead;Bass/Boom Edge;31.23;27.05;28.73
 Leads/Soft Lead;Bass/Boom Sine;24.65;23.94;22.56
 Leads/Soft Lead;Bass/Deep Sine;25.36;22.69;20.29
+Leads/Soft Lead;Bass/Growl Formant;22.39;22.32;18.79
 Leads/Soft Lead;Bass/Hard Boom;31.24;29.07;28.53
 Leads/Soft Lead;Bass/Mid Growl;17.82;12.25;15.38
 Leads/Soft Lead;Bass/Reese Saws;13.71;13.57;13.31
+Leads/Soft Lead;Bass/Rubber Saw;15.34;11.68;13.50
+Leads/Soft Lead;Bass/Wobble Square;22.06;21.64;20.98
+Leads/Square Pluck Lead;Formant/Talking Vowel;26.80;25.19;22.20
+Leads/Square Pluck Lead;Formant/Vocal Pad;28.79;27.41;25.98
+Leads/Square Pluck Lead;Formant/Vox Chop;21.61;20.34;20.12
+Leads/Square Pluck Lead;Particles/Drone Grains;33.43;32.58;32.19
+Leads/Square Pluck Lead;Particles/Haze Cloud;22.49;21.66;21.96
+Leads/Square Pluck Lead;Bass/Boom Edge;15.26;14.34;14.53
+Leads/Square Pluck Lead;Bass/Boom Sine;29.87;29.10;25.29
+Leads/Square Pluck Lead;Bass/Deep Sine;39.30;37.45;34.39
+Leads/Square Pluck Lead;Bass/Growl Formant;35.05;33.39;29.52
+Leads/Square Pluck Lead;Bass/Hard Boom;24.36;23.00;23.55
+Leads/Square Pluck Lead;Bass/Mid Growl;17.78;17.19;16.59
+Leads/Square Pluck Lead;Bass/Reese Saws;25.97;24.71;25.87
+Leads/Square Pluck Lead;Bass/Rubber Saw;20.36;20.23;20.27
+Leads/Square Pluck Lead;Bass/Wobble Square;36.21;34.53;35.02
+Formant/Talking Vowel;Formant/Vocal Pad;15.61;14.42;15.28
+Formant/Talking Vowel;Formant/Vox Chop;11.84;11.84;11.15
+Formant/Talking Vowel;Particles/Drone Grains;24.72;24.11;23.41
 Formant/Talking Vowel;Particles/Haze Cloud;20.31;17.71;19.22
 Formant/Talking Vowel;Bass/Boom Edge;31.81;27.56;28.51
 Formant/Talking Vowel;Bass/Boom Sine;28.03;27.77;25.89
 Formant/Talking Vowel;Bass/Deep Sine;28.97;27.50;23.71
+Formant/Talking Vowel;Bass/Growl Formant;19.86;19.04;15.21
 Formant/Talking Vowel;Bass/Hard Boom;33.45;32.42;30.77
 Formant/Talking Vowel;Bass/Mid Growl;19.90;15.08;18.41
 Formant/Talking Vowel;Bass/Reese Saws;16.55;15.58;15.82
+Formant/Talking Vowel;Bass/Rubber Saw;18.50;17.66;14.23
+Formant/Talking Vowel;Bass/Wobble Square;23.01;21.81;21.97
+Formant/Vocal Pad;Formant/Vox Chop;18.20;17.21;18.20
+Formant/Vocal Pad;Particles/Drone Grains;15.16;14.94;13.34
+Formant/Vocal Pad;Particles/Haze Cloud;20.58;17.92;19.49
+Formant/Vocal Pad;Bass/Boom Edge;34.73;31.90;32.06
+Formant/Vocal Pad;Bass/Boom Sine;26.22;25.81;24.58
+Formant/Vocal Pad;Bass/Deep Sine;25.04;23.06;19.22
+Formant/Vocal Pad;Bass/Growl Formant;16.02;11.57;9.24
+Formant/Vocal Pad;Bass/Hard Boom;33.57;32.03;31.04
+Formant/Vocal Pad;Bass/Mid Growl;23.42;20.05;22.24
+Formant/Vocal Pad;Bass/Reese Saws;14.31;14.15;13.12
+Formant/Vocal Pad;Bass/Rubber Saw;18.11;16.48;13.84
+Formant/Vocal Pad;Bass/Wobble Square;18.14;15.91;17.06
+Formant/Vox Chop;Particles/Drone Grains;27.65;27.40;26.38
+Formant/Vox Chop;Particles/Haze Cloud;19.42;18.91;18.10
+Formant/Vox Chop;Bass/Boom Edge;24.68;22.71;21.51
+Formant/Vox Chop;Bass/Boom Sine;26.06;24.91;23.31
+Formant/Vox Chop;Bass/Deep Sine;31.30;30.01;26.28
+Formant/Vox Chop;Bass/Growl Formant;23.21;22.56;18.03
+Formant/Vox Chop;Bass/Hard Boom;28.33;26.79;26.40
+Formant/Vox Chop;Bass/Mid Growl;18.73;17.93;17.57
+Formant/Vox Chop;Bass/Reese Saws;18.83;18.35;18.49
+Formant/Vox Chop;Bass/Rubber Saw;19.59;19.25;18.03
+Formant/Vox Chop;Bass/Wobble Square;26.68;25.83;25.49
+Particles/Drone Grains;Particles/Haze Cloud;23.92;22.82;22.41
+Particles/Drone Grains;Bass/Boom Edge;38.75;37.60;36.44
+Particles/Drone Grains;Bass/Boom Sine;27.61;25.61;25.71
+Particles/Drone Grains;Bass/Deep Sine;27.16;22.19;20.71
+Particles/Drone Grains;Bass/Growl Formant;22.07;20.27;19.06
+Particles/Drone Grains;Bass/Hard Boom;33.85;32.47;31.42
+Particles/Drone Grains;Bass/Mid Growl;27.84;27.06;26.89
+Particles/Drone Grains;Bass/Reese Saws;17.74;16.44;17.16
+Particles/Drone Grains;Bass/Rubber Saw;20.71;19.44;18.70
+Particles/Drone Grains;Bass/Wobble Square;21.23;18.58;20.24
 Particles/Haze Cloud;Bass/Boom Edge;26.31;25.19;25.17
 Particles/Haze Cloud;Bass/Boom Sine;30.28;28.88;26.66
 Particles/Haze Cloud;Bass/Deep Sine;35.20;34.10;29.26
+Particles/Haze Cloud;Bass/Growl Formant;28.44;27.71;22.55
 Particles/Haze Cloud;Bass/Hard Boom;30.26;28.39;27.95
 Particles/Haze Cloud;Bass/Mid Growl;16.84;15.62;16.32
 Particles/Haze Cloud;Bass/Reese Saws;20.36;19.25;19.98
+Particles/Haze Cloud;Bass/Rubber Saw;17.70;16.42;17.67
+Particles/Haze Cloud;Bass/Wobble Square;29.62;28.59;28.69
 Bass/Boom Edge;Bass/Boom Sine;33.05;30.36;28.11
 Bass/Boom Edge;Bass/Deep Sine;45.92;42.13;40.77
+Bass/Boom Edge;Bass/Growl Formant;40.73;37.19;35.12
 Bass/Boom Edge;Bass/Hard Boom;22.62;22.51;21.74
 Bass/Boom Edge;Bass/Mid Growl;22.42;21.34;21.05
 Bass/Boom Edge;Bass/Reese Saws;32.76;30.38;32.76
+Bass/Boom Edge;Bass/Rubber Saw;28.28;27.40;27.78
+Bass/Boom Edge;Bass/Wobble Square;42.22;38.78;41.08
 Bass/Boom Sine;Bass/Deep Sine;20.35;18.24;18.47
+Bass/Boom Sine;Bass/Growl Formant;22.46;22.20;22.11
 Bass/Boom Sine;Bass/Hard Boom;21.58;15.82;16.25
 Bass/Boom Sine;Bass/Mid Growl;29.66;24.74;25.35
 Bass/Boom Sine;Bass/Reese Saws;21.02;18.01;18.09
+Bass/Boom Sine;Bass/Rubber Saw;23.24;18.69;16.87
+Bass/Boom Sine;Bass/Wobble Square;22.12;21.73;21.39
+Bass/Deep Sine;Bass/Growl Formant;17.09;12.87;15.23
 Bass/Deep Sine;Bass/Hard Boom;39.33;34.26;34.88
 Bass/Deep Sine;Bass/Mid Growl;36.91;30.55;31.84
 Bass/Deep Sine;Bass/Reese Saws;21.88;13.81;16.58
+Bass/Deep Sine;Bass/Rubber Saw;28.50;21.59;20.18
+Bass/Deep Sine;Bass/Wobble Square;13.42;8.68;13.30
+Bass/Growl Formant;Bass/Hard Boom;36.39;32.96;32.71
+Bass/Growl Formant;Bass/Mid Growl;30.45;23.79;27.72
+Bass/Growl Formant;Bass/Reese Saws;16.00;11.61;12.89
+Bass/Growl Formant;Bass/Rubber Saw;22.87;17.79;16.00
+Bass/Growl Formant;Bass/Wobble Square;9.65;9.09;8.88
 Bass/Hard Boom;Bass/Mid Growl;27.14;25.63;25.68
 Bass/Hard Boom;Bass/Reese Saws;28.37;25.27;28.37
+Bass/Hard Boom;Bass/Rubber Saw;25.21;22.63;24.28
+Bass/Hard Boom;Bass/Wobble Square;37.30;33.27;35.89
 Bass/Mid Growl;Bass/Reese Saws;20.69;19.80;19.88
+Bass/Mid Growl;Bass/Rubber Saw;15.54;15.31;15.09
+Bass/Mid Growl;Bass/Wobble Square;30.81;27.51;29.52
+Bass/Reese Saws;Bass/Rubber Saw;11.57;11.05;7.57
+Bass/Reese Saws;Bass/Wobble Square;15.61;12.00;13.91
+Bass/Rubber Saw;Bass/Wobble Square;22.71;15.32;21.33

@@ -1,0 +1,23 @@
+{
+  "name": "Rubber Saw",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "octave": -1,
+    "padMorph": 45,
+    "padUnison": 0,
+    "cutoff": 350,
+    "keytrack": 30,
+    "reso": 65,
+    "fenvAmt": 85,
+    "fattack": 1,
+    "fdecay": 120,
+    "fsustain": 10,
+    "frelease": 150,
+    "attack": 1,
+    "decay": 400,
+    "sustain": 45,
+    "release": 120,
+    "level": 0
+  }
+}

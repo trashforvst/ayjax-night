@@ -1,0 +1,23 @@
+{
+  "name": "Round Pluck",
+  "family": "Plucks",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 15,
+    "padUnison": 0,
+    "cutoff": 700,
+    "keytrack": 40,
+    "reso": 8,
+    "fenvAmt": 30,
+    "fattack": 1,
+    "fdecay": 200,
+    "fsustain": 0,
+    "frelease": 300,
+    "attack": 1,
+    "decay": 700,
+    "sustain": 0,
+    "release": 300,
+    "click": 10,
+    "level": -4
+  }
+}

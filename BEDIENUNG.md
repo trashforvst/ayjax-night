@@ -11,16 +11,16 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **22 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and smooth
-  (muffled keys, soft pads, choirs, sub underneath), some hit harder. Too dark? Move the pad to the right (**MOOD**).
+- **42 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and smooth
+  (muffled keys, soft pads, choirs, sub underneath), some hit hard. Too dark? Move the pad to the right (**MOOD**).
   All are level-matched, so you compare sounds, not volume.
   | Group | Presets |
   |---|---|
-  | **Keys** | **Muffled Grand**, **Felt Night**, **Night Organ** (hollow organ, key click, slowly spinning speaker), **Dirty Organ** (overdriven organ, fast rotor, sub drawbar) |
-  | **Pads** | **Moonlit Pad**, **Slow Dusk**, **Warm Choir**, **Lucid Choir** (slow choir with reverse swells), **Velvet Strings**, **Particle Haze** (grain cloud over a dark pad), **Trance Saws**, **Rust Pad** (dark, resonant saw wall with a slow phaser) |
-  | **Plucks** | **Trance Arp**, **Square Stab** (hard, resonant square stab with echo) |
-  | **Leads** | **Soft Lead**, **Astral Lead** (singing saw lead with glide and long echoes), **Vowel Lead** (talking vowel lead), **Rage Lead** (one resonant saw, heavy drive, glide) |
-  | **Bass** | **Silk Sub**, **Night 808**, **Reese Bass** (detuned saws, slowly breathing filter, sub underneath), **Hard 808** (short, heavily driven 808 with a deep pitch drop) |
+  | **Keys** | **Muffled Grand**, **Felt Night**, **Night Organ** (hollow organ, key click, slowly spinning speaker), **Dirty Organ** (overdriven organ, fast rotor), **Tape Keys** (lo-fi piano an octave up, wobbling tape), **Felt Choir** (felt piano with a soft choir behind it) |
+  | **Pads** | **Moonlit Pad**, **Slow Dusk**, **Warm Choir**, **Lucid Choir**, **Velvet Strings**, **Particle Haze**, **Trance Saws**, **Rust Pad** (dark resonant saw wall), **Angel Choir** (bright aah choir with shimmer), **Vocal Pad** (deep moving vowel pad), **Metal Dream** (hollow pad through a resonant comb), **Pump Pad** (swarm of sines pumping in time), **Haunted Pad** (ring modulated, with reverse swells), **Reverse Pad** (high airy pad that swells in backwards), **Deep Drone** (low grain drone, very slow movement) |
+  | **Plucks** | **Trance Arp**, **Square Stab**, **Night Arp** (deep soft arp, random, triplets), **Round Pluck** (round, warm pluck with echo), **Glitch Choir** (choir stab chopped into triplets), **Vox Chop** (short vowel chops with echo) |
+  | **Leads** | **Soft Lead**, **Astral Lead**, **Vowel Lead**, **Rage Lead** (one resonant saw, heavy drive), **Whistle Lead** (high sine with long glide and echoes), **Acid Lead** (squelchy resonant saw), **Shift Lead** (soft lead with an eerie frequency shift), **Square Lead** (short square lead with dotted echo) |
+  | **Bass** | **Silk Sub**, **Night 808**, **Reese Bass**, **Hard 808**, **Growl Bass** (driven vowel bass over a sub), **Rubber Bass** (bouncy resonant bass), **Wobble Bass** (square bass wobbling in time) |
 - **Built in layers, like expensive presets:** body, character and air on separate layers, with the low end cut from the
   upper layer so nothing gets muddy. The basses carry overtones so they stay audible on phone speakers.
 - **No two presets sound alike** – not even when you move the pad, GRIT, MOTION, BLEND or the card knobs a bit.
@@ -53,20 +53,20 @@ Small dots on any slider or knob show where the pad and the sliders are pushing 
 ## Sound A and Sound B (left)
 Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
 Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
-There are 29 sounds, and every one sounds clearly different from all the others
+There are 46 sounds, and every one sounds clearly different from all the others
 (tested: also when you turn the three knobs of the card or move the pad a bit). Every preset is built from these sounds.
 
 | Group | Sounds |
 |---|---|
-| **Piano** | Felt Night, Muffled Grand |
+| **Piano** | Felt Night, Muffled Grand, Tape Piano |
 | **Organ** | Dirty Drawbar, Hollow Drawbar, Sine Drawbar, Sub Drawbar |
-| **Plucks** | Square Stab, Stab Shine, Trance Pluck |
-| **Pads** | Moonlit Pad, Rust Saws, Slow Dusk, Sub, Supersaw, Velvet Ensemble |
-| **Choirs** | Breath Air, Slow Choir, Warm Choir |
-| **Leads** | Rage Saw, Saw Lead, Soft Lead |
-| **Formant** | Talking Vowel |
-| **Particles** | Haze Cloud |
-| **Bass** | Boom Edge, Boom Sine, Deep Sine, Hard Boom, Mid Growl, Reese Saws |
+| **Plucks** | Night Pluck, Round Pluck, Square Stab, Stab Shine, Trance Pluck |
+| **Pads** | High Air Pad, Hollow Pulse Pad, Moonlit Pad, Rust Saws, Sine Swarm, Slow Dusk, Sub, Supersaw, Velvet Ensemble |
+| **Choirs** | Aah Choir, Breath Air, Choir Bed, Choir Stab, Slow Choir, Warm Choir |
+| **Leads** | Acid Saw, Rage Saw, Saw Lead, Soft Lead, Square Pluck Lead |
+| **Formant** | Talking Vowel, Vocal Pad, Vox Chop |
+| **Particles** | Drone Grains, Haze Cloud |
+| **Bass** | Boom Edge, Boom Sine, Deep Sine, Growl Formant, Hard Boom, Mid Growl, Reese Saws, Rubber Saw, Wobble Square |
 
 Each card tells you in one line what kind of sound it is, and the little picture shows what the three knobs do:
 
@@ -131,7 +131,7 @@ Click **EDIT** again (or press Esc) to go back.
   with DRIFT PITCH also a hint of tuning. Chords sound fuller and never machine-like.
 - **Mod wheel:** always does something – it pushes the pad brighter (MOOD).
 - **Phone-proof bass:** the bass presets carry overtones, so your 808 and sub stay audible on phone and laptop speakers.
-- **Mono-safe:** no stereo tricks that disappear when the track is played in mono.
+- **Mono-safe:** no stereo tricks that disappear when the track is played in mono; echoes carry no low end, so the bass stays centred.
 - **Clean peaks:** the output limiter leaves headroom for inter-sample peaks, so nothing clips after export.
 - Every preset is checked by measurement: mono low end, no harsh whistling resonances, movement on held notes,
   no clipping, playable across the whole keyboard, responds to velocity and the mod wheel.

@@ -1,0 +1,20 @@
+{
+  "name": "Vox Chop",
+  "family": "Formant",
+  "params": {
+    "engine": "FORMANT",
+    "voxVowel": 50,
+    "voxFormant": 60,
+    "voxMove": 80,
+    "cutoff": 3000,
+    "keytrack": 30,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 2,
+    "decay": 450,
+    "sustain": 15,
+    "release": 150,
+    "lowcut": 150,
+    "level": 0
+  }
+}

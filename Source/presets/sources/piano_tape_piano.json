@@ -1,0 +1,20 @@
+{
+  "name": "Tape Piano",
+  "family": "Piano",
+  "params": {
+    "engine": "KEYS",
+    "octave": 1,
+    "keysTone": 50,
+    "keysWarm": 90,
+    "keysDecay": 3,
+    "cutoff": 3000,
+    "keytrack": 40,
+    "reso": 0,
+    "fenvAmt": 0,
+    "attack": 1,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 500,
+    "level": -3
+  }
+}

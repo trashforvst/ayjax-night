@@ -4,11 +4,11 @@ Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – o
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
 **Stand: v5 (Klangqualität)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
-wählt man pro Sound einen von 29 fertigen Klängen (statt das Instrument umzuschalten),
+wählt man pro Sound einen von 46 fertigen Klängen (statt das Instrument umzuschalten),
 Pitch-Hüllkurve, LOW CUT und CLICK je Sound, Bass mono unter ~140 Hz, analoge Toleranzen pro Stimme, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-22 Werkspresets in fünf Gruppen (Keys, Pads, Plucks, Leads, Bass; geschichtet nach Rollen, nach Probehören ausgesiebt, einige aggressiv) mit Browser,
+42 Werkspresets in fünf Gruppen (Keys, Pads, Plucks, Leads, Bass; geschichtet nach Rollen, nach Probehören ausgesiebt, einige aggressiv) mit Browser,
 ARP (Arpeggiator im Takt), PUMP (Sidechain-Pumpen im Takt) und VIBRATO (setzt nach dem Anschlag ein), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
@@ -86,7 +86,7 @@ Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetB
 Tests/                     Test-Programm ohne Oberfläche; HostCheck/ = lädt das fertige VST3 wie eine DAW
 Tools/make_presets.py      erzeugt die älteren Werkspresets (ohne die in removed_presets.txt)
 Tools/make_presets_v4.py   erzeugt die Ausgangswerte der v4-Werkspresets
-Tools/make_presets_v5.py   erzeugt die Ausgangswerte der neuen, geschichteten Presets (v5, v5b) samt ihrer Klänge und Makro-Abweichungen
+Tools/make_presets_v5.py   erzeugt die Ausgangswerte der neuen, geschichteten Presets (v5, v5b, v6) samt ihrer Klänge und Makro-Abweichungen
 Tools/edit_preset.py       ändert ein Werkspreset und zieht den passenden Klang (Sound A/B) mit
 Tools/fit_reference.py     passt die Klangfarbe an Referenz-Fingerabdrücke an (reference_prints.json, ohne Audio)
 Tools/select_distinct.py   wählt aus dem Ähnlichkeits-Bericht eine Menge klar verschiedener Presets oder Klänge

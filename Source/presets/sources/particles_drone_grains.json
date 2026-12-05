@@ -1,0 +1,21 @@
+{
+  "name": "Drone Grains",
+  "family": "Particles",
+  "params": {
+    "engine": "GRAIN",
+    "octave": -1,
+    "grainDensity": 80,
+    "grainSize": 90,
+    "grainSpread": 40,
+    "cutoff": 2400,
+    "keytrack": 30,
+    "reso": 10,
+    "fenvAmt": 0,
+    "attack": 2000,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 4000,
+    "lowcut": 60,
+    "level": -4
+  }
+}

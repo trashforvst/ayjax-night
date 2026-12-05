@@ -1,0 +1,22 @@
+{
+  "name": "Acid Saw",
+  "family": "Leads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 45,
+    "padUnison": 0,
+    "cutoff": 500,
+    "keytrack": 40,
+    "reso": 55,
+    "fenvAmt": 60,
+    "fattack": 1,
+    "fdecay": 250,
+    "fsustain": 10,
+    "frelease": 200,
+    "attack": 1,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 150,
+    "level": -4
+  }
+}

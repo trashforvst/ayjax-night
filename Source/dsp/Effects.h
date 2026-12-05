@@ -151,7 +151,7 @@ namespace ayx::dsp
             timeS = -1.f;
             reset();
         }
-        void reset() noexcept { lineL.clear(); lineR.clear(); lpL = lpR = hpL = hpR = hpxL = hpxR = 0.f; }
+        void reset() noexcept { lineL.clear(); lineR.clear(); lpL = lpR = hpL = hpR = hpxL = hpxR = 0.f; ix1 = iy1 = ix2 = iy2 = 0.f; }
 
         // fügt die Echos (mal mix) zu l/r hinzu. timeSec 0.01..2.5, feedback 0..0.95, tone 0..1 (mehr = dunkler)
         void process (float* l, float* r, int n, float mix, float timeSec, float feedback, float tone) noexcept
@@ -161,6 +161,7 @@ namespace ayx::dsp
             const float glide = 1.f - std::exp (-1.f / (0.08f * sr));
             const float lpC = std::exp (-twoPi * (16000.f * std::pow (0.12f, tone)) / sr);
             const float hpC = std::exp (-twoPi * 120.f / sr);
+            const float inC = std::exp (-twoPi * 150.f / sr);
             mixS.set (mix, n);
             for (int i = 0; i < n; ++i)
             {
@@ -172,7 +173,10 @@ namespace ayx::dsp
                 const float hl = hpC * (hpL + lpL - hpxL); hpxL = lpL; hpL = hl;
                 lpR = yl + (lpR - yl) * lpC;
                 const float hr = hpC * (hpR + lpR - hpxR); hpxR = lpR; hpR = hr;
-                const float in = 0.5f * (l[i] + r[i]);
+                // Eingang ohne Tiefen (2 x einpolig bei 150 Hz): Echos links/rechts würden sonst den Bass breit machen
+                const float x = 0.5f * (l[i] + r[i]);
+                const float y1 = inC * (iy1 + x - ix1); ix1 = x; iy1 = y1;
+                const float in = inC * (iy2 + y1 - ix2); ix2 = y1; iy2 = in;
                 lineL.push (in + feedback * hl);
                 lineR.push (hr);
                 const float m = mixS.next();
@@ -185,6 +189,7 @@ namespace ayx::dsp
         float sr = 48000.f, timeS = -1.f;
         Line lineL, lineR;
         float lpL = 0.f, lpR = 0.f, hpL = 0.f, hpR = 0.f, hpxL = 0.f, hpxR = 0.f;
+        float ix1 = 0.f, iy1 = 0.f, ix2 = 0.f, iy2 = 0.f;
         Interp mixS;
     };
 

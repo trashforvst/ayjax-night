@@ -1,46 +1,86 @@
   16.1  Keys/Muffled Grand  ->  Pads/Warm Choir
   20.0  Keys/Felt Night  ->  Keys/Muffled Grand
-  11.8  Keys/Night Organ  ->  Plucks/Square Stab
+  11.6  Keys/Night Organ  ->  Plucks/Square Stab
   11.9  Keys/Dirty Organ  ->  Keys/Night Organ
-  15.0  Pads/Moonlit Pad  ->  Pads/Warm Choir
+  22.3  Keys/Tape Keys  ->  Keys/Felt Choir
+  11.6  Keys/Felt Choir  ->  Leads/Acid Lead
+  13.9  Pads/Moonlit Pad  ->  Pads/Haunted Pad
   11.4  Pads/Slow Dusk  ->  Pads/Lucid Choir
   15.0  Pads/Warm Choir  ->  Pads/Moonlit Pad
-  10.8  Pads/Trance Saws  ->  Plucks/Square Stab
-  11.4  Pads/Lucid Choir  ->  Pads/Slow Dusk
-  13.0  Pads/Particle Haze  ->  Pads/Slow Dusk
-  13.8  Pads/Velvet Strings  ->  Pads/Trance Saws
+  11.2  Pads/Trance Saws  ->  Plucks/Glitch Choir
+  10.0  Pads/Lucid Choir  ->  Pads/Vocal Pad
+  12.9  Pads/Particle Haze  ->  Pads/Slow Dusk
+  10.7  Pads/Velvet Strings  ->  Pads/Metal Dream
   13.7  Pads/Rust Pad  ->  Pads/Slow Dusk
-  13.5  Plucks/Trance Arp  ->  Keys/Night Organ
-  10.8  Plucks/Square Stab  ->  Pads/Trance Saws
-  14.7  Leads/Soft Lead  ->  Leads/Vowel Lead
-  16.4  Leads/Astral Lead  ->  Leads/Rage Lead
-  14.6  Leads/Vowel Lead  ->  Pads/Lucid Choir
-  13.0  Leads/Rage Lead  ->  Pads/Trance Saws
-  13.4  Bass/Silk Sub  ->  Bass/Reese Bass
+  11.2  Pads/Angel Choir  ->  Pads/Reverse Pad
+  10.7  Pads/Metal Dream  ->  Pads/Velvet Strings
+  16.5  Pads/Pump Pad  ->  Leads/Shift Lead
+  13.6  Pads/Haunted Pad  ->  Pads/Vocal Pad
+  11.2  Pads/Reverse Pad  ->  Pads/Angel Choir
+  15.2  Pads/Deep Drone  ->  Pads/Warm Choir
+  10.0  Pads/Vocal Pad  ->  Pads/Lucid Choir
+  13.2  Plucks/Trance Arp  ->  Keys/Night Organ
+  11.6  Plucks/Square Stab  ->  Keys/Night Organ
+  13.5  Plucks/Night Arp  ->  Pads/Slow Dusk
+  17.4  Plucks/Round Pluck  ->  Bass/Hard 808
+  11.2  Plucks/Glitch Choir  ->  Pads/Trance Saws
+  14.2  Plucks/Vox Chop  ->  Leads/Shift Lead
+  12.9  Leads/Soft Lead  ->  Leads/Acid Lead
+  13.5  Leads/Astral Lead  ->  Leads/Square Lead
+  14.8  Leads/Vowel Lead  ->  Pads/Lucid Choir
+  12.7  Leads/Rage Lead  ->  Pads/Trance Saws
+  16.3  Leads/Whistle Lead  ->  Leads/Astral Lead
+  11.6  Leads/Acid Lead  ->  Keys/Felt Choir
+  14.2  Leads/Shift Lead  ->  Plucks/Vox Chop
+  13.5  Leads/Square Lead  ->  Leads/Astral Lead
+  10.4  Bass/Silk Sub  ->  Bass/Rubber Bass
   16.5  Bass/Night 808  ->  Bass/Hard 808
   13.4  Bass/Reese Bass  ->  Bass/Silk Sub
   16.5  Bass/Hard 808  ->  Bass/Night 808
+  12.4  Bass/Growl Bass  ->  Bass/Wobble Bass
+  10.4  Bass/Rubber Bass  ->  Bass/Silk Sub
+  12.4  Bass/Wobble Bass  ->  Bass/Growl Bass
 
 --- gedreht: kleinster Abstand je Eintrag ---
   11.3  Keys/Muffled Grand
-  10.6  Keys/Felt Night
-  10.4  Keys/Night Organ
+   9.6  Keys/Felt Night
+  10.3  Keys/Night Organ
    9.9  Keys/Dirty Organ
+  14.6  Keys/Tape Keys
+   9.7  Keys/Felt Choir
   10.4  Pads/Moonlit Pad
-   8.1  Pads/Slow Dusk
-  13.0  Pads/Warm Choir
+   8.0  Pads/Slow Dusk
+  10.8  Pads/Warm Choir
    8.6  Pads/Trance Saws
-  10.8  Pads/Lucid Choir
-  11.2  Pads/Particle Haze
-  11.5  Pads/Velvet Strings
+   8.2  Pads/Lucid Choir
+  11.0  Pads/Particle Haze
+   9.5  Pads/Velvet Strings
   12.3  Pads/Rust Pad
-   9.3  Plucks/Trance Arp
-   9.6  Plucks/Square Stab
-  10.1  Leads/Soft Lead
-  14.5  Leads/Astral Lead
-  13.0  Leads/Vowel Lead
-   9.8  Leads/Rage Lead
-  11.1  Bass/Silk Sub
+   8.9  Pads/Angel Choir
+   8.8  Pads/Metal Dream
+  11.2  Pads/Pump Pad
+   8.7  Pads/Haunted Pad
+   9.0  Pads/Reverse Pad
+  13.4  Pads/Deep Drone
+   9.4  Pads/Vocal Pad
+   9.0  Plucks/Trance Arp
+  10.3  Plucks/Square Stab
+  11.0  Plucks/Night Arp
+  14.3  Plucks/Round Pluck
+  10.8  Plucks/Glitch Choir
+  11.9  Plucks/Vox Chop
+  10.3  Leads/Soft Lead
+  12.0  Leads/Astral Lead
+  11.8  Leads/Vowel Lead
+   9.6  Leads/Rage Lead
+  11.2  Leads/Whistle Lead
+   9.9  Leads/Acid Lead
+  10.3  Leads/Shift Lead
+  11.1  Leads/Square Lead
+   9.5  Bass/Silk Sub
   14.4  Bass/Night 808
-  12.2  Bass/Reese Bass
-  15.2  Bass/Hard 808
+  11.8  Bass/Reese Bass
+  15.3  Bass/Hard 808
+  10.1  Bass/Growl Bass
+   9.6  Bass/Rubber Bass
+   8.2  Bass/Wobble Bass

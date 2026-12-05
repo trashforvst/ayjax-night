@@ -204,6 +204,27 @@ Dazu korrigiert durch die Qualitätsprüfung:
 | Square Stab | Plucks | resonanter Puls-Stich mit Filter-Zupfer, Verzerrung, punktiertes Echo, Glanz +1 Okt. |
 | Dirty Organ | Keys | weiche Säge mit Unison, Resonanz, Tastenklick, Band-Verzerrung 80, schneller Rotor 6.8 Hz, 16-Fuß-Sinus |
 
+## 5. Die 20 neuen Sounds (v6) und was dabei gelernt wurde
+
+Richtung nach dem Probehören: weich, warm, gehalten (Orgel, Chöre, Flächen, dunkle Leads, Bässe), dazu einige aggressive. Keine Glocken, keine Karplus-Zupfer, keine E-Piano-Zungen.
+
+| Gruppe | neu |
+|---|---|
+| Keys | Tape Keys, Felt Choir |
+| Pads | Angel Choir, Vocal Pad, Metal Dream, Pump Pad, Haunted Pad, Reverse Pad, Deep Drone |
+| Plucks | Night Arp, Round Pluck, Glitch Choir, Vox Chop |
+| Leads | Whistle Lead, Acid Lead, Shift Lead, Square Lead |
+| Bass | Growl Bass, Rubber Bass, Wobble Bass |
+
+Lehren:
+- **Nur einen Effekt anders reicht nicht.** Ein vorhandener Klang mit Comb, Pumpen, Stutter oder Reverse fiel in der Ähnlichkeitsprüfung fast immer neben sein Original (Supersaw + Pumpen ~ Trance Saws, Velvet + Reverse ~ Velvet Strings, Square Stab + Stutter ~ Square Stab). Gut funktioniert hat ein eigener Grundklang: Sinus-Schwarm statt Säge zum Pumpen, Chor-Stich statt Puls-Stich zum Zerhacken, hoher Luft-Pad zum Reverse.
+- Ein vorhandener Klang als Schicht geht, wenn das Preset sonst klar anders ist: Felt Choir (Klavier + Chor), Whistle Lead (Sinus-Zugriegel + Glide + Echos), Haunted Pad (Ring + Reverse, aber erst ab 40 % Ring).
+- Register trennt zuverlässig: Tape Piano eine Oktave höher, Vocal Pad eine Oktave tiefer.
+- **Echos ohne Tiefen:** Der Ping-Pong-Eingang hat jetzt einen Hochpass bei 150 Hz. Sonst macht jedes Echo links oder rechts den Bass breit, und die Bass-mono-Stufe kann bei 100 Hz nur −12 dB abziehen.
+- **Bass mono bei Leads** wird an der Melodie gemessen, nicht am Akkord. Ein MONO-Lead spielt im Akkord sonst den tiefsten Ton (C2), den er in echt nie spielt.
+- Die Bass-mono-Frequenz bleibt bei 140 Hz. Bei 175 Hz klangen tiefe Noten mit Stereo-Verstimmung (BELL, E1) in Mono hörbar verstimmt (7 Cent).
+- Kurze Klänge mit Stutter (Glitch Choir) sind sehr leise. Mehr Sustain hilft, wenn der Pegel-Abgleich schon bei +6 dB steht.
+
 ## Quellen
 
 - MusicRadar, „10 ways to design better synth patches“ (Effekte veredeln, nicht erschaffen)

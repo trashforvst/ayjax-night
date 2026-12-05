@@ -1,0 +1,19 @@
+{
+  "name": "Hollow Pulse Pad",
+  "family": "Pads",
+  "params": {
+    "engine": "PAD",
+    "padMorph": 100,
+    "padUnison": 0,
+    "cutoff": 3000,
+    "keytrack": 30,
+    "reso": 5,
+    "fenvAmt": 0,
+    "attack": 400,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 2500,
+    "lowcut": 150,
+    "level": -4
+  }
+}

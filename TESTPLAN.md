@@ -4,12 +4,21 @@ Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 765 Prüfungen, 0 Fehler |
-| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 235 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 1093 Prüfungen, 0 Fehler |
+| `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 446 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
-| `Docs/Pegel.txt` | Lautheit aller 22 Presets | alle −20 LUFS ±0.5 |
+| `Docs/Pegel.txt` | Lautheit aller 42 Presets | alle −20 LUFS ±0.5 |
 | `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: 20 weitere Sounds (05.12.2026)
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Presets | 20 neu (Tape Keys, Felt Choir, Angel Choir, Vocal Pad, Metal Dream, Pump Pad, Haunted Pad, Reverse Pad, Deep Drone, Night Arp, Round Pluck, Glitch Choir, Vox Chop, Whistle Lead, Acid Lead, Shift Lead, Square Lead, Growl Bass, Rubber Bass, Wobble Bass) | 42 Presets, 46 Klänge, alle verschieden (auch gedreht), Pegel −20 LUFS ±0.5 |
+| Qualität | alle Regeln für 42 Presets | 446 Prüfungen, 0 Fehler |
+| Delay | Eingang mit Hochpass 150 Hz (Echos machen den Bass nicht breit) | grün |
+| Bass mono (Leads) | an der Melodie gemessen statt am Akkord | grün |
 
 ## Neu: nach dem Probehören (05.12.2026)
 

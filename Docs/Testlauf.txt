@@ -16,6 +16,14 @@
     ok    Dirty Organ: Pegel ok (Spitze -12.7 dBFS)
     ok    Dirty Organ: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Dirty Organ: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Tape Keys: keine NaN/Inf
+    ok    Tape Keys: Pegel ok (Spitze -8.2 dBFS)
+    ok    Tape Keys: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Tape Keys: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Felt Choir: keine NaN/Inf
+    ok    Felt Choir: Pegel ok (Spitze -11.3 dBFS)
+    ok    Felt Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Felt Choir: keine Haenger-Noten (aktive Stimmen 0)
     ok    Moonlit Pad: keine NaN/Inf
     ok    Moonlit Pad: Pegel ok (Spitze -15.9 dBFS)
     ok    Moonlit Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -37,31 +45,75 @@
     ok    Lucid Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Lucid Choir: keine Haenger-Noten (aktive Stimmen 0)
     ok    Particle Haze: keine NaN/Inf
-    ok    Particle Haze: Pegel ok (Spitze -13.1 dBFS)
+    ok    Particle Haze: Pegel ok (Spitze -12.9 dBFS)
     ok    Particle Haze: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Particle Haze: keine Haenger-Noten (aktive Stimmen 0)
     ok    Velvet Strings: keine NaN/Inf
-    ok    Velvet Strings: Pegel ok (Spitze -14.7 dBFS)
+    ok    Velvet Strings: Pegel ok (Spitze -14.3 dBFS)
     ok    Velvet Strings: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Velvet Strings: keine Haenger-Noten (aktive Stimmen 0)
     ok    Rust Pad: keine NaN/Inf
     ok    Rust Pad: Pegel ok (Spitze -10.7 dBFS)
     ok    Rust Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Rust Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Angel Choir: keine NaN/Inf
+    ok    Angel Choir: Pegel ok (Spitze -12.4 dBFS)
+    ok    Angel Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Angel Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Metal Dream: keine NaN/Inf
+    ok    Metal Dream: Pegel ok (Spitze -13.6 dBFS)
+    ok    Metal Dream: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Metal Dream: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Pump Pad: keine NaN/Inf
+    ok    Pump Pad: Pegel ok (Spitze -13.9 dBFS)
+    ok    Pump Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Pump Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Haunted Pad: keine NaN/Inf
+    ok    Haunted Pad: Pegel ok (Spitze -10.9 dBFS)
+    ok    Haunted Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Haunted Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Reverse Pad: keine NaN/Inf
+    ok    Reverse Pad: Pegel ok (Spitze -16.6 dBFS)
+    ok    Reverse Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Reverse Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Deep Drone: keine NaN/Inf
+    ok    Deep Drone: Pegel ok (Spitze -18.0 dBFS)
+    ok    Deep Drone: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Deep Drone: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Vocal Pad: keine NaN/Inf
+    ok    Vocal Pad: Pegel ok (Spitze -16.9 dBFS)
+    ok    Vocal Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Vocal Pad: keine Haenger-Noten (aktive Stimmen 0)
     ok    Trance Arp: keine NaN/Inf
-    ok    Trance Arp: Pegel ok (Spitze -7.3 dBFS)
+    ok    Trance Arp: Pegel ok (Spitze -7.6 dBFS)
     ok    Trance Arp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Trance Arp: keine Haenger-Noten (aktive Stimmen 0)
     ok    Square Stab: keine NaN/Inf
     ok    Square Stab: Pegel ok (Spitze -10.8 dBFS)
     ok    Square Stab: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Square Stab: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Night Arp: keine NaN/Inf
+    ok    Night Arp: Pegel ok (Spitze -11.6 dBFS)
+    ok    Night Arp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Night Arp: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Round Pluck: keine NaN/Inf
+    ok    Round Pluck: Pegel ok (Spitze -9.3 dBFS)
+    ok    Round Pluck: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Round Pluck: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Glitch Choir: keine NaN/Inf
+    ok    Glitch Choir: Pegel ok (Spitze -10.9 dBFS)
+    ok    Glitch Choir: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Glitch Choir: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Vox Chop: keine NaN/Inf
+    ok    Vox Chop: Pegel ok (Spitze -11.7 dBFS)
+    ok    Vox Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Vox Chop: keine Haenger-Noten (aktive Stimmen 0)
     ok    Soft Lead: keine NaN/Inf
     ok    Soft Lead: Pegel ok (Spitze -16.6 dBFS)
     ok    Soft Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Soft Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    Astral Lead: keine NaN/Inf
-    ok    Astral Lead: Pegel ok (Spitze -14.7 dBFS)
+    ok    Astral Lead: Pegel ok (Spitze -14.9 dBFS)
     ok    Astral Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Astral Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    Vowel Lead: keine NaN/Inf
@@ -69,9 +121,25 @@
     ok    Vowel Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Vowel Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    Rage Lead: keine NaN/Inf
-    ok    Rage Lead: Pegel ok (Spitze -13.2 dBFS)
+    ok    Rage Lead: Pegel ok (Spitze -13.0 dBFS)
     ok    Rage Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Rage Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Whistle Lead: keine NaN/Inf
+    ok    Whistle Lead: Pegel ok (Spitze -13.9 dBFS)
+    ok    Whistle Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Whistle Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Acid Lead: keine NaN/Inf
+    ok    Acid Lead: Pegel ok (Spitze -14.2 dBFS)
+    ok    Acid Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Acid Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Shift Lead: keine NaN/Inf
+    ok    Shift Lead: Pegel ok (Spitze -13.7 dBFS)
+    ok    Shift Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Shift Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Square Lead: keine NaN/Inf
+    ok    Square Lead: Pegel ok (Spitze -12.5 dBFS)
+    ok    Square Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Square Lead: keine Haenger-Noten (aktive Stimmen 0)
     ok    Silk Sub: keine NaN/Inf
     ok    Silk Sub: Pegel ok (Spitze -10.3 dBFS)
     ok    Silk Sub: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -88,6 +156,18 @@
     ok    Hard 808: Pegel ok (Spitze -8.3 dBFS)
     ok    Hard 808: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Hard 808: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Growl Bass: keine NaN/Inf
+    ok    Growl Bass: Pegel ok (Spitze -18.4 dBFS)
+    ok    Growl Bass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Growl Bass: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Rubber Bass: keine NaN/Inf
+    ok    Rubber Bass: Pegel ok (Spitze -7.5 dBFS)
+    ok    Rubber Bass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Rubber Bass: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Wobble Bass: keine NaN/Inf
+    ok    Wobble Bass: Pegel ok (Spitze -11.8 dBFS)
+    ok    Wobble Bass: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Wobble Bass: keine Haenger-Noten (aktive Stimmen 0)
     ok    BELL: keine NaN/Inf
     ok    BELL: nie mehr als 16 Stimmen (16)
     ok    BELL: Mono spielt eine Stimme (+1 beim Ausblenden) (1)
@@ -253,7 +333,7 @@
     ok    Minimum: keine NaN/Inf
     ok    Minimum: keine Uebersteuerung (-240.0 dBFS)
     ok    Maximum: keine NaN/Inf
-    ok    Maximum: keine Uebersteuerung (-0.8 dBFS)
+    ok    Maximum: keine Uebersteuerung (-0.7 dBFS)
     ok    BELL Zufall (3750 Bloecke): keine NaN/Inf
     ok    BELL Zufall: keine Uebersteuerung (-0.9 dBFS)
     ok    BELL Zufall: kein Gleichanteil (-0.00003)
@@ -298,7 +378,7 @@
     ok    Speichern schreibt die aktuelle Version
     ok    Muell-Daten werden ignoriert
     ok    unbekannte Makro-Eintraege werden uebersprungen
-    ok    Werkspresets geladen: 22
+    ok    Werkspresets geladen: 42
     ok    Preset-Namen eindeutig
     ok    keine Kuenstler- oder Markennamen in Presets
     ok    Parser: unbekannter Parameter wird erkannt
@@ -349,7 +429,7 @@
     ok    CHORUS aus: Klang unveraendert (Abweichung 0.00000000)
     ok    CHORUS an: wirkt (Abweichung -12.7 dB)
     ok    DELAY aus: Klang unveraendert (Abweichung 0.00000000)
-    ok    DELAY an: wirkt (Abweichung -15.1 dB)
+    ok    DELAY an: wirkt (Abweichung -15.3 dB)
     ok    HALL aus: Klang unveraendert (Abweichung 0.00000000)
     ok    HALL an: wirkt (Abweichung -15.2 dB)
     ok    SHIMMER aus: Klang unveraendert (Abweichung 0.00000000)
@@ -357,7 +437,7 @@
     ok    REVERSE aus: Klang unveraendert (Abweichung 0.00000000)
     ok    REVERSE an: wirkt (Abweichung -15.1 dB)
     ok    alle Effekte am Anschlag: endlich und begrenzt (Spitze -0.54 dBFS)
-    ok    alle Effekte am Anschlag: klingt aus (-11.1 -> -113.2 dB)
+    ok    alle Effekte am Anschlag: klingt aus (-11.2 -> -113.7 dB)
     ok    Effekte im Spiel umschalten: groesster Sprung 0.0042 (ohne Umschalten 0.0041)
 
 == Spielhilfen: Scale Lock, Akkorde, Strum, Humanize, MIDI Learn
@@ -392,9 +472,9 @@
     ok    Modulationsrad oeffnet MOOD (Filter 0.067 -> 0.667)
 
 == Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
-    ok    mindestens 8 Werkspresets (22)
-    ok    1-20 Presets je Kategorie: Keys 4  Pads 8  Plucks 2  Leads 4  Bass 4  
-    ok    alle Preset-Dateien geladen: 22 von 22
+    ok    mindestens 8 Werkspresets (42)
+    ok    1-20 Presets je Kategorie: Keys 6  Pads 15  Plucks 6  Leads 8  Bass 7  
+    ok    alle Preset-Dateien geladen: 42 von 42
     ok    alle Presets klingen bei Makros 0 % und 100 % ()
     ok    eigenes Preset gespeichert: My Night  Test.json 
     ok    gleicher Name: nicht ohne Nachfrage ueberschrieben
@@ -406,7 +486,7 @@
     ok    Favorit entfernen
     ok    loeschen 
     ok    kaputte Preset-Datei wird uebersprungen
-    ok    Pfeiltasten: alle 22 Presets, dann wieder das erste
+    ok    Pfeiltasten: alle 42 Presets, dann wieder das erste
     ok    Preset-Wechsel nach 16 ms
     ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0092, normal 0.0092)
     ok    neues Preset ist aktiv
@@ -432,15 +512,15 @@
     ok    ATMOS WIND: hörbar beim Spielen (-21.3 dB), danach still
     ok    ATMOS TAPE: hörbar beim Spielen (-24.8 dB), danach still
     ok    ATMOS STATIC: hörbar beim Spielen (-21.2 dB), danach still
-    ok    Preset-Suche: alle 22, "pad" 8, "night" 3, Unsinn 0
+    ok    Preset-Suche: alle 42, "pad" 15, "night" 4, Unsinn 0
 
 == v3: TINE, Pitch-Huellkurve, WARP
     ok    TINE: harter Anschlag hat mehr Obertoene (-20.4 -> -10.3 dB)
     ok    TINE: BARK laesst hart gespielte Toene bellen (-10.3 -> -0.3 dB)
     ok    TINE: Filzdaempfer beim Loslassen (208.9 dB leiser nach 0.6 s)
     ok    TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)
-    ok    Klaenge: alle Dateien geladen (29 von 29)
-    ok    Klaenge: Namen eindeutig: Piano 2  Organ 4  Plucks 3  Pads 6  Choirs 3  Leads 3  Formant 1  Particles 1  Bass 6  
+    ok    Klaenge: alle Dateien geladen (46 von 46)
+    ok    Klaenge: Namen eindeutig: Piano 3  Organ 4  Plucks 5  Pads 9  Choirs 6  Leads 5  Formant 3  Particles 2  Bass 9  
     ok    Klaenge: jeder Preset-Sound ist in der Liste 
     ok    Klaenge: Preset zeigt den Namen seines Klangs (Muffled Grand)
     ok    Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)
@@ -487,8 +567,8 @@
     ok    PUMP: Pegel-Schwankung ohne 2.1 dB, mit 80 % 13.5 dB
     ok    PUMP 100 %: ohne Knacken (groesster Sprung 0.0003)
     ok    VIBRATO 40 ct: nach dem Einsetzen +/-41.1 ct, kurz nach dem Anschlag hoechstens 2.8 ct
-    ok    weich: Astral Lead - Anstieg 605 ms, Anteil ueber 6 kHz -30.6 dB
-    ok    weich: Soft Lead - Anstieg 570 ms, Anteil ueber 6 kHz -53.5 dB
+    ok    weich: Astral Lead - Anstieg 694 ms, Anteil ueber 6 kHz -30.6 dB
+    ok    weich: Soft Lead - Anstieg 13 ms, Anteil ueber 6 kHz -53.5 dB
     ok    weich: Lucid Choir - Anstieg 750 ms, Anteil ueber 6 kHz -63.8 dB
     ok    weich: Moonlit Pad - Anstieg 377 ms, Anteil ueber 6 kHz -76.8 dB
 
@@ -536,6 +616,26 @@
     ok    Dirty Organ: nicht dumpf - Anteil ueber 1 kHz -20.4 dB
     ok    Dirty Organ: mono-tauglich - Pegel in Mono -0.3 dB
     ok    Dirty Organ: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -7.2 dB
+    ok    Tape Keys: Bass mono - Seitensignal unter 110 Hz -19.7 dB zur Mitte (kaum Tiefen: -47.1 dB)
+    ok    Tape Keys: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
+    ok    Tape Keys: True Peak bei vollem Anschlag -4.36 dBFS
+    ok    Tape Keys: kein Gleichanteil (0.00000)
+    ok    Tape Keys: spielbar ueber die Tastatur - tief -21.8 / mitte -27.6 / hoch -37.9 dBFS
+    ok    Tape Keys: Anschlag wirkt - fest gegen leise 2.7 dB, Hoehen 1.7 dB
+    ok    Tape Keys: Modulationsrad wirkt - Hoehen 1.5 dB, Pegel -0.8 dB, Klangfarbe 4.7 dB
+    ok    Tape Keys: nicht dumpf - Anteil ueber 1 kHz -7.6 dB
+    ok    Tape Keys: mono-tauglich - Pegel in Mono -0.1 dB
+    ok    Tape Keys: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -3.0 dB
+    ok    Felt Choir: Bass mono - Seitensignal unter 110 Hz -41.8 dB zur Mitte
+    ok    Felt Choir: keine stechende Resonanz - staerkste schmale Spitze 1.2 dB bei 3293.77 Hz
+    ok    Felt Choir: True Peak bei vollem Anschlag -2.20 dBFS
+    ok    Felt Choir: kein Gleichanteil (0.00000)
+    ok    Felt Choir: spielbar ueber die Tastatur - tief -23.9 / mitte -25.9 / hoch -30.8 dBFS
+    ok    Felt Choir: Anschlag wirkt - fest gegen leise 4.0 dB, Hoehen 9.3 dB
+    ok    Felt Choir: Modulationsrad wirkt - Hoehen 3.2 dB, Pegel -1.2 dB, Klangfarbe 4.5 dB
+    ok    Felt Choir: nicht dumpf - Anteil ueber 1 kHz -16.3 dB
+    ok    Felt Choir: mono-tauglich - Pegel in Mono -0.3 dB
+    ok    Felt Choir: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -3.5 dB
     ok    Moonlit Pad: Bass mono - Seitensignal unter 110 Hz -54.8 dB zur Mitte
     ok    Moonlit Pad: keine stechende Resonanz - staerkste schmale Spitze 2.6 dB bei 1646.88 Hz
     ok    Moonlit Pad: bewegt sich beim Halten - 5.81 dB Streuung
@@ -591,23 +691,23 @@
     ok    Lucid Choir: nicht dumpf - Anteil ueber 1 kHz -18.8 dB
     ok    Lucid Choir: mono-tauglich - Pegel in Mono -0.9 dB
     ok    Lucid Choir: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.7 dB
-    ok    Particle Haze: Bass mono - Seitensignal unter 110 Hz -39.0 dB zur Mitte
+    ok    Particle Haze: Bass mono - Seitensignal unter 110 Hz -41.2 dB zur Mitte
     ok    Particle Haze: keine stechende Resonanz - staerkste schmale Spitze 2.6 dB bei 4935.07 Hz
-    ok    Particle Haze: bewegt sich beim Halten - 6.29 dB Streuung
-    ok    Particle Haze: True Peak bei vollem Anschlag -2.45 dBFS
+    ok    Particle Haze: bewegt sich beim Halten - 6.35 dB Streuung
+    ok    Particle Haze: True Peak bei vollem Anschlag -2.32 dBFS
     ok    Particle Haze: kein Gleichanteil (0.00001)
-    ok    Particle Haze: spielbar ueber die Tastatur - tief -27.4 / mitte -26.0 / hoch -24.8 dBFS
-    ok    Particle Haze: Anschlag wirkt - fest gegen leise 8.5 dB, Hoehen -0.2 dB
-    ok    Particle Haze: Modulationsrad wirkt - Hoehen 3.6 dB, Pegel 0.3 dB, Klangfarbe 6.9 dB
-    ok    Particle Haze: nicht dumpf - Anteil ueber 1 kHz -14.5 dB
+    ok    Particle Haze: spielbar ueber die Tastatur - tief -27.7 / mitte -25.9 / hoch -24.8 dBFS
+    ok    Particle Haze: Anschlag wirkt - fest gegen leise 8.6 dB, Hoehen -0.2 dB
+    ok    Particle Haze: Modulationsrad wirkt - Hoehen 3.7 dB, Pegel 0.2 dB, Klangfarbe 6.9 dB
+    ok    Particle Haze: nicht dumpf - Anteil ueber 1 kHz -14.7 dB
     ok    Particle Haze: mono-tauglich - Pegel in Mono -0.5 dB
     ok    Particle Haze: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.7 dB
     ok    Velvet Strings: Bass mono - Seitensignal unter 110 Hz -26.2 dB zur Mitte
     ok    Velvet Strings: keine stechende Resonanz - staerkste schmale Spitze 1.4 dB bei 1646.88 Hz
     ok    Velvet Strings: bewegt sich beim Halten - 3.13 dB Streuung
-    ok    Velvet Strings: True Peak bei vollem Anschlag -3.30 dBFS
+    ok    Velvet Strings: True Peak bei vollem Anschlag -2.93 dBFS
     ok    Velvet Strings: kein Gleichanteil (0.00000)
-    ok    Velvet Strings: spielbar ueber die Tastatur - tief -35.8 / mitte -24.6 / hoch -21.7 dBFS
+    ok    Velvet Strings: spielbar ueber die Tastatur - tief -35.4 / mitte -24.2 / hoch -21.3 dBFS
     ok    Velvet Strings: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 0.3 dB
     ok    Velvet Strings: Modulationsrad wirkt - Hoehen 5.7 dB, Pegel -0.8 dB, Klangfarbe 2.7 dB
     ok    Velvet Strings: nicht dumpf - Anteil ueber 1 kHz -15.8 dB
@@ -624,70 +724,231 @@
     ok    Rust Pad: nicht dumpf - Anteil ueber 1 kHz -10.9 dB
     ok    Rust Pad: mono-tauglich - Pegel in Mono -1.1 dB
     ok    Rust Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -3.0 dB
-    ok    Trance Arp: Bass mono - Seitensignal unter 110 Hz -31.3 dB zur Mitte
+    ok    Angel Choir: Bass mono - Seitensignal unter 110 Hz -21.0 dB zur Mitte (kaum Tiefen: -41.0 dB)
+    ok    Angel Choir: keine stechende Resonanz - staerkste schmale Spitze 3.9 dB bei 3293.77 Hz
+    ok    Angel Choir: bewegt sich beim Halten - 3.10 dB Streuung
+    ok    Angel Choir: True Peak bei vollem Anschlag -2.74 dBFS
+    ok    Angel Choir: kein Gleichanteil (0.00000)
+    ok    Angel Choir: spielbar ueber die Tastatur - tief -30.8 / mitte -27.9 / hoch -33.8 dBFS
+    ok    Angel Choir: Anschlag wirkt - fest gegen leise 8.0 dB, Hoehen -0.1 dB
+    ok    Angel Choir: Modulationsrad wirkt - Hoehen 2.1 dB, Pegel -0.3 dB, Klangfarbe 3.0 dB
+    ok    Angel Choir: nicht dumpf - Anteil ueber 1 kHz -8.2 dB
+    ok    Angel Choir: mono-tauglich - Pegel in Mono -1.0 dB
+    ok    Angel Choir: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.3 dB
+    ok    Metal Dream: Bass mono - Seitensignal unter 110 Hz -57.8 dB zur Mitte
+    ok    Metal Dream: keine stechende Resonanz - staerkste schmale Spitze 6.0 dB bei 2467.54 Hz
+    ok    Metal Dream: bewegt sich beim Halten - 2.45 dB Streuung
+    ok    Metal Dream: True Peak bei vollem Anschlag -0.90 dBFS
+    ok    Metal Dream: kein Gleichanteil (0.00000)
+    ok    Metal Dream: spielbar ueber die Tastatur - tief -30.9 / mitte -24.7 / hoch -25.7 dBFS
+    ok    Metal Dream: Anschlag wirkt - fest gegen leise 8.0 dB, Hoehen 1.5 dB
+    ok    Metal Dream: Modulationsrad wirkt - Hoehen 1.7 dB, Pegel 0.2 dB, Klangfarbe 3.8 dB
+    ok    Metal Dream: nicht dumpf - Anteil ueber 1 kHz -15.5 dB
+    ok    Metal Dream: mono-tauglich - Pegel in Mono -0.9 dB
+    ok    Metal Dream: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.0 dB
+    ok    Pump Pad: Bass mono - Seitensignal unter 110 Hz -32.3 dB zur Mitte
+    ok    Pump Pad: keine stechende Resonanz - staerkste schmale Spitze 1.8 dB bei 1554.45 Hz
+    ok    Pump Pad: bewegt sich beim Halten - 5.77 dB Streuung
+    ok    Pump Pad: True Peak bei vollem Anschlag -4.60 dBFS
+    ok    Pump Pad: kein Gleichanteil (0.00069)
+    ok    Pump Pad: spielbar ueber die Tastatur - tief -25.8 / mitte -26.4 / hoch -28.0 dBFS
+    ok    Pump Pad: Anschlag wirkt - fest gegen leise 8.4 dB, Hoehen 5.1 dB
+    ok    Pump Pad: Modulationsrad wirkt - Hoehen 15.0 dB, Pegel -0.6 dB, Klangfarbe 7.9 dB
+    ok    Pump Pad: nicht dumpf - Anteil ueber 1 kHz -33.7 dB
+    ok    Pump Pad: mono-tauglich - Pegel in Mono -0.6 dB
+    ok    Pump Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -6.1 dB
+    ok    Haunted Pad: Bass mono - Seitensignal unter 110 Hz -38.8 dB zur Mitte
+    ok    Haunted Pad: keine stechende Resonanz - staerkste schmale Spitze 0.7 dB bei 1646.88 Hz
+    ok    Haunted Pad: bewegt sich beim Halten - 3.85 dB Streuung
+    ok    Haunted Pad: True Peak bei vollem Anschlag -1.36 dBFS
+    ok    Haunted Pad: kein Gleichanteil (0.00002)
+    ok    Haunted Pad: spielbar ueber die Tastatur - tief -23.0 / mitte -26.4 / hoch -30.3 dBFS
+    ok    Haunted Pad: Anschlag wirkt - fest gegen leise 12.1 dB, Hoehen 4.9 dB
+    ok    Haunted Pad: Modulationsrad wirkt - Hoehen 26.9 dB, Pegel 2.3 dB, Klangfarbe 13.9 dB
+    ok    Haunted Pad: nicht dumpf - Anteil ueber 1 kHz -37.1 dB
+    ok    Haunted Pad: mono-tauglich - Pegel in Mono -0.2 dB
+    ok    Haunted Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -5.8 dB
+    ok    Reverse Pad: Bass mono - Seitensignal unter 110 Hz -21.3 dB zur Mitte (kaum Tiefen: -53.2 dB)
+    ok    Reverse Pad: keine stechende Resonanz - staerkste schmale Spitze 4.5 dB bei 1646.88 Hz
+    ok    Reverse Pad: bewegt sich beim Halten - 1.98 dB Streuung
+    ok    Reverse Pad: True Peak bei vollem Anschlag -1.68 dBFS
+    ok    Reverse Pad: kein Gleichanteil (0.00000)
+    ok    Reverse Pad: spielbar ueber die Tastatur - tief -30.0 / mitte -21.3 / hoch -22.6 dBFS
+    ok    Reverse Pad: Anschlag wirkt - fest gegen leise 8.0 dB, Hoehen 0.9 dB
+    ok    Reverse Pad: Modulationsrad wirkt - Hoehen 2.6 dB, Pegel 0.8 dB, Klangfarbe 4.1 dB
+    ok    Reverse Pad: nicht dumpf - Anteil ueber 1 kHz -8.4 dB
+    ok    Reverse Pad: mono-tauglich - Pegel in Mono -1.4 dB
+    ok    Reverse Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.4 dB
+    ok    Deep Drone: Bass mono - Seitensignal unter 110 Hz -34.9 dB zur Mitte
+    ok    Deep Drone: keine stechende Resonanz - staerkste schmale Spitze 4.2 dB bei 4935.07 Hz
+    ok    Deep Drone: bewegt sich beim Halten - 5.50 dB Streuung
+    ok    Deep Drone: True Peak bei vollem Anschlag -2.97 dBFS
+    ok    Deep Drone: kein Gleichanteil (0.00002)
+    ok    Deep Drone: spielbar ueber die Tastatur - tief -23.7 / mitte -23.2 / hoch -25.2 dBFS
+    ok    Deep Drone: Anschlag wirkt - fest gegen leise 10.7 dB, Hoehen 1.3 dB
+    ok    Deep Drone: Modulationsrad wirkt - Hoehen 6.1 dB, Pegel -0.1 dB, Klangfarbe 22.3 dB
+    ok    Deep Drone: nicht dumpf - Anteil ueber 1 kHz -28.6 dB
+    ok    Deep Drone: mono-tauglich - Pegel in Mono -0.2 dB
+    ok    Deep Drone: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -9.1 dB
+    ok    Vocal Pad: Bass mono - Seitensignal unter 110 Hz -19.9 dB zur Mitte
+    ok    Vocal Pad: keine stechende Resonanz - staerkste schmale Spitze 1.1 dB bei 7833.94 Hz
+    ok    Vocal Pad: bewegt sich beim Halten - 1.86 dB Streuung
+    ok    Vocal Pad: True Peak bei vollem Anschlag -4.33 dBFS
+    ok    Vocal Pad: kein Gleichanteil (0.00000)
+    ok    Vocal Pad: spielbar ueber die Tastatur - tief -28.9 / mitte -25.0 / hoch -18.9 dBFS
+    ok    Vocal Pad: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 0.8 dB
+    ok    Vocal Pad: Modulationsrad wirkt - Hoehen -2.0 dB, Pegel -0.6 dB, Klangfarbe 3.1 dB
+    ok    Vocal Pad: nicht dumpf - Anteil ueber 1 kHz -24.3 dB
+    ok    Vocal Pad: mono-tauglich - Pegel in Mono -1.3 dB
+    ok    Vocal Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.8 dB
+    ok    Trance Arp: Bass mono - Seitensignal unter 110 Hz -31.7 dB zur Mitte
     ok    Trance Arp: keine stechende Resonanz - staerkste schmale Spitze 3.2 dB bei 1646.88 Hz
-    ok    Trance Arp: True Peak bei vollem Anschlag -4.51 dBFS
-    ok    Trance Arp: kein Gleichanteil (0.00000)
-    ok    Trance Arp: spielbar ueber die Tastatur - tief -20.9 / mitte -21.0 / hoch -23.0 dBFS
+    ok    Trance Arp: True Peak bei vollem Anschlag -4.58 dBFS
+    ok    Trance Arp: kein Gleichanteil (0.00001)
+    ok    Trance Arp: spielbar ueber die Tastatur - tief -21.0 / mitte -20.9 / hoch -22.9 dBFS
     ok    Trance Arp: Anschlag wirkt - fest gegen leise 7.7 dB, Hoehen -0.2 dB
-    ok    Trance Arp: Modulationsrad wirkt - Hoehen -1.2 dB, Pegel 1.9 dB, Klangfarbe 1.2 dB
+    ok    Trance Arp: Modulationsrad wirkt - Hoehen -1.1 dB, Pegel 1.9 dB, Klangfarbe 1.2 dB
     ok    Trance Arp: nicht dumpf - Anteil ueber 1 kHz -10.0 dB
     ok    Trance Arp: mono-tauglich - Pegel in Mono -0.2 dB
     ok    Trance Arp: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.1 dB
-    ok    Square Stab: Bass mono - Seitensignal unter 110 Hz -43.8 dB zur Mitte
-    ok    Square Stab: keine stechende Resonanz - staerkste schmale Spitze 6.6 dB bei 1646.88 Hz
+    ok    Square Stab: Bass mono - Seitensignal unter 110 Hz -56.8 dB zur Mitte
+    ok    Square Stab: keine stechende Resonanz - staerkste schmale Spitze 6.8 dB bei 1646.88 Hz
     ok    Square Stab: True Peak bei vollem Anschlag -6.69 dBFS
     ok    Square Stab: kein Gleichanteil (0.00000)
-    ok    Square Stab: spielbar ueber die Tastatur - tief -27.1 / mitte -26.2 / hoch -26.6 dBFS
-    ok    Square Stab: Anschlag wirkt - fest gegen leise 7.4 dB, Hoehen 6.3 dB
-    ok    Square Stab: Modulationsrad wirkt - Hoehen -0.7 dB, Pegel -0.8 dB, Klangfarbe 6.9 dB
-    ok    Square Stab: nicht dumpf - Anteil ueber 1 kHz -11.4 dB
+    ok    Square Stab: spielbar ueber die Tastatur - tief -27.7 / mitte -26.7 / hoch -26.7 dBFS
+    ok    Square Stab: Anschlag wirkt - fest gegen leise 7.4 dB, Hoehen 6.5 dB
+    ok    Square Stab: Modulationsrad wirkt - Hoehen -0.4 dB, Pegel -1.0 dB, Klangfarbe 6.9 dB
+    ok    Square Stab: nicht dumpf - Anteil ueber 1 kHz -10.2 dB
     ok    Square Stab: mono-tauglich - Pegel in Mono -0.2 dB
-    ok    Square Stab: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -3.4 dB
-    ok    Soft Lead: Bass mono - Seitensignal unter 110 Hz -25.7 dB zur Mitte
+    ok    Square Stab: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.7 dB
+    ok    Night Arp: Bass mono - Seitensignal unter 110 Hz -36.0 dB zur Mitte
+    ok    Night Arp: keine stechende Resonanz - staerkste schmale Spitze 0.7 dB bei 1848.56 Hz
+    ok    Night Arp: True Peak bei vollem Anschlag -8.61 dBFS
+    ok    Night Arp: kein Gleichanteil (0.00000)
+    ok    Night Arp: spielbar ueber die Tastatur - tief -22.1 / mitte -20.8 / hoch -20.5 dBFS
+    ok    Night Arp: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 3.4 dB
+    ok    Night Arp: Modulationsrad wirkt - Hoehen 16.2 dB, Pegel -1.4 dB, Klangfarbe 9.1 dB
+    ok    Night Arp: nicht dumpf - Anteil ueber 1 kHz -32.9 dB
+    ok    Night Arp: mono-tauglich - Pegel in Mono -0.1 dB
+    ok    Night Arp: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -6.2 dB
+    ok    Round Pluck: Bass mono - Seitensignal unter 110 Hz -22.2 dB zur Mitte
+    ok    Round Pluck: keine stechende Resonanz - staerkste schmale Spitze 2.4 dB bei 5539.43 Hz
+    ok    Round Pluck: True Peak bei vollem Anschlag -5.72 dBFS
+    ok    Round Pluck: kein Gleichanteil (0.00000)
+    ok    Round Pluck: spielbar ueber die Tastatur - tief -28.4 / mitte -27.9 / hoch -27.9 dBFS
+    ok    Round Pluck: Anschlag wirkt - fest gegen leise 7.5 dB, Hoehen 5.7 dB
+    ok    Round Pluck: Modulationsrad wirkt - Hoehen 13.0 dB, Pegel -1.1 dB, Klangfarbe 6.2 dB
+    ok    Round Pluck: nicht dumpf - Anteil ueber 1 kHz -23.9 dB
+    ok    Round Pluck: mono-tauglich - Pegel in Mono -1.1 dB
+    ok    Round Pluck: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.8 dB
+    ok    Glitch Choir: Bass mono - Seitensignal unter 110 Hz -32.2 dB zur Mitte
+    ok    Glitch Choir: keine stechende Resonanz - staerkste schmale Spitze 3.3 dB bei 3108.9 Hz
+    ok    Glitch Choir: True Peak bei vollem Anschlag -0.69 dBFS
+    ok    Glitch Choir: kein Gleichanteil (0.00003)
+    ok    Glitch Choir: spielbar ueber die Tastatur - tief -31.6 / mitte -26.6 / hoch -23.1 dBFS
+    ok    Glitch Choir: Anschlag wirkt - fest gegen leise 8.0 dB, Hoehen 0.1 dB
+    ok    Glitch Choir: Modulationsrad wirkt - Hoehen 2.2 dB, Pegel -0.1 dB, Klangfarbe 3.4 dB
+    ok    Glitch Choir: nicht dumpf - Anteil ueber 1 kHz -8.3 dB
+    ok    Glitch Choir: mono-tauglich - Pegel in Mono -0.9 dB
+    ok    Glitch Choir: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.2 dB
+    ok    Vox Chop: Bass mono - Seitensignal unter 110 Hz -28.8 dB zur Mitte
+    ok    Vox Chop: keine stechende Resonanz - staerkste schmale Spitze 4.0 dB bei 1646.88 Hz
+    ok    Vox Chop: True Peak bei vollem Anschlag -1.35 dBFS
+    ok    Vox Chop: kein Gleichanteil (0.00000)
+    ok    Vox Chop: spielbar ueber die Tastatur - tief -27.3 / mitte -28.8 / hoch -29.9 dBFS
+    ok    Vox Chop: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 0.5 dB
+    ok    Vox Chop: Modulationsrad wirkt - Hoehen 3.1 dB, Pegel -0.5 dB, Klangfarbe 1.5 dB
+    ok    Vox Chop: nicht dumpf - Anteil ueber 1 kHz -34.9 dB
+    ok    Vox Chop: mono-tauglich - Pegel in Mono -2.0 dB
+    ok    Vox Chop: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.9 dB
+    ok    Soft Lead: Bass mono - Seitensignal unter 110 Hz -52.2 dB zur Mitte (kaum Tiefen: -45.6 dB)
     ok    Soft Lead: keine stechende Resonanz - staerkste schmale Spitze 1.8 dB bei 1646.88 Hz
-    ok    Soft Lead: bewegt sich beim Halten - 1.28 dB Streuung
-    ok    Soft Lead: True Peak bei vollem Anschlag -16.15 dBFS
+    ok    Soft Lead: bewegt sich beim Halten - 1.13 dB Streuung
+    ok    Soft Lead: True Peak bei vollem Anschlag -17.09 dBFS
     ok    Soft Lead: kein Gleichanteil (0.00000)
-    ok    Soft Lead: spielbar ueber die Tastatur - tief -21.2 / mitte -22.2 / hoch -22.1 dBFS
+    ok    Soft Lead: spielbar ueber die Tastatur - tief -21.7 / mitte -22.5 / hoch -22.2 dBFS
     ok    Soft Lead: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 3.4 dB
-    ok    Soft Lead: Modulationsrad wirkt - Hoehen 14.0 dB, Pegel -1.3 dB, Klangfarbe 8.5 dB
-    ok    Soft Lead: nicht dumpf - Anteil ueber 1 kHz -29.3 dB
+    ok    Soft Lead: Modulationsrad wirkt - Hoehen 13.9 dB, Pegel -1.2 dB, Klangfarbe 8.6 dB
+    ok    Soft Lead: nicht dumpf - Anteil ueber 1 kHz -28.6 dB
     ok    Soft Lead: mono-tauglich - Pegel in Mono -0.0 dB
     ok    Soft Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -1.2 dB
-    ok    Astral Lead: Bass mono - Seitensignal unter 110 Hz -20.3 dB zur Mitte (kaum Tiefen: -46.0 dB)
-    ok    Astral Lead: keine stechende Resonanz - staerkste schmale Spitze 5.8 dB bei 2074.94 Hz
-    ok    Astral Lead: bewegt sich beim Halten - 2.15 dB Streuung
-    ok    Astral Lead: True Peak bei vollem Anschlag -12.03 dBFS
+    ok    Astral Lead: Bass mono - Seitensignal unter 110 Hz -36.2 dB zur Mitte (kaum Tiefen: -46.9 dB)
+    ok    Astral Lead: keine stechende Resonanz - staerkste schmale Spitze 5.9 dB bei 2074.94 Hz
+    ok    Astral Lead: bewegt sich beim Halten - 1.97 dB Streuung
+    ok    Astral Lead: True Peak bei vollem Anschlag -13.25 dBFS
     ok    Astral Lead: kein Gleichanteil (0.00000)
-    ok    Astral Lead: spielbar ueber die Tastatur - tief -25.9 / mitte -20.2 / hoch -23.9 dBFS
+    ok    Astral Lead: spielbar ueber die Tastatur - tief -26.1 / mitte -20.3 / hoch -23.9 dBFS
     ok    Astral Lead: Anschlag wirkt - fest gegen leise 7.7 dB, Hoehen 0.5 dB
-    ok    Astral Lead: Modulationsrad wirkt - Hoehen 0.5 dB, Pegel 1.8 dB, Klangfarbe 5.5 dB
-    ok    Astral Lead: nicht dumpf - Anteil ueber 1 kHz -6.2 dB
-    ok    Astral Lead: mono-tauglich - Pegel in Mono -0.2 dB
+    ok    Astral Lead: Modulationsrad wirkt - Hoehen 0.6 dB, Pegel 1.8 dB, Klangfarbe 5.5 dB
+    ok    Astral Lead: nicht dumpf - Anteil ueber 1 kHz -5.8 dB
+    ok    Astral Lead: mono-tauglich - Pegel in Mono -0.3 dB
     ok    Astral Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.0 dB
-    ok    Vowel Lead: Bass mono - Seitensignal unter 110 Hz -16.3 dB zur Mitte (kaum Tiefen: -45.1 dB)
-    ok    Vowel Lead: keine stechende Resonanz - staerkste schmale Spitze 6.2 dB bei 1848.56 Hz
-    ok    Vowel Lead: bewegt sich beim Halten - 1.73 dB Streuung
+    ok    Vowel Lead: Bass mono - Seitensignal unter 110 Hz -25.0 dB zur Mitte (kaum Tiefen: -57.0 dB)
+    ok    Vowel Lead: keine stechende Resonanz - staerkste schmale Spitze 6.3 dB bei 1848.56 Hz
+    ok    Vowel Lead: bewegt sich beim Halten - 1.96 dB Streuung
     ok    Vowel Lead: True Peak bei vollem Anschlag -9.81 dBFS
     ok    Vowel Lead: kein Gleichanteil (0.00000)
-    ok    Vowel Lead: spielbar ueber die Tastatur - tief -20.7 / mitte -22.3 / hoch -25.5 dBFS
+    ok    Vowel Lead: spielbar ueber die Tastatur - tief -21.2 / mitte -22.7 / hoch -25.5 dBFS
     ok    Vowel Lead: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 1.4 dB
-    ok    Vowel Lead: Modulationsrad wirkt - Hoehen 2.5 dB, Pegel -0.4 dB, Klangfarbe 1.5 dB
-    ok    Vowel Lead: nicht dumpf - Anteil ueber 1 kHz -35.0 dB
-    ok    Vowel Lead: mono-tauglich - Pegel in Mono -0.8 dB
+    ok    Vowel Lead: Modulationsrad wirkt - Hoehen 2.3 dB, Pegel -0.2 dB, Klangfarbe 1.5 dB
+    ok    Vowel Lead: nicht dumpf - Anteil ueber 1 kHz -34.2 dB
+    ok    Vowel Lead: mono-tauglich - Pegel in Mono -0.9 dB
     ok    Vowel Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -1.2 dB
-    ok    Rage Lead: Bass mono - Seitensignal unter 110 Hz -18.3 dB zur Mitte (kaum Tiefen: -42.9 dB)
-    ok    Rage Lead: keine stechende Resonanz - staerkste schmale Spitze 3.0 dB bei 1646.88 Hz
-    ok    Rage Lead: bewegt sich beim Halten - 0.72 dB Streuung
-    ok    Rage Lead: True Peak bei vollem Anschlag -10.66 dBFS
+    ok    Rage Lead: Bass mono - Seitensignal unter 110 Hz -44.7 dB zur Mitte (kaum Tiefen: -43.0 dB)
+    ok    Rage Lead: keine stechende Resonanz - staerkste schmale Spitze 2.9 dB bei 1646.88 Hz
+    ok    Rage Lead: bewegt sich beim Halten - 0.76 dB Streuung
+    ok    Rage Lead: True Peak bei vollem Anschlag -10.89 dBFS
     ok    Rage Lead: kein Gleichanteil (0.00000)
-    ok    Rage Lead: spielbar ueber die Tastatur - tief -22.7 / mitte -22.0 / hoch -21.2 dBFS
+    ok    Rage Lead: spielbar ueber die Tastatur - tief -23.3 / mitte -22.3 / hoch -21.2 dBFS
     ok    Rage Lead: Anschlag wirkt - fest gegen leise 6.7 dB, Hoehen -0.6 dB
-    ok    Rage Lead: Modulationsrad wirkt - Hoehen -1.7 dB, Pegel -0.5 dB, Klangfarbe 7.2 dB
-    ok    Rage Lead: nicht dumpf - Anteil ueber 1 kHz -8.4 dB
+    ok    Rage Lead: Modulationsrad wirkt - Hoehen -1.6 dB, Pegel -0.5 dB, Klangfarbe 7.2 dB
+    ok    Rage Lead: nicht dumpf - Anteil ueber 1 kHz -7.7 dB
     ok    Rage Lead: mono-tauglich - Pegel in Mono -0.0 dB
     ok    Rage Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.6 dB
+    ok    Whistle Lead: Bass mono - Seitensignal unter 110 Hz -37.2 dB zur Mitte (kaum Tiefen: -46.8 dB)
+    ok    Whistle Lead: keine stechende Resonanz - staerkste schmale Spitze 0.9 dB bei 1848.56 Hz
+    ok    Whistle Lead: bewegt sich beim Halten - 1.11 dB Streuung
+    ok    Whistle Lead: True Peak bei vollem Anschlag -14.56 dBFS
+    ok    Whistle Lead: kein Gleichanteil (0.00000)
+    ok    Whistle Lead: spielbar ueber die Tastatur - tief -22.4 / mitte -21.2 / hoch -20.3 dBFS
+    ok    Whistle Lead: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 0.4 dB
+    ok    Whistle Lead: Modulationsrad wirkt - Hoehen 15.0 dB, Pegel -1.4 dB, Klangfarbe 5.0 dB
+    ok    Whistle Lead: nicht dumpf - Anteil ueber 1 kHz -31.6 dB
+    ok    Whistle Lead: mono-tauglich - Pegel in Mono -0.0 dB
+    ok    Whistle Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.0 dB
+    ok    Acid Lead: Bass mono - Seitensignal unter 110 Hz -45.0 dB zur Mitte (kaum Tiefen: -45.3 dB)
+    ok    Acid Lead: keine stechende Resonanz - staerkste schmale Spitze 2.3 dB bei 1646.88 Hz
+    ok    Acid Lead: bewegt sich beim Halten - 0.46 dB Streuung
+    ok    Acid Lead: True Peak bei vollem Anschlag -12.71 dBFS
+    ok    Acid Lead: kein Gleichanteil (0.00000)
+    ok    Acid Lead: spielbar ueber die Tastatur - tief -24.5 / mitte -22.1 / hoch -18.8 dBFS
+    ok    Acid Lead: Anschlag wirkt - fest gegen leise 6.3 dB, Hoehen 14.0 dB
+    ok    Acid Lead: Modulationsrad wirkt - Hoehen 16.1 dB, Pegel -1.5 dB, Klangfarbe 16.0 dB
+    ok    Acid Lead: nicht dumpf - Anteil ueber 1 kHz -24.7 dB
+    ok    Acid Lead: mono-tauglich - Pegel in Mono -0.0 dB
+    ok    Acid Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.4 dB
+    ok    Shift Lead: Bass mono - Seitensignal unter 110 Hz -25.7 dB zur Mitte (kaum Tiefen: -47.1 dB)
+    ok    Shift Lead: keine stechende Resonanz - staerkste schmale Spitze 1.7 dB bei 1848.56 Hz
+    ok    Shift Lead: bewegt sich beim Halten - 2.20 dB Streuung
+    ok    Shift Lead: True Peak bei vollem Anschlag -13.43 dBFS
+    ok    Shift Lead: kein Gleichanteil (0.00000)
+    ok    Shift Lead: spielbar ueber die Tastatur - tief -23.3 / mitte -23.3 / hoch -22.9 dBFS
+    ok    Shift Lead: Anschlag wirkt - fest gegen leise 7.9 dB, Hoehen 3.6 dB
+    ok    Shift Lead: Modulationsrad wirkt - Hoehen 13.4 dB, Pegel -1.2 dB, Klangfarbe 7.7 dB
+    ok    Shift Lead: nicht dumpf - Anteil ueber 1 kHz -28.5 dB
+    ok    Shift Lead: mono-tauglich - Pegel in Mono -0.4 dB
+    ok    Shift Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -1.1 dB
+    ok    Square Lead: Bass mono - Seitensignal unter 110 Hz -42.2 dB zur Mitte (kaum Tiefen: -43.8 dB)
+    ok    Square Lead: keine stechende Resonanz - staerkste schmale Spitze 4.8 dB bei 1848.56 Hz
+    ok    Square Lead: bewegt sich beim Halten - 1.75 dB Streuung
+    ok    Square Lead: True Peak bei vollem Anschlag -11.02 dBFS
+    ok    Square Lead: kein Gleichanteil (0.00000)
+    ok    Square Lead: spielbar ueber die Tastatur - tief -24.9 / mitte -23.5 / hoch -22.8 dBFS
+    ok    Square Lead: Anschlag wirkt - fest gegen leise 7.8 dB, Hoehen 1.3 dB
+    ok    Square Lead: Modulationsrad wirkt - Hoehen -0.1 dB, Pegel -0.2 dB, Klangfarbe 4.4 dB
+    ok    Square Lead: nicht dumpf - Anteil ueber 1 kHz -6.0 dB
+    ok    Square Lead: mono-tauglich - Pegel in Mono -0.0 dB
+    ok    Square Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.0 dB
     ok    Silk Sub: Bass mono - Seitensignal unter 110 Hz -270.3 dB zur Mitte
     ok    Silk Sub: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
     ok    Silk Sub: True Peak bei vollem Anschlag -11.11 dBFS
@@ -728,35 +989,87 @@
     ok    Hard 808: nicht dumpf - Anteil ueber 1 kHz -20.9 dB
     ok    Hard 808: mono-tauglich - Pegel in Mono 0.0 dB
     ok    Hard 808: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -15.6 dB
+    ok    Growl Bass: Bass mono - Seitensignal unter 110 Hz -260.9 dB zur Mitte
+    ok    Growl Bass: keine stechende Resonanz - staerkste schmale Spitze 1.0 dB bei 6979.25 Hz
+    ok    Growl Bass: True Peak bei vollem Anschlag -12.00 dBFS
+    ok    Growl Bass: kein Gleichanteil (0.00000)
+    ok    Growl Bass: spielbar ueber die Tastatur - tief -21.4 / mitte -26.3 / hoch -24.5 dBFS
+    ok    Growl Bass: Anschlag wirkt - fest gegen leise 7.2 dB, Hoehen 6.7 dB
+    ok    Growl Bass: Modulationsrad wirkt - Hoehen 14.6 dB, Pegel 1.7 dB, Klangfarbe 12.7 dB
+    ok    Growl Bass: nicht dumpf - Anteil ueber 1 kHz -43.3 dB
+    ok    Growl Bass: mono-tauglich - Pegel in Mono 0.0 dB
+    ok    Growl Bass: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -12.6 dB
+    ok    Rubber Bass: Bass mono - Seitensignal unter 110 Hz -265.5 dB zur Mitte
+    ok    Rubber Bass: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
+    ok    Rubber Bass: True Peak bei vollem Anschlag -5.95 dBFS
+    ok    Rubber Bass: kein Gleichanteil (0.00000)
+    ok    Rubber Bass: spielbar ueber die Tastatur - tief -20.7 / mitte -19.3 / hoch -17.2 dBFS
+    ok    Rubber Bass: Anschlag wirkt - fest gegen leise 6.9 dB, Hoehen 15.8 dB
+    ok    Rubber Bass: Modulationsrad wirkt - Hoehen 22.8 dB, Pegel -0.8 dB, Klangfarbe 19.5 dB
+    ok    Rubber Bass: nicht dumpf - Anteil ueber 1 kHz -33.2 dB
+    ok    Rubber Bass: mono-tauglich - Pegel in Mono 0.0 dB
+    ok    Rubber Bass: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -8.4 dB
+    ok    Wobble Bass: Bass mono - Seitensignal unter 110 Hz -269.6 dB zur Mitte
+    ok    Wobble Bass: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
+    ok    Wobble Bass: True Peak bei vollem Anschlag -12.10 dBFS
+    ok    Wobble Bass: kein Gleichanteil (0.00000)
+    ok    Wobble Bass: spielbar ueber die Tastatur - tief -18.5 / mitte -18.2 / hoch -21.7 dBFS
+    ok    Wobble Bass: Anschlag wirkt - fest gegen leise 8.7 dB, Hoehen 11.1 dB
+    ok    Wobble Bass: Modulationsrad wirkt - Hoehen 5.8 dB, Pegel 0.3 dB, Klangfarbe 15.5 dB
+    ok    Wobble Bass: nicht dumpf - Anteil ueber 1 kHz -21.8 dB
+    ok    Wobble Bass: mono-tauglich - Pegel in Mono 0.0 dB
+    ok    Wobble Bass: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -16.0 dB
 Preset                 | Bass-Seite | Spitze 1.5-8k     | Bewegung | True Peak | tief/mitte/hoch     | Anschlag dB/Hoehen | Mod-Rad Hoehen/dB | ueber 1k | Mono  | Handy
 Muffled Grand          |   -49.8 dB |   0.0 dB @    0 |  1.34 dB |  -5.55 dB | -19 / -25 / -40 dBFS |  5.6 dB  13.9 |  23.8   0.4 | -37.0 |  -0.0 | -10.2
 Felt Night             |   -44.7 dB |   2.0 dB @ 1745 |  1.51 dB |  -2.34 dB | -23 / -26 / -33 dBFS |  4.7 dB   9.0 |   5.4  -1.8 | -21.8 |  -0.1 |  -5.6
 Night Organ            |   -46.8 dB |   4.2 dB @ 1647 |  1.79 dB |  -6.14 dB | -25 / -25 / -25 dBFS |  4.2 dB   1.0 |   3.2   1.2 | -15.7 |  -0.2 |  -4.3
 Dirty Organ            |   -35.0 dB |   1.3 dB @ 2198 |  3.26 dB |  -6.99 dB | -25 / -24 / -23 dBFS |  3.9 dB   0.5 |   1.4  -0.1 | -20.4 |  -0.3 |  -7.2
+Tape Keys              |   -19.7 dB |   0.0 dB @    0 | 10.84 dB |  -4.36 dB | -22 / -28 / -38 dBFS |  2.7 dB   1.7 |   1.5  -0.8 |  -7.6 |  -0.1 |  -3.0
+Felt Choir             |   -41.8 dB |   1.2 dB @ 3294 |  3.14 dB |  -2.20 dB | -24 / -26 / -31 dBFS |  4.0 dB   9.3 |   3.2  -1.2 | -16.3 |  -0.3 |  -3.5
 Moonlit Pad            |   -54.8 dB |   2.6 dB @ 1647 |  5.81 dB |  -4.78 dB | -23 / -27 / -34 dBFS | 12.7 dB   4.3 |  29.6   1.8 | -41.7 |  -0.0 |  -8.8
 Slow Dusk              |   -44.2 dB |   2.0 dB @ 1647 |  3.30 dB |  -4.02 dB | -24 / -24 / -25 dBFS |  8.5 dB   7.0 |   9.5   2.5 | -20.8 |  -0.2 |  -4.2
 Warm Choir             |   -53.2 dB |   3.3 dB @ 2934 |  3.31 dB |  -3.89 dB | -26 / -27 / -37 dBFS | 16.5 dB   1.0 |  32.3   4.6 | -42.2 |  -0.0 |  -5.5
 Trance Saws            |   -32.9 dB |   1.8 dB @ 1647 |  3.12 dB |  -4.89 dB | -26 / -27 / -28 dBFS |  8.1 dB   1.9 |   1.3   2.0 | -12.0 |  -0.7 |  -3.7
 Lucid Choir            |   -23.7 dB |   5.5 dB @ 2770 |  3.40 dB |  -3.19 dB | -33 / -28 / -32 dBFS |  8.1 dB   1.8 |   6.9  -1.1 | -18.8 |  -0.9 |  -0.7
-Particle Haze          |   -39.0 dB |   2.6 dB @ 4935 |  6.29 dB |  -2.45 dB | -27 / -26 / -25 dBFS |  8.5 dB  -0.2 |   3.6   0.3 | -14.5 |  -0.5 |  -2.7
-Velvet Strings         |   -26.2 dB |   1.4 dB @ 1647 |  3.13 dB |  -3.30 dB | -36 / -25 / -22 dBFS |  7.9 dB   0.3 |   5.7  -0.8 | -15.8 |  -1.1 |  -2.7
+Particle Haze          |   -41.2 dB |   2.6 dB @ 4935 |  6.35 dB |  -2.32 dB | -28 / -26 / -25 dBFS |  8.6 dB  -0.2 |   3.7   0.2 | -14.7 |  -0.5 |  -2.7
+Velvet Strings         |   -26.2 dB |   1.4 dB @ 1647 |  3.13 dB |  -2.93 dB | -35 / -24 / -21 dBFS |  7.9 dB   0.3 |   5.7  -0.8 | -15.8 |  -1.1 |  -2.7
 Rust Pad               |   -31.3 dB |   4.0 dB @ 2468 |  3.28 dB |  -4.66 dB | -24 / -25 / -23 dBFS |  6.9 dB   0.7 |  -1.2  -0.0 | -10.9 |  -1.1 |  -3.0
-Trance Arp             |   -31.3 dB |   3.2 dB @ 1647 |  5.80 dB |  -4.51 dB | -21 / -21 / -23 dBFS |  7.7 dB  -0.2 |  -1.2   1.9 | -10.0 |  -0.2 |  -2.1
-Square Stab            |   -43.8 dB |   6.6 dB @ 1647 |  0.87 dB |  -6.69 dB | -27 / -26 / -27 dBFS |  7.4 dB   6.3 |  -0.7  -0.8 | -11.4 |  -0.2 |  -3.4
-Soft Lead              |   -25.7 dB |   1.8 dB @ 1647 |  1.28 dB | -16.15 dB | -21 / -22 / -22 dBFS |  7.9 dB   3.4 |  14.0  -1.3 | -29.3 |  -0.0 |  -1.2
-Astral Lead            |   -20.3 dB |   5.8 dB @ 2075 |  2.15 dB | -12.03 dB | -26 / -20 / -24 dBFS |  7.7 dB   0.5 |   0.5   1.8 |  -6.2 |  -0.2 |  -0.0
-Vowel Lead             |   -16.3 dB |   6.2 dB @ 1849 |  1.73 dB |  -9.81 dB | -21 / -22 / -26 dBFS |  7.9 dB   1.4 |   2.5  -0.4 | -35.0 |  -0.8 |  -1.2
-Rage Lead              |   -18.3 dB |   3.0 dB @ 1647 |  0.72 dB | -10.66 dB | -23 / -22 / -21 dBFS |  6.7 dB  -0.6 |  -1.7  -0.5 |  -8.4 |  -0.0 |  -0.6
+Angel Choir            |   -21.0 dB |   3.9 dB @ 3294 |  3.10 dB |  -2.74 dB | -31 / -28 / -34 dBFS |  8.0 dB  -0.1 |   2.1  -0.3 |  -8.2 |  -1.0 |  -0.3
+Metal Dream            |   -57.8 dB |   6.0 dB @ 2468 |  2.45 dB |  -0.90 dB | -31 / -25 / -26 dBFS |  8.0 dB   1.5 |   1.7   0.2 | -15.5 |  -0.9 |  -2.0
+Pump Pad               |   -32.3 dB |   1.8 dB @ 1554 |  5.77 dB |  -4.60 dB | -26 / -26 / -28 dBFS |  8.4 dB   5.1 |  15.0  -0.6 | -33.7 |  -0.6 |  -6.1
+Haunted Pad            |   -38.8 dB |   0.7 dB @ 1647 |  3.85 dB |  -1.36 dB | -23 / -26 / -30 dBFS | 12.1 dB   4.9 |  26.9   2.3 | -37.1 |  -0.2 |  -5.8
+Reverse Pad            |   -21.3 dB |   4.5 dB @ 1647 |  1.98 dB |  -1.68 dB | -30 / -21 / -23 dBFS |  8.0 dB   0.9 |   2.6   0.8 |  -8.4 |  -1.4 |  -0.4
+Deep Drone             |   -34.9 dB |   4.2 dB @ 4935 |  5.50 dB |  -2.97 dB | -24 / -23 / -25 dBFS | 10.7 dB   1.3 |   6.1  -0.1 | -28.6 |  -0.2 |  -9.1
+Vocal Pad              |   -19.9 dB |   1.1 dB @ 7834 |  1.86 dB |  -4.33 dB | -29 / -25 / -19 dBFS |  7.9 dB   0.8 |  -2.0  -0.6 | -24.3 |  -1.3 |  -0.8
+Trance Arp             |   -31.7 dB |   3.2 dB @ 1647 |  5.82 dB |  -4.58 dB | -21 / -21 / -23 dBFS |  7.7 dB  -0.2 |  -1.1   1.9 | -10.0 |  -0.2 |  -2.1
+Square Stab            |   -56.8 dB |   6.8 dB @ 1647 |  0.73 dB |  -6.69 dB | -28 / -27 / -27 dBFS |  7.4 dB   6.5 |  -0.4  -1.0 | -10.2 |  -0.2 |  -2.7
+Night Arp              |   -36.0 dB |   0.7 dB @ 1849 |  5.83 dB |  -8.61 dB | -22 / -21 / -21 dBFS |  7.9 dB   3.4 |  16.2  -1.4 | -32.9 |  -0.1 |  -6.2
+Round Pluck            |   -22.2 dB |   2.4 dB @ 5539 | 11.06 dB |  -5.72 dB | -28 / -28 / -28 dBFS |  7.5 dB   5.7 |  13.0  -1.1 | -23.9 |  -1.1 |  -2.8
+Glitch Choir           |   -32.2 dB |   3.3 dB @ 3109 |  3.66 dB |  -0.69 dB | -32 / -27 / -23 dBFS |  8.0 dB   0.1 |   2.2  -0.1 |  -8.3 |  -0.9 |  -0.2
+Vox Chop               |   -28.8 dB |   4.0 dB @ 1647 |  0.37 dB |  -1.35 dB | -27 / -29 / -30 dBFS |  7.9 dB   0.5 |   3.1  -0.5 | -34.9 |  -2.0 |  -2.9
+Soft Lead              |   -52.2 dB |   1.8 dB @ 1647 |  1.13 dB | -17.09 dB | -22 / -23 / -22 dBFS |  7.9 dB   3.4 |  13.9  -1.2 | -28.6 |  -0.0 |  -1.2
+Astral Lead            |   -36.2 dB |   5.9 dB @ 2075 |  1.97 dB | -13.25 dB | -26 / -20 / -24 dBFS |  7.7 dB   0.5 |   0.6   1.8 |  -5.8 |  -0.3 |  -0.0
+Vowel Lead             |   -25.0 dB |   6.3 dB @ 1849 |  1.96 dB |  -9.81 dB | -21 / -23 / -25 dBFS |  7.9 dB   1.4 |   2.3  -0.2 | -34.2 |  -0.9 |  -1.2
+Rage Lead              |   -44.7 dB |   2.9 dB @ 1647 |  0.76 dB | -10.89 dB | -23 / -22 / -21 dBFS |  6.7 dB  -0.6 |  -1.6  -0.5 |  -7.7 |  -0.0 |  -0.6
+Whistle Lead           |   -37.2 dB |   0.9 dB @ 1849 |  1.11 dB | -14.56 dB | -22 / -21 / -20 dBFS |  7.9 dB   0.4 |  15.0  -1.4 | -31.6 |  -0.0 |  -0.0
+Acid Lead              |   -45.0 dB |   2.3 dB @ 1647 |  0.46 dB | -12.71 dB | -24 / -22 / -19 dBFS |  6.3 dB  14.0 |  16.1  -1.5 | -24.7 |  -0.0 |  -0.4
+Shift Lead             |   -25.7 dB |   1.7 dB @ 1849 |  2.20 dB | -13.43 dB | -23 / -23 / -23 dBFS |  7.9 dB   3.6 |  13.4  -1.2 | -28.5 |  -0.4 |  -1.1
+Square Lead            |   -42.2 dB |   4.8 dB @ 1849 |  1.75 dB | -11.02 dB | -25 / -24 / -23 dBFS |  7.8 dB   1.3 |  -0.1  -0.2 |  -6.0 |  -0.0 |  -0.0
 Silk Sub               |  -270.3 dB |   0.0 dB @    0 |  0.30 dB | -11.11 dB | -19 / -18 / -21 dBFS |  6.0 dB   4.1 |   9.8  -1.2 | -25.3 |   0.0 | -19.3
 Night 808              |  -259.1 dB |   2.8 dB @ 1849 | 16.82 dB |  -8.88 dB | -19 / -18 / -19 dBFS |  5.9 dB   1.0 |   5.6  -0.9 | -22.4 |   0.0 | -14.4
 Reese Bass             |   -48.8 dB |   0.0 dB @    0 |  4.41 dB |  -9.56 dB | -16 / -20 / -20 dBFS |  7.4 dB   7.1 |  15.0   1.0 | -24.6 |  -0.0 | -14.2
 Hard 808               |  -235.7 dB |   0.0 dB @    0 |  0.00 dB |  -7.96 dB | -22 / -21 / -22 dBFS |  5.7 dB   4.4 |   7.8  -0.3 | -20.9 |   0.0 | -15.6
+Growl Bass             |  -260.9 dB |   1.0 dB @ 6979 |  0.12 dB | -12.00 dB | -21 / -26 / -25 dBFS |  7.2 dB   6.7 |  14.6   1.7 | -43.3 |   0.0 | -12.6
+Rubber Bass            |  -265.5 dB |   0.0 dB @    0 |  0.20 dB |  -5.95 dB | -21 / -19 / -17 dBFS |  6.9 dB  15.8 |  22.8  -0.8 | -33.2 |   0.0 |  -8.4
+Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -18 / -18 / -22 dBFS |  8.7 dB  11.1 |   5.8   0.3 | -21.8 |   0.0 | -16.0
 
 == Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern
     ok    Keys/Muffled Grand erzeugt Klang
     ok    Keys/Felt Night erzeugt Klang
     ok    Keys/Night Organ erzeugt Klang
     ok    Keys/Dirty Organ erzeugt Klang
+    ok    Keys/Tape Keys erzeugt Klang
+    ok    Keys/Felt Choir erzeugt Klang
     ok    Pads/Moonlit Pad erzeugt Klang
     ok    Pads/Slow Dusk erzeugt Klang
     ok    Pads/Warm Choir erzeugt Klang
@@ -765,67 +1078,102 @@ Hard 808               |  -235.7 dB |   0.0 dB @    0 |  0.00 dB |  -7.96 dB | -
     ok    Pads/Particle Haze erzeugt Klang
     ok    Pads/Velvet Strings erzeugt Klang
     ok    Pads/Rust Pad erzeugt Klang
+    ok    Pads/Angel Choir erzeugt Klang
+    ok    Pads/Metal Dream erzeugt Klang
+    ok    Pads/Pump Pad erzeugt Klang
+    ok    Pads/Haunted Pad erzeugt Klang
+    ok    Pads/Reverse Pad erzeugt Klang
+    ok    Pads/Deep Drone erzeugt Klang
+    ok    Pads/Vocal Pad erzeugt Klang
     ok    Plucks/Trance Arp erzeugt Klang
     ok    Plucks/Square Stab erzeugt Klang
+    ok    Plucks/Night Arp erzeugt Klang
+    ok    Plucks/Round Pluck erzeugt Klang
+    ok    Plucks/Glitch Choir erzeugt Klang
+    ok    Plucks/Vox Chop erzeugt Klang
     ok    Leads/Soft Lead erzeugt Klang
     ok    Leads/Astral Lead erzeugt Klang
     ok    Leads/Vowel Lead erzeugt Klang
     ok    Leads/Rage Lead erzeugt Klang
+    ok    Leads/Whistle Lead erzeugt Klang
+    ok    Leads/Acid Lead erzeugt Klang
+    ok    Leads/Shift Lead erzeugt Klang
+    ok    Leads/Square Lead erzeugt Klang
     ok    Bass/Silk Sub erzeugt Klang
     ok    Bass/Night 808 erzeugt Klang
     ok    Bass/Reese Bass erzeugt Klang
     ok    Bass/Hard 808 erzeugt Klang
-    ok    kleinster Abstand zweier Presets 10.8 (Pads/Trance Saws / Plucks/Square Stab, Grenze 9.5)
-    ok    492 gedrehte Fassungen gegen 22 Presets: kleinster Abstand 8.1 (Pads/Slow Dusk (XY +gross) ~ Pads/Lucid Choir, Grenze 7.5)
+    ok    Bass/Growl Bass erzeugt Klang
+    ok    Bass/Rubber Bass erzeugt Klang
+    ok    Bass/Wobble Bass erzeugt Klang
+    ok    kleinster Abstand zweier Presets 10.0 (Pads/Lucid Choir / Pads/Vocal Pad, Grenze 9.5)
+    ok    900 gedrehte Fassungen gegen 42 Presets: kleinster Abstand 8.0 (Pads/Slow Dusk (XY +gross) ~ Pads/Lucid Choir, Grenze 7.5)
 
 == Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld
     ok    Piano/Felt Night erzeugt Klang
     ok    Piano/Muffled Grand erzeugt Klang
+    ok    Piano/Tape Piano erzeugt Klang
     ok    Organ/Dirty Drawbar erzeugt Klang
     ok    Organ/Hollow Drawbar erzeugt Klang
     ok    Organ/Sine Drawbar erzeugt Klang
     ok    Organ/Sub Drawbar erzeugt Klang
+    ok    Plucks/Night Pluck erzeugt Klang
+    ok    Plucks/Round Pluck erzeugt Klang
     ok    Plucks/Square Stab erzeugt Klang
     ok    Plucks/Stab Shine erzeugt Klang
     ok    Plucks/Trance Pluck erzeugt Klang
+    ok    Pads/High Air Pad erzeugt Klang
+    ok    Pads/Hollow Pulse Pad erzeugt Klang
     ok    Pads/Moonlit Pad erzeugt Klang
     ok    Pads/Rust Saws erzeugt Klang
+    ok    Pads/Sine Swarm erzeugt Klang
     ok    Pads/Slow Dusk erzeugt Klang
     ok    Pads/Sub erzeugt Klang
     ok    Pads/Supersaw erzeugt Klang
     ok    Pads/Velvet Ensemble erzeugt Klang
+    ok    Choirs/Aah Choir erzeugt Klang
     ok    Choirs/Breath Air erzeugt Klang
+    ok    Choirs/Choir Bed erzeugt Klang
+    ok    Choirs/Choir Stab erzeugt Klang
     ok    Choirs/Slow Choir erzeugt Klang
     ok    Choirs/Warm Choir erzeugt Klang
+    ok    Leads/Acid Saw erzeugt Klang
     ok    Leads/Rage Saw erzeugt Klang
     ok    Leads/Saw Lead erzeugt Klang
     ok    Leads/Soft Lead erzeugt Klang
+    ok    Leads/Square Pluck Lead erzeugt Klang
     ok    Formant/Talking Vowel erzeugt Klang
+    ok    Formant/Vocal Pad erzeugt Klang
+    ok    Formant/Vox Chop erzeugt Klang
+    ok    Particles/Drone Grains erzeugt Klang
     ok    Particles/Haze Cloud erzeugt Klang
     ok    Bass/Boom Edge erzeugt Klang
     ok    Bass/Boom Sine erzeugt Klang
     ok    Bass/Deep Sine erzeugt Klang
+    ok    Bass/Growl Formant erzeugt Klang
     ok    Bass/Hard Boom erzeugt Klang
     ok    Bass/Mid Growl erzeugt Klang
     ok    Bass/Reese Saws erzeugt Klang
+    ok    Bass/Rubber Saw erzeugt Klang
+    ok    Bass/Wobble Square erzeugt Klang
     ok    kleinster Abstand zweier Klaenge 8.3 (Pads/Supersaw / Leads/Rage Saw, Grenze 7.5)
-    ok    290 gedrehte Fassungen gegen 29 Klaenge: kleinster Abstand 6.7 (Leads/Rage Saw (VOICES +) ~ Pads/Supersaw, Grenze 6.0)
+    ok    460 gedrehte Fassungen gegen 46 Klaenge: kleinster Abstand 6.7 (Leads/Rage Saw (VOICES +) ~ Pads/Supersaw, Grenze 6.0)
 
 == Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 3.48 % (Muffled Grand),  16 Stimmen: 5.33 % (Muffled Grand)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (3.48 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (5.33 %)
-    Pads     8 Stimmen: 4.03 % (Velvet Strings),  16 Stimmen: 6.78 % (Velvet Strings)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (4.03 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (6.78 %)
-    Plucks   8 Stimmen: 2.29 % (Square Stab),  16 Stimmen: 3.53 % (Square Stab)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.29 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (3.53 %)
-    Leads    8 Stimmen: 1.40 % (Soft Lead),  16 Stimmen: 1.40 % (Soft Lead)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.40 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.40 %)
-    Bass     8 Stimmen: 0.78 % (Reese Bass),  16 Stimmen: 0.78 % (Reese Bass)
-    ok    Bass: 8 Stimmen unter 5 % eines Kerns (0.78 %)
-    ok    Bass: 16 Stimmen unter 10 % eines Kerns (0.78 %)
+    Keys     8 Stimmen: 4.22 % (Felt Choir),  16 Stimmen: 7.06 % (Felt Choir)
+    ok    Keys: 8 Stimmen unter 5 % eines Kerns (4.22 %)
+    ok    Keys: 16 Stimmen unter 10 % eines Kerns (7.06 %)
+    Pads     8 Stimmen: 4.43 % (Deep Drone),  16 Stimmen: 7.95 % (Deep Drone)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (4.43 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (7.95 %)
+    Plucks   8 Stimmen: 2.89 % (Vox Chop),  16 Stimmen: 5.59 % (Vox Chop)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.89 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (5.59 %)
+    Leads    8 Stimmen: 1.55 % (Vowel Lead),  16 Stimmen: 1.57 % (Shift Lead)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.55 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.57 %)
+    Bass     8 Stimmen: 0.93 % (Wobble Bass),  16 Stimmen: 1.05 % (Wobble Bass)
+    ok    Bass: 8 Stimmen unter 5 % eines Kerns (0.93 %)
+    ok    Bass: 16 Stimmen unter 10 % eines Kerns (1.05 %)
 
-765 checks, 0 failed
+1093 checks, 0 failed

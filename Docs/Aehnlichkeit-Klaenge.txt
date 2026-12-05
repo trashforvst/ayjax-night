@@ -1,60 +1,94 @@
-  13.6  Piano/Felt Night  ->  Leads/Soft Lead
+  10.5  Piano/Felt Night  ->  Leads/Acid Saw
   14.1  Piano/Muffled Grand  ->  Piano/Felt Night
+  14.7  Piano/Tape Piano  ->  Bass/Boom Edge
    9.5  Organ/Dirty Drawbar  ->  Organ/Hollow Drawbar
    9.1  Organ/Hollow Drawbar  ->  Leads/Rage Saw
   13.8  Organ/Sine Drawbar  ->  Leads/Saw Lead
   16.8  Organ/Sub Drawbar  ->  Bass/Boom Sine
+  15.2  Plucks/Night Pluck  ->  Bass/Boom Sine
+  14.1  Plucks/Round Pluck  ->  Bass/Hard Boom
   11.4  Plucks/Square Stab  ->  Organ/Hollow Drawbar
    9.6  Plucks/Stab Shine  ->  Bass/Boom Edge
   14.0  Plucks/Trance Pluck  ->  Bass/Hard Boom
+   8.5  Pads/High Air Pad  ->  Choirs/Aah Choir
+  11.0  Pads/Hollow Pulse Pad  ->  Organ/Hollow Drawbar
   10.1  Pads/Moonlit Pad  ->  Choirs/Warm Choir
    9.3  Pads/Rust Saws  ->  Choirs/Slow Choir
+  10.0  Pads/Sine Swarm  ->  Leads/Soft Lead
   11.3  Pads/Slow Dusk  ->  Choirs/Slow Choir
   14.8  Pads/Sub  ->  Bass/Deep Sine
    8.3  Pads/Supersaw  ->  Leads/Rage Saw
   10.7  Pads/Velvet Ensemble  ->  Pads/Rust Saws
-  26.5  Choirs/Breath Air  ->  Leads/Saw Lead
+   8.5  Choirs/Aah Choir  ->  Pads/High Air Pad
+  19.5  Choirs/Breath Air  ->  Pads/High Air Pad
+   8.7  Choirs/Choir Bed  ->  Choirs/Choir Stab
+   8.7  Choirs/Choir Stab  ->  Choirs/Choir Bed
    9.3  Choirs/Slow Choir  ->  Pads/Rust Saws
   10.1  Choirs/Warm Choir  ->  Pads/Moonlit Pad
+   9.4  Leads/Acid Saw  ->  Leads/Rage Saw
    8.3  Leads/Rage Saw  ->  Pads/Supersaw
-  13.5  Leads/Saw Lead  ->  Leads/Rage Saw
-  12.7  Leads/Soft Lead  ->  Pads/Moonlit Pad
-  12.5  Formant/Talking Vowel  ->  Choirs/Warm Choir
+  10.5  Leads/Saw Lead  ->  Leads/Square Pluck Lead
+  10.0  Leads/Soft Lead  ->  Pads/Sine Swarm
+  10.5  Leads/Square Pluck Lead  ->  Leads/Saw Lead
+  11.8  Formant/Talking Vowel  ->  Formant/Vox Chop
+  10.2  Formant/Vocal Pad  ->  Choirs/Warm Choir
+  11.8  Formant/Vox Chop  ->  Formant/Talking Vowel
+  15.2  Particles/Drone Grains  ->  Formant/Vocal Pad
   13.0  Particles/Haze Cloud  ->  Pads/Rust Saws
    9.6  Bass/Boom Edge  ->  Plucks/Stab Shine
-  16.8  Bass/Boom Sine  ->  Organ/Sub Drawbar
-  14.8  Bass/Deep Sine  ->  Pads/Sub
+  15.2  Bass/Boom Sine  ->  Plucks/Night Pluck
+  13.4  Bass/Deep Sine  ->  Bass/Wobble Square
+   9.7  Bass/Growl Formant  ->  Bass/Wobble Square
   14.0  Bass/Hard Boom  ->  Plucks/Trance Pluck
   10.1  Bass/Mid Growl  ->  Organ/Hollow Drawbar
-  13.7  Bass/Reese Saws  ->  Choirs/Warm Choir
+  11.6  Bass/Reese Saws  ->  Bass/Rubber Saw
+  10.7  Bass/Rubber Saw  ->  Leads/Acid Saw
+   9.7  Bass/Wobble Square  ->  Bass/Growl Formant
 
 --- gedreht: kleinster Abstand je Eintrag ---
-  10.4  Piano/Felt Night
+   8.6  Piano/Felt Night
   11.9  Piano/Muffled Grand
+  13.9  Piano/Tape Piano
    7.9  Organ/Dirty Drawbar
    9.1  Organ/Hollow Drawbar
   10.0  Organ/Sine Drawbar
   16.3  Organ/Sub Drawbar
+  15.1  Plucks/Night Pluck
+   9.1  Plucks/Round Pluck
   10.9  Plucks/Square Stab
    8.8  Plucks/Stab Shine
-  12.9  Plucks/Trance Pluck
+  10.3  Plucks/Trance Pluck
+   8.4  Pads/High Air Pad
+  10.1  Pads/Hollow Pulse Pad
    9.8  Pads/Moonlit Pad
    7.8  Pads/Rust Saws
+   8.2  Pads/Sine Swarm
   10.3  Pads/Slow Dusk
   14.3  Pads/Sub
    7.9  Pads/Supersaw
    9.4  Pads/Velvet Ensemble
-  24.8  Choirs/Breath Air
+   8.3  Choirs/Aah Choir
+  18.3  Choirs/Breath Air
+   7.8  Choirs/Choir Bed
+   8.5  Choirs/Choir Stab
    7.3  Choirs/Slow Choir
-   9.5  Choirs/Warm Choir
+   8.4  Choirs/Warm Choir
+   7.5  Leads/Acid Saw
    6.7  Leads/Rage Saw
-  12.9  Leads/Saw Lead
-   8.7  Leads/Soft Lead
+  10.4  Leads/Saw Lead
+   7.3  Leads/Soft Lead
+  10.2  Leads/Square Pluck Lead
   11.7  Formant/Talking Vowel
+   9.6  Formant/Vocal Pad
+  11.1  Formant/Vox Chop
+  13.2  Particles/Drone Grains
   10.5  Particles/Haze Cloud
    9.4  Bass/Boom Edge
-  15.8  Bass/Boom Sine
-  13.8  Bass/Deep Sine
+  14.0  Bass/Boom Sine
+   8.7  Bass/Deep Sine
+   9.1  Bass/Growl Formant
   12.9  Bass/Hard Boom
    9.0  Bass/Mid Growl
-  12.7  Bass/Reese Saws
+  11.0  Bass/Reese Saws
+   7.6  Bass/Rubber Saw
+   8.9  Bass/Wobble Square

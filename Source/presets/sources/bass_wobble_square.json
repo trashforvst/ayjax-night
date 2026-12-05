@@ -1,0 +1,19 @@
+{
+  "name": "Wobble Square",
+  "family": "Bass",
+  "params": {
+    "engine": "PAD",
+    "octave": -1,
+    "padMorph": 90,
+    "padUnison": 0,
+    "cutoff": 300,
+    "keytrack": 0,
+    "reso": 40,
+    "fenvAmt": 0,
+    "attack": 3,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 150,
+    "level": -4
+  }
+}
