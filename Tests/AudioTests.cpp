@@ -266,7 +266,7 @@ namespace test
         // 3) Hänger-Suche: 2000 zufällige Noten (mit passenden Note-Offs), Pedal, Moduswechsel
         {
             auto p = makeProc (SR, 512);
-            usePreset (*p, "Soft Bell");
+            usePreset (*p, "Felt Night");
             std::mt19937 rng (5);
             std::vector<Ev> ev;
             for (int i = 0; i < 2000; ++i)
@@ -615,7 +615,7 @@ namespace test
         // Makros ganz durchfahren, während Noten klingen
         {
             auto p = makeProc (SR, 128);
-            usePreset (*p, "Soft Bell");
+            usePreset (*p, "Felt Night");
             int blocks = 0;
             auto b = render (*p, randomNotes (8.0), SR, 8.0, 128, [&] (int)
             {
@@ -636,7 +636,7 @@ namespace test
             for (int block : { 512, 1, 7, 64, 4096 })
             {
                 auto p = makeProc (sr, block);
-                usePreset (*p, "Dark Pluck");
+                usePreset (*p, "Night Organ");
                 double len = 0.0;
                 auto ev = darkPhrase (sr, len);
                 const double secs = sr > 100000.0 && block == 1 ? 1.5 : 2.5;
@@ -652,7 +652,7 @@ namespace test
         // Wechsel mitten im Betrieb: Sample-Rate und Blockgröße ändern, während Noten klingen
         {
             auto p = makeProc (48000.0, 256);
-            usePreset (*p, "Soft Bell");
+            usePreset (*p, "Felt Night");
             juce::MidiBuffer midi;
             bool ok = true;
             float pk = 0.f;
@@ -679,7 +679,7 @@ namespace test
         // Mono-Ausgang
         {
             auto p = makeProc (48000.0, 512, 1);
-            usePreset (*p, "Soft Bell");
+            usePreset (*p, "Felt Night");
             double len = 0.0;
             auto b = render (*p, darkPhrase (48000.0, len), 48000.0, 3.0, 512);
             ctx.check (allFinite (b) && rms (b) > 1.0e-3f && peak (b) < 0.995f, "Mono-Ausgang funktioniert");

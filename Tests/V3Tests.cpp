@@ -101,11 +101,11 @@ namespace test
                 ctx.check (missing.isEmpty(), "Klaenge: jeder Preset-Sound ist in der Liste " + (missing.isEmpty() ? juce::String() : "(fehlt: " + missing + ")"));
             }
             auto p = makeProc (SR3, 512);
-            p->applyFactoryPreset (PresetLibrary::indexOf ("Warm Tines"));
-            ctx.check (p->getLayerSource (0) == "Warm Tines", "Klaenge: Preset zeigt den Namen seines Klangs (" + p->getLayerSource (0) + ")");
+            p->applyFactoryPreset (PresetLibrary::indexOf ("Muffled Grand"));
+            ctx.check (p->getLayerSource (0) == "Muffled Grand", "Klaenge: Preset zeigt den Namen seines Klangs (" + p->getLayerSource (0) + ")");
             std::array<float, Count> before {};
             for (const auto& d : defs()) before[static_cast<size_t> (d.index)] = p->getParamReal (d.index);
-            const int bell = SourceLibrary::indexOf ("Soft Bell");
+            const int bell = SourceLibrary::indexOf ("Hollow Drawbar");
             p->applySource (1, bell, true);
             bool onlyB = true, fxSame = true;
             for (const auto& d : defs())
@@ -115,26 +115,26 @@ namespace test
                 if (! inB && ! same) { onlyB = false; if (d.index >= TapeOn) fxSame = false; }
             }
             ctx.check (onlyB && fxSame, "Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)");
-            ctx.check (p->getLayerSource (1) == "Soft Bell" && p->getParamReal (BOn) > 0.5f
-                       && std::abs (p->getParamReal (BBellBright) - lib.getReference (bell).values[static_cast<size_t> (ABellBright - AEngine)]) < 1.0e-3f,
-                       "Klaenge: Sound B ist jetzt Soft Bell (an, Werte uebernommen)");
+            ctx.check (p->getLayerSource (1) == "Hollow Drawbar" && p->getParamReal (BOn) > 0.5f
+                       && std::abs (p->getParamReal (BPadMorph) - lib.getReference (bell).values[static_cast<size_t> (APadMorph - AEngine)]) < 1.0e-3f,
+                       "Klaenge: Sound B ist jetzt Hollow Drawbar (an, Werte uebernommen)");
             juce::MemoryBlock mb;
             p->getStateInformation (mb);
             auto q = makeProc (SR3, 512);
             q->setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
-            ctx.check (q->getLayerSource (0) == "Warm Tines" && q->getLayerSource (1) == "Soft Bell", "Klaenge: Namen kommen mit dem Projekt zurueck");
-            // zwei verschiedene Bells klingen verschieden, im selben Preset
+            ctx.check (q->getLayerSource (0) == "Muffled Grand" && q->getLayerSource (1) == "Hollow Drawbar", "Klaenge: Namen kommen mit dem Projekt zurueck");
+            // zwei verschiedene Klaenge klingen verschieden, im selben Preset
             auto bellPeak = [] (const juce::String& nm)
             {
                 auto r = makeProc (SR3, 512);
-                r->applyFactoryPreset (PresetLibrary::indexOf ("Warm Tines"));
+                r->applyFactoryPreset (PresetLibrary::indexOf ("Muffled Grand"));
                 r->applySource (0, SourceLibrary::indexOf (nm), true);
                 return render (*r, { on (SR3, 0.0, 69, 0.8f) }, SR3, 1.0, 512);
             };
-            const auto b1 = bellPeak ("Soft Bell"), b2 = bellPeak ("Dark Pluck");
+            const auto b1 = bellPeak ("Hollow Drawbar"), b2 = bellPeak ("Trance Pluck");
             float diff = 0.f;
             for (int i = 0; i < b1.getNumSamples(); ++i) diff = std::max (diff, std::abs (b1.getSample (0, i) - b2.getSample (0, i)));
-            ctx.check (diff > 0.05f, "Klaenge: Soft Bell und Dark Pluck klingen im selben Preset verschieden");
+            ctx.check (diff > 0.05f, "Klaenge: Hollow Drawbar und Trance Pluck klingen im selben Preset verschieden");
         }
 
         // Wuerfel: setzt auch das XY-Feld (MOOD x SPACE) neu, alles andere bleibt wie im Preset

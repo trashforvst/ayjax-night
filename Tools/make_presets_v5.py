@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Neue Werkspresets (v5): Schichten mit Rollen, LOW CUT gegen Matsch, CLICK für einen definierten Anschlag,
+"""Neue Werkspresets (v5) - Crystal Keys, Glass Mallet und Breath Flute wurden nach dem Probehören entfernt (Tools/removed_presets.txt)
+: Schichten mit Rollen, LOW CUT gegen Matsch, CLICK für einen definierten Anschlag,
 Anschlag -> Helligkeit, freie (nicht taktgebundene) Bewegung. Regeln: Docs/SOUNDDESIGN.md.
 
 Schreibt nur Startwerte. Danach Pegel abgleichen (level_presets.py) und prüfen:
@@ -36,13 +37,6 @@ def layer(**kw):
     return kw
 
 PRESETS = [
-    # Klavier mit Glas: Hammer-Klavier als Körper, Glocke eine Oktave höher nur in den Höhen (LOW CUT), kurzer Anschlag
-    dict(name="Crystal Keys", category="Keys", file="keys_05_crystal_keys", srcA=("Piano", "Crystal Piano"), srcB=("Bells", "Glass Overtone"),
-         fx=dict(cho_mix=18, rev_mix=24, rev_size=55, rev_decay=2.8, width=110, tape_drive=8, dly_mix=12, dly_div="1/8.", dly_tone=35),
-         a=layer(engine="KEYS", keysTone=85, keysWarm=0, keysDecay=4, cutoff=1500, keytrack=60, reso=0, fenvAmt=0,
-                 attack=0, decay=20000, sustain=100, release=600, click=25, level=-3),
-         b=layer(engine="BELL", octave=1, bellBright=20, bellInharm=8, bellDecay=2.2, cutoff=6000, keytrack=30, reso=5, fenvAmt=0,
-                 lowcut=350, attack=0, decay=20000, sustain=100, release=500, fattack=1, fdecay=700, fsustain=0, frelease=900, level=4)),
     # Orgel: hohle Pulswelle + Sinus-Fußlage, Tastenklick, langsam kreisender Lautsprecher (frei laufend, nicht im Takt)
     dict(name="Night Organ", category="Keys", file="keys_06_night_organ", srcA=("Organ", "Hollow Drawbar"), srcB=("Organ", "Sine Drawbar"),
          fx=dict(warp_type="AUTOPAN", warp_sync=False, warp_rate=5.6, warp_amount=35, warp_mix=55, cho_mix=25, cho_rate=0.8, cho_depth=35,
@@ -67,14 +61,6 @@ PRESETS = [
                  frelease=2000, attack=650, decay=20000, sustain=100, release=1600, lowcut=140, level=-5),
          b=layer(engine="AIR", octave=1, airVowel=15, airBreath=45, airVibrato=15, cutoff=7000, keytrack=30, reso=5, fenvAmt=0,
                  attack=700, decay=20000, sustain=100, release=1600, lowcut=1500, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-16)),
-    # Schlägel auf Glas: klare Glocke mit Anschlag-Klick, kurzer holziger Körper eine Oktave tiefer, Motor-Tremolo (frei)
-    dict(name="Glass Mallet", category="Plucks", file="plucks_05_glass_mallet", srcA=("Bells", "Clear Mallet"), srcB=("Plucks", "Wood Body"),
-         fx=dict(lfo2_shape="SINE", lfo2_sync=False, lfo2_rate=5.2, lfo2_depth=16, rev_mix=26, rev_size=55, rev_decay=2.4, width=90,
-                 dly_mix=10, dly_div="1/8"),
-         a=layer(engine="BELL", bellBright=48, bellInharm=4, bellDecay=1.8, cutoff=7000, keytrack=40, reso=5, fenvAmt=0,
-                 attack=0, decay=20000, sustain=100, release=700, click=30, level=-4),
-         b=layer(engine="PLUCK", octave=-1, pluckDamp=65, pluckPick=50, pluckDecay=1.2, cutoff=2200, keytrack=50, reso=5, fenvAmt=0,
-                 attack=0, decay=20000, sustain=100, release=400, lowcut=90, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-12)),
     # sprechende Lead-Stimme: Formant mit Vokal-Gleiten, darunter weiche Säge, Vibrato setzt verzögert ein
     dict(name="Vowel Lead", category="Leads", file="leads_03_vowel_lead", srcA=("Formant", "Talking Vowel"), srcB=None, b_off=True,
          fx=dict(polyMode="MONO", legato=True, glide=110, vib_depth=28, vib_rate=5.3, dly_mix=22, dly_div="1/8.", dly_feedback=30, dly_tone=55,
@@ -83,13 +69,6 @@ PRESETS = [
                  fsustain=0, frelease=900, attack=12, decay=20000, sustain=100, release=350, level=-4),
          b=layer(engine="PAD", octave=-1, padMorph=30, padUnison=0, cutoff=600, keytrack=50, reso=5, fenvAmt=0,
                  attack=10, decay=20000, sustain=100, release=300, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-13)),
-    # Atem-Lead: hauchige Stimme mit eigenem Vibrato, Sinus-Kern, leichter Einschwing-Hauch (CLICK)
-    dict(name="Breath Flute", category="Leads", file="leads_04_breath_flute", srcA=("Choirs", "Breath Whistle"), srcB=None,
-         fx=dict(polyMode="MONO", legato=True, glide=60, rev_mix=30, rev_size=60, rev_decay=3.2, dly_mix=18, dly_div="1/4", width=80),
-         a=layer(engine="AIR", airVowel=70, airBreath=60, airVibrato=30, cutoff=2200, keytrack=30, reso=5, fenvAmt=0,
-                 attack=40, decay=20000, sustain=100, release=450, click=10, level=-4),
-         b=layer(engine="PAD", padMorph=12, padUnison=0, cutoff=1400, keytrack=60, reso=5, fenvAmt=0,
-                 attack=15, decay=20000, sustain=100, release=400, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-11)),
     # Bass in zwei Rollen: Sinus-Sub (mono, tief) + Mitten-Säge mit Filter-Zupfer ohne Tiefen (LOW CUT), kein Hall
     dict(name="Silk Sub", category="Bass", file="bass_01_silk_sub", srcA=("Bass", "Deep Sine"), srcB=("Bass", "Mid Growl"),
          fx=dict(polyMode="MONO", legato=True, glide=50, rev_on=False, rev_mix=0, cho_mix=0, dly_mix=0, tape_drive=28, tape_tone=25, width=0,

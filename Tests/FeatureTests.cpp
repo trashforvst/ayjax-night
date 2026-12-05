@@ -530,10 +530,10 @@ namespace test
             ctx.check (rerr.isEmpty() && renamed && ! written.existsAsFile(), "umbenennen " + rerr);
 
             PresetLibrary::setFavorite (ref2.key(), true);
-            PresetLibrary::setFavorite ("factory:Soft Bell", true);
-            ctx.check (PresetLibrary::isFavorite (ref2.key()) && PresetLibrary::isFavorite ("factory:Soft Bell") && ! PresetLibrary::isFavorite ("factory:Ashes"), "Favoriten merken");
-            PresetLibrary::setFavorite ("factory:Soft Bell", false);
-            ctx.check (! PresetLibrary::isFavorite ("factory:Soft Bell"), "Favorit entfernen");
+            PresetLibrary::setFavorite ("factory:Slow Dusk", true);
+            ctx.check (PresetLibrary::isFavorite (ref2.key()) && PresetLibrary::isFavorite ("factory:Slow Dusk") && ! PresetLibrary::isFavorite ("factory:Ashes"), "Favoriten merken");
+            PresetLibrary::setFavorite ("factory:Slow Dusk", false);
+            ctx.check (! PresetLibrary::isFavorite ("factory:Slow Dusk"), "Favorit entfernen");
 
             const auto derr = PresetLibrary::remove (ref2);
             int userCount = 0;
@@ -569,9 +569,9 @@ namespace test
             auto b = render (*p, { on (SR, 0.0, 48, 0.9f), on (SR, 0.0, 55, 0.9f), on (SR, 0.0, 63, 0.9f) }, SR, 3.0, 128, [&] (int)
             {
                 ++blocks;
-                if (blocks == 600) p->requestPreset (list.getReference (PresetLibrary::indexOf ("Soft Bell")), "factory:Soft Bell");
+                if (blocks == 600) p->requestPreset (list.getReference (PresetLibrary::indexOf ("Night Organ")), "factory:Night Organ");
                 if (blocks % 3 == 0) callTimer (*p);
-                if (switchedAt < 0 && p->getPresetName() == "Soft Bell") switchedAt = blocks;
+                if (switchedAt < 0 && p->getPresetName() == "Night Organ") switchedAt = blocks;
             });
             const float jump = maxJump (b);
             float typical = 0.f;
@@ -582,7 +582,7 @@ namespace test
             }
             ctx.check (switchedAt > 0 && (switchedAt - 600) * 128 < static_cast<int> (0.15 * SR), "Preset-Wechsel nach " + juce::String ((switchedAt - 600) * 128 / SR * 1000.0, 0) + " ms");
             ctx.check (jump <= typical * 1.5f + 1.0e-3f, "Preset-Wechsel ohne Knacken (groesster Sprung " + juce::String (jump, 4) + ", normal " + juce::String (typical, 4) + ")");
-            ctx.check (std::abs (p->getParamReal (ABellBright) - list.getReference (PresetLibrary::indexOf ("Soft Bell")).values[ABellBright]) < 0.01f, "neues Preset ist aktiv");
+            ctx.check (std::abs (p->getParamReal (APadMorph) - list.getReference (PresetLibrary::indexOf ("Night Organ")).values[APadMorph]) < 0.01f, "neues Preset ist aktiv");
         }
 
         // Presets lassen Spielhilfen und IDEA in Ruhe
@@ -924,11 +924,11 @@ namespace test
             const int allN = br.numShown();
             br.searchForTests ("pad");
             const int rain = br.numShown();
-            br.searchForTests ("warm");
+            br.searchForTests ("night");
             const int keysPiano = br.numShown();
             br.searchForTests ("zzzz");
             ctx.check (allN >= 8 && rain >= 2 && rain < allN && keysPiano >= 2 && br.numShown() == 0, "Preset-Suche: alle " + juce::String (allN) + ", \"pad\" "
-                       + juce::String (rain) + ", \"warm\" " + juce::String (keysPiano) + ", Unsinn 0");
+                       + juce::String (rain) + ", \"night\" " + juce::String (keysPiano) + ", Unsinn 0");
         }
     }
 }

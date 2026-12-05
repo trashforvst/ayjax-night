@@ -10,7 +10,7 @@ namespace ayx
 
     const juce::StringArray& SourceLibrary::families()
     {
-        static const juce::StringArray f { "Piano", "E-Piano", "Organ", "Bells", "Plucks", "Pads", "Choirs", "Leads", "Formant", "Particles", "Bass" };
+        static const juce::StringArray f { "Piano", "Organ", "Plucks", "Pads", "Choirs", "Leads", "Formant", "Particles", "Bass" };
         return f;
     }
 

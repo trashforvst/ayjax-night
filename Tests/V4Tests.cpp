@@ -86,7 +86,7 @@ namespace test
         // im Plugin: gehaltener Akkord ergibt eine Folge einzelner Anschlaege
         {
             auto p = makeProc (SR4, 512);
-            p->applyFactoryPreset (PresetLibrary::indexOf ("Dark Pluck"));
+            p->applyFactoryPreset (PresetLibrary::indexOf ("Trance Arp"));
             set (*p, ArpOn, 1.f); set (*p, ArpDiv, 3.f); set (*p, Bpm, 120.f); set (*p, ChordType, 0.f);   // 1/8 = 0.25 s
             auto b = render (*p, { on (SR4, 0.0, 60, 0.8f), on (SR4, 0.0, 64, 0.8f), on (SR4, 0.0, 67, 0.8f),
                                    off (SR4, 2.0, 60), off (SR4, 2.0, 64), off (SR4, 2.0, 67) }, SR4, 2.5, 512);
@@ -161,7 +161,7 @@ namespace test
         }
 
         // weiche Presets: kein harter Anschlag, keine scharfen Höhen
-        for (const char* nm : { "Astral Lead", "Psych Tines", "Lucid Choir", "Moonlit Pad" })
+        for (const char* nm : { "Astral Lead", "Soft Lead", "Lucid Choir", "Moonlit Pad" })
         {
             auto p = makeProc (SR4, 512);
             p->applyFactoryPreset (PresetLibrary::indexOf (nm));

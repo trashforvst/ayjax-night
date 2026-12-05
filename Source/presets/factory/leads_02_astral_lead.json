@@ -40,7 +40,7 @@
     "polyMode": "MONO",
     "legato": true,
     "glide": 140,
-    "vib_depth": 30,
+    "vib_depth": 0,
     "vib_rate": 5.2,
     "dly_on": true,
     "dly_sync": true,

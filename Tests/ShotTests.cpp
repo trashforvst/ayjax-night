@@ -24,7 +24,7 @@ namespace test
         dir.createDirectory();
 
         auto p = makeProc (48000.0, 512);
-        usePreset (*p, "Soft Bell");
+        usePreset (*p, "Felt Night");
         std::unique_ptr<juce::AudioProcessorEditor> ed (p->createEditor());
         auto* editor = dynamic_cast<AyjaxNightEditor*> (ed.get());
         ctx.check (editor != nullptr, "Editor erzeugt");
@@ -57,7 +57,7 @@ namespace test
         set (*p, ScaleOn, 1.f); set (*p, ScaleRoot, 5.f); set (*p, ChordType, 3.f); set (*p, AtmosType, 1.f);
         shoot ("02_main_layers_chords_1.0x", 1.f, false);
         // die neuen Engines: TINE + VOX, GRAIN + AIR
-        tryPreset ("Warm Tines");
+        tryPreset ("Night Organ");
         set (*p, lp (0, AEngine), 7.f); set (*p, lp (1, AOn), 1.f); set (*p, lp (1, AEngine), 5.f); set (*p, Blend, 35.f);
         set (*p, WarpType, 2.f);
         shoot ("03_main_tine_vox_1.0x", 1.f, false);
@@ -67,7 +67,7 @@ namespace test
         shoot ("06_edit_mod_1.0x", 1.f, true, 2);
         shoot ("07_edit_fx_1.0x", 1.f, true, 3);
         shoot ("08_browser_1.0x", 1.f, false, 0, true);
-        tryPreset ("Dark Pluck");
+        tryPreset ("Trance Arp");
         set (*p, Mood, 70.f); set (*p, Space, 80.f);
         shoot ("09_main_0.75x", 0.75f, false);
         shoot ("10_main_1.5x", 1.5f, false);
