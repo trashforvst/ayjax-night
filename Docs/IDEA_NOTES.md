@@ -33,3 +33,13 @@
 
 ## Zeitraster
 96 Ticks pro Viertel. Damit gehen 1/16 (24), 1/8 (48) und Triolen (1/16T = 16, 1/8T = 32) ganzzahlig auf.
+
+## Entscheidungen beim Bau (Stand Bericht)
+
+- **Mood und Skalenwahl**: Mood ändert die vom Nutzer gewählte Skala nicht heimlich. „Skalenwahl“ heißt: Bei Hype (60 %) und Sad (10 %) wird die Stufe v in Moll zum Dur-Akkord mit Leitton (harmonisch Moll). Die Melodie nimmt über diesem Akkord den Leitton statt der kleinen Septime, damit nichts reibt. Mood steuert außerdem Akkordtypen, Dichte und Register (Dark etwas tiefer, Hype etwas höher und dichter).
+- **Verminderte und übermäßige Dreiklänge** werden in Folgen übersprungen. Beispiel: DRILL i–bII–i–VII gibt es nur in Phrygisch, wo bII ein Dur-Akkord ist.
+- **Offene und dunkle Lage** brauchen den Grundton unten. Springt dadurch alles parallel (mehr als 4 Halbtöne je Stimme), nimmt der Generator für diesen Akkord die enge Lage derselben Töne.
+- **Pentatonik**: Akkorde aus natürlich Moll, Melodie rein pentatonisch. Das Einrasten auf Akkordtöne achtet auf die Sprunggrenze, weil pentatonische Stufen größer sind.
+- **Rhythmus vor Tonhöhen**: Der Melodie-Rhythmus steht fest (Rhythmus-Seed). Die 30 Kandidaten unterscheiden sich nur in den Tönen. So ändert „Nur Melodie neu“ wirklich nur die Töne.
+- **Determinismus**: Sechs feste Ideen haben einen festen Fingerabdruck im Test. Die Windows-CI prüft ihn mit. Wenn sich Regeln ändern, ändern sich die Fingerabdrücke; der Test zeigt dann die neuen Werte zum Eintragen.
+- **Gleitkomma**: Der Generator rechnet nur mit ganzen Zahlen. So kommen auf jedem System die gleichen Noten heraus.

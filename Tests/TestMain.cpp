@@ -11,6 +11,8 @@
 //   NightTests --verbose            auch bestandene Prüfungen mit Messwerten ausgeben
 //   NightTests --profile NAME       Rechenzeit eines Presets nach Stimmenzahl (--voices 0,1,8,16)
 //   NightTests --similarity [FILE] nur die Ähnlichkeits-Prüfung (mit gedrehten Fassungen), Bericht nach FILE
+//   NightTests --idea              nur die IDEA-Tests (Musik-Kern)
+//   NightTests --idea-report [FILE] IDEA-Bericht (2.000 Ideen je Stil und Skala) nach Docs/IDEA_REPORT.md
 //   NightTests --quality [FILE]    Klangqualitaet aller Presets (Tabelle)
 //   NightTests --sim-pairs "A|B" ..  Klang-Abstand einzelner Preset-Paare
 //   NightTests --debug-note E N     ein sauberer Ton (Engine E, Note N) nach /tmp/dbg.wav (--sr RATE)
@@ -237,6 +239,19 @@ int main (int argc, char** argv)
         for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
         return ctx.failures == 0 ? 0 : 1;
     }
+    if (const int i = args.indexOf ("--idea-report"); i >= 0)
+    {
+        const juce::String f = i + 1 < args.size() && ! args[i + 1].startsWith ("--") ? args[i + 1] : juce::String ("Docs/IDEA_REPORT.md");
+        test::ideaReport (juce::File::getCurrentWorkingDirectory().getChildFile (f));
+        return 0;
+    }
+    if (args.contains ("--idea"))
+    {
+        test::ideaTests (ctx);
+        std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures);
+        for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
+        return ctx.failures == 0 ? 0 : 1;
+    }
     if (const int i = args.indexOf ("--quality"); i >= 0)
     {
         // Klangqualität aller Presets, Tabelle nach FILE (oder Bildschirm)
@@ -301,6 +316,7 @@ int main (int argc, char** argv)
             test::v3Tests (ctx);
             test::v4Tests (ctx);
             test::qualityTests (ctx, juce::File());
+            test::ideaTests (ctx);
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             test::sourceSimilarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
