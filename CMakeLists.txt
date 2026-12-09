@@ -67,6 +67,10 @@ file(GLOB AYJAX_SOURCE_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/Sourc
 juce_add_binary_data(AyjaxNightSources HEADER_NAME NightSources.h NAMESPACE NightSources SOURCES ${AYJAX_SOURCE_FILES})
 set_target_properties(AyjaxNightSources PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+# IDEA: Stil-Profile als Daten (zum Tunen die JSON-Datei ändern und neu bauen)
+juce_add_binary_data(AyjaxNightIdea HEADER_NAME NightIdea.h NAMESPACE NightIdea SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Source/music/idea/idea_profiles.json)
+set_target_properties(AyjaxNightIdea PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
 set(AYJAX_SOURCES
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
@@ -84,6 +88,10 @@ set(AYJAX_SOURCES
     Source/engines/TineEngine.cpp
     Source/music/NoteProcessor.cpp
     Source/music/Arpeggiator.cpp
+    Source/music/idea/Theory.cpp
+    Source/music/idea/Profiles.cpp
+    Source/music/idea/Generator.cpp
+    Source/music/idea/DefaultProfiles.cpp
     Source/presets/PresetLibrary.cpp
     Source/presets/SourceLibrary.cpp
     Source/ui/shared/UiTokens.cpp
@@ -111,6 +119,7 @@ target_link_libraries(AyjaxNight
         AyjaxNightFonts
         AyjaxNightPresets
         AyjaxNightSources
+        AyjaxNightIdea
         juce::juce_audio_utils
         juce::juce_dsp
     PUBLIC
@@ -128,7 +137,7 @@ endif()
 # Test-Programm ohne Oberfläche (MIDI, Stimmung, Aliasing, Zustand, Rechenzeit, Hörproben) - mit --shots die Bildschirmfotos.
 if(AYJAX_BUILD_TESTS)
     add_executable(NightTests)
-    set(AYJAX_TEST_SOURCES Tests/TestMain.cpp Tests/AudioTests.cpp Tests/StateTests.cpp Tests/RenderTests.cpp Tests/ShotTests.cpp Tests/FeatureTests.cpp Tests/SimilarityTests.cpp Tests/V3Tests.cpp Tests/V4Tests.cpp Tests/QualityTests.cpp)
+    set(AYJAX_TEST_SOURCES Tests/TestMain.cpp Tests/AudioTests.cpp Tests/StateTests.cpp Tests/RenderTests.cpp Tests/ShotTests.cpp Tests/FeatureTests.cpp Tests/SimilarityTests.cpp Tests/V3Tests.cpp Tests/V4Tests.cpp Tests/QualityTests.cpp Tests/IdeaTests.cpp)
     target_sources(NightTests PRIVATE ${AYJAX_TEST_SOURCES})
     target_compile_definitions(NightTests PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_DISPLAY_SPLASH_SCREEN=0 JUCE_MODAL_LOOPS_PERMITTED=0

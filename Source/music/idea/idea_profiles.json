@@ -1,0 +1,173 @@
+// AYJAX NIGHT – IDEA Stil-Profile. Alle Zahlen sind ganze Zahlen (Gewichte oder Prozent).
+// Diese Datei darf getunt werden; nach dem Ändern neu bauen (sie wird ins Plugin eingebettet).
+//
+// Stufen (degrees): 0 = i, 1 = ii, 2 = III, 3 = iv, 4 = v, 5 = VI, 6 = VII  (in Dur: I ii iii IV V vi vii)
+// halfBars: Dauer je Akkord in halben Takten (fehlt = 2 = ein Takt). Eine Folge deckt 4 Takte (Summe 8).
+// mood: Gewichts-Faktor in % je Mood. Folgen mit verminderten/übermäßigen Dreiklängen in der gewählten Skala werden übersprungen.
+// Muster (16 Zeichen = ein Takt in Sechzehnteln): x = Anschlag (ganzer Akkord / Bass-Grundton), - = halten, . = Pause,
+//   0-4 = einzelner Akkordton von unten (Arpeggio), r = zufälliger Akkordton
+{
+  "version": 1,
+  "candidates": 30,
+
+  // Gewichte des Qualitätsfilters (Punktwert 0..100 je Kriterium, gewichtet gemittelt)
+  "score": {
+    "chordToneStrong": 30,   // Akkordtöne auf den Zählzeiten
+    "leaps": 15,             // keine zu großen Sprünge, Sprünge werden zurückgeführt
+    "repetition": 15,        // Motiv kehrt wieder, aber nicht stur gleich
+    "range": 10,             // Tonumfang höchstens etwa eine Oktave
+    "rests": 15,             // Pausenanteil nahe am Dichte-Regler
+    "variety": 10,           // verschiedene Notenlängen, nicht nur auf den Schlägen
+    "ending": 20,            // Schluss auf Grundton, Terz oder Quinte (kein Leitton)
+    "sameNote": 15,          // keine Dauerwiederholung eines Tons
+    "stepwise": 10,          // vor allem Sekunden und Terzen
+    "contour": 10            // kein mechanisches Auf und Ab
+  },
+
+  "moods": {
+    "Dark": { "chordKinds": { "Dark": 200, "NoFifth": 160, "Triad": 120, "Add9": 70, "Sus2": 70 }, "densityShift": -10, "registerShift": -2, "majorDominant": 0 },
+    "Sad":  { "chordKinds": { "Seventh": 150, "Add9": 160, "Sus2": 120, "Triad": 70, "Dark": 80 }, "densityShift": -5, "registerShift": 0, "majorDominant": 10 },
+    "Hype": { "chordKinds": { "Triad": 160, "Sus2": 150, "NoFifth": 120, "Open": 60, "Dark": 50, "Add9": 80 }, "densityShift": 15, "registerShift": 2, "majorDominant": 60 }
+  },
+
+  "styles": [
+    {
+      "name": "CLOUD",
+      "bpm": 140,
+      "harmonicRhythm": [40, 55, 5],
+      "progressions": [
+        { "degrees": [0, 5, 2, 6], "weight": 10 },
+        { "degrees": [0, 2, 6, 5], "weight": 8 },
+        { "degrees": [0, 6, 5, 6], "weight": 6 },
+        { "degrees": [0, 3, 6, 2], "weight": 6, "mood": { "Sad": 150 } },
+        { "degrees": [0, 5], "halfBars": [4, 4], "weight": 5, "mood": { "Dark": 150 } },
+        { "degrees": [5, 2, 6, 0], "weight": 4 },
+        { "degrees": [0, 3, 5, 4], "weight": 3, "mood": { "Hype": 160 } }
+      ],
+      "progressionsMajor": [
+        { "degrees": [0, 4, 5, 3], "weight": 6 },
+        { "degrees": [5, 3, 0, 4], "weight": 8 },
+        { "degrees": [3, 0, 4, 5], "weight": 6 },
+        { "degrees": [0, 5, 3, 4], "weight": 4 }
+      ],
+      "chordKinds": { "Triad": 2, "Seventh": 4, "Add9": 6, "Sus2": 3, "NoFifth": 1, "Open": 6, "Dark": 3 },
+      "chordPatterns": [
+        { "name": "held",  "steps": "x---------------", "weight": 10 },
+        { "name": "half",  "steps": "x-------x-------", "weight": 4 },
+        { "name": "wave",  "steps": "0-1-2-3-2-1-2-3-", "weight": 5 },
+        { "name": "slow arp", "steps": "0---1---2---1---", "weight": 4 }
+      ],
+      "bassPatterns": [
+        { "name": "long", "steps": "x---------------", "weight": 8 },
+        { "name": "two",  "steps": "x-------x-------", "weight": 3 }
+      ],
+      "bassSlide": 10,
+      "melody": { "motifBars": [30, 70], "notesMin": 2, "notesMax": 4, "restMin": 35, "restMax": 65, "maxLeap": 7, "leapChance": 10,
+                  "syncopation": 15, "triplets": 0, "longNotes": 70, "descend": 55 },
+      "register": { "chordLow": 48, "chordHigh": 72, "melodyLow": 60, "melodyHigh": 84, "bassLow": 24, "bassHigh": 36 }
+    },
+    {
+      "name": "TRAP",
+      "bpm": 145,
+      "harmonicRhythm": [70, 20, 10],
+      "progressions": [
+        { "degrees": [0, 5, 2, 6], "weight": 10 },
+        { "degrees": [0, 6, 5, 6], "weight": 8 },
+        { "degrees": [0, 3, 6, 2], "weight": 7 },
+        { "degrees": [0, 2, 6, 5], "weight": 7 },
+        { "degrees": [0, 4, 5, 2], "weight": 5, "mood": { "Hype": 160 } },
+        { "degrees": [0, 5, 3, 4], "weight": 4, "mood": { "Hype": 150 } },
+        { "degrees": [0, 0, 5, 6], "weight": 3 }
+      ],
+      "progressionsMajor": [
+        { "degrees": [5, 3, 0, 4], "weight": 8 },
+        { "degrees": [0, 4, 5, 3], "weight": 6 },
+        { "degrees": [3, 4, 5, 5], "weight": 4 }
+      ],
+      "chordKinds": { "Triad": 6, "Seventh": 3, "Add9": 3, "Sus2": 3, "NoFifth": 3, "Open": 1, "Dark": 2 },
+      "chordPatterns": [
+        { "name": "pluck",   "steps": "x..x..x...x..x..", "weight": 8 },
+        { "name": "stabs",   "steps": "x...x...x...x...", "weight": 4 },
+        { "name": "offbeat", "steps": "..x...x...x...x.", "weight": 4 },
+        { "name": "arp up",  "steps": "0.1.2.3.0.1.2.3.", "weight": 4 },
+        { "name": "random",  "steps": "r.r..r.r.r..r.r.", "weight": 3 },
+        { "name": "held",    "steps": "x---------------", "weight": 3 }
+      ],
+      "bassPatterns": [
+        { "name": "3-3-2",  "steps": "x-----x-----x---", "weight": 6 },
+        { "name": "long",   "steps": "x---------x-----", "weight": 4 },
+        { "name": "bounce", "steps": "x--x------x--x--", "weight": 3 }
+      ],
+      "bassSlide": 25,
+      "melody": { "motifBars": [70, 30], "notesMin": 3, "notesMax": 6, "restMin": 30, "restMax": 55, "maxLeap": 7, "leapChance": 12,
+                  "syncopation": 40, "triplets": 20, "longNotes": 35, "descend": 50 },
+      "register": { "chordLow": 48, "chordHigh": 72, "melodyLow": 60, "melodyHigh": 84, "bassLow": 24, "bassHigh": 36 }
+    },
+    {
+      "name": "DRILL",
+      "bpm": 142,
+      "harmonicRhythm": [55, 40, 5],
+      "progressions": [
+        { "degrees": [0, 5], "halfBars": [4, 4], "weight": 8, "mood": { "Dark": 150 } },
+        { "degrees": [0, 6, 5, 6], "weight": 6 },
+        { "degrees": [0, 3, 0, 5], "weight": 6, "mood": { "Dark": 140 } },
+        { "degrees": [0, 2, 3, 5], "weight": 4 },
+        { "degrees": [0, 0, 5, 4], "weight": 4, "mood": { "Hype": 150 } },
+        { "degrees": [0, 1, 0, 6], "weight": 3 }
+      ],
+      "progressionsMajor": [
+        { "degrees": [5, 3], "halfBars": [4, 4], "weight": 6 },
+        { "degrees": [5, 4, 3, 4], "weight": 4 }
+      ],
+      "chordKinds": { "Triad": 5, "Seventh": 2, "Add9": 1, "Sus2": 2, "NoFifth": 5, "Open": 1, "Dark": 5 },
+      "chordPatterns": [
+        { "name": "sparse",  "steps": "x.....x.....x...", "weight": 7 },
+        { "name": "dotted",  "steps": "x-----x-----x---", "weight": 5 },
+        { "name": "late",    "steps": "...x.....x......", "weight": 4 },
+        { "name": "held",    "steps": "x---------------", "weight": 3 }
+      ],
+      "bassPatterns": [
+        { "name": "drill",  "steps": "x-----x---x-----", "weight": 6 },
+        { "name": "late",   "steps": "x-----x-------x-", "weight": 4 },
+        { "name": "long",   "steps": "x---------------", "weight": 2 }
+      ],
+      "bassSlide": 45,
+      "melody": { "motifBars": [50, 50], "notesMin": 3, "notesMax": 5, "restMin": 35, "restMax": 60, "maxLeap": 5, "leapChance": 8,
+                  "syncopation": 45, "triplets": 15, "longNotes": 45, "descend": 55 },
+      "register": { "chordLow": 46, "chordHigh": 70, "melodyLow": 58, "melodyHigh": 82, "bassLow": 24, "bassHigh": 36 }
+    },
+    {
+      "name": "EMO",
+      "bpm": 130,
+      "harmonicRhythm": [60, 35, 5],
+      "progressions": [
+        { "degrees": [0, 5, 2, 6], "weight": 8 },
+        { "degrees": [0, 3, 6, 2], "weight": 8, "mood": { "Sad": 150 } },
+        { "degrees": [5, 6, 0, 0], "weight": 6 },
+        { "degrees": [0, 2, 6, 5], "weight": 6 },
+        { "degrees": [3, 5, 6, 0], "weight": 5, "mood": { "Sad": 140 } },
+        { "degrees": [0, 5, 3, 4], "weight": 4 }
+      ],
+      "progressionsMajor": [
+        { "degrees": [5, 3, 0, 4], "weight": 8 },
+        { "degrees": [0, 2, 5, 3], "weight": 5 },
+        { "degrees": [3, 4, 2, 5], "weight": 5 }
+      ],
+      "chordKinds": { "Triad": 2, "Seventh": 5, "Add9": 5, "Sus2": 4, "NoFifth": 2, "Open": 3, "Dark": 3 },
+      "chordPatterns": [
+        { "name": "held",  "steps": "x---------------", "weight": 8 },
+        { "name": "push",  "steps": "x-------x---x---", "weight": 4 },
+        { "name": "wave",  "steps": "0-1-2-1-0-1-2-1-", "weight": 4 },
+        { "name": "pulse", "steps": "x---x---x---x---", "weight": 2 }
+      ],
+      "bassPatterns": [
+        { "name": "long", "steps": "x---------------", "weight": 6 },
+        { "name": "two",  "steps": "x-------x-------", "weight": 4 }
+      ],
+      "bassSlide": 15,
+      "melody": { "motifBars": [40, 60], "notesMin": 3, "notesMax": 5, "restMin": 30, "restMax": 55, "maxLeap": 8, "leapChance": 12,
+                  "syncopation": 20, "triplets": 0, "longNotes": 60, "descend": 70 },
+      "register": { "chordLow": 48, "chordHigh": 72, "melodyLow": 60, "melodyHigh": 84, "bassLow": 24, "bassHigh": 36 }
+    }
+  ]
+}
