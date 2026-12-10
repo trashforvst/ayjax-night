@@ -2,6 +2,8 @@
 
 #include <array>
 #include <atomic>
+#include <memory>
+#include <vector>
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "Params.h"
@@ -11,6 +13,8 @@
 #include "music/Arpeggiator.h"
 #include "presets/PresetLibrary.h"
 #include "presets/SourceLibrary.h"
+#include "idea/IdeaSequencer.h"
+#include "idea/IdeaSession.h"
 
 class AyjaxNightProcessor final : public juce::AudioProcessor, private juce::Timer
 {
@@ -89,6 +93,24 @@ public:
     float effectiveMacro (int m) const noexcept { return effMacro[static_cast<size_t> (m)].load (std::memory_order_relaxed); }   // mit Modulationsrad
     float takePeak (int ch) noexcept { return (ch == 0 ? synth.peakL : synth.peakR).exchange (0.f); }
 
+    //==============================================================================
+    // IDEA (Melodie- und Akkord-Generator). Die Sitzung gehört dem Message-Thread: nur mit ideaLock() anfassen,
+    // danach publishIdea() – das reicht die fertigen Töne und Klänge lock-frei an den Audio-Thread weiter.
+    ayx::idea::IdeaSession& ideaSession() noexcept { return idea; }
+    juce::CriticalSection& ideaLock() noexcept { return ideaCs; }
+    void publishIdea (bool pattern = true, bool sounds = true);      // Töne und/oder Klänge der Vorschau neu veröffentlichen
+    void setIdeaPlaying (bool on) { ideaSeq.setPlaying (on); }
+    bool isIdeaPlayRequested() const noexcept { return ideaSeq.isPlayRequested(); }
+    bool isIdeaRunning() const noexcept { return ideaSeq.isRunning(); }
+    bool isIdeaFollowingHost() const noexcept { return ideaSeq.isFollowingHost(); }
+    double ideaPlayTick() const noexcept { return ideaSeq.playTick(); }
+    bool hostHasTempo() const noexcept { return hostTempo.load(); }
+    bool isStandaloneApp() const noexcept { return wrapperType == wrapperType_Standalone; }
+    int previewVoices() const noexcept;                                  // Tests: klingende Stimmen der Vorschau
+    int previewSounding() const noexcept { return ideaSeq.soundingCount(); }
+    // Klänge, die eine Spur der Vorschau spielen kann (Werkspresets passender Kategorien)
+    static juce::StringArray ideaSoundChoices (int track);
+
     juce::AudioProcessorValueTreeState apvts;
     juce::MidiKeyboardState keyboardState;
     ayx::Synth synth;
@@ -126,6 +148,27 @@ private:
     std::atomic<double> lastBpm { 140.0 };
 
     juce::MidiBuffer combined, processed, arped, midiPart;
+
+    // IDEA: Sitzung, Sequencer, drei eigene Vorschau-Synths (eigene Stimmen: stören die Host-Noten nie)
+    void renderPreview (juce::AudioBuffer<float>&, int numSamples, const ayx::HostInfo&) noexcept;
+    bool soundNorm (const juce::String& name, int track, std::array<float, ayx::params::Count>& out) const;
+    struct PreviewSounds
+    {
+        std::array<std::array<float, ayx::params::Count>, ayx::idea::numTracks> norm {};
+        std::array<bool, ayx::idea::numTracks> useCurrent {};
+        std::array<int, ayx::idea::numTracks> id {};
+        float gain = 0.8f;
+    };
+    ayx::idea::IdeaSession idea;
+    juce::CriticalSection ideaCs;
+    ayx::idea::IdeaSequencer ideaSeq;
+    ayx::idea::TripleBuffer<PreviewSounds> previewSounds;
+    std::array<int, ayx::idea::numTracks> soundIdNow {};
+    std::unique_ptr<std::array<ayx::Synth, ayx::idea::numTracks>> previewSynth = std::make_unique<std::array<ayx::Synth, ayx::idea::numTracks>>();
+    std::array<juce::MidiBuffer, ayx::idea::numTracks> previewMidi;
+    std::vector<float> pvL = std::vector<float> (512, 0.f), pvR = std::vector<float> (512, 0.f);
+    int previewTail = 0;
+    std::atomic<bool> hostTempo { false };
     std::vector<float> monoScratch = std::vector<float> (512, 0.f);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AyjaxNightProcessor)

@@ -10,7 +10,7 @@
 // Der Index P::... ist nur intern (schneller Zugriff im Audio-Thread) und darf sich ändern - gespeichert wird die ID.
 namespace ayx::params
 {
-    constexpr int stateVersion = 7;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP, 6 = ARP, PUMP, 7 = LOW CUT, CLICK
+    constexpr int stateVersion = 8;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP, 6 = ARP, PUMP, 7 = LOW CUT, CLICK, 8 = IDEA-Generator (IDEAGEN)
 
     // Die Regler eines Layers - für A und B in derselben Reihenfolge (Abstand LayerStride)
 #define AYX_LAYER_PARAMS(L) \

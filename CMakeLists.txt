@@ -92,6 +92,9 @@ set(AYJAX_SOURCES
     Source/music/idea/Profiles.cpp
     Source/music/idea/Generator.cpp
     Source/music/idea/DefaultProfiles.cpp
+    Source/idea/IdeaSequencer.cpp
+    Source/idea/IdeaSession.cpp
+    Source/idea/IdeaMidi.cpp
     Source/presets/PresetLibrary.cpp
     Source/presets/SourceLibrary.cpp
     Source/ui/shared/UiTokens.cpp
