@@ -130,7 +130,7 @@ namespace test
                     if (cs.inRegister) ++regOk;
                     if (cs.tonesCorrect) ++tonesOk;
                     avgSumX10 += cs.avgMovePerVoiceX10;
-                    if (cs.avgMovePerVoiceX10 > 45 && std::getenv ("IDEA_DEBUG") != nullptr)
+                    if (cs.avgMovePerVoiceX10 > 45 && juce::SystemStats::getEnvironmentVariable ("IDEA_DEBUG", {}).isNotEmpty())
                     {
                         std::printf ("      schlecht: Stil %d Skala %d Seed %d bewegt %d/10:", style, k % 6, k + 1, cs.avgMovePerVoiceX10);
                         for (const auto& ch : idea.chords) std::printf (" [%s %s: %s]", chordSymbol (ch).c_str(), chordKindName (ch.kind), pcList (ch.voicing).toRawUTF8());
