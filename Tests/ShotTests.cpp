@@ -75,6 +75,67 @@ namespace test
         editor->setBrowserOpenForTests (false);
         set (*p, ScaleOn, 0.f); set (*p, ChordType, 0.f);
 
+        auto paintMs = [&]
+        {
+            editor->setScaleForTests (1.f);
+            editor->setEditOpenForTests (false);
+            juce::Image canvas (juce::Image::ARGB, editor->getWidth(), editor->getHeight(), true);
+            const auto t0 = juce::Time::getHighResolutionTicks();
+            for (int i = 0; i < 30; ++i) { editor->advanceAnimationForTests (1); juce::Graphics g (canvas); editor->paintEntireComponent (g, true); }
+            return 1000.0 * juce::Time::highResolutionTicksToSeconds (juce::Time::getHighResolutionTicks() - t0) / 30.0;
+        };
+        ctx.info ("vor IDEA: " + juce::String (paintMs(), 2) + " ms");
+
+        // IDEA: Bereich offen, Vorschau läuft (Abspielmarke), verschiedene Größen und Stile
+        {
+            {
+                const juce::ScopedLock sl (p->ideaLock());
+                ayx::idea::Settings st;
+                st.root = 9; st.style = 1; st.bars = 4; st.density = 55; st.mood = ayx::idea::Mood::Dark;
+                p->ideaSession().loadEntry (st, ayx::idea::Key::single (4821));
+                p->ideaSession().setLocked (ayx::idea::Part::Chords, true);
+                p->ideaSession().toggleFavorite();
+            }
+            p->publishIdea();
+            editor->setIdeaOpenForTests (true);
+            editor->ideaPanelForTests().refresh();
+            p->setIdeaPlaying (true);
+            shoot ("12_idea_trap_1.0x", 1.f, false);
+            const auto seedBefore = editor->ideaPanelForTests().seedTextForTests();
+            editor->ideaPanelForTests().clickNewIdeaForTests();
+            ctx.check (editor->ideaPanelForTests().seedTextForTests() != seedBefore, "NEW IDEA: neuer Seed im Feld (" + seedBefore + " -> "
+                       + editor->ideaPanelForTests().seedTextForTests() + ")");
+            {
+                const juce::ScopedLock sl (p->ideaLock());
+                auto& s = p->ideaSession();
+                auto st = s.settings();
+                st.style = 2; st.bars = 8; st.scale = ayx::idea::Scale::Phrygian; st.root = 4;
+                s.setSettings (st);
+                s.track (ayx::idea::TrackMelody).mute = true;
+                s.track (ayx::idea::TrackBass).octave = 1;
+                s.track (ayx::idea::TrackChords).sound = "Velvet Strings";
+            }
+            p->publishIdea();
+            editor->ideaPanelForTests().refresh();
+            shoot ("13_idea_drill_8bars_0.75x", 0.75f, false);
+            {
+                const juce::ScopedLock sl (p->ideaLock());
+                auto& s = p->ideaSession();
+                auto st = s.settings();
+                st.style = 0; st.bars = 2; st.scale = ayx::idea::Scale::Major; st.mood = ayx::idea::Mood::Hype;
+                s.setSettings (st);
+                s.track (ayx::idea::TrackMelody).mute = false;
+            }
+            p->publishIdea();
+            editor->ideaPanelForTests().refresh();
+            shoot ("14_idea_cloud_2bars_1.5x", 1.5f, false);
+            p->setIdeaPlaying (false);
+            render (*p, {}, 48000.0, 0.1, 512);
+            editor->setIdeaOpenForTests (false);
+            shoot ("15_main_after_idea_1.0x", 1.f, false);
+            ctx.info ("nach IDEA: " + juce::String (paintMs(), 2) + " ms");
+        }
+
         // Zeichenzeit pro Bild
         {
             editor->setScaleForTests (1.f);

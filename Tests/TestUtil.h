@@ -199,6 +199,7 @@ namespace test
     void qualityTests (Ctx&, const juce::File& report);
     void ideaTests (Ctx&);
     void ideaReport (const juce::File& out);
+    void ideaPlayTests (Ctx&);
     void engineDemos (Ctx&, const juce::File&);
     void similarityTests (Ctx&, bool withVariants, const juce::File& report, float tolerance);
     void similarityPairs (const juce::StringArray& pairs);

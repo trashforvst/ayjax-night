@@ -11,7 +11,7 @@
 //   NightTests --verbose            auch bestandene Prüfungen mit Messwerten ausgeben
 //   NightTests --profile NAME       Rechenzeit eines Presets nach Stimmenzahl (--voices 0,1,8,16)
 //   NightTests --similarity [FILE] nur die Ähnlichkeits-Prüfung (mit gedrehten Fassungen), Bericht nach FILE
-//   NightTests --idea              nur die IDEA-Tests (Musik-Kern)
+//   NightTests --idea              nur die IDEA-Tests (Musik-Kern, Sequencer, Sitzung, MIDI, Vorschau)
 //   NightTests --idea-report [FILE] IDEA-Bericht (2.000 Ideen je Stil und Skala) nach Docs/IDEA_REPORT.md
 //   NightTests --quality [FILE]    Klangqualitaet aller Presets (Tabelle)
 //   NightTests --sim-pairs "A|B" ..  Klang-Abstand einzelner Preset-Paare
@@ -248,6 +248,7 @@ int main (int argc, char** argv)
     if (args.contains ("--idea"))
     {
         test::ideaTests (ctx);
+        test::ideaPlayTests (ctx);
         std::printf ("\n%d checks, %d failed\n", ctx.checks, ctx.failures);
         for (auto& fl : ctx.failed) std::printf ("  - %s\n", fl.toRawUTF8());
         return ctx.failures == 0 ? 0 : 1;
@@ -317,6 +318,7 @@ int main (int argc, char** argv)
             test::v4Tests (ctx);
             test::qualityTests (ctx, juce::File());
             test::ideaTests (ctx);
+            test::ideaPlayTests (ctx);
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             test::sourceSimilarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);
             if (! args.contains ("--quick")) test::cpuTests (ctx);
