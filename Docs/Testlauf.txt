@@ -1063,6 +1063,164 @@ Growl Bass             |  -260.9 dB |   1.0 dB @ 6979 |  0.12 dB | -12.00 dB | -
 Rubber Bass            |  -265.5 dB |   0.0 dB @    0 |  0.20 dB |  -5.95 dB | -21 / -19 / -17 dBFS |  6.9 dB  15.8 |  22.8  -0.8 | -33.2 |   0.0 |  -8.4
 Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -18 / -18 / -22 dBFS |  8.7 dB  11.1 |   5.8   0.3 | -21.8 |   0.0 | -16.0
 
+== IDEA: Profile
+    ok    Profildatei geladen: CLOUD, TRAP, DRILL, EMO
+    ok    Qualitaetsfilter vergleicht 30 Kandidaten
+    ok    kaputte Profildatei wird erkannt ()
+
+== IDEA: Skalen und Akkorde
+    ok    Skala Natural Minor: Intervalle stimmen
+    ok    Skala Harmonic Minor: Intervalle stimmen
+    ok    Skala Phrygian: Intervalle stimmen
+    ok    Skala Dorian: Intervalle stimmen
+    ok    Skala Minor Pentatonic: Intervalle stimmen
+    ok    Skala Major: Intervalle stimmen
+    ok    natuerlich Moll: i iiÂ° III iv v VI VII
+    ok    Dur: I ii iii IV V vi viiÂ°
+    ok    harmonisch Moll: V Dur, III+ uebermaessig
+    ok    phrygisch: bII Dur
+    ok    dorisch: IV Dur
+    ok    Cm Dreiklang = C Eb G
+    ok    Cm7 = C Eb G Bb
+    ok    Cm add9 = C Eb G D
+    ok    Csus2 = C D G
+    ok    Cm7 ohne Quinte = C Eb Bb
+    ok    VI7 in C-Moll = Ab C Eb G (Abmaj7)
+    ok    VII in C-Moll = Bb D F
+    ok    Akkordname: Abmaj7
+    ok    Akkordname: Cm7
+    ok    Pentatonik: Akkorde aus natuerlich Moll
+
+== IDEA: Voicings und Stimmfuehrung
+    ok    i-VI-III-VII: alle Voicings im Register C3-C5
+    ok    i-VI-III-VII-i: Stimmen bewegen sich im Schnitt 1.00 Halbtoene (<= 1.5)
+    ok    offene Lage: Grundton unten, weiter als eine Oktave (48 63 67)
+    ok    dark voicing: Grundton in der Tiefe (48 58 62 63)
+    ok    600 Ideen: alle Akkorde im Register (600/600)
+    ok    600 Ideen: Voicings enthalten genau die Akkordtoene
+    ok    600 Ideen: Bewegung je Stimme im Schnitt 1.5 Halbtoene (<= 2.5)
+    ok    600 Ideen: schlechteste Idee 4.0 Halbtoene je Stimme (<= 4.5)
+
+== IDEA: Seeds, Sperren, Laengen
+    ok    Seed 4821 lesen und schreiben
+    ok    Seed mit Bereichen: 4821.1033.4821.17
+    ok    falsche Seeds werden abgelehnt
+    ok    gleicher Seed + gleiche Einstellungen = gleiche Idee
+    ok    Nur Melodie neu: Akkorde, Begleitung, Bass und Rhythmus bleiben, Toene aendern sich
+    ok    Nur Rhythmus neu: Akkorde und Bass bleiben
+    ok    Nur Akkorde neu: andere Akkorde
+    ok    Bass neu: Akkorde, Melodie, Begleitung bleiben
+    ok    200 Seeds: 200 verschiedene Ideen
+    ok    2/4/8 Takte: Akkorde decken die Idee lueckenlos, alle Noten in der Idee, Bass C1-C2
+
+== IDEA: Determinismus ueber Systeme
+    ok    6 feste Ideen haben den festen Fingerabdruck (gleich auf Linux und Windows)
+
+== IDEA: Melodie-Regeln (je Stil 300 Ideen)
+    ok    CLOUD: alle Toene in der Skala (300/300)
+    ok    CLOUD: Akkordtoene auf Zaehlzeiten 99 % (>= 85)
+    ok    CLOUD: Schluss auf Grundton/Terz/Quinte (300/300)
+    ok    CLOUD: groesster Sprung 7 Halbtoene, 0 ueber der Stilgrenze
+    ok    CLOUD: mehr als 2 gleiche Toene hintereinander in 0 Ideen
+    ok    CLOUD: groesster Tonumfang 14 Halbtoene
+    ok    CLOUD: Melodie im Register
+    ok    TRAP: alle Toene in der Skala (300/300)
+    ok    TRAP: Akkordtoene auf Zaehlzeiten 98 % (>= 85)
+    ok    TRAP: Schluss auf Grundton/Terz/Quinte (300/300)
+    ok    TRAP: groesster Sprung 8 Halbtoene, 1 ueber der Stilgrenze
+    ok    TRAP: mehr als 2 gleiche Toene hintereinander in 0 Ideen
+    ok    TRAP: groesster Tonumfang 14 Halbtoene
+    ok    TRAP: Melodie im Register
+    ok    DRILL: alle Toene in der Skala (300/300)
+    ok    DRILL: Akkordtoene auf Zaehlzeiten 98 % (>= 85)
+    ok    DRILL: Schluss auf Grundton/Terz/Quinte (300/300)
+    ok    DRILL: groesster Sprung 8 Halbtoene, 4 ueber der Stilgrenze
+    ok    DRILL: mehr als 2 gleiche Toene hintereinander in 0 Ideen
+    ok    DRILL: groesster Tonumfang 14 Halbtoene
+    ok    DRILL: Melodie im Register
+    ok    EMO: alle Toene in der Skala (300/300)
+    ok    EMO: Akkordtoene auf Zaehlzeiten 99 % (>= 85)
+    ok    EMO: Schluss auf Grundton/Terz/Quinte (300/300)
+    ok    EMO: groesster Sprung 8 Halbtoene, 0 ueber der Stilgrenze
+    ok    EMO: mehr als 2 gleiche Toene hintereinander in 0 Ideen
+    ok    EMO: groesster Tonumfang 13 Halbtoene
+    ok    EMO: Melodie im Register
+
+== IDEA Sequencer: probengenau, Loops, Stopp
+    ok    alle EinsÃ¤tze genau auf der Probe (Tick x 250)
+    ok    2,5 Takte: 23 Einsätze (erwartet 23)
+    ok    Loop-Grenze: Akkord endet und beginnt auf derselben Probe, erst aus, dann an
+    ok    Bass-Slide Ã¼berlappt (an 47500, aus 50000)
+    ok    Stopp: keine hÃ¤ngenden TÃ¶ne 
+    ok    Stopp: Sequencer leer und angehalten
+    ok    gleiche Ereignisse bei BlÃ¶cken 512 und 37/1000/64/333/4096/1/129 (44)
+    ok    140 BPM: Melodieton auf Tick 96 an Probe 20572
+    ok    Loop aus: genau ein Durchgang (8 Einsätze) 
+    ok    Loop aus: hÃ¤lt am Ende selbst an
+
+== IDEA Sequencer: Host-Takt, SprÃ¼nge, neues Muster
+    ok    Start mitten im Takt: klingende TÃ¶ne nachgeholt (4 von 4)
+    ok    folgt dem Host
+    ok    Sprung: alte TÃ¶ne sofort aus
+    ok    neues Muster: danach nur noch die neuen TÃ¶ne
+    ok    Host-Stopp: Vorschau hÃ¤lt an
+    ok    Host: keine hÃ¤ngenden TÃ¶ne 
+    ok    4.000 ZufallsblÃ¶cke: an/aus stimmen, nichts hÃ¤ngt 
+
+== IDEA Sitzung: Seeds, Sperren, Verlauf, Favoriten
+    ok    Sitzung erzeugt dieselbe Idee wie der Kern
+    ok    Seed sichtbar: 4821
+    ok    NEW IDEA: gesperrte Akkorde/Bass bleiben, Melodie/Rhythmus neu (4821.377.377.4821)
+    ok    Nur Melodie neu: Akkorde und Bass unverÃ¤ndert
+    ok    Nur Bass neu: Akkorde und Melodie unverÃ¤ndert
+    ok    Nur Akkorde neu: andere Akkorde, gleiche Seeds sonst
+    ok    Verlauf hÃ¤lt 30 Ideen (30)
+    ok    Favorit bleibt im Verlauf
+    ok    ZurÃ¼ck: vorige Idee
+    ok    Vor: wieder dieselbe Idee
+    ok    Favorit Ã¤ndern legt eine neue Idee an
+    ok    ungÃ¼ltige Seeds abgelehnt
+    ok    Seed mit vier Teilen
+    ok    gleicher Seed + Einstellungen = gleiche Idee
+    ok    Oktave +1, Transponieren -2: alle TÃ¶ne +10 HalbtÃ¶ne
+    ok    Humanize: klein (<= 3 Ticks), wiederholbar, aus = auf dem Raster
+    ok    ohne Humanize liegen alle Akkord-EinsÃ¤tze auf dem Raster
+    ok    Bass-Slides Ã¼berlappen den nÃ¤chsten Ton kurz (53/53)
+    ok    Zustand lesen
+    ok    Zustand: Idee, Verlauf, Favoriten, Sperren, Spuren gleich
+    ok    leerer IDEA-Zustand Ã¤ndert nichts
+
+== IDEA MIDI-Export: Format 1, Rundreise, Drag-Ordner
+    ok    MIDI geschrieben
+    ok    Kopf: Format 1, 4 Spuren (Tempo + Chords/Melody/Bass), 96 Ticks je Viertel
+    ok    MIDI wieder gelesen
+    ok    4 Spuren
+    ok    Tempo 142 und 4/4 in Spur 0 (142.00)
+    ok    Spur Chords: Name und 24 Töne gleich
+    ok    Spur Melody: Name und 30 Töne gleich
+    ok    Spur Bass: Name und 24 Töne gleich
+    ok    nur Melodie: Tempo-Spur + 1 Spur
+    ok    Drag-Datei: Night Idea Dm DRILL 777.mid
+    ok    alte Dateien aufgerÃ¤umt (36 übrig)
+    ok    Drag-Datei ist gÃ¼ltiges MIDI
+    ok    Drag einer Spur: Night Idea Dm DRILL 777 Bass.mid
+
+== IDEA Vorschau im Prozessor: eigene Stimmen, Stopp, Zustand
+    ok    Vorschau klingt (Spitze -3.6 dB)
+    ok    Hauptklang bekommt keine Vorschau-Noten (eigene Stimmen)
+    ok    Sequencer lÃ¤uft
+    ok    Host-Note und Vorschau gleichzeitig
+    ok    Stopp: keine Vorschau-Stimme klingt mehr
+    ok    nach dem Stopp still (-240.0 dB)
+    ok    Vorschau mit eigenem Patch auf den Akkorden
+    ok    folgt dem Takt des Hosts
+    ok    Host stoppt -> Vorschau stoppt
+    ok    Projekt speichern/laden: gleiche Idee 1234.567.89.10, Verlauf und Optionen
+    ok    Zustand als XML
+    ok    altes Projekt (Version 7) lÃ¤dt: Klang da, IDEA bleibt gÃ¼ltig
+    ok    Mono, 44,1 kHz, BlÃ¶cke 1024: Vorschau ok
+    ok    BlÃ¶cke mit 7 Proben ok
+
 == Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern
     ok    Keys/Muffled Grand erzeugt Klang
     ok    Keys/Felt Night erzeugt Klang
@@ -1160,20 +1318,20 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    460 gedrehte Fassungen gegen 46 Klaenge: kleinster Abstand 6.7 (Leads/Rage Saw (VOICES +) ~ Pads/Supersaw, Grenze 6.0)
 
 == Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 4.22 % (Felt Choir),  16 Stimmen: 7.06 % (Felt Choir)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (4.22 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (7.06 %)
-    Pads     8 Stimmen: 4.43 % (Deep Drone),  16 Stimmen: 7.95 % (Deep Drone)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (4.43 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (7.95 %)
-    Plucks   8 Stimmen: 2.89 % (Vox Chop),  16 Stimmen: 5.59 % (Vox Chop)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (2.89 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (5.59 %)
-    Leads    8 Stimmen: 1.55 % (Vowel Lead),  16 Stimmen: 1.57 % (Shift Lead)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.55 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.57 %)
-    Bass     8 Stimmen: 0.93 % (Wobble Bass),  16 Stimmen: 1.05 % (Wobble Bass)
-    ok    Bass: 8 Stimmen unter 5 % eines Kerns (0.93 %)
-    ok    Bass: 16 Stimmen unter 10 % eines Kerns (1.05 %)
+    Keys     8 Stimmen: 4.44 % (Felt Choir),  16 Stimmen: 7.26 % (Felt Choir)
+    ok    Keys: 8 Stimmen unter 5 % eines Kerns (4.44 %)
+    ok    Keys: 16 Stimmen unter 10 % eines Kerns (7.26 %)
+    Pads     8 Stimmen: 4.92 % (Angel Choir),  16 Stimmen: 8.18 % (Deep Drone)
+    ok    Pads: 8 Stimmen unter 5 % eines Kerns (4.92 %)
+    ok    Pads: 16 Stimmen unter 10 % eines Kerns (8.18 %)
+    Plucks   8 Stimmen: 3.03 % (Vox Chop),  16 Stimmen: 6.18 % (Square Stab)
+    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (3.03 %)
+    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (6.18 %)
+    Leads    8 Stimmen: 1.64 % (Shift Lead),  16 Stimmen: 1.63 % (Shift Lead)
+    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.64 %)
+    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.63 %)
+    Bass     8 Stimmen: 1.08 % (Reese Bass),  16 Stimmen: 1.08 % (Growl Bass)
+    ok    Bass: 8 Stimmen unter 5 % eines Kerns (1.08 %)
+    ok    Bass: 16 Stimmen unter 10 % eines Kerns (1.08 %)
 
-1093 checks, 0 failed
+1229 checks, 0 failed

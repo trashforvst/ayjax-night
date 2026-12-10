@@ -1,5 +1,40 @@
 
 == Bildschirmfotos -> /home/claude/ayjax-night/Docs/Screenshots
-    ganzes Fenster zeichnen: 11.86 ms pro Bild (Budget bei 30 fps: 33 ms)
+    ok    Editor erzeugt
+    ok    01_main_1.0x: Layout sauber 
+    ok    geschrieben: 01_main_1.0x.png (1100x720)
+    ok    02_main_layers_chords_1.0x: Layout sauber 
+    ok    geschrieben: 02_main_layers_chords_1.0x.png (1100x720)
+    ok    03_main_tine_vox_1.0x: Layout sauber 
+    ok    geschrieben: 03_main_tine_vox_1.0x.png (1100x720)
+    ok    04_main_grain_air_1.0x: Layout sauber 
+    ok    geschrieben: 04_main_grain_air_1.0x.png (1100x720)
+    ok    05_edit_sound_a_1.0x: Layout sauber 
+    ok    geschrieben: 05_edit_sound_a_1.0x.png (1100x720)
+    ok    06_edit_mod_1.0x: Layout sauber 
+    ok    geschrieben: 06_edit_mod_1.0x.png (1100x720)
+    ok    07_edit_fx_1.0x: Layout sauber 
+    ok    geschrieben: 07_edit_fx_1.0x.png (1100x720)
+    ok    08_browser_1.0x: Layout sauber 
+    ok    geschrieben: 08_browser_1.0x.png (1100x720)
+    ok    09_main_0.75x: Layout sauber 
+    ok    geschrieben: 09_main_0.75x.png (825x540)
+    ok    10_main_1.5x: Layout sauber 
+    ok    geschrieben: 10_main_1.5x.png (1650x1080)
+    ok    11_edit_fx_1.5x: Layout sauber 
+    ok    geschrieben: 11_edit_fx_1.5x.png (1650x1080)
+    vor IDEA: 13.27 ms
+    ok    12_idea_trap_1.0x: Layout sauber 
+    ok    geschrieben: 12_idea_trap_1.0x.png (1100x720)
+    ok    NEW IDEA: neuer Seed im Feld (4821 -> 4821.80995.80995.80995)
+    ok    13_idea_drill_8bars_0.75x: Layout sauber 
+    ok    geschrieben: 13_idea_drill_8bars_0.75x.png (825x540)
+    ok    14_idea_cloud_2bars_1.5x: Layout sauber 
+    ok    geschrieben: 14_idea_cloud_2bars_1.5x.png (1650x1080)
+    ok    15_main_after_idea_1.0x: Layout sauber 
+    ok    geschrieben: 15_main_after_idea_1.0x.png (1100x720)
+    nach IDEA: 15.51 ms
+    ganzes Fenster zeichnen: 12.75 ms pro Bild (Budget bei 30 fps: 33 ms)
+    ok    Oberflaeche zeichnet schnell genug
 
-24 checks, 0 failed
+33 checks, 0 failed

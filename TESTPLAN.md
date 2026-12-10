@@ -1,15 +1,35 @@
-# TESTPLAN – AYJAX NIGHT (v5, Klangqualität)
+# TESTPLAN – AYJAX NIGHT (v5, Klangqualität, IDEA)
 
 Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests/`). Rückgabewert 0 = alles grün.
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, Ähnlichkeit, Presets, Rechenzeit | 1093 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, IDEA, Ähnlichkeit, Presets, Rechenzeit | 1229 Prüfungen, 0 Fehler |
 | `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 446 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
 | `Docs/Pegel.txt` | Lautheit aller 42 Presets | alle −20 LUFS ±0.5 |
-| `Docs/Testlauf-Oberflaeche.txt` | 11 Bildschirmfotos (`Docs/Screenshots`), Layout, Zeichenzeit | 24 Prüfungen, 0 Fehler |
+| `Docs/Testlauf-Oberflaeche.txt` | 15 Bildschirmfotos (`Docs/Screenshots`, davon 3 mit IDEA), Layout, abgeschnittene Texte, Zeichenzeit | 33 Prüfungen, 0 Fehler |
+| `Docs/IDEA_REPORT.md` | IDEA-Bericht: 48.000 Ideen (`NightTests --idea-report`) | siehe Bericht |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: IDEA im Plugin – Vorschau, Bedienung, MIDI-Export (10.12.2026)
+
+Nur die IDEA-Tests: `NightTests --idea` (136 Prüfungen, davon 65 neu für Schritte 3–7). Oberfläche: `xvfb-run -a NightTests --shots DIR`.
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Sequencer, Zeit | Einsätze probengenau (Tick × 250 bei 120 BPM / 48 kHz), 140 BPM, 2,5 Takte = 23 Einsätze | grün |
+| Sequencer, Blöcke | gleiche Ereignisse bei 512 und bei 37/1000/64/333/4096/1/129 Proben | grün |
+| Sequencer, Loop | Loop-Grenze: Akkord endet und beginnt auf derselben Probe (aus vor an); Loop aus = ein Durchgang, dann Stopp | grün |
+| Sequencer, Host | Start mitten im Takt holt klingende Töne nach; Sprung: alles aus, neu nachholen; neues Muster: nur noch neue Töne; Host-Stopp stoppt die Vorschau | grün |
+| Hängende Töne | Stopp, Sprung, neues Muster; 4.000 Zufallsblöcke (Blockgröße, Tempo, Sprünge, Start/Stopp, Loop, Muster) – an/aus stimmt immer | grün |
+| Bass-Slides | überlappen den nächsten Ton kurz (Legato), im Sequencer und im Export | grün |
+| Sitzung | gleiche Idee wie der Kern; Sperren bei NEW IDEA; „nur Melodie/Bass/Akkorde neu“ ändert nur diesen Teil; Verlauf 30 mit Favoriten; Favorit ändern = neue Idee; Seeds eintippen (gültig/ungültig, vier Teile) | grün |
+| Spuren | Oktave/Transponieren; Humanize klein (≤ 3 Ticks), wiederholbar, aus = Raster | grün |
+| Zustand | Sitzung als ValueTree hin und zurück; Projekt speichern/laden (Idee, Verlauf, Optionen); altes Projekt (Version 7) lädt | grün |
+| MIDI | Kopf Format 1, 4 Spuren, 96 Ticks; Rundreise schreiben/lesen: Spurnamen, Tempo, 4/4, alle Töne gleich; eine Spur einzeln; Drag-Datei gültig, alte Dateien aufgeräumt | grün |
+| Vorschau | klingt; Hauptklang bekommt keine Vorschau-Noten; Host-Note und Vorschau gleichzeitig; nach Stopp keine Stimme, Ausgang still; eigener Patch; Host-Takt; Mono 44,1 kHz; Blöcke 1024 und 7 | grün |
+| Oberfläche | IDEA bei 0,75×, 1,0×, 1,5×: nichts überlappt, nichts ragt hinaus, kein Text abgeschnitten (auch STOP und der längste Seed); NEW IDEA ändert den Seed im Feld | grün |
 
 ## Neu: 20 weitere Sounds (05.12.2026)
 
@@ -167,6 +187,8 @@ Zusätzlich selbst geprüft: Spektrogramme ausgewählter Hörproben (`Tools/anal
 abklingenden Teiltönen, VOX ohne Pumpen bei hohen Tönen, GRAIN ohne Sub-Bass. Standalone startet unter Linux (Xvfb).
 
 ## Nicht getestet
+
+- **IDEA in einer echten DAW**: Ziehen der MIDI-Datei in FL Studio (Playlist, Piano Roll) und andere DAWs, das Speichern-Fenster, Hören der Vorschau. Getestet sind Datei, Inhalt und Ablauf ohne Maus.
 
 - **Echtes FL Studio und andere DAWs** (Windows/Mac). Der Windows-Workflow baut, testet, prüft das VST3 von außen und lässt pluginval laufen.
 - **macOS** (AU) – Workflow mitgeliefert, von Hand zu starten.

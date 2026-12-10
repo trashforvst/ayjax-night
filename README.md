@@ -14,6 +14,9 @@ v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, da
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
 v5 prüft zusätzlich die Klangqualität jedes Presets per Messung (`--quality`): Bass mono, keine stechenden Resonanzen,
 Bewegung beim Halten, True Peak, Lagen, Anschlag, Modulationsrad, nicht dumpf. Regeln und Quellen: [Docs/SOUNDDESIGN.md](Docs/SOUNDDESIGN.md).
+**IDEA** (Branch `v2-ambient`): Akkord-, Melodie- und Bass-Generator nach Regeln (Stile CLOUD/TRAP/DRILL/EMO, Seeds, Sperren,
+Verlauf, Favoriten), Vorschau mit Night-Sounds auf eigenen Stimmen im Host-Takt, MIDI per Drag & Drop. Plan und Entscheidungen:
+[Docs/IDEA_NOTES.md](Docs/IDEA_NOTES.md), Bericht über 48.000 Ideen: [Docs/IDEA_REPORT.md](Docs/IDEA_REPORT.md).
 
 ## Bauen unter Linux Mint
 
@@ -65,8 +68,8 @@ Source/Params.*            alle Parameter in EINER Tabelle (ID, Name, Bereich, S
 Source/Macros.*            MOOD/SPACE/GRIT/MOTION: Tabelle "Makro -> Parameter, Weite, Kurve", Übergabe an den Audio-Thread ohne Sperren
 Source/Synth.*             Audio-Thread: 16 Stimmen x 2 Layer, MIDI (probengenau), Glättung, LFOs,
                            Tape -> Wobble -> Chorus -> WARP -> Delay -> Hall (+Shimmer, Reverse) -> Breite (Bass mono) -> OUT -> Begrenzer
-Source/PluginProcessor.*   Parameter, Zustand (Version 7 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
-                           (mit kurzem Aus-/Einblenden)
+Source/PluginProcessor.*   Parameter, Zustand (Version 8 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
+                           (mit kurzem Aus-/Einblenden), IDEA-Vorschau (drei eigene Synths)
 Source/PluginEditor.*      Oberfläche
 Source/engines/            Engine.h (Schnittstelle), BellEngine (FM), PluckEngine (Karplus-Strong),
                            PadEngine (Morph + Unison), AirEngine (Formant-Chor mit Atem),
@@ -78,6 +81,8 @@ Source/dsp/                Hüllkurve, Sinus-Tabelle, WaveBank (bandbegrenzte S�
                            Warp.h (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter),
                            Hall (FDN), Filter
 Source/music/              Scales.h (Skalen, Akkorde), NoteProcessor (Scale Lock, Akkorde, Strum, Humanize)
+Source/music/idea/         IDEA-Musik-Kern ohne JUCE: Theorie, Voicings, Generator, Bewertung, Stil-Profile (idea_profiles.json)
+Source/idea/               IDEA im Plugin: Sequencer (Audio-Thread, lock-frei), Sitzung (Verlauf, Zustand), MIDI-Export, Oberfläche
 Source/presets/            PresetLibrary (Werk + eigene Presets, Favoriten) + factory/*.json (Werkspresets als Daten),
                            SourceLibrary + sources/*.json (Klänge für Sound A/B: fertige Layer ohne Effekte)
 Source/ui/                 Regler, Auswahlfelder, Tastatur, Hintergrund, PresetBrowser,

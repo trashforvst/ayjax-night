@@ -98,6 +98,30 @@ A noise layer under your sound, like a field recording in a loop: **VINYL**, **R
 It fades in when you play and fades out after you let go, so nothing hisses when the beat stops. **LEVEL** sets how loud.
 **OUTPUT** is the final level (a soft limiter keeps it from clipping).
 
+## IDEA (chords, melody, bass)
+Click **IDEA** (top right). One click makes a full idea – chords, melody and an 808 bass that fit together.
+Play it with Night sounds, then drag the MIDI into your DAW. The keyboard stays visible.
+- **KEY**, **SCALE** (natural minor, harmonic minor, phrygian, dorian, minor pentatonic, major),
+  **STYLE** (CLOUD, TRAP, DRILL, EMO), **MOOD** (DARK, SAD, HYPE), **LENGTH** (2 / 4 / 8 bars),
+  **DENSITY** (air ↔ busy). Changing them keeps the seed, so the idea changes but keeps its character.
+- **NEW IDEA**: everything new. **CHORDS / MELODY / RHYTHM / BASS**: only that part new.
+  The **lock** next to a part keeps it when you press NEW IDEA.
+- **Arrows** and the list in between: the last 30 ideas. The **star** keeps an idea as a favorite.
+  Everything is saved with your project.
+- **SEED**: every idea has a number. Type it in (Enter) to get exactly that idea back, **COPY** copies it.
+  Four numbers (chords.melody.rhythm.bass) appear when parts were changed on their own.
+- **PLAY / STOP**: the preview uses its own voices, so it never mixes with notes you play or the DAW sends.
+  When the DAW plays, the preview follows the song position; when the DAW stops, the preview stops.
+  In the standalone app set the tempo with **BPM**. **LOOP** off plays the idea once. **LEVEL** = preview volume.
+  No metronome.
+- **Piano roll**: Chords (violet), Melody (blue), Bass (pink, lines show slides). Per track: **M** mutes it in the
+  preview, the sound box picks a Night sound (or **THIS PATCH** = the sound you set up), **OCT** and **SEMI** move it.
+  Notes are not editable here – do that in your DAW.
+- **DRAG MIDI**: drag it into FL Studio (Playlist or Piano Roll) or any DAW – one MIDI file with the tracks
+  Chords, Melody and Bass (tempo and 4/4 included). **Drag a lane** of the piano roll to get only that part.
+  **SAVE** writes the file wherever you want. Drag files are kept in `Documents/AYJAX/Night/Idea MIDI` and cleaned up after two days.
+- **HUMANIZE** off = every note exactly on the grid. On = slightly loose timing and velocity (the same every time).
+
 ## EDIT
 Click **EDIT** (top right) for everything else:
 - **SOUND A / SOUND B**: level, octave, fine tune, pan, filter (cutoff, resonance, envelope, key tracking),
