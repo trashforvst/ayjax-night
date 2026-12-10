@@ -102,6 +102,7 @@ set(AYJAX_SOURCES
     Source/ui/Keyboard.cpp
     Source/ui/NightBackground.cpp
     Source/ui/PresetBrowser.cpp
+    Source/idea/IdeaPanel.cpp
     Source/ui/Controls.cpp)
 
 target_sources(AyjaxNight PRIVATE ${AYJAX_SOURCES})

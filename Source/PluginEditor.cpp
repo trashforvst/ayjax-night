@@ -161,6 +161,17 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
     editChip.setClickingTogglesState (false);
     editChip.setTooltip ("All the details: envelopes, filter, LFOs and effects.");
     editChip.onClick = [this] { setEditOpen (! editOpen); };
+    addAndMakeVisible (ideaChip);
+    ideaChip.setClickingTogglesState (false);
+    ideaChip.setTooltip ("IDEA: chords, melody and bass at the push of a button - play them, then drag the MIDI into your DAW.");
+    ideaChip.onClick = [this] { setIdeaOpen (! ideaOpen); };
+    ideaPanel = std::make_unique<ayx::gui::IdeaPanel> (p);
+    addChildComponent (*ideaPanel);
+    {
+        const juce::ScopedLock sl (p.ideaLock());
+        ideaOpen = p.ideaSession().panelOpen;
+    }
+    ideaChip.setToggleState (ideaOpen, juce::dontSendNotification);
     for (auto* b : { &prevBtn, &nextBtn, &diceBtn }) addAndMakeVisible (b);
     prevBtn.setTooltip ("Previous preset (left arrow key)");
     nextBtn.setTooltip ("Next preset (right arrow key)");
@@ -290,8 +301,23 @@ void AyjaxNightEditor::place (juce::Component* c, float x, float y, float w, flo
 void AyjaxNightEditor::setEditOpen (bool open)
 {
     editOpen = open;
+    if (open && ideaOpen) setIdeaOpen (false);
     editChip.setToggleState (open, juce::dontSendNotification);
     for (int t = 0; t < 4; ++t) editTabs[static_cast<size_t> (t)]->setToggleState (t == editTab, juce::dontSendNotification);
+    updateVisibility();
+    background.invalidatePanels();
+}
+
+void AyjaxNightEditor::setIdeaOpen (bool open)
+{
+    ideaOpen = open;
+    if (open && editOpen) { editOpen = false; editChip.setToggleState (false, juce::dontSendNotification); }
+    ideaChip.setToggleState (open, juce::dontSendNotification);
+    {
+        const juce::ScopedLock sl (proc.ideaLock());
+        proc.ideaSession().panelOpen = open;
+    }
+    if (open) ideaPanel->refresh();
     updateVisibility();
     background.invalidatePanels();
 }
@@ -314,13 +340,14 @@ void AyjaxNightEditor::updateVisibility()
         const auto& pr = c->getProperties();
         if (! pr.contains ("area")) continue;
         const int area = pr["area"], tab = pr["tab"], layer = pr["layer"], engine = pr["engine"];
-        bool vis = ! browserOpen;
+        bool vis = ! browserOpen && ! ideaOpen;
         if (area == AreaMain) vis = vis && ! editOpen;
         if (area == AreaEdit) vis = vis && editOpen && tab == editTab;
         if (engine >= 0) vis = vis && layer >= 0 && engine == eng[layer];
         c->setVisible (vis);
     }
-    for (auto* c : editTabs) if (c != nullptr) c->setVisible (editOpen && ! browserOpen);
+    for (auto* c : editTabs) if (c != nullptr) c->setVisible (editOpen && ! browserOpen && ! ideaOpen);
+    if (ideaPanel != nullptr) ideaPanel->setVisible (ideaOpen && ! browserOpen);
     browser.setVisible (browserOpen);
     if (browserOpen) browser.toFront (false);
     keyboard.repaint();
@@ -339,6 +366,7 @@ void AyjaxNightEditor::resized()
     place (&presetButton, 352.f, 17.f, 396.f, 28.f);
     place (&nextBtn, 756.f, 17.f, 28.f, 28.f);
     place (&diceBtn, 792.f, 17.f, 28.f, 28.f);
+    place (&ideaChip, 866.f, 19.f, 76.f, 24.f);
     place (&editChip, 950.f, 19.f, 76.f, 24.f);
     place (&meter, 1050.f, 15.f, 12.f, 32.f);
 
@@ -499,6 +527,8 @@ void AyjaxNightEditor::resized()
     }
 
     browser.setBounds (juce::Rectangle<float> (24.f * k, 58.f * k, 1052.f * k, 488.f * k).toNearestInt());
+    ideaPanel->setBounds (juce::Rectangle<float> (24.f * k, 58.f * k, 1052.f * k, 488.f * k).toNearestInt());
+    ideaPanel->setScale (k);
     browser.setScale (k);
     keyboard.setBounds (juce::Rectangle<float> (24.f * k, 556.f * k, 1052.f * k, 148.f * k).toNearestInt());
     if (entry != nullptr) entry.reset();
@@ -524,7 +554,7 @@ void AyjaxNightEditor::paintPanels (juce::Graphics& g)
     const juce::String cat = (proc.getPresetKey().startsWith ("user:") ? proc.getPresetCategory() + "  USER" : proc.getPresetCategory()).toUpperCase();
     ayx::gui::drawCaps (g, cat, R ({ 352.f, 4.f, 396.f, 12.f }), 9.5f * k, t.textLo, juce::Justification::centred, ui::Medium);
 
-    if (browserOpen) return;
+    if (browserOpen || ideaOpen) return;
     const int area = editOpen ? AreaEdit : AreaMain;
     for (const auto& r : (editOpen ? glassEdit : glassMain)) ui::drawGlass (g, R (r), ui::radiusPanel * k, t, k);
     if (! editOpen)
@@ -627,6 +657,7 @@ void AyjaxNightEditor::timerCallback()
         }
     }
 
+    if (ideaPanel->isVisible()) ideaPanel->tick();
     meter.setLevel (pl, pr);
     for (int n = 24; n < 109; ++n)
     {
@@ -645,6 +676,7 @@ bool AyjaxNightEditor::keyPressed (const juce::KeyPress& key)
     if (key == juce::KeyPress::rightKey) { proc.stepPreset (1); return true; }
     if (key == juce::KeyPress::escapeKey && browserOpen) { setBrowserOpen (false); return true; }
     if (key == juce::KeyPress::escapeKey && editOpen) { setEditOpen (false); return true; }
+    if (key == juce::KeyPress::escapeKey && ideaOpen) { setIdeaOpen (false); return true; }
     return false;
 }
 
@@ -770,6 +802,7 @@ juce::String AyjaxNightEditor::layoutReportForTests() const
     for (auto* c : getChildren())
     {
         if (! c->isVisible() || c == &background || c == &browser) continue;
+        if (c == ideaPanel.get()) problems << ideaPanel->layoutReport();
         if (c->getProperties().contains ("backdrop")) backs.push_back (c); else vis.push_back (c);
     }
     auto name = [] (juce::Component* c)
