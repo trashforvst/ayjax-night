@@ -6,6 +6,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write           # alte Builds (Artifacts) loeschen - 500-MB-Grenze von GitHub
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -52,3 +56,14 @@ jobs:
             build/AyjaxNight_artefacts/Release/VST3/
             build/AyjaxNight_artefacts/Release/Standalone/
             pluginval-log/
+
+      - name: Alte Builds loeschen (500-MB-Grenze von GitHub)
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # nur aeltere "AYJAX-NIGHT-Windows" - der Build dieses Laufs bleibt
+          ids=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100&name=AYJAX-NIGHT-Windows" --paginate \
+                -q '.artifacts[] | select(.workflow_run.id != ${{ github.run_id }}) | .id')
+          for id in $ids; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "geloescht: $id" || true; done
