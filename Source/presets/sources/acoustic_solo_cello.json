@@ -1,0 +1,19 @@
+{
+  "name": "Solo Cello",
+  "family": "Acoustic",
+  "params": {
+    "engine": "BODY",
+    "bodyKind": "CELLO",
+    "bodyTone": 56,
+    "bodyLife": 62,
+    "cutoff": 5500,
+    "keytrack": 20,
+    "reso": 0,
+    "fenvAmt": 0,
+    "attack": 50,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 600,
+    "level": -8.4
+  }
+}

@@ -286,6 +286,39 @@ int main (int argc, char** argv)
         test::writeWav (juce::File::getCurrentWorkingDirectory().getChildFile (opt ("--out", "render.wav")), b, rsr);
         return 0;
     }
+    if (const int i = args.indexOf ("--render-line"); i >= 0 && i + 2 < args.size())
+    {
+        // Eine ganze Spur mit einem Preset rendern (Loops, Demos):
+        // --render-line Preset.json Noten.txt --bpm 140 --seconds 30 --out x.wav [--sr 48000]
+        // Noten.txt je Zeile: "Schlag Länge Note Anschlag(0..1)" oder "cc Schlag Nummer Wert"
+        auto opt = [&] (const char* k, const char* d) { const int j = args.indexOf (k); return j >= 0 && j + 1 < args.size() ? args[j + 1] : juce::String (d); };
+        const auto cwd = juce::File::getCurrentWorkingDirectory();
+        ayx::Preset pr;
+        juce::String err;
+        if (! ayx::PresetLibrary::parse (cwd.getChildFile (args[i + 1]).loadFileAsString(), pr, err)) { std::printf ("Fehler: %s\n", err.toRawUTF8()); return 1; }
+        const double rsr = opt ("--sr", "48000").getDoubleValue(), bpm = opt ("--bpm", "140").getDoubleValue();
+        auto p = test::makeProc (rsr, 512);
+        p->applyPreset (pr, "render");
+        test::set (*p, ayx::params::Humanize, 0.f);
+        test::set (*p, ayx::params::Bpm, static_cast<float> (bpm));
+        juce::StringArray lines;
+        lines.addLines (cwd.getChildFile (args[i + 2]).loadFileAsString());
+        std::vector<test::Ev> ev;
+        for (const auto& ln : lines)
+        {
+            juce::StringArray t;
+            t.addTokens (ln.trim(), " ", "");
+            if (t.size() < 4) continue;
+            if (t[0] == "cc") { ev.push_back (test::cc (rsr, t[1].getDoubleValue() * 60.0 / bpm, t[2].getIntValue(), t[3].getIntValue())); continue; }
+            const double a = t[0].getDoubleValue() * 60.0 / bpm, len = t[1].getDoubleValue() * 60.0 / bpm;
+            ev.push_back (test::on (rsr, a, t[2].getIntValue(), t[3].getFloatValue()));
+            ev.push_back (test::off (rsr, a + len, t[2].getIntValue()));
+        }
+        const auto b = test::render (*p, ev, rsr, opt ("--seconds", "10").getDoubleValue(), 512);
+        test::writeWav (cwd.getChildFile (opt ("--out", "line.wav")), b, rsr);
+        std::printf ("Spitze %.1f dB\n", static_cast<double> (test::dB (test::peak (b))));
+        return 0;
+    }
     if (const int i = args.indexOf ("--sim-pairs"); i >= 0)
     {
         juce::StringArray pairs;
@@ -317,6 +350,7 @@ int main (int argc, char** argv)
             test::v3Tests (ctx);
             test::v4Tests (ctx);
             test::qualityTests (ctx, juce::File());
+            test::bodyTests (ctx);
             test::ideaTests (ctx);
             test::ideaPlayTests (ctx);
             test::similarityTests (ctx, ! args.contains ("--quick"), juce::File(), 0.5f);

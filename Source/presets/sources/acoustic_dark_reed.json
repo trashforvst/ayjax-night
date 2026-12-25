@@ -1,0 +1,19 @@
+{
+  "name": "Dark Reed",
+  "family": "Acoustic",
+  "params": {
+    "engine": "BODY",
+    "bodyKind": "REED",
+    "bodyTone": 24,
+    "bodyLife": 60,
+    "cutoff": 6500,
+    "keytrack": 20,
+    "reso": 0,
+    "fenvAmt": 0,
+    "attack": 14,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 260,
+    "level": -4.0
+  }
+}

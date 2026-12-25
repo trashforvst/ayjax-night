@@ -367,7 +367,7 @@ namespace test
             { "C7", 96, 0.f, 0.f, 0.f, midiHz (96.f), 2.f },
             { "C8", 108, 0.f, 0.f, 0.f, midiHz (108.f), 3.f } };
 
-        for (int engine : { 0, 1, 2, 3, 4, 5, 6, 7 })
+        for (int engine : { 0, 1, 2, 3, 4, 5, 6, 7, 8 })
         {
             const juce::String en = engineNames()[engine];
             for (const auto& c : cases)
@@ -380,6 +380,7 @@ namespace test
                 set (*p, AAirBreath, 0.f); set (*p, AAirVibrato, 0.f);
                 set (*p, AKeysDecay, 40.f); set (*p, AVoxMove, 0.f); set (*p, AGrainSpread, 0.f); set (*p, AGrainDensity, 70.f); set (*p, AGrainSize, 80.f);
                 set (*p, ATineDecay, 30.f);
+                set (*p, ABodyKind, 1.f); set (*p, ABodyLife, 0.f);
                 set (*p, ADecay, 20000.f); set (*p, ARelease, 500.f);
                 set (*p, Tune, c.tune); set (*p, AOctave, c.octave); set (*p, ADetune, c.detune);
                 auto b = render (*p, { on (SR, 0.0, c.note, 0.8f) }, SR, 5.8, 512);
@@ -440,7 +441,7 @@ namespace test
 
         // PAD (Sägezahn / Puls aus bandbegrenzten Tabellen) und AIR (drei Sägezähne durch Formantfilter):
         // tonale Spitzen, die es bei 192 kHz nicht gibt = Spiegelfrequenzen
-        for (int engine : { 2, 3, 4, 5, 6, 7 })
+        for (int engine : { 2, 3, 4, 5, 6, 7, 8 })
             for (float morph : (engine == 2 ? std::vector<float> { 50.f, 100.f } : std::vector<float> { 0.f, 100.f }))
                 for (int note : { 84, 96, 103 })
                 {
@@ -455,6 +456,7 @@ namespace test
                         set (*p, AKeysTone, morph); set (*p, AVoxVowel, morph); set (*p, AVoxMove, 0.f);
                         set (*p, AGrainSpread, morph); set (*p, AGrainSize, 30.f);
                         set (*p, ATineBark, morph); set (*p, ATineTone, morph);
+                        set (*p, ABodyKind, 1.f); set (*p, ABodyTone, morph); set (*p, ABodyLife, 0.f);
                         set (*p, AAttack, 5.f); set (*p, ADecay, 20000.f);
                         outs[k++] = render (*p, { on (sr, 0.0, note, 1.f) }, sr, 1.0, 512);
                     }
@@ -466,7 +468,7 @@ namespace test
                         const float r = extraPeaksDb (outs[0], outs[1], ch, 0.1, 0.68, &d);
                         if (r > worst) { worst = r; detail = d; }
                     }
-                    static const char* knob[] = { "", "", " SHAPE ", " VOWEL ", " TONE ", " VOWEL ", " SPREAD ", " BARK+TONE " };
+                    static const char* knob[] = { "", "", " SHAPE ", " VOWEL ", " TONE ", " VOWEL ", " SPREAD ", " BARK+TONE ", " TONE " };
                     ctx.check (worst < -60.f, engineNames()[engine] + knob[engine] + juce::String (morph, 0) + " %, Note " + juce::String (note)
                                + " (" + juce::String (midiHz (static_cast<float> (note)), 0) + " Hz): Spiegelfrequenzen " + juce::String (worst, 1) + " dB, " + detail);
                 }

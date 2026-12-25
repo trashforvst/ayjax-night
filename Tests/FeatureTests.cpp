@@ -75,7 +75,7 @@ namespace test
 
         // jede Engine auf jedem Layer klingt, ausgeschaltete Layer schweigen
         for (int L = 0; L < 2; ++L)
-            for (int e = 0; e < 4; ++e)
+            for (int e = 0; e < engineNames().size(); ++e)
             {
                 auto p = makeProc (SR, 512);
                 neutral (*p, 0);

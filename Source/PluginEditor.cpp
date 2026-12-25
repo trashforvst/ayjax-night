@@ -27,7 +27,7 @@ namespace
     // die drei Regler jeder Engine auf ihrer Karte
     const std::array<int, 3>& engineParams (int engine)
     {
-        static const std::array<int, 3> sets[8] = {
+        static const std::array<int, 3> sets[9] = {
             { ABellBright, ABellDecay, ABellInharm },
             { APluckDamp, APluckPick, APluckDecay },
             { APadMorph, APadUnison, AAttack },
@@ -35,8 +35,9 @@ namespace
             { AKeysTone, AKeysDecay, AKeysWarm },
             { AVoxVowel, AVoxFormant, AVoxMove },
             { AGrainDensity, AGrainSize, AGrainSpread },
-            { ATineTone, ATineBark, ATineDecay } };
-        return sets[std::clamp (engine, 0, 7)];
+            { ATineTone, ATineBark, ATineDecay },
+            { ABodyKind, ABodyTone, ABodyLife } };
+        return sets[std::clamp (engine, 0, 8)];
     }
 
     const juce::StringArray chordShort { "OFF", "MIN", "MIN7", "MIN9", "ADD9", "SUS2", "SUS4", "POWER", "OCT", "MAJ", "MAJ7", "TRIAD", "7TH" };
@@ -71,7 +72,7 @@ AyjaxNightEditor::AyjaxNightEditor (AyjaxNightProcessor& p)
         on->setTooltip (L == 0 ? "Switch sound A on or off." : "Switch sound B on or off. Each note plays both sounds - BLEND mixes them.");
         layerOn[static_cast<size_t> (L)] = on;
 
-        for (int e = 0; e < 8; ++e)
+        for (int e = 0; e < static_cast<int> (EngineType::NumTypes); ++e)
             for (int pa : engineParams (e))
                 engineKnobs[static_cast<size_t> (L)][static_cast<size_t> (e)].push_back (addKnob (lp (L, pa), AreaMain, -1, L, e));
     }
@@ -394,7 +395,7 @@ void AyjaxNightEditor::resized()
         place (cards[static_cast<size_t> (L)], 24.f, cy, 328.f, 234.f);
         cards[static_cast<size_t> (L)]->k = k;
         place (layerOn[static_cast<size_t> (L)], 72.f, cy + 13.f, 48.f, 24.f);
-        for (int e = 0; e < 8; ++e)
+        for (int e = 0; e < static_cast<int> (EngineType::NumTypes); ++e)
         {
             const auto& ks = engineKnobs[static_cast<size_t> (L)][static_cast<size_t> (e)];
             for (size_t i = 0; i < ks.size(); ++i) place (ks[i], 24.f + 22.f + static_cast<float> (i) * 104.f, cy + 132.f, 64.f, 92.f);

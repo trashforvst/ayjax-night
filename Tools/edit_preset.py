@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACT = os.path.join(ROOT, "Source", "presets", "factory")
 SRC = os.path.join(ROOT, "Source", "presets", "sources")
 SKIP = {"on", "level", "pan"}
-ENGINES = ["BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE"]
+ENGINES = ["BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE", "BODY"]
 
 def layer_defaults():
     s = open(os.path.join(ROOT, "Source", "Params.cpp")).read()

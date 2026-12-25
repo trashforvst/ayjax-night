@@ -9,7 +9,7 @@
 // Die Engine erzeugt den rohen Klang (stereo); Filter, Hüllkurven, Pegel und Pan macht die Stimme.
 namespace ayx
 {
-    enum class EngineType : int { Bell = 0, Pluck = 1, Pad = 2, Air = 3, Keys = 4, Vox = 5, Grain = 6, Tine = 7, NumTypes };
+    enum class EngineType : int { Bell = 0, Pluck = 1, Pad = 2, Air = 3, Keys = 4, Vox = 5, Grain = 6, Tine = 7, Body = 8, NumTypes };
 
     // Werte, die die Engines lesen (bereits geglättet, echte Einheiten bzw. 0..1)
     struct EngineParams
@@ -45,6 +45,10 @@ namespace ayx
         float tineTone = 0.45f;       // 0..1
         float tineBark = 0.35f;       // 0..1
         float tineDecay = 6.f;        // s (mittlere Lage)
+        // BODY
+        int bodyKind = 0;             // 0 NYLON, 1 CELLO, 2 REED, 3 HORN
+        float bodyTone = 0.4f;        // 0..1
+        float bodyLife = 0.5f;        // 0..1
         // für alle
         float velBright = 0.f;        // 0..1: Zusatz-Helligkeit durch Anschlagstärke (schon mit VEL gewichtet)
     };

@@ -86,6 +86,14 @@ namespace test
         };
         ctx.info ("vor IDEA: " + juce::String (paintMs(), 2) + " ms");
 
+        // BODY: Korpus-Kurve und Teiltöne auf der Karte, beide Sounds
+        for (const auto* nm : { "Midnight Nylon", "Amber Horns" })
+        {
+            editor->setEditOpenForTests (false);
+            tryPreset (nm);
+            shoot (juce::String (juce::String (nm) == "Midnight Nylon" ? "16_main_body_nylon_1.0x" : "17_main_body_horns_1.0x"), 1.f, false);
+        }
+
         // IDEA: Bereich offen, Vorschau läuft (Abspielmarke), verschiedene Größen und Stile
         {
             {

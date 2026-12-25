@@ -16,7 +16,7 @@ namespace ayx::params
 
         // Die Regler eines Layers (Reihenfolge = AYX_LAYER_PARAMS in Params.h)
         const LayerTemplate layerTemplates[] = {
-            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 7.f, 0.f, 2.f, 0.f, "", "Instrument of this sound: BELL, PLUCK, PAD, AIR, KEYS, FORMANT, GRAIN or TINE." },
+            { "engine", "Engine", "ENGINE", K::Choice, 0.f, 8.f, 0.f, 2.f, 0.f, "", "Instrument of this sound: BELL, PLUCK, PAD, AIR, KEYS, FORMANT, GRAIN, TINE or BODY." },
             { "on", "On", "ON", K::Bool, 0.f, 1.f, 1.f, 0.f, 0.f, "", "Switch this layer on or off." },
             { "level", "Level", "LEVEL", K::Float, -36.f, 6.f, 0.f, -6.f, 0.f, "dB", "Level of this layer." },
             { "octave", "Octave", "OCT", K::Int, -3.f, 3.f, 0.f, 0.f, 0.f, "", "Octave of this layer." },
@@ -45,6 +45,9 @@ namespace ayx::params
             { "tineTone", "Tine Tone", "TONE", K::Float, 0.f, 100.f, 45.f, 45.f, 0.f, "%", "TINE: soft, round hammer to a hard hammer with a glassy bell ping on top." },
             { "tineBark", "Tine Bark", "BARK", K::Float, 0.f, 100.f, 35.f, 35.f, 0.f, "%", "TINE: clean and mellow to a growling bark when you play hard." },
             { "tineDecay", "Tine Decay", "DECAY", K::Float, 0.5f, 30.f, 6.f, 6.f, 5.f, "s", "TINE: how long the tines ring when you hold the key." },
+            { "bodyKind", "Body Type", "BODY", K::Choice, 0.f, 3.f, 0.f, 0.f, 0.f, "", "BODY: nylon guitar, bowed cello, dark reed or soft horn." },
+            { "bodyTone", "Body Tone", "TONE", K::Float, 0.f, 100.f, 40.f, 40.f, 0.f, "%", "BODY: soft and dark to bright - fingertip to nail, light to firm bow, soft to full breath." },
+            { "bodyLife", "Body Life", "LIFE", K::Float, 0.f, 100.f, 50.f, 50.f, 0.f, "%", "BODY: how alive it plays - vibrato, slides and tiny changes. NYLON: how long the string rings." },
             { "cutoff", "Cutoff", "CUTOFF", K::Float, 20.f, 20000.f, 9000.f, 6000.f, 1000.f, "Hz", "Low-pass filter of this layer." },
             { "reso", "Resonance", "RESO", K::Float, 0.f, 100.f, 10.f, 10.f, 0.f, "%", "Filter resonance." },
             { "fenvAmt", "Filter Env", "ENV", K::Float, -100.f, 100.f, 20.f, 10.f, 0.f, "%", "How far the filter envelope opens the filter." },
@@ -97,9 +100,10 @@ namespace ayx::params
                     const bool old = layer == 0 && ! (suf == "on" || suf.startsWith ("pad") || suf.startsWith ("air"));
                     const bool v4 = suf.startsWith ("keys") || suf.startsWith ("vox") || suf.startsWith ("grain");
                     const bool v5 = suf.startsWith ("tine") || suf.startsWith ("pitch");
+                    const bool v9 = suf.startsWith ("body");
                     const bool v7 = suf == "lowcut" || suf == "click";
                     t.push_back ({ static_cast<P> (lp (layer, AEngine + k)), pre + suf, namePre + lt.name, lt.label, lt.kind, lt.min, lt.max,
-                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v7 ? 7 : (v5 ? 5 : (v4 ? 4 : (old ? 1 : 2))) });
+                                   layer == 0 ? lt.defA : lt.defB, lt.centre, lt.unit, lt.tip, v9 ? 9 : v7 ? 7 : (v5 ? 5 : (v4 ? 4 : (old ? 1 : 2))) });
                 }
             }
 
@@ -231,7 +235,7 @@ namespace ayx::params
         return it == map.end() ? -1 : it->second;
     }
 
-    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE" }; }
+    juce::StringArray engineNames()  { return { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE", "BODY" }; }
     juce::StringArray warpNames()    { return { "OFF", "PHASER", "AUTOPAN", "RING", "COMB", "SHIFT", "STUTTER" }; }
     juce::StringArray atmosNames()   { return { "OFF", "VINYL", "RAIN", "WIND", "TAPE", "STATIC" }; }
     juce::StringArray arpModeNames() { return { "UP", "DOWN", "UP/DOWN", "RANDOM", "PLAYED" }; }
@@ -249,6 +253,7 @@ namespace ayx::params
     juce::StringArray choicesFor (int index)
     {
         if (index == AEngine || index == BEngine) return engineNames();
+        if (index == ABodyKind || index == BBodyKind) return { "NYLON", "CELLO", "REED", "HORN" };
         if (index == PolyMode) return { "POLY", "MONO" };
         if (index == DlyDiv || index == L1Div || index == L2Div || index == WarpDiv || index == ArpDiv || index == PumpDiv) return divNames();
         if (index == L1Shape || index == L2Shape) return { "SINE", "TRIANGLE", "SAW", "SQUARE", "RANDOM" };

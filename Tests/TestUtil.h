@@ -200,6 +200,7 @@ namespace test
     void ideaTests (Ctx&);
     void ideaReport (const juce::File& out);
     void ideaPlayTests (Ctx&);
+    void bodyTests (Ctx&);
     void engineDemos (Ctx&, const juce::File&);
     void similarityTests (Ctx&, bool withVariants, const juce::File& report, float tolerance);
     void similarityPairs (const juce::StringArray& pairs);

@@ -244,6 +244,31 @@ PRESETS = [
          a=layer(engine="PAD", octave=-1, padMorph=90, padUnison=0, cutoff=300, keytrack=0, reso=40, fenvAmt=0,
                  attack=3, decay=20000, sustain=100, release=150, level=-4),
          b=src("Sub", level=-6)),
+    # --- BODY: akustische Instrumente mit Korpus (25.12.2026) ---
+    dict(name="Midnight Nylon", category="Plucks", file="plucks_11_midnight_nylon", srcA=("Acoustic", "Nylon"), srcB=None, b_off=True,
+         fx=dict(tape_drive=16, tape_tone=8, width=145, cho_mix=16, cho_rate=0.28, dly_mix=13, dly_div="1/8.", dly_feedback=30, dly_tone=65,
+                 rev_mix=26, rev_size=58, rev_decay=2.8, rev_damp=4200, drift_pitch=1.5, drift_cutoff=4),
+         a=layer(engine="BODY", bodyKind="NYLON", bodyTone=40, bodyLife=58, cutoff=11000, keytrack=20, reso=0, fenvAmt=0,
+                 attack=0, decay=20000, sustain=100, release=700, level=0)),
+    dict(name="Shadow Cello", category="Leads", file="leads_10_shadow_cello", macros={"mood": {"a_bodyTone": [0.4, 1.0], "b_bodyTone": [0.4, 1.0], "a_cutoff": [0.3, 1.1], "b_cutoff": [0.3, 1.1]}}, srcA=("Acoustic", "Solo Cello"), srcB=None,
+         fx=dict(polyMode="MONO", legato=True, glide=75, tape_drive=14, tape_tone=10, width=135, rev_mix=34, rev_size=68, rev_decay=3.6, rev_damp=3800,
+                 rev_predelay=28, drift_pitch=2, drift_cutoff=6),
+         a=layer(engine="BODY", bodyKind="CELLO", bodyTone=56, bodyLife=62, cutoff=5500, keytrack=20, reso=0, fenvAmt=0,
+                 attack=50, decay=20000, sustain=100, release=600, level=0, pan=-22),
+         b=layer(engine="BODY", bodyKind="CELLO", bodyTone=56, bodyLife=62, cutoff=5500, keytrack=20, reso=0, fenvAmt=0,      # zweiter Spieler
+                 attack=50, decay=20000, sustain=100, release=600, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-4, pan=34)),
+    dict(name="Smoke Reed", category="Leads", file="leads_11_smoke_reed", srcA=("Acoustic", "Dark Reed"), srcB=None, b_off=True,
+         fx=dict(polyMode="MONO", legato=True, glide=55, tape_drive=18, tape_tone=10, width=125, dly_mix=16, dly_div="1/4.", dly_feedback=32, dly_tone=65,
+                 rev_mix=36, rev_size=72, rev_decay=4.0, rev_damp=3600, rev_predelay=30, drift_pitch=2, drift_cutoff=5),
+         a=layer(engine="BODY", bodyKind="REED", bodyTone=24, bodyLife=60, cutoff=6500, keytrack=20, reso=0, fenvAmt=0,
+                 attack=14, decay=20000, sustain=100, release=260, level=0)),
+    dict(name="Amber Horns", category="Pads", file="pads_17_amber_horns", srcA=("Acoustic", "Soft Horn"), srcB=None,
+         fx=dict(tape_drive=20, tape_tone=14, width=150, cho_mix=22, cho_rate=0.22, rev_mix=32, rev_size=70, rev_decay=3.8, rev_damp=3400,
+                 rev_predelay=25, drift_pitch=3, drift_cutoff=8),
+         a=layer(engine="BODY", bodyKind="HORN", bodyTone=37, bodyLife=55, cutoff=3400, keytrack=20, reso=0, fenvAmt=0,
+                 attack=55, decay=20000, sustain=100, release=650, level=-3, pan=-30),
+         b=layer(engine="BODY", bodyKind="HORN", bodyTone=37, bodyLife=55, cutoff=3400, keytrack=20, reso=0, fenvAmt=0,       # zweite Gruppe
+                 attack=55, decay=20000, sustain=100, release=650, fattack=1, fdecay=700, fsustain=0, frelease=900, level=-3, pan=30)),
 ]
 
 def slug(s):

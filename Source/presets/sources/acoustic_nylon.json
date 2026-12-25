@@ -1,0 +1,19 @@
+{
+  "name": "Nylon",
+  "family": "Acoustic",
+  "params": {
+    "engine": "BODY",
+    "bodyKind": "NYLON",
+    "bodyTone": 40,
+    "bodyLife": 58,
+    "cutoff": 11000,
+    "keytrack": 20,
+    "reso": 0,
+    "fenvAmt": 0,
+    "attack": 0,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 700,
+    "level": -5.0
+  }
+}

@@ -7,6 +7,7 @@
 #include "VoxEngine.h"
 #include "GrainEngine.h"
 #include "TineEngine.h"
+#include "BodyEngine.h"
 
 namespace ayx
 {
@@ -22,6 +23,7 @@ namespace ayx
             case EngineType::Vox:      return std::make_unique<VoxEngine>();
             case EngineType::Grain:    return std::make_unique<GrainEngine>();
             case EngineType::Tine:     return std::make_unique<TineEngine>();
+            case EngineType::Body:     return std::make_unique<BodyEngine>();
             case EngineType::NumTypes: break;
         }
         return std::make_unique<BellEngine>();

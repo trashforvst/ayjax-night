@@ -5,6 +5,7 @@
 #include "engines/AirEngine.h"
 #include "engines/GrainEngine.h"
 #include "engines/TineEngine.h"
+#include "engines/BodyEngine.h"
 #include "presets/SourceLibrary.h"
 
 namespace ayx::gui
@@ -258,8 +259,8 @@ namespace ayx::gui
 
     juce::String EngineCard::shortName (int e)
     {
-        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE" };
-        return names[juce::jlimit (0, 7, e)];
+        static const char* names[] = { "BELL", "PLUCK", "PAD", "AIR", "KEYS", "FORMANT", "GRAIN", "TINE", "BODY" };
+        return names[juce::jlimit (0, 8, e)];
     }
 
     juce::String EngineCard::description (int e)
@@ -272,8 +273,9 @@ namespace ayx::gui
             "Piano. TONE goes felt to bright, WARM detunes the strings.",
             "Formant. A synthetic vowel tone (no real voice). SIZE = throat size.",
             "Particles. Tiny grains, sparkles to clouds. SPREAD adds octaves.",
-            "E-Piano. Struck tines - play hard and BARK makes it growl." };
-        return text[juce::jlimit (0, 7, e)];
+            "E-Piano. Struck tines - play hard and BARK makes it growl.",
+            "Acoustic. Nylon, cello, reed or horn with a real body. LIFE = vibrato." };
+        return text[juce::jlimit (0, 8, e)];
     }
 
     void EngineCard::setView (const EngineView& v)
@@ -603,6 +605,32 @@ namespace ayx::gui
                     }
                     g.setColour (t.accent.withAlpha (0.45f + 0.5f * lv));
                     g.strokePath (wave, juce::PathStrokeType (th * 1.3f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+                    break;
+                }
+                case 8:     // BODY: Resonanzen des Korpus (Kurve) und die Teiltöne eines Tons darunter (TONE), LIFE lässt sie zittern
+                {
+                    const int kind = juce::roundToInt (p1 * 3.f);
+                    const float lo = std::log2 (70.f), hi = std::log2 (5200.f), base = in.getBottom();
+                    auto xOf = [&] (float hz) { return in.getX() + (std::log2 (hz) - lo) / (hi - lo) * in.getWidth(); };
+                    juce::Path curve;
+                    for (int i = 0; i <= 140; ++i)
+                    {
+                        const float u = static_cast<float> (i) / 140.f;
+                        const float gn = BodyEngine::bodyGain (kind, 0, std::exp2 (lo + (hi - lo) * u));
+                        const float y = base - std::min (1.f, 0.42f * std::sqrt (gn)) * in.getHeight();
+                        if (i == 0) curve.startNewSubPath (in.getX(), y); else curve.lineTo (in.getX() + u * in.getWidth(), y);
+                    }
+                    g.setColour (t.accent.withAlpha (0.35f + 0.25f * lv));
+                    g.strokePath (curve, juce::PathStrokeType (th, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+                    const float f0 = 110.f, cut = 600.f * std::pow (7.f, p2);
+                    for (int h = 1; h <= 40; ++h)
+                    {
+                        const float shake = 1.f + 0.25f * p3 * std::sin (time * (3.f + frac (static_cast<float> (h) * 0.618f) * 3.f) + static_cast<float> (h));
+                        const float a = BodyEngine::bodyGain (kind, 0, f0 * static_cast<float> (h)) / (1.f + std::pow (f0 * static_cast<float> (h) / cut, 2.f)) * shake;
+                        const float hgt = std::min (1.f, 0.36f * std::sqrt (std::max (0.f, a))) * in.getHeight();
+                        g.setColour (t.accent.withAlpha (0.45f + 0.5f * lv));
+                        g.fillRect (juce::Rectangle<float> (xOf (f0 * static_cast<float> (h)) - th * 0.5f, base - hgt, th, hgt));
+                    }
                     break;
                 }
                 default: break;

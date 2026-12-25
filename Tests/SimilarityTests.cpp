@@ -258,14 +258,15 @@ namespace test
             const bool aOn = val (AOn) > 0.5f, bOn = val (BOn) > 0.5f;
             if (aOn && bOn)
                 for (int s : { -1, 1 }) v.push_back ({ juce::String ("BLEND") + (s > 0 ? " +" : " -"), { { Blend, nudged (Blend, val (Blend), s * d) } } });
-            static const int knobs[8][3] = {
+            static const int knobs[9][3] = {
                 { ABellBright, ABellDecay, ABellInharm }, { APluckDamp, APluckPick, APluckDecay }, { APadMorph, APadUnison, AAttack },
                 { AAirVowel, AAirBreath, AAirVibrato }, { AKeysTone, AKeysDecay, AKeysWarm }, { AVoxVowel, AVoxFormant, AVoxMove },
-                { AGrainDensity, AGrainSize, AGrainSpread }, { ATineTone, ATineBark, ATineDecay } };
+                { AGrainDensity, AGrainSize, AGrainSpread }, { ATineTone, ATineBark, ATineDecay },
+                { ABodyTone, ABodyLife, ACutoff } };    // BODY: der Instrument-Wähler zählt wie ein Klangwechsel, nicht wie ein Dreh
             for (int L = 0; L < 2; ++L)
             {
                 if (! (L == 0 ? aOn : bOn)) continue;
-                const int e = std::clamp (juce::roundToInt (val (lp (L, AEngine))), 0, 7);
+                const int e = std::clamp (juce::roundToInt (val (lp (L, AEngine))), 0, 8);
                 for (int k = 0; k < 3; ++k)
                 {
                     const int idx = lp (L, knobs[e][k]);
@@ -416,11 +417,12 @@ namespace test
             const auto val = [&pr] (int k) { return pr.values[static_cast<size_t> (k)]; };
             for (int m : { Mood, Space })
                 for (int sg : { -1, 1 }) v.push_back ({ def (m).label + (sg > 0 ? " +" : " -"), { { m, nudged (m, val (m), sg * 0.25f) } } });
-            static const int knobs[8][3] = {
+            static const int knobs[9][3] = {
                 { ABellBright, ABellDecay, ABellInharm }, { APluckDamp, APluckPick, APluckDecay }, { APadMorph, APadUnison, AAttack },
                 { AAirVowel, AAirBreath, AAirVibrato }, { AKeysTone, AKeysDecay, AKeysWarm }, { AVoxVowel, AVoxFormant, AVoxMove },
-                { AGrainDensity, AGrainSize, AGrainSpread }, { ATineTone, ATineBark, ATineDecay } };
-            const int e = std::clamp (juce::roundToInt (val (AEngine)), 0, 7);
+                { AGrainDensity, AGrainSize, AGrainSpread }, { ATineTone, ATineBark, ATineDecay },
+                { ABodyTone, ABodyLife, ACutoff } };    // BODY: der Instrument-Wähler zählt wie ein Klangwechsel, nicht wie ein Dreh
+            const int e = std::clamp (juce::roundToInt (val (AEngine)), 0, 8);
             for (int k = 0; k < 3; ++k)
                 for (int sg : { -1, 1 })
                     v.push_back ({ def (knobs[e][k]).label + (sg > 0 ? " +" : " -"), { { knobs[e][k], nudged (knobs[e][k], val (knobs[e][k]), sg * 0.25f) } } });

@@ -10,7 +10,7 @@
 // Der Index P::... ist nur intern (schneller Zugriff im Audio-Thread) und darf sich ändern - gespeichert wird die ID.
 namespace ayx::params
 {
-    constexpr int stateVersion = 8;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP, 6 = ARP, PUMP, 7 = LOW CUT, CLICK, 8 = IDEA-Generator (IDEAGEN)
+    constexpr int stateVersion = 9;     // 1 = Vorabformat, 2 = Schritt 1, 3 = komplett mit IDEA, 4 = v2 (KEYS/VOX/GRAIN, BLEND, ATMOS, ohne IDEA), 5 = TINE, Pitch-Hüllkurve, WARP, 6 = ARP, PUMP, 7 = LOW CUT, CLICK, 8 = IDEA-Generator (IDEAGEN), 9 = BODY
 
     // Die Regler eines Layers - für A und B in derselben Reihenfolge (Abstand LayerStride)
 #define AYX_LAYER_PARAMS(L) \
@@ -23,6 +23,7 @@ namespace ayx::params
     L##VoxVowel, L##VoxFormant, L##VoxMove, \
     L##GrainDensity, L##GrainSize, L##GrainSpread, \
     L##TineTone, L##TineBark, L##TineDecay, \
+    L##BodyKind, L##BodyTone, L##BodyLife, \
     L##Cutoff, L##Reso, L##FenvAmt, L##Keytrack, \
     L##Attack, L##Decay, L##Sustain, L##Release, \
     L##FAttack, L##FDecay, L##FSustain, L##FRelease, \
@@ -92,7 +93,7 @@ namespace ayx::params
     // Gehört der Parameter zum Klang (Preset) oder zum Song (Spielhilfen, Tempo)?
     constexpr bool isSoundParam (int i) noexcept { return ! ((i >= ScaleOn && i <= Humanize) || i == Bpm); }
 
-    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN, TINE
+    juce::StringArray engineNames();               // BELL, PLUCK, PAD, AIR, KEYS, VOX, GRAIN, TINE, BODY
     juce::StringArray atmosNames();
     juce::StringArray warpNames();
     juce::StringArray arpModeNames();              // UP, DOWN, UP/DOWN, RANDOM, PLAYED                 // OFF, PHASER, AUTOPAN, RING, COMB, SHIFT, STUTTER                // OFF, VINYL, RAIN, WIND, TAPE, STATIC

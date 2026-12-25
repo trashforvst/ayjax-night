@@ -1,0 +1,19 @@
+{
+  "name": "Soft Horn",
+  "family": "Acoustic",
+  "params": {
+    "engine": "BODY",
+    "bodyKind": "HORN",
+    "bodyTone": 37,
+    "bodyLife": 55,
+    "cutoff": 3400,
+    "keytrack": 20,
+    "reso": 0,
+    "fenvAmt": 0,
+    "attack": 55,
+    "decay": 20000,
+    "sustain": 100,
+    "release": 650,
+    "level": -4.7
+  }
+}

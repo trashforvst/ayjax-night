@@ -492,6 +492,9 @@ namespace ayx
             lc.ep.tineTone     = q (ATineTone) * 0.01f;
             lc.ep.tineBark     = q (ATineBark) * 0.01f;
             lc.ep.tineDecay    = q (ATineDecay);
+            lc.ep.bodyKind     = juce::roundToInt (q (ABodyKind));
+            lc.ep.bodyTone     = q (ABodyTone) * 0.01f;
+            lc.ep.bodyLife     = q (ABodyLife) * 0.01f;
             lc.pitchEnv  = q (APitchEnv);
             lc.pitchTime = q (APitchTime) * 0.001f;
             lc.layerSemis = q (AOctave) * 12.f + q (ADetune) * 0.01f;

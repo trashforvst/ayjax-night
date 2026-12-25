@@ -10,15 +10,15 @@ namespace ayx
 
     const juce::StringArray& SourceLibrary::families()
     {
-        static const juce::StringArray f { "Piano", "Organ", "Plucks", "Pads", "Choirs", "Leads", "Formant", "Particles", "Bass" };
+        static const juce::StringArray f { "Piano", "Organ", "Acoustic", "Plucks", "Pads", "Choirs", "Leads", "Formant", "Particles", "Bass" };
         return f;
     }
 
     juce::String SourceLibrary::familyOf (int engine)
     {
-        // BELL, PLUCK, PAD, AIR, KEYS, FORMANT, GRAIN, TINE
-        static const char* f[] = { "Bells", "Plucks", "Pads", "Choirs", "Piano", "Formant", "Particles", "E-Piano" };
-        return f[juce::jlimit (0, 7, engine)];
+        // BELL, PLUCK, PAD, AIR, KEYS, FORMANT, GRAIN, TINE, BODY
+        static const char* f[] = { "Bells", "Plucks", "Pads", "Choirs", "Piano", "Formant", "Particles", "E-Piano", "Acoustic" };
+        return f[juce::jlimit (0, 8, engine)];
     }
 
     bool SourceLibrary::parse (const juce::String& json, Source& out, juce::String& error)
