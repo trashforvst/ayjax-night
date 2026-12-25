@@ -46,7 +46,7 @@ namespace ayx
         int ampLeft = 0;                           // so viele Proben gelten die Pegel-Schritte noch
         bool held = false, quiet = true, fresh = true;
 
-        alignas (32) Bank re {}, im {}, cr {}, ci {}, ampL {}, ampR {}, stepL {}, stepR {};
+        Bank re {}, im {}, cr {}, ci {}, ampL {}, ampR {}, stepL {}, stepR {};
         Bank logK {}, jit {}, jitTo {}, pluckFast {}, pluckSlow {}, decFast {}, decSlow {}, mulFast {}, mulSlow {};
         float lastFreq = 0.f, age = 0.f, vel = 1.f, press = 0.f, vibPhase = 0.f, vibRate = 5.3f, scoop = 0.f, wander = 0.f, wanderTo = 0.f;
         float pickPos = 0.17f, jitClock = 0.f;
