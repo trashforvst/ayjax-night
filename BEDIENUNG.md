@@ -11,7 +11,7 @@ Pick a preset, drag the dot, play.
 - **Standalone:** Open "AYJAX NIGHT". Choose your audio and MIDI device in the settings. You can also click the keyboard at the bottom.
 
 ## Presets
-- **42 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and smooth
+- **46 presets** in five groups: **Keys, Pads, Plucks, Leads, Bass**. Most are warm, dark and smooth
   (muffled keys, soft pads, choirs, sub underneath), some hit hard. Too dark? Move the pad to the right (**MOOD**).
   All are level-matched, so you compare sounds, not volume.
   | Group | Presets |
@@ -53,7 +53,7 @@ Small dots on any slider or knob show where the pad and the sliders are pushing 
 ## Sound A and Sound B (left)
 Every note plays both sounds, **BLEND** mixes them. **ON** switches a sound on or off.
 Click the name (or the arrows) to pick a different **sound** for A or B – the effects of the preset stay, only that sound changes.
-There are 46 sounds, and every one sounds clearly different from all the others
+There are 50 sounds, and every one sounds clearly different from all the others
 (tested: also when you turn the three knobs of the card or move the pad a bit). Every preset is built from these sounds.
 
 | Group | Sounds |
@@ -97,6 +97,12 @@ Each card tells you in one line what kind of sound it is, and the little picture
 A noise layer under your sound, like a field recording in a loop: **VINYL**, **RAIN**, **WIND**, **TAPE**, **STATIC**.
 It fades in when you play and fades out after you let go, so nothing hisses when the beat stops. **LEVEL** sets how loud.
 **OUTPUT** is the final level (a soft limiter keeps it from clipping).
+
+## BODY (nylon, cello, reed, horn)
+Four acoustic instruments, calculated live – no samples: **Midnight Nylon** (Plucks), **Shadow Cello** and **Smoke Reed** (Leads),
+**Amber Horns** (Pads). On the sound card: **BODY** picks the instrument, **TONE** goes soft to bright,
+**LIFE** adds vibrato and small changes (NYLON: how long the string rings).
+Cello and reed play one note at a time: overlap two notes and they slide. Playing harder makes them louder and brighter.
 
 ## IDEA (chords, melody, bass)
 Click **IDEA** (top right). One click makes a full idea – chords, melody and an 808 bass that fit together.

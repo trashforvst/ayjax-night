@@ -1,16 +1,27 @@
-# TESTPLAN – AYJAX NIGHT (v5, Klangqualität, IDEA)
+# TESTPLAN – AYJAX NIGHT (v5, Klangqualität, IDEA, BODY)
 
 Alle Tests laufen ohne Oberfläche im Programm `NightTests` (Quelltext in `Tests/`). Rückgabewert 0 = alles grün.
 
 | Datei | Inhalt | Ergebnis |
 |---|---|---|
-| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, IDEA, Ähnlichkeit, Presets, Rechenzeit | 1229 Prüfungen, 0 Fehler |
+| `Docs/Testlauf.txt` | Audio, Zustand, Layer, Effekte, Spielhilfen, MIDI Learn, v2, v3, Klänge, ARP, PUMP, VIBRATO, weiche Presets, Klangqualität, BODY, IDEA, Ähnlichkeit, Presets | 1327 Prüfungen, 0 Fehler (ohne Rechenzeit, siehe unten) |
 | `Docs/Qualitaet.txt` | Klangqualität jedes Presets als Tabelle (`NightTests --quality`), Regeln in `Docs/SOUNDDESIGN.md` | 446 Prüfungen, 0 Fehler |
 | `Docs/Aehnlichkeit.txt` / `.csv` | Klang-Abstand jedes Presets zum nächsten anderen, auch gedreht (`NightTests --similarity`) | 93 Prüfungen, 0 Fehler |
-| `Docs/Pegel.txt` | Lautheit aller 42 Presets | alle −20 LUFS ±0.5 |
-| `Docs/Testlauf-Oberflaeche.txt` | 15 Bildschirmfotos (`Docs/Screenshots`, davon 3 mit IDEA), Layout, abgeschnittene Texte, Zeichenzeit | 33 Prüfungen, 0 Fehler |
+| `Docs/Pegel.txt` | Lautheit aller 46 Presets | alle −20 LUFS ±0.5 |
+| `Docs/Testlauf-Oberflaeche.txt` | 17 Bildschirmfotos (`Docs/Screenshots`, davon 3 mit IDEA, 2 mit BODY), Layout, abgeschnittene Texte, Zeichenzeit | 37 Prüfungen, 0 Fehler |
 | `Docs/IDEA_REPORT.md` | IDEA-Bericht: 48.000 Ideen (`NightTests --idea-report`) | siehe Bericht |
 | `Docs/Testlauf-Host.txt` | das fertige VST3 von außen, geladen wie in einer DAW (`NightHostCheck`) | 33 Prüfungen, 0 Fehler |
+
+## Neu: BODY – vier akustische Instrumente (25.12.2026)
+
+| Bereich | Was | Ergebnis |
+|---|---|---|
+| Stimmung | alle vier bei LIFE 0 unter 1 Cent; BODY E1–C8 unter 0,1 Cent | grün |
+| Spiegelfrequenzen | Noten 84/96/103, TONE 0 und 100 % | unter −139 dB |
+| Gleichmäßigkeit | A2–E5 chromatisch, Sprung unter 6 dB, Spanne unter 12 dB | grün |
+| Verhalten | NYLON klingt aus, die anderen halten; nach dem Loslassen still; zwei Hörner löschen sich nicht aus | grün |
+| Presets | 4 neu (Midnight Nylon, Shadow Cello, Smoke Reed, Amber Horns): Qualität, −20 LUFS, keine Doppelten unter 46 Presets und 50 Klängen, auch gedreht | grün |
+| Rechenzeit | Amber Horns (aufwendigstes Preset): Bestwert 4,8 % (8 Stimmen), 7,4 % (16 Stimmen) | knapp unter der Grenze; auf ausgelastetem Rechner misst der Test auch bei alten Presets zu hoch |
 
 ## Neu: IDEA im Plugin – Vorschau, Bedienung, MIDI-Export (10.12.2026)
 

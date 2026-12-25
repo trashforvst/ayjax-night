@@ -140,6 +140,14 @@ Ein 808 oder Sub, der im Studio groß klingt, verschwindet auf Handy- und Laptop
 - Das Modulationsrad zählt auch, wenn es die Klangfarbe deutlich verschiebt (≥ 3 dB mittlere Änderung der Terzbänder), etwa bei einem Resonanz-Sweep. Der Anteil über 1 kHz bleibt dabei oft gleich.
 - Vorsicht: Eine größere MOOD-Tiefe öffnet nicht nur weiter, sie schließt auch weiter. Bei MOOD 0 darf das Preset nicht verstummen (Test „alle Presets klingen bei Makros 0 % und 100 %“).
 
+### Akustische Instrumente ohne Samples (BODY, 25.12.2026)
+- Der Korpus steht fest, die Teiltöne wandern beim Vibrato darüber und werden einzeln lauter und leiser. Das unterscheidet ein Instrument von einer Säge mit LFO.
+- Korpus-Resonanzen stauchen: Roh gerechnet verschluckt ein Tal einzelne Grundtöne (gemessen bis 18 dB). Mit Stauchung um den geglätteten Verlauf bleiben Nachbartöne unter 3 dB Sprung. Immer chromatisch messen.
+- Zwei gleiche Spieler im Einklang löschen sich aus, wenn sie mit zufälligen Phasen starten (Einbrüche bis −47 dB). Lösung: gemeinsamer Einsatz (gleiche Startphasen) und jeder Spieler ein paar Cent anders.
+- Bogen- und Atemgeräusch sehr leise halten (Rauschen stört beim Probehören).
+- Zweiter Layer desselben Instruments = derselbe Klang, kein Fast-Duplikat. Die Zufallsfolge je Instanz macht den zweiten Spieler.
+- `Tools/level_sources.py` nur mit den Zeilen der neuen Klänge füttern. Sonst verschiebt es auch alte Klänge.
+
 ### Pegel und Spitzen
 - Alle Presets werden auf −20 LUFS abgeglichen (±0.5), Klänge auf ±0.3. Das hält einen Vergleich fair, denn lauter wirkt sonst „besser“.
 - Als Industrie-Richtwerte gelten etwa Bass/Lead zwischen −1 und 0 dB und Flächen bei −6 dB. AYJAX gleicht stattdessen nach Lautheit ab.

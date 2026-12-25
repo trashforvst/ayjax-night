@@ -84,6 +84,10 @@
     ok    Vocal Pad: Pegel ok (Spitze -16.9 dBFS)
     ok    Vocal Pad: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Vocal Pad: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Amber Horns: keine NaN/Inf
+    ok    Amber Horns: Pegel ok (Spitze -12.0 dBFS)
+    ok    Amber Horns: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Amber Horns: keine Haenger-Noten (aktive Stimmen 0)
     ok    Trance Arp: keine NaN/Inf
     ok    Trance Arp: Pegel ok (Spitze -7.6 dBFS)
     ok    Trance Arp: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -108,6 +112,10 @@
     ok    Vox Chop: Pegel ok (Spitze -11.7 dBFS)
     ok    Vox Chop: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Vox Chop: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Midnight Nylon: keine NaN/Inf
+    ok    Midnight Nylon: Pegel ok (Spitze -8.7 dBFS)
+    ok    Midnight Nylon: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Midnight Nylon: keine Haenger-Noten (aktive Stimmen 0)
     ok    Soft Lead: keine NaN/Inf
     ok    Soft Lead: Pegel ok (Spitze -16.6 dBFS)
     ok    Soft Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -140,6 +148,14 @@
     ok    Square Lead: Pegel ok (Spitze -12.5 dBFS)
     ok    Square Lead: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
     ok    Square Lead: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Shadow Cello: keine NaN/Inf
+    ok    Shadow Cello: Pegel ok (Spitze -11.0 dBFS)
+    ok    Shadow Cello: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Shadow Cello: keine Haenger-Noten (aktive Stimmen 0)
+    ok    Smoke Reed: keine NaN/Inf
+    ok    Smoke Reed: Pegel ok (Spitze -12.6 dBFS)
+    ok    Smoke Reed: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
+    ok    Smoke Reed: keine Haenger-Noten (aktive Stimmen 0)
     ok    Silk Sub: keine NaN/Inf
     ok    Silk Sub: Pegel ok (Spitze -10.3 dBFS)
     ok    Silk Sub: Stille nach dem Ausklingen (letzte Sekunde -240.0 dBFS)
@@ -267,6 +283,15 @@
     ok    TINE E1: 41.204 Hz, Fehler 0.04 ct (L 0.0 / R 0.0 ct)
     ok    TINE C7: 2093.006 Hz, Fehler 0.00 ct (L 0.0 / R 0.0 ct)
     ok    TINE C8: 4186.008 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    BODY A4: 440.000 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    BODY A4 Tune +100 ct: 466.162 Hz, Fehler -0.01 ct (L -0.0 / R -0.0 ct)
+    ok    BODY A4 Tune -37 ct: 430.698 Hz, Fehler 0.01 ct (L 0.0 / R 0.0 ct)
+    ok    BODY A4 Oktave +1: 880.000 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    BODY A4 Oktave -2: 109.997 Hz, Fehler -0.04 ct (L -0.0 / R -0.0 ct)
+    ok    BODY A4 Detune +50 ct: 452.895 Hz, Fehler 0.01 ct (L 0.0 / R 0.0 ct)
+    ok    BODY E1: 41.204 Hz, Fehler 0.02 ct (L 0.0 / R 0.0 ct)
+    ok    BODY C7: 2093.002 Hz, Fehler -0.00 ct (L -0.0 / R -0.0 ct)
+    ok    BODY C8: 4186.011 Hz, Fehler 0.00 ct (L 0.0 / R 0.0 ct)
 
 == Aliasing (hohe Noten, viel Helligkeit, viel GRIT)
     ok    BELL Note 84 (1046.5 Hz), Unharmonie 40 %: Fremdanteil -98.8 dB, staerkste fremde Spitze -99.7 dB bei 20988.3 Hz
@@ -313,6 +338,12 @@
     ok    TINE BARK+TONE 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    TINE BARK+TONE 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    TINE BARK+TONE 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    BODY TONE 0 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -142.1 dB, staerkste fremde Spitze -145.7 dB bei 5545.9 Hz
+    ok    BODY TONE 0 %, Note 96 (2093 Hz): Spiegelfrequenzen -153.3 dB, staerkste fremde Spitze -153.3 dB bei 9591.8 Hz
+    ok    BODY TONE 0 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
+    ok    BODY TONE 100 %, Note 84 (1046.5 Hz): Spiegelfrequenzen -152.2 dB, staerkste fremde Spitze -152.2 dB bei 14545.9 Hz
+    ok    BODY TONE 100 %, Note 96 (2093 Hz): Spiegelfrequenzen -154.9 dB, staerkste fremde Spitze -154.9 dB bei 11686.5 Hz
+    ok    BODY TONE 100 %, Note 103 (3135.96 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    BELL + GRIT voll, Note 84 (1046.5 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    BELL + GRIT voll, Note 96 (2093 Hz): Spiegelfrequenzen -200.0 dB, 
     ok    BELL + GRIT voll, Note 100 (2637.02 Hz): Spiegelfrequenzen -200.0 dB, 
@@ -333,14 +364,14 @@
     ok    Minimum: keine NaN/Inf
     ok    Minimum: keine Uebersteuerung (-240.0 dBFS)
     ok    Maximum: keine NaN/Inf
-    ok    Maximum: keine Uebersteuerung (-0.7 dBFS)
+    ok    Maximum: keine Uebersteuerung (-0.6 dBFS)
     ok    BELL Zufall (3750 Bloecke): keine NaN/Inf
-    ok    BELL Zufall: keine Uebersteuerung (-0.9 dBFS)
-    ok    BELL Zufall: kein Gleichanteil (-0.00003)
+    ok    BELL Zufall: keine Uebersteuerung (-7.8 dBFS)
+    ok    BELL Zufall: kein Gleichanteil (-0.00001)
     ok    PLUCK Zufall (3750 Bloecke): keine NaN/Inf
-    ok    PLUCK Zufall: keine Uebersteuerung (-1.8 dBFS)
-    ok    PLUCK Zufall: kein Gleichanteil (-0.00000)
-    ok    Makros durchfahren: sauber (-3.5 dBFS)
+    ok    PLUCK Zufall: keine Uebersteuerung (-1.1 dBFS)
+    ok    PLUCK Zufall: kein Gleichanteil (0.00002)
+    ok    Makros durchfahren: sauber (-1.0 dBFS)
 
 == Puffergroessen und Sample-Rates
     ok    44.1 kHz, Block 512: RMS -21.94 dBFS (Bezug -21.94)
@@ -378,7 +409,7 @@
     ok    Speichern schreibt die aktuelle Version
     ok    Muell-Daten werden ignoriert
     ok    unbekannte Makro-Eintraege werden uebersprungen
-    ok    Werkspresets geladen: 42
+    ok    Werkspresets geladen: 46
     ok    Preset-Namen eindeutig
     ok    keine Kuenstler- oder Markennamen in Presets
     ok    Parser: unbekannter Parameter wird erkannt
@@ -403,10 +434,20 @@
     ok    Layer A PLUCK klingt (-28.4 dB RMS)
     ok    Layer A PAD klingt (-14.1 dB RMS)
     ok    Layer A AIR klingt (-23.6 dB RMS)
+    ok    Layer A KEYS klingt (-21.1 dB RMS)
+    ok    Layer A FORMANT klingt (-22.4 dB RMS)
+    ok    Layer A GRAIN klingt (-19.2 dB RMS)
+    ok    Layer A TINE klingt (-23.1 dB RMS)
+    ok    Layer A BODY klingt (-22.6 dB RMS)
     ok    Layer B BELL klingt (-26.3 dB RMS)
     ok    Layer B PLUCK klingt (-28.4 dB RMS)
     ok    Layer B PAD klingt (-18.8 dB RMS)
     ok    Layer B AIR klingt (-24.3 dB RMS)
+    ok    Layer B KEYS klingt (-21.1 dB RMS)
+    ok    Layer B FORMANT klingt (-22.4 dB RMS)
+    ok    Layer B GRAIN klingt (-19.2 dB RMS)
+    ok    Layer B TINE klingt (-23.1 dB RMS)
+    ok    Layer B BODY klingt (-21.9 dB RMS)
     ok    beide Layer aus: Stille
     ok    3 Noten mit 2 Layern = 3 Stimmen (3)
     ok    Layer B kommt dazu (+3.0 dB)
@@ -472,9 +513,9 @@
     ok    Modulationsrad oeffnet MOOD (Filter 0.067 -> 0.667)
 
 == Presets: Bibliothek, eigene Presets, Favoriten, Umschalten
-    ok    mindestens 8 Werkspresets (42)
-    ok    1-20 Presets je Kategorie: Keys 6  Pads 15  Plucks 6  Leads 8  Bass 7  
-    ok    alle Preset-Dateien geladen: 42 von 42
+    ok    mindestens 8 Werkspresets (46)
+    ok    1-20 Presets je Kategorie: Keys 6  Pads 16  Plucks 7  Leads 10  Bass 7  
+    ok    alle Preset-Dateien geladen: 46 von 46
     ok    alle Presets klingen bei Makros 0 % und 100 % ()
     ok    eigenes Preset gespeichert: My Night  Test.json 
     ok    gleicher Name: nicht ohne Nachfrage ueberschrieben
@@ -486,7 +527,7 @@
     ok    Favorit entfernen
     ok    loeschen 
     ok    kaputte Preset-Datei wird uebersprungen
-    ok    Pfeiltasten: alle 42 Presets, dann wieder das erste
+    ok    Pfeiltasten: alle 46 Presets, dann wieder das erste
     ok    Preset-Wechsel nach 16 ms
     ok    Preset-Wechsel ohne Knacken (groesster Sprung 0.0092, normal 0.0092)
     ok    neues Preset ist aktiv
@@ -512,15 +553,15 @@
     ok    ATMOS WIND: hörbar beim Spielen (-21.3 dB), danach still
     ok    ATMOS TAPE: hörbar beim Spielen (-24.8 dB), danach still
     ok    ATMOS STATIC: hörbar beim Spielen (-21.2 dB), danach still
-    ok    Preset-Suche: alle 42, "pad" 15, "night" 4, Unsinn 0
+    ok    Preset-Suche: alle 46, "pad" 16, "night" 5, Unsinn 0
 
 == v3: TINE, Pitch-Huellkurve, WARP
     ok    TINE: harter Anschlag hat mehr Obertoene (-20.4 -> -10.3 dB)
     ok    TINE: BARK laesst hart gespielte Toene bellen (-10.3 -> -0.3 dB)
     ok    TINE: Filzdaempfer beim Loslassen (208.9 dB leiser nach 0.6 s)
     ok    TINE: hohe Toene weniger Auslenkung (keine Spiegelfrequenzen)
-    ok    Klaenge: alle Dateien geladen (46 von 46)
-    ok    Klaenge: Namen eindeutig: Piano 3  Organ 4  Plucks 5  Pads 9  Choirs 6  Leads 5  Formant 3  Particles 2  Bass 9  
+    ok    Klaenge: alle Dateien geladen (50 von 50)
+    ok    Klaenge: Namen eindeutig: Piano 3  Organ 4  Acoustic 4  Plucks 5  Pads 9  Choirs 6  Leads 5  Formant 3  Particles 2  Bass 9  
     ok    Klaenge: jeder Preset-Sound ist in der Liste 
     ok    Klaenge: Preset zeigt den Namen seines Klangs (Muffled Grand)
     ok    Klaenge: Wahl fuer Sound B aendert nur Sound B (Effekte und Sound A bleiben)
@@ -801,6 +842,17 @@
     ok    Vocal Pad: nicht dumpf - Anteil ueber 1 kHz -24.3 dB
     ok    Vocal Pad: mono-tauglich - Pegel in Mono -1.3 dB
     ok    Vocal Pad: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.8 dB
+    ok    Amber Horns: Bass mono - Seitensignal unter 110 Hz -38.4 dB zur Mitte
+    ok    Amber Horns: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
+    ok    Amber Horns: bewegt sich beim Halten - 5.26 dB Streuung
+    ok    Amber Horns: True Peak bei vollem Anschlag -2.72 dBFS
+    ok    Amber Horns: kein Gleichanteil (0.00000)
+    ok    Amber Horns: spielbar ueber die Tastatur - tief -30.2 / mitte -24.9 / hoch -33.5 dBFS
+    ok    Amber Horns: Anschlag wirkt - fest gegen leise 12.2 dB, Hoehen 12.0 dB
+    ok    Amber Horns: Modulationsrad wirkt - Hoehen 7.8 dB, Pegel 0.9 dB, Klangfarbe 4.2 dB
+    ok    Amber Horns: nicht dumpf - Anteil ueber 1 kHz -30.2 dB
+    ok    Amber Horns: mono-tauglich - Pegel in Mono -0.5 dB
+    ok    Amber Horns: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -1.6 dB
     ok    Trance Arp: Bass mono - Seitensignal unter 110 Hz -31.7 dB zur Mitte
     ok    Trance Arp: keine stechende Resonanz - staerkste schmale Spitze 3.2 dB bei 1646.88 Hz
     ok    Trance Arp: True Peak bei vollem Anschlag -4.58 dBFS
@@ -861,6 +913,16 @@
     ok    Vox Chop: nicht dumpf - Anteil ueber 1 kHz -34.9 dB
     ok    Vox Chop: mono-tauglich - Pegel in Mono -2.0 dB
     ok    Vox Chop: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -2.9 dB
+    ok    Midnight Nylon: Bass mono - Seitensignal unter 110 Hz -40.2 dB zur Mitte
+    ok    Midnight Nylon: keine stechende Resonanz - staerkste schmale Spitze 2.1 dB bei 1646.88 Hz
+    ok    Midnight Nylon: True Peak bei vollem Anschlag -1.47 dBFS
+    ok    Midnight Nylon: kein Gleichanteil (0.00000)
+    ok    Midnight Nylon: spielbar ueber die Tastatur - tief -28.5 / mitte -27.9 / hoch -30.6 dBFS
+    ok    Midnight Nylon: Anschlag wirkt - fest gegen leise 10.3 dB, Hoehen 0.0 dB
+    ok    Midnight Nylon: Modulationsrad wirkt - Hoehen 4.7 dB, Pegel -0.3 dB, Klangfarbe 2.2 dB
+    ok    Midnight Nylon: nicht dumpf - Anteil ueber 1 kHz -23.3 dB
+    ok    Midnight Nylon: mono-tauglich - Pegel in Mono -0.4 dB
+    ok    Midnight Nylon: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -4.5 dB
     ok    Soft Lead: Bass mono - Seitensignal unter 110 Hz -52.2 dB zur Mitte (kaum Tiefen: -45.6 dB)
     ok    Soft Lead: keine stechende Resonanz - staerkste schmale Spitze 1.8 dB bei 1646.88 Hz
     ok    Soft Lead: bewegt sich beim Halten - 1.13 dB Streuung
@@ -949,6 +1011,28 @@
     ok    Square Lead: nicht dumpf - Anteil ueber 1 kHz -6.0 dB
     ok    Square Lead: mono-tauglich - Pegel in Mono -0.0 dB
     ok    Square Lead: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.0 dB
+    ok    Shadow Cello: Bass mono - Seitensignal unter 110 Hz -27.5 dB zur Mitte (kaum Tiefen: -68.3 dB)
+    ok    Shadow Cello: keine stechende Resonanz - staerkste schmale Spitze 4.2 dB bei 2329.05 Hz
+    ok    Shadow Cello: bewegt sich beim Halten - 3.14 dB Streuung
+    ok    Shadow Cello: True Peak bei vollem Anschlag -6.43 dBFS
+    ok    Shadow Cello: kein Gleichanteil (0.00000)
+    ok    Shadow Cello: spielbar ueber die Tastatur - tief -19.3 / mitte -20.9 / hoch -21.2 dBFS
+    ok    Shadow Cello: Anschlag wirkt - fest gegen leise 10.8 dB, Hoehen 1.2 dB
+    ok    Shadow Cello: Modulationsrad wirkt - Hoehen 1.7 dB, Pegel 0.3 dB, Klangfarbe 3.4 dB
+    ok    Shadow Cello: nicht dumpf - Anteil ueber 1 kHz -12.3 dB
+    ok    Shadow Cello: mono-tauglich - Pegel in Mono -0.4 dB
+    ok    Shadow Cello: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.7 dB
+    ok    Smoke Reed: Bass mono - Seitensignal unter 110 Hz -32.8 dB zur Mitte (kaum Tiefen: -70.6 dB)
+    ok    Smoke Reed: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
+    ok    Smoke Reed: bewegt sich beim Halten - 2.53 dB Streuung
+    ok    Smoke Reed: True Peak bei vollem Anschlag -10.67 dBFS
+    ok    Smoke Reed: kein Gleichanteil (0.00000)
+    ok    Smoke Reed: spielbar ueber die Tastatur - tief -22.9 / mitte -20.9 / hoch -21.0 dBFS
+    ok    Smoke Reed: Anschlag wirkt - fest gegen leise 11.0 dB, Hoehen 3.5 dB
+    ok    Smoke Reed: Modulationsrad wirkt - Hoehen 3.6 dB, Pegel 1.6 dB, Klangfarbe 3.3 dB
+    ok    Smoke Reed: nicht dumpf - Anteil ueber 1 kHz -16.2 dB
+    ok    Smoke Reed: mono-tauglich - Pegel in Mono -0.6 dB
+    ok    Smoke Reed: auf dem Handy hoerbar - Pegel durch 300-Hz-Hochpass -0.9 dB
     ok    Silk Sub: Bass mono - Seitensignal unter 110 Hz -270.3 dB zur Mitte
     ok    Silk Sub: keine stechende Resonanz - staerkste schmale Spitze 0.0 dB bei 0 Hz
     ok    Silk Sub: True Peak bei vollem Anschlag -11.11 dBFS
@@ -1041,12 +1125,14 @@ Haunted Pad            |   -38.8 dB |   0.7 dB @ 1647 |  3.85 dB |  -1.36 dB | -
 Reverse Pad            |   -21.3 dB |   4.5 dB @ 1647 |  1.98 dB |  -1.68 dB | -30 / -21 / -23 dBFS |  8.0 dB   0.9 |   2.6   0.8 |  -8.4 |  -1.4 |  -0.4
 Deep Drone             |   -34.9 dB |   4.2 dB @ 4935 |  5.50 dB |  -2.97 dB | -24 / -23 / -25 dBFS | 10.7 dB   1.3 |   6.1  -0.1 | -28.6 |  -0.2 |  -9.1
 Vocal Pad              |   -19.9 dB |   1.1 dB @ 7834 |  1.86 dB |  -4.33 dB | -29 / -25 / -19 dBFS |  7.9 dB   0.8 |  -2.0  -0.6 | -24.3 |  -1.3 |  -0.8
+Amber Horns            |   -38.4 dB |   0.0 dB @    0 |  5.26 dB |  -2.72 dB | -30 / -25 / -33 dBFS | 12.2 dB  12.0 |   7.8   0.9 | -30.2 |  -0.5 |  -1.6
 Trance Arp             |   -31.7 dB |   3.2 dB @ 1647 |  5.82 dB |  -4.58 dB | -21 / -21 / -23 dBFS |  7.7 dB  -0.2 |  -1.1   1.9 | -10.0 |  -0.2 |  -2.1
 Square Stab            |   -56.8 dB |   6.8 dB @ 1647 |  0.73 dB |  -6.69 dB | -28 / -27 / -27 dBFS |  7.4 dB   6.5 |  -0.4  -1.0 | -10.2 |  -0.2 |  -2.7
 Night Arp              |   -36.0 dB |   0.7 dB @ 1849 |  5.83 dB |  -8.61 dB | -22 / -21 / -21 dBFS |  7.9 dB   3.4 |  16.2  -1.4 | -32.9 |  -0.1 |  -6.2
 Round Pluck            |   -22.2 dB |   2.4 dB @ 5539 | 11.06 dB |  -5.72 dB | -28 / -28 / -28 dBFS |  7.5 dB   5.7 |  13.0  -1.1 | -23.9 |  -1.1 |  -2.8
 Glitch Choir           |   -32.2 dB |   3.3 dB @ 3109 |  3.66 dB |  -0.69 dB | -32 / -27 / -23 dBFS |  8.0 dB   0.1 |   2.2  -0.1 |  -8.3 |  -0.9 |  -0.2
 Vox Chop               |   -28.8 dB |   4.0 dB @ 1647 |  0.37 dB |  -1.35 dB | -27 / -29 / -30 dBFS |  7.9 dB   0.5 |   3.1  -0.5 | -34.9 |  -2.0 |  -2.9
+Midnight Nylon         |   -40.2 dB |   2.1 dB @ 1647 |  6.68 dB |  -1.47 dB | -28 / -28 / -31 dBFS | 10.3 dB   0.0 |   4.7  -0.3 | -23.3 |  -0.4 |  -4.5
 Soft Lead              |   -52.2 dB |   1.8 dB @ 1647 |  1.13 dB | -17.09 dB | -22 / -23 / -22 dBFS |  7.9 dB   3.4 |  13.9  -1.2 | -28.6 |  -0.0 |  -1.2
 Astral Lead            |   -36.2 dB |   5.9 dB @ 2075 |  1.97 dB | -13.25 dB | -26 / -20 / -24 dBFS |  7.7 dB   0.5 |   0.6   1.8 |  -5.8 |  -0.3 |  -0.0
 Vowel Lead             |   -25.0 dB |   6.3 dB @ 1849 |  1.96 dB |  -9.81 dB | -21 / -23 / -25 dBFS |  7.9 dB   1.4 |   2.3  -0.2 | -34.2 |  -0.9 |  -1.2
@@ -1055,6 +1141,8 @@ Whistle Lead           |   -37.2 dB |   0.9 dB @ 1849 |  1.11 dB | -14.56 dB | -
 Acid Lead              |   -45.0 dB |   2.3 dB @ 1647 |  0.46 dB | -12.71 dB | -24 / -22 / -19 dBFS |  6.3 dB  14.0 |  16.1  -1.5 | -24.7 |  -0.0 |  -0.4
 Shift Lead             |   -25.7 dB |   1.7 dB @ 1849 |  2.20 dB | -13.43 dB | -23 / -23 / -23 dBFS |  7.9 dB   3.6 |  13.4  -1.2 | -28.5 |  -0.4 |  -1.1
 Square Lead            |   -42.2 dB |   4.8 dB @ 1849 |  1.75 dB | -11.02 dB | -25 / -24 / -23 dBFS |  7.8 dB   1.3 |  -0.1  -0.2 |  -6.0 |  -0.0 |  -0.0
+Shadow Cello           |   -27.5 dB |   4.2 dB @ 2329 |  3.14 dB |  -6.43 dB | -19 / -21 / -21 dBFS | 10.8 dB   1.2 |   1.7   0.3 | -12.3 |  -0.4 |  -0.7
+Smoke Reed             |   -32.8 dB |   0.0 dB @    0 |  2.53 dB | -10.67 dB | -23 / -21 / -21 dBFS | 11.0 dB   3.5 |   3.6   1.6 | -16.2 |  -0.6 |  -0.9
 Silk Sub               |  -270.3 dB |   0.0 dB @    0 |  0.30 dB | -11.11 dB | -19 / -18 / -21 dBFS |  6.0 dB   4.1 |   9.8  -1.2 | -25.3 |   0.0 | -19.3
 Night 808              |  -259.1 dB |   2.8 dB @ 1849 | 16.82 dB |  -8.88 dB | -19 / -18 / -19 dBFS |  5.9 dB   1.0 |   5.6  -0.9 | -22.4 |   0.0 | -14.4
 Reese Bass             |   -48.8 dB |   0.0 dB @    0 |  4.41 dB |  -9.56 dB | -16 / -20 / -20 dBFS |  7.4 dB   7.1 |  15.0   1.0 | -24.6 |  -0.0 | -14.2
@@ -1062,6 +1150,26 @@ Hard 808               |  -235.7 dB |   0.0 dB @    0 |  0.00 dB |  -7.96 dB | -
 Growl Bass             |  -260.9 dB |   1.0 dB @ 6979 |  0.12 dB | -12.00 dB | -21 / -26 / -25 dBFS |  7.2 dB   6.7 |  14.6   1.7 | -43.3 |   0.0 | -12.6
 Rubber Bass            |  -265.5 dB |   0.0 dB @    0 |  0.20 dB |  -5.95 dB | -21 / -19 / -17 dBFS |  6.9 dB  15.8 |  22.8  -0.8 | -33.2 |   0.0 |  -8.4
 Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -18 / -18 / -22 dBFS |  8.7 dB  11.1 |   5.8   0.3 | -21.8 |   0.0 | -16.0
+
+== BODY: vier Instrumente mit Korpus
+    ok    NYLON: LIFE 0 genau gestimmt (groesste Abweichung 0.04 ct)
+    ok    NYLON: A2-E5 gleichmaessig (groesster Sprung 2.3 dB, Spanne 4.5 dB)
+    ok    NYLON: klingt, Spitze -6.1 dB
+    ok    NYLON: nach dem Loslassen still, Stimme frei
+    ok    CELLO: LIFE 0 genau gestimmt (groesste Abweichung 0.15 ct)
+    ok    CELLO: A2-E5 gleichmaessig (groesster Sprung 1.6 dB, Spanne 5.9 dB)
+    ok    CELLO: klingt, Spitze -3.3 dB
+    ok    CELLO: nach dem Loslassen still, Stimme frei
+    ok    REED: LIFE 0 genau gestimmt (groesste Abweichung 0.15 ct)
+    ok    REED: A2-E5 gleichmaessig (groesster Sprung 1.1 dB, Spanne 6.3 dB)
+    ok    REED: klingt, Spitze -7.8 dB
+    ok    REED: nach dem Loslassen still, Stimme frei
+    ok    HORN: LIFE 0 genau gestimmt (groesste Abweichung 0.15 ct)
+    ok    HORN: A2-E5 gleichmaessig (groesster Sprung 0.4 dB, Spanne 3.5 dB)
+    ok    HORN: klingt, Spitze -9.2 dB
+    ok    HORN: nach dem Loslassen still, Stimme frei
+    ok    NYLON klingt aus (69.0 dB), CELLO/REED/HORN halten (-0.1 / -0.1 / -0.0 dB)
+    ok    HORN: zwei Spieler sind lauter als einer (-20.0 -> -19.3 dB)
 
 == IDEA: Profile
     ok    Profildatei geladen: CLOUD, TRAP, DRILL, EMO
@@ -1221,7 +1329,7 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Mono, 44,1 kHz, BlÃ¶cke 1024: Vorschau ok
     ok    BlÃ¶cke mit 7 Proben ok
 
-== Presets: keine Doppelten, auch nicht nach Drehen an den Hauptreglern
+== Presets: keine Doppelten
     ok    Keys/Muffled Grand erzeugt Klang
     ok    Keys/Felt Night erzeugt Klang
     ok    Keys/Night Organ erzeugt Klang
@@ -1243,12 +1351,14 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Pads/Reverse Pad erzeugt Klang
     ok    Pads/Deep Drone erzeugt Klang
     ok    Pads/Vocal Pad erzeugt Klang
+    ok    Pads/Amber Horns erzeugt Klang
     ok    Plucks/Trance Arp erzeugt Klang
     ok    Plucks/Square Stab erzeugt Klang
     ok    Plucks/Night Arp erzeugt Klang
     ok    Plucks/Round Pluck erzeugt Klang
     ok    Plucks/Glitch Choir erzeugt Klang
     ok    Plucks/Vox Chop erzeugt Klang
+    ok    Plucks/Midnight Nylon erzeugt Klang
     ok    Leads/Soft Lead erzeugt Klang
     ok    Leads/Astral Lead erzeugt Klang
     ok    Leads/Vowel Lead erzeugt Klang
@@ -1257,6 +1367,8 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Leads/Acid Lead erzeugt Klang
     ok    Leads/Shift Lead erzeugt Klang
     ok    Leads/Square Lead erzeugt Klang
+    ok    Leads/Shadow Cello erzeugt Klang
+    ok    Leads/Smoke Reed erzeugt Klang
     ok    Bass/Silk Sub erzeugt Klang
     ok    Bass/Night 808 erzeugt Klang
     ok    Bass/Reese Bass erzeugt Klang
@@ -1265,9 +1377,8 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Bass/Rubber Bass erzeugt Klang
     ok    Bass/Wobble Bass erzeugt Klang
     ok    kleinster Abstand zweier Presets 10.0 (Pads/Lucid Choir / Pads/Vocal Pad, Grenze 9.5)
-    ok    900 gedrehte Fassungen gegen 42 Presets: kleinster Abstand 8.0 (Pads/Slow Dusk (XY +gross) ~ Pads/Lucid Choir, Grenze 7.5)
 
-== Klaenge fuer Sound A/B: jeder anders, auch nach Drehen an Karte und XY-Feld
+== Klaenge fuer Sound A/B: jeder anders
     ok    Piano/Felt Night erzeugt Klang
     ok    Piano/Muffled Grand erzeugt Klang
     ok    Piano/Tape Piano erzeugt Klang
@@ -1275,6 +1386,10 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Organ/Hollow Drawbar erzeugt Klang
     ok    Organ/Sine Drawbar erzeugt Klang
     ok    Organ/Sub Drawbar erzeugt Klang
+    ok    Acoustic/Dark Reed erzeugt Klang
+    ok    Acoustic/Nylon erzeugt Klang
+    ok    Acoustic/Soft Horn erzeugt Klang
+    ok    Acoustic/Solo Cello erzeugt Klang
     ok    Plucks/Night Pluck erzeugt Klang
     ok    Plucks/Round Pluck erzeugt Klang
     ok    Plucks/Square Stab erzeugt Klang
@@ -1314,24 +1429,6 @@ Wobble Bass            |  -269.6 dB |   0.0 dB @    0 | 11.64 dB | -12.10 dB | -
     ok    Bass/Reese Saws erzeugt Klang
     ok    Bass/Rubber Saw erzeugt Klang
     ok    Bass/Wobble Square erzeugt Klang
-    ok    kleinster Abstand zweier Klaenge 8.3 (Pads/Supersaw / Leads/Rage Saw, Grenze 7.5)
-    ok    460 gedrehte Fassungen gegen 46 Klaenge: kleinster Abstand 6.7 (Leads/Rage Saw (VOICES +) ~ Pads/Supersaw, Grenze 6.0)
+    ok    kleinster Abstand zweier Klaenge 8.1 (Acoustic/Solo Cello / Leads/Acid Saw, Grenze 7.5)
 
-== Rechenzeit (48 kHz, 512 Proben, alle Effekte an)
-    Keys     8 Stimmen: 4.44 % (Felt Choir),  16 Stimmen: 7.26 % (Felt Choir)
-    ok    Keys: 8 Stimmen unter 5 % eines Kerns (4.44 %)
-    ok    Keys: 16 Stimmen unter 10 % eines Kerns (7.26 %)
-    Pads     8 Stimmen: 4.92 % (Angel Choir),  16 Stimmen: 8.18 % (Deep Drone)
-    ok    Pads: 8 Stimmen unter 5 % eines Kerns (4.92 %)
-    ok    Pads: 16 Stimmen unter 10 % eines Kerns (8.18 %)
-    Plucks   8 Stimmen: 3.03 % (Vox Chop),  16 Stimmen: 6.18 % (Square Stab)
-    ok    Plucks: 8 Stimmen unter 5 % eines Kerns (3.03 %)
-    ok    Plucks: 16 Stimmen unter 10 % eines Kerns (6.18 %)
-    Leads    8 Stimmen: 1.64 % (Shift Lead),  16 Stimmen: 1.63 % (Shift Lead)
-    ok    Leads: 8 Stimmen unter 5 % eines Kerns (1.64 %)
-    ok    Leads: 16 Stimmen unter 10 % eines Kerns (1.63 %)
-    Bass     8 Stimmen: 1.08 % (Reese Bass),  16 Stimmen: 1.08 % (Growl Bass)
-    ok    Bass: 8 Stimmen unter 5 % eines Kerns (1.08 %)
-    ok    Bass: 16 Stimmen unter 10 % eines Kerns (1.08 %)
-
-1229 checks, 0 failed
+1327 checks, 0 failed

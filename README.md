@@ -3,12 +3,12 @@
 Instrument (VST3 + Standalone, AU optional) für dunkle, melodische Sounds – ohne Samples, alles in Echtzeit erzeugt.
 Teil der AYJAX-Reihe (Visuals, Places). Anleitung für Kunden: [BEDIENUNG.md](BEDIENUNG.md). Was getestet ist: [TESTPLAN.md](TESTPLAN.md).
 
-**Stand: v5 (Klangqualität)** – acht Engines (TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
-wählt man pro Sound einen von 46 fertigen Klängen (statt das Instrument umzuschalten),
+**Stand: v5 (Klangqualität)** – neun Engines (BODY, TINE, KEYS, FORMANT, GRAIN, PAD, AIR, BELL, PLUCK), zwei Sounds A/B mit BLEND – auf der Hauptseite
+wählt man pro Sound einen von 50 fertigen Klängen (statt das Instrument umzuschalten),
 Pitch-Hüllkurve, LOW CUT und CLICK je Sound, Bass mono unter ~140 Hz, analoge Toleranzen pro Stimme, 16 Stimmen, XY-Feld (MOOD × SPACE) plus GRIT/MOTION, Geräusch-Ebene ATMOS (Vinyl, Regen, Wind,
 Tape, Funk), Effektkette Tape → VHS Wobble → Chorus → WARP (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter) →
 Ping-Pong-Delay → Hall mit Shimmer und Reverse, zwei LFOs, Scale Lock, Akkord-Raster mit Strum, Humanize, MIDI Learn,
-42 Werkspresets in fünf Gruppen (Keys, Pads, Plucks, Leads, Bass; geschichtet nach Rollen, nach Probehören ausgesiebt, einige aggressiv) mit Browser,
+46 Werkspresets in fünf Gruppen (Keys, Pads, Plucks, Leads, Bass; geschichtet nach Rollen, nach Probehören ausgesiebt, einige aggressiv) mit Browser,
 ARP (Arpeggiator im Takt), PUMP (Sidechain-Pumpen im Takt) und VIBRATO (setzt nach dem Anschlag ein), (Suche, eigene Presets, Favoriten, Würfel), Tests, Bildschirmfotos.
 v3 hat alle Fast-Duplikate entfernt: ein Test (`--similarity`) stellt sicher, dass kein Preset wie ein anderes klingt –
 auch nicht, wenn man an den Hauptreglern ein Stück dreht.
@@ -68,14 +68,15 @@ Source/Params.*            alle Parameter in EINER Tabelle (ID, Name, Bereich, S
 Source/Macros.*            MOOD/SPACE/GRIT/MOTION: Tabelle "Makro -> Parameter, Weite, Kurve", Übergabe an den Audio-Thread ohne Sperren
 Source/Synth.*             Audio-Thread: 16 Stimmen x 2 Layer, MIDI (probengenau), Glättung, LFOs,
                            Tape -> Wobble -> Chorus -> WARP -> Delay -> Hall (+Shimmer, Reverse) -> Breite (Bass mono) -> OUT -> Begrenzer
-Source/PluginProcessor.*   Parameter, Zustand (Version 8 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
+Source/PluginProcessor.*   Parameter, Zustand (Version 9 + Übernahme alter Zustände), MIDI Learn, Makros, Presets
                            (mit kurzem Aus-/Einblenden), IDEA-Vorschau (drei eigene Synths)
 Source/PluginEditor.*      Oberfläche
 Source/engines/            Engine.h (Schnittstelle), BellEngine (FM), PluckEngine (Karplus-Strong),
                            PadEngine (Morph + Unison), AirEngine (Formant-Chor mit Atem),
                            KeysEngine (Klavier, modal: gespreizte Teiltöne, zwei Saiten, Hammer, Dämpfer),
                            VoxEngine (Vocal Chops: Formant-Stimme mit Silben), GrainEngine (Körner-Texturen),
-                           TineEngine (E-Piano: Zunge + Klangstab, nichtlinearer Tonabnehmer), EngineRegistry
+                           TineEngine (E-Piano: Zunge + Klangstab, nichtlinearer Tonabnehmer),
+                           BodyEngine (NYLON, CELLO, REED, HORN: bis 64 Teiltöne durch einen Korpus mit Resonanzen), EngineRegistry
 Source/dsp/                Hüllkurve, Sinus-Tabelle, WaveBank (bandbegrenzte Säge/Puls), Tape (4x Oversampling),
                            Effects.h (Wobble, Chorus, Ping-Pong, Oktave hoch, Reverse, LFO), Atmos.h (Geräusch-Ebene),
                            Warp.h (Phaser, Auto-Pan, Ring, Kamm, Frequenz-Shift, Stutter),
